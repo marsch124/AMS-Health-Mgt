@@ -41,7 +41,9 @@ one() {   # one <name> <destination>
   rm -rf "${OUT:?}/export-$1"
   xcodebuild -exportArchive -archivePath "$OUT/$1.xcarchive" -exportOptionsPlist Tools/ExportOptions.plist -exportPath "$OUT/export-$1" \
     -allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
-    2>&1 | grep -E "error:|EXPORT (SUCCEEDED|FAILED)|Upload" | sort -u
+    2>&1 | tee "$OUT/export-$1.log" | grep -E "error:|EXPORT (SUCCEEDED|FAILED)|Upload" | sort -u
+  # A refused upload must stop the script with a failure (0.5: the Mac upload was refused once and the script still ended "fine").
+  grep -q "Upload succeeded" "$OUT/export-$1.log" || { echo "release.sh: the $1 upload did NOT succeed — run Tools/release.sh $BUILD $1 again" >&2; exit 1; }
 }
 if [ "$WHICH" != "mac" ]; then one ios "generic/platform=iOS"; fi
 if [ "$WHICH" != "ios" ]; then one mac "generic/platform=macOS"; fi
