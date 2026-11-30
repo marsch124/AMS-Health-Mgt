@@ -21,6 +21,19 @@ Rules live in `Core` (`HealthCore`, no SwiftUI, tested with `swift test --packag
 | Keys | Keychain of the device (`Keychain`): the Claude key (service `com.schabbauer.AMSHealthMgt.claude`), one Garmin key per person | Never in iCloud, never in a file. |
 | Device settings | UserDefaults (`DeviceSettings`): who uses this device, which person is shown, appearance, whether the evening summary shows here, reading switch | Never synced. |
 
+### 2.1 Safe saving (`Store`, checked by `Tools/store-drill.sh`)
+- `Store.fileState`: `ready` (read, or known not to exist), `looking` (iCloud has not said whether a file exists), `waiting` (it exists but cannot be read now), `damaged` (read but not valid).
+- Nothing is ever written to `health.json` before it has been read or is known not to exist; until then saves stay on the device and go in at the first read (merged, never replaced).
+- An empty file is never written; an empty file found counts as "no file".
+- `WaitingView` instead of the first screen: "Väntar på iCloud …", "Försök igen". A device that holds nothing stays `looking` until the file shows up — never decided by a timer; after 20 seconds it offers "Det finns inga uppgifter sedan tidigare — börja här" (`startWithoutWaiting`). A device that holds records writes after iCloud has listed its folder, or after 45 seconds.
+- A damaged file: its bytes are parked as `Säkerhetskopior/Kunde inte läsas <fingerprint>.json` (once per content); choices "Visa säkerhetskopior" (restore one) or "Börja om på den här enheten (den skadade filen ligger kvar under Säkerhetskopior)" (`keepThisDevice`).
+- Conflict copies iCloud makes are merged record by record; the newest change of a record wins by exact millisecond stamp; entries that cannot be decoded are kept raw.
+- Restore first writes "Före återställning"; restore and erase hold on every device (a device that comes back does not bring the old records back).
+- The change log is only appended to. Erase cannot remove a root folder; it does not reach files on a device that is offline until that device comes back (then the person's series files are removed there too).
+- iCloud is never waited on from the main thread (its status is checked first); reads of a local file still happen on the main thread.
+- Masking fails closed: a page whose text cannot be read well enough (`unreadablePages`) is not sent; the paper shows "Kunde inte maskeras" with "Se sidan och skicka ändå…" (the page as it would be sent, black boxes shown) or "Läs inte".
+- One Apple account per local copy: a different account on the same device gets its own copy.
+
 Removed records are tombstones (`meta.deletedAt`); `Store.purgeRemoved` drops them 180 days later (their versions stay in the log).
 
 ## 3. Data model (`Model.swift`)
@@ -52,7 +65,7 @@ Every record has `id` and `meta: Meta`. Decoding is tolerant (`c.get(key, defaul
 Shown while there is no live person. Two sections: "Person 1 (du som använder den här enheten)" and "Person 2 (kan fyllas i senare)", each with Namn, Född (ÅÅÅÅ-MM-DD, `Day.isExact`), Kön i formlerna. Button "Börja" (enabled when one name is filled and every born is exact). Person 1 becomes the device's operator and shown person.
 
 ### 4.2 Lock (`RootGate`, `LockGate`, `LockView`)
-The app opens locked (not in UI tests). `LockGate.unlock` uses `LAContext.deviceOwnerAuthentication` (Face ID, Touch ID or the device password). A device with no password at all opens without asking. The app locks again after `settings.lockMinutes` away (choices Direkt, 5, 15, 60 minutes). While the app is not active the app-switcher shows a blank page with a lock symbol, never health words. The lock does NOT cover the papers folder.
+The app opens locked (not in UI tests). `LockGate.unlock` uses `LAContext.deviceOwnerAuthentication` (Face ID, Touch ID or the device password). A device with no password at all opens without asking. The app locks again after `settings.lockMinutes` away (choices Direkt, 5, 15, 60 minutes). While the app is not active the app-switcher shows a blank page with a lock symbol, never health words. The lock covers every window and sheet, re-arms on the Mac when a window comes back, and cannot loop. The lock does NOT cover the papers folder.
 
 ### 4.3 First screen (`MainView`, `Bands`)
 Look 2 "Flikar". iPhone: bands are the screen; iPad and Mac: bands are the sidebar. From the top: the person switch (`PersonSwitch`: first names, plus "Vi två" when two people exist); notices (newer-format file, save problem, test-build expiry from 15 days before); the Idag strip; the bands in `Modules.ordered(tileOrder)`; two slim bands "Profil" and "Visa på mottagningen"; the full-colour "Importera" button (also ⌘I on the Mac). Gear "Inställningar" opens Settings as a sheet.

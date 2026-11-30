@@ -339,7 +339,7 @@ public enum NotionImport {
         ("difteri", [("difteri", false), ("diphtheria", false)]),
         ("kikhosta", [("kikhosta", false), ("pertussis", false)]),
         ("polio", [("polio", false)]),
-        ("influensa", [("influensa", false), ("influenza", false), ("flu", true)]),
+        ("influensa", [("influensa", false), ("influenza", false), ("sasongsinfluens", false), ("flu", true)]),
         ("pneumokocker", [("pneumokock", false), ("pneumococ", false)]),
         ("hepatit-a", [("hepatit a", true), ("hepatit-a", true), ("hepatitis a", true)]),
         ("hepatit-b", [("hepatit b", true), ("hepatit-b", true), ("hepatitis b", true)]),
@@ -378,11 +378,13 @@ public enum NotionImport {
     }
 
     /// The rules, one by one:
-    /// 1. Product: the first known product name in the title; if none there, the first in the body ("Pfizer - COMIRNATY …" → Comirnaty).
+    /// 1. Product: the first known product name in the title; if none there, the first in the description + body ("Pfizer - COMIRNATY …" → Comirnaty).
     /// 2. Disease: the keywords in the TITLE; if none, the product's diseases; if none, the body — but only when the body names exactly one.
-    /// 3. Dose: "1 (3)" → dose 1 of 3 (1–2 digits, so a year never counts); "#03" → dose 3; "Dos 2 av 3" / "Dos 2"; "påfyllnad"/"booster" → booster
+    /// 3. Dose: "1 (3)" → dose 1 of 3 (1–2 digits, so a year never counts); "#03" → dose 3; "Dos 2 av 3" / "Dos 2"; "Andra dosen av tre" → 2 of 3; "påfyllnad"/"booster" → booster
     ///    (title first, then body). No number found → 0 (empty).
     /// 4. Batch: the word after "Batch", "Batchnr", "Batchnummer" or "Lot" (original case kept), body first lines then title.
+    static let ordinals = ["forsta", "andra", "tredje", "fjarde", "femte", "sjatte"]
+    static let counts = ["tva", "tre", "fyra", "fem", "sex"]
     public static func readVaccine(title: String, body: String) -> NotionVaccineRead {
         var r = NotionVaccineRead()
         let both = title + "\n" + body
@@ -397,6 +399,8 @@ public enum NotionImport {
             else if let m = firstMatch(#"#\s*0*(\d{1,2})(?!\d)"#, in: text), let n = Int(m[1]), n > 0 { r.doseNumber = n }
             else if let m = firstMatch(#"\bdos(?:e)?\s*(\d{1,2})\s*(?:av|of|/)\s*(\d{1,2})"#, in: text), let n = Int(m[1]), let total = Int(m[2]), n > 0 { r.doseNumber = n; r.seriesTotal = total }
             else if let m = firstMatch(#"\bdos(?:e)?\s*(\d{1,2})(?!\d)"#, in: text), let n = Int(m[1]), n > 0 { r.doseNumber = n }
+            else if let m = firstMatch(#"\b(forsta|andra|tredje|fjarde|femte|sjatte)\s+dosen\s+av\s+(tva|tre|fyra|fem|sex)\b"#, in: fold(text)),
+                    let n = ordinals.firstIndex(of: m[1]), let total = counts.firstIndex(of: m[2]) { r.doseNumber = n + 1; r.seriesTotal = total + 2 }
             else if fold(text).contains("pafyllnad") || fold(text).contains("booster") { r.booster = true }
         }
         let batchRx = #"\b(?:batch(?:nummer|number|nr)?|lot)\b\s*(?:no\.?|nr\.?|#)?\s*[:=\-]?\s*([A-Za-z0-9][A-Za-z0-9\-/]{2,})"#
@@ -532,7 +536,7 @@ public enum NotionImport {
 
             var owners: [NotionFileJob.Owner] = [.init(kind: .visit, id: v.id)]
             if kind == "vaccination" {
-                let read = readVaccine(title: n.title, body: n.body)
+                let read = readVaccine(title: n.title, body: join([n.description, n.body]))
                 var dose = VaccineDose(id: doseID(n.notionID), meta: meta(p), product: read.product, diseases: read.diseases, day: dayText, doseLabel: read.doseLabel,
                                        doseNumber: read.doseNumber, seriesTotal: read.seriesTotal, batch: read.batch, place: n.contact, given: !future)
                 let dfp = fingerprint(dose); stamp(&dose, dfp)

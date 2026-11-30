@@ -92,6 +92,12 @@ final class NotionTests: XCTestCase {
         let b = NotionImport.readVaccine(title: "Tagit COVID Vaccin #05", body: "")
         XCTAssertEqual(b.diseases, ["covid19"]); XCTAssertEqual(b.doseNumber, 5)
     }
+    func testRuleWordsAndDescription() {
+        let a = NotionImport.readVaccine(title: "Hepatit", body: "Tredje dosen av tre för ett långt skydd")
+        XCTAssertEqual(a.doseNumber, 3); XCTAssertEqual(a.seriesTotal, 3)
+        let b = NotionImport.readVaccine(title: "Säsongsinfluens", body: NotionImport.join(["Vaxigrip", ""]))
+        XCTAssertEqual(b.product, "Vaxigrip"); XCTAssertEqual(b.diseases, ["influensa"])
+    }
     func testRuleTbe() {
         let a = NotionImport.readVaccine(title: "TBE 2 (3)", body: "")
         XCTAssertEqual(a.diseases, ["tbe"]); XCTAssertEqual(a.doseNumber, 2); XCTAssertEqual(a.seriesTotal, 3)
