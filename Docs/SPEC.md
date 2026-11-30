@@ -294,3 +294,7 @@ Tandvård, Kroppsvård, Sinne, Allergier and Kostnader (bands marked "kommer"; P
 - A test build stops working 90 days after it was built (`BuildExpiry`); the first screen warns from 15 days before.
 - Apple Hälsa is read on iPhone and iPad only; the Mac sees the values through iCloud.
 - Reading handles at most 20 pages of one paper.
+
+## 0.5 fixes (2026-11-30)
+- `Day.shown` (month-only days) and `Day.days(from:to:)` now work in the zone the days are read in (Europe/Stockholm). Before, a device set to a zone west of Sweden showed "2019-06" as "maj 2019", and a day count across a clock change could be one day off. The rule tests are run in four time zones for this.
+- `LakemedelFacts.shared` returns an empty list when its file cannot be read (the page then shows no source lines) instead of stopping the app. `Tools/release.sh` builds from nothing, refuses to upload unless every `Resources/*.json` is inside the archived app, and fails when an upload is refused.

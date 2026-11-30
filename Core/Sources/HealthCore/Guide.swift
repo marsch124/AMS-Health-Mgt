@@ -341,6 +341,11 @@ public enum Guide {
                 "Nu: de tar delens egen färg.",
                 "Rött betyder fortfarande bara ”Försenad”, och Läkemedel och Hälsoärenden använder inte bärnsten.",
             ]),
+            ReleaseGroup("Rättat", [
+                "En dag med bara månad, som ”juni 2019”, visades en månad för tidigt på en enhet inställd på en tidszon väster om Sverige.",
+                "Antal dagar mellan två datum kunde bli en dag fel över en klockomställning när enheten stod på en annan tidszon.",
+                "Ett saknat faktablad kan inte längre stoppa appen när Läkemedel öppnas; sidan visas då utan sina källrader.",
+            ]),
             ReleaseGroup("Bra att veta", [
                 "Uppdatera BÅDE iPhone och Mac till 0.5 innan du ändrar något: formatet på uppgifterna är nu 2.",
                 "En enhet som ännu har 0.4 visar allt men sparar ingenting, och säger ”Uppdatera den här enheten först”.",

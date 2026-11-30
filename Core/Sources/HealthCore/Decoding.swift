@@ -161,7 +161,9 @@ public enum Day {
     /// Whole days from a to b (b later = positive). Nil when either is unreadable.
     public static func days(from a: String, to b: String) -> Int? {
         guard let x = date(a), let y = date(b) else { return nil }
-        return Calendar(identifier: .gregorian).dateComponents([.day], from: x, to: y).day
+        // The same zone the days were read in: with the device's own zone a count across a clock change was one day off abroad.
+        var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone(identifier: "Europe/Stockholm")!
+        return cal.dateComponents([.day], from: x, to: y).day
     }
     public static func adding(_ text: String, years: Int = 0, months: Int = 0, days: Int = 0) -> String? {
         guard let d = date(text) else { return nil }
@@ -178,7 +180,8 @@ public enum Day {
     /// As shown on screen: "2026-11-30" stays as 1177 prints it; "2019-06" → "juni 2019"; "2019" → "2019".
     public static func shown(_ text: String) -> String {
         guard text.count == 7, let d = date(text) else { return text }
-        let m = DateFormatter(); m.locale = Locale(identifier: "sv_SE"); m.dateFormat = "LLLL yyyy"
+        // The same zone the day was read in — without it a device west of Sweden showed "2019-06" as "maj 2019".
+        let m = DateFormatter(); m.locale = Locale(identifier: "sv_SE"); m.timeZone = TimeZone(identifier: "Europe/Stockholm"); m.dateFormat = "LLLL yyyy"
         return m.string(from: d)
     }
 }
