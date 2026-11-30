@@ -70,7 +70,7 @@ struct SafetyUnmaskedSheet: View {
         }
         .accessibilityIdentifier("unmasked-sheet")
         #if os(macOS)
-        .frame(minWidth: 560, minHeight: 640)
+        .macSheetFrame(minWidth: 560, minHeight: 640)
         #endif
     }
 

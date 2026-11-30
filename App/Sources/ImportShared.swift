@@ -124,7 +124,7 @@ struct CutOutPageView: View {
             }
         }
         #if os(macOS)
-        .frame(minWidth: 640, minHeight: 720)
+        .macSheetFrame(minWidth: 640, minHeight: 720)
         #endif
     }
 }

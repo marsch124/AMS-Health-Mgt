@@ -43,7 +43,7 @@ struct VaccinCardView: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() }.keyboardShortcut(.cancelAction) } }
         }
         #if os(macOS)
-        .frame(minWidth: 520, minHeight: 560)
+        .macSheetFrame(minWidth: 520, minHeight: 560)
         #endif
         .accessibilityIdentifier("vaccin-card-view")
     }

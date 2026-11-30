@@ -130,7 +130,7 @@ struct EraseConfirmView: View {
             .task { counts = await store.eraseCounts(for: person.id) }
         }
         #if os(macOS)
-        .frame(minWidth: 520, minHeight: 560)
+        .macSheetFrame(minWidth: 520, minHeight: 560)
         #endif
         .interactiveDismissDisabled(working)
     }

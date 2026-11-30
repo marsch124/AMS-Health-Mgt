@@ -64,7 +64,7 @@ struct KontakterScreen: View {
         VStack(alignment: .leading, spacing: 4) {
             Button { editing = c } label: {
                 HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: kind.symbol).foregroundStyle(module.ink(scheme)).frame(width: 24).padding(.top, 2).accessibilityHidden(true)
+                    Image(systemName: kind.symbol).foregroundStyle(module.ink(scheme)).frame(minWidth: 24).padding(.top, 2).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(c.name).font(.headline).foregroundStyle(.primary)
                         Text(verbatim: "\(kind.word) · \(n) besök").font(.subheadline).foregroundStyle(.secondary)

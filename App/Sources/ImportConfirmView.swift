@@ -94,6 +94,7 @@ struct ImportConfirmView: View {
                 }
             }
             .formStyle(.grouped)
+            .pictureScroll()
             .navigationTitle("Bekräfta värden")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -113,7 +114,7 @@ struct ImportConfirmView: View {
         }
         .accessibilityIdentifier("confirm-view")
         #if os(macOS)
-        .frame(minWidth: 720, minHeight: 640)
+        .macSheetFrame(minWidth: 720, minHeight: 640)
         #endif
     }
 
@@ -122,7 +123,7 @@ struct ImportConfirmView: View {
             Text(line.title).font(.headline)
             Text(line.value).font(.body.monospacedDigit())
             if !line.unsure.isEmpty { Label(line.unsure, systemImage: Mark.unconfirmed.symbol).font(.footnote).foregroundStyle(.secondary) }
-            HStack(spacing: 8) {
+            AdaptiveRow(spacing: 8) {
                 MarkLabel(mark: line.meta.provenance.mark)
                 if line.meta.provenance == .documentUnconfirmed {
                     Button("Ändra") { editing = line }.buttonStyle(.borderless).frame(minHeight: 44).accessibilityIdentifier("confirm-edit")
@@ -230,7 +231,7 @@ struct ImportEditLine: View {
             .onAppear(perform: fill)
         }
         #if os(macOS)
-        .frame(minWidth: 480, minHeight: 420)
+        .macSheetFrame(minWidth: 480, minHeight: 420)
         #endif
     }
 

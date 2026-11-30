@@ -82,6 +82,7 @@ struct ImportTray: View {
             }
             .onDrop(of: [.fileURL, .pdf, .image], isTargeted: $dropping) { providers in drop(providers); return true }
             .formStyle(.grouped)
+            .pictureScroll()
             .navigationTitle("Importera")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -108,7 +109,7 @@ struct ImportTray: View {
             if person.isEmpty { person = store.personForNew.isEmpty ? (store.data.livePeople.first?.id ?? "") : store.personForNew }
         }
         #if os(macOS)
-        .frame(minWidth: 520, minHeight: 560)
+        .macSheetFrame(minWidth: 520, minHeight: 560)
         #endif
     }
 
@@ -161,7 +162,7 @@ struct ImportTrayRow: View {
         let state = ImportTrayRow.state(item: item, paper: paper, reading: item.paperID.map(engine.reading.contains) ?? false, data: store.data)
         VStack(alignment: .leading, spacing: 2) {
             Text(paper?.title ?? item.name).font(.body).lineLimit(2)
-            HStack(spacing: 8) {
+            AdaptiveRow(spacing: 8) {
                 MarkLabel(mark: state.mark, word: state.word)
                 if store.showsBoth, let paper { Text(store.name(of: paper.meta.personID)).font(.footnote).foregroundStyle(.secondary) }
             }

@@ -20,7 +20,7 @@ final class VisaUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "-sample", "-open", "kontakter"]
         app.launch()
-        XCTAssertTrue(app.otherElements["kontakter-row-c_vc"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any)["kontakter-row-c_vc"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["kontakter-add"].exists)
     }
 }

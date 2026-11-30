@@ -32,7 +32,18 @@ struct LivslangdScreen: View {
             }
             .padding(.horizontal, Look.side).padding(.bottom, 16)
         }
+        .pictureScroll()
         .navigationTitle(m.name)
+        // Value links, not destination links: a screen pushed by a destination link could not push its own value links
+        // (a blood value did nothing when tapped on the iPhone).
+        .navigationDestination(for: LivslangdRoute.self) { route in
+            switch route {
+            case .blod: BlodScreen()
+            case .hjarta(let id): LivslangdHjartaScreen(personID: id)
+            case .kondition: TrendsScreen()
+            case .bio(let id): LivslangdBioScreen(personID: id)
+            }
+        }
         .sheet(isPresented: $showForm) { LifestyleFormView() }
         .sheet(item: $editingLetter) { LivslangdLetterEditor(letter: $0) }
         .accessibilityIdentifier("livslangd-screen")
@@ -51,6 +62,8 @@ struct LivslangdScreen: View {
     }
 }
 
+enum LivslangdRoute: Hashable { case blod, hjarta(String), kondition, bio(String) }
+
 /// The four cards for one person.
 struct LivslangdCards: View {
     let personID: String
@@ -60,15 +73,15 @@ struct LivslangdCards: View {
         let d = store.data
         let body_ = bodyFigure(d)
         VStack(spacing: Look.gap) {
-            NavigationLink { BlodScreen() } label: { LivslangdCard(title: "Blodvärden", symbol: "drop.fill", figure: blodFigure(d), past: blodPast(d)) }
+            NavigationLink(value: LivslangdRoute.blod) { LivslangdCard(title: "Blodvärden", symbol: "drop.fill", figure: blodFigure(d), past: blodPast(d)) }
                 .buttonStyle(.plain).accessibilityIdentifier("livslangd-card-blod")
-            NavigationLink { LivslangdHjartaScreen(personID: personID) } label: {
+            NavigationLink(value: LivslangdRoute.hjarta(personID)) {
                 LivslangdCard(title: "Hjärta och kärl", symbol: "heart.fill", figure: bpFigure(d), past: bpPast(d), hint: "SCORE2 och Life's Essential 8")
             }
             .buttonStyle(.plain).accessibilityIdentifier("livslangd-card-hjarta")
-            NavigationLink { TrendsScreen() } label: { LivslangdCard(title: "Kondition och kropp", symbol: "figure.run", figure: body_.0, past: body_.1) }
+            NavigationLink(value: LivslangdRoute.kondition) { LivslangdCard(title: "Kondition och kropp", symbol: "figure.run", figure: body_.0, past: body_.1) }
                 .buttonStyle(.plain).accessibilityIdentifier("livslangd-card-kondition")
-            NavigationLink { LivslangdBioScreen(personID: personID) } label: {
+            NavigationLink(value: LivslangdRoute.bio(personID)) {
                 LivslangdCard(title: "Biologisk ålder", symbol: "hourglass", figure: bioFigure(d), past: nil, hint: "Forskningsuppskattning enligt PhenoAge")
             }
             .buttonStyle(.plain).accessibilityIdentifier("livslangd-card-bio")
@@ -136,7 +149,7 @@ struct LivslangdCard: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: symbol).font(.body).foregroundStyle(m.ink(scheme)).frame(width: 24).padding(.top, 2)
+            Image(systemName: symbol).font(.body).foregroundStyle(m.ink(scheme)).frame(minWidth: 24).padding(.top, 2)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.headline).foregroundStyle(m.ink(scheme))
                 Text(verbatim: figure).font(.subheadline)

@@ -26,12 +26,13 @@ struct SettingsView: View {
                 SettingsAboutSection()
             }
             .formStyle(.grouped)
+            .pictureScroll()
             .navigationTitle("Inställningar")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() }.accessibilityIdentifier("settings-done") } }
             .sheet(isPresented: $showNotion) { NotionImportView() }
         }
         #if os(macOS)
-        .frame(minWidth: 560, minHeight: 620)
+        .macSheetFrame(minWidth: 560, minHeight: 620)
         #endif
     }
 }

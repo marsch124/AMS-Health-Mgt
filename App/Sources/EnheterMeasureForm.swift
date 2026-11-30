@@ -47,7 +47,7 @@ struct EnheterMeasureForm: View {
             Form {
                 if editing == nil {
                     Picker("Mått", selection: $kind) { Text("Vikt").tag(Trend.Card.weight); Text("Blodtryck").tag(Trend.Card.bloodPressure) }
-                        .pickerStyle(.segmented).accessibilityIdentifier("measure-kind")
+                        .adaptiveSegmented().accessibilityIdentifier("measure-kind")
                     if store.data.livePeople.count > 1 {
                         Picker("Gäller", selection: $who) { ForEach(store.data.livePeople) { p in Text(p.name.components(separatedBy: " ").first ?? p.name).tag(p.id) } }
                             .accessibilityIdentifier("measure-person")
@@ -83,7 +83,7 @@ struct EnheterMeasureForm: View {
                         }
                     }
                     Picker("Var mättes det", selection: $setting) { Text("Hemma").tag("Hemma"); Text("Mottagning").tag("Mottagning") }
-                        .pickerStyle(.segmented).accessibilityIdentifier("measure-setting")
+                        .adaptiveSegmented().accessibilityIdentifier("measure-setting")
                     Text("Hemma och mottagning ritas alltid som varsin linje.").font(.footnote).foregroundStyle(.secondary)
                 }
                 DatePicker("Dag", selection: $date, displayedComponents: .date).environment(\.timeZone, Self.stockholm).accessibilityIdentifier("measure-day")
@@ -107,7 +107,7 @@ struct EnheterMeasureForm: View {
             .onAppear(perform: load)
         }
         #if os(macOS)
-        .frame(minWidth: 420, minHeight: 420)
+        .macSheetFrame(minWidth: 420, minHeight: 420)
         #endif
     }
 

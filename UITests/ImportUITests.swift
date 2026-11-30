@@ -9,7 +9,8 @@ final class ImportUITests: XCTestCase {
 
         XCTAssertTrue(app.descendants(matching: .any)["dokument-list"].waitForExistence(timeout: 10))
         // The sample's vaccination card has an unclear bit, so "Att göra klart" is there with its resolve buttons.
-        XCTAssertTrue(app.buttons["unclear-resolve"].firstMatch.waitForExistence(timeout: 5))
+        // The identifier sits on the row's container, so a button is also found by its word.
+        XCTAssertTrue(app.buttons["Löst"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["dokument-row"].firstMatch.exists)
         XCTAssertTrue(app.buttons["paper-link"].firstMatch.exists)
 

@@ -10,19 +10,22 @@ final class SettingsUITests: XCTestCase {
         let gear = app.buttons["settings"]
         XCTAssertTrue(gear.waitForExistence(timeout: 10))
         gear.tap()
-        XCTAssertTrue(app.staticTexts["version"].waitForExistence(timeout: 5) || app.otherElements["version"].exists || app.descendants(matching: .any)["version"].exists)
-        for id in ["settings-lockMinutes", "papers-choose", "cloud-sync", "backup-now", "backup-prove", "export-make", "settings-log", "reminders-booster"] {
+        // Settings is one long form: scroll down until each thing has appeared (the version is at the very bottom, under "Om").
+        for id in ["settings-lockMinutes", "papers-choose", "cloud-sync", "backup-now", "backup-prove", "export-make", "settings-log", "reminders-booster", "version"] {
             let e = app.descendants(matching: .any)[id]
-            if !e.exists { app.swipeUp() }
+            for _ in 0..<12 where !e.exists { app.swipeUp() }
             XCTAssertTrue(e.waitForExistence(timeout: 3), id)
         }
         // The erase page lists what it covers and keeps its button off until the name is typed.
-        app.swipeDown(); app.swipeDown(); app.swipeDown()
         let person = app.descendants(matching: .any)["person-p_sample_erik"]
+        for _ in 0..<25 where !person.exists { app.swipeDown() }
         XCTAssertTrue(person.waitForExistence(timeout: 3))
         person.tap()
         app.descendants(matching: .any)["person-erase"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["erase-covers"].waitForExistence(timeout: 3))
-        XCTAssertFalse(app.buttons["erase-go"].isEnabled)
+        let go = app.descendants(matching: .any)["erase-go"].firstMatch
+        for _ in 0..<8 where !go.exists { app.swipeUp() }
+        XCTAssertTrue(go.exists)
+        XCTAssertFalse(go.isEnabled)
     }
 }

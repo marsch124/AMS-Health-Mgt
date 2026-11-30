@@ -21,6 +21,7 @@ struct GuideView: View {
             .frame(maxWidth: 640, alignment: .leading)
             #endif
         }
+        .pictureScroll()
         .navigationTitle("Så fungerar det")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -97,7 +98,7 @@ struct GuideViewer: View {
         }
         .accessibilityIdentifier("guide-viewer")
         #if os(macOS)
-        .frame(minWidth: 520, minHeight: 520)
+        .macSheetFrame(minWidth: 520, minHeight: 520)
         #endif
     }
 }

@@ -40,6 +40,7 @@ struct ProfileScreen: View {
                 ContentUnavailableView("Ingen person än", systemImage: "person")
             }
         }
+        .pictureScroll()
         .navigationTitle("Profil")
         .sheet(item: $editing) { p in ProfilEditView(person: p, module: module).visaSheetFrame() }
         .sheet(isPresented: $showing) {

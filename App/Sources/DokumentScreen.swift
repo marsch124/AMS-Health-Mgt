@@ -55,6 +55,7 @@ struct DokumentScreen: View {
         .formStyle(.grouped)
         .accessibilityIdentifier("dokument-list")
         .searchable(text: $search, prompt: "Sök i titel, utfärdare och text")
+        .pictureScroll()
         .navigationTitle("Dokument")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -94,7 +95,7 @@ struct DokumentScreen: View {
                 if !p.whoIssued.isEmpty { Text(p.whoIssued) }
                 if store.showsBoth { Text(store.name(of: p.meta.personID)) }
             }.font(.footnote).foregroundStyle(.secondary)
-            HStack(spacing: 10) {
+            AdaptiveRow(spacing: 10) {
                 MarkLabel(mark: statusMark(p))
                 let line = countLine(p)
                 if !line.isEmpty { Text(line).font(.footnote) }
@@ -114,7 +115,7 @@ struct DokumentScreen: View {
 
     @ViewBuilder private func todoRow(_ p: Paper) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 8) {
+            AdaptiveRow(spacing: 8) {
                 Text(p.title.isEmpty ? p.originalName : p.title).font(.subheadline.weight(.semibold))
                 MarkLabel(mark: statusMark(p))
             }
@@ -127,7 +128,7 @@ struct DokumentScreen: View {
             ForEach(p.unclear, id: \.self) { u in
                 VStack(alignment: .leading, spacing: 0) {
                     Label(u, systemImage: Mark.unconfirmed.symbol).font(.footnote)
-                    HStack(spacing: 16) {
+                    AdaptiveRow(spacing: 16) {
                         Button("Löst") { drop(u, from: p, action: "löst") }.accessibilityIdentifier("unclear-resolve")
                         Button("Stryk") { drop(u, from: p, action: "struken") }.accessibilityIdentifier("unclear-dismiss")
                         if store.data.valueCounts(ofPaper: p.id).unconfirmed > 0 { Button("Se värdena") { confirming = p.id } }

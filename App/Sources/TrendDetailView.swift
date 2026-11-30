@@ -41,6 +41,7 @@ struct TrendDetailView: View {
             }
             .padding(.horizontal, Look.side).padding(.bottom, 12)
         }
+        .pictureScroll()
         .navigationTitle(card.name)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

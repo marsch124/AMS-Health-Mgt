@@ -47,6 +47,7 @@ struct TidslinjeScreen: View {
             TidslinjeExtraLists(module: module)
         }
         .listStyle(.plain)
+        .pictureScroll()
         .navigationTitle("Tidslinje")
         .safeAreaInset(edge: .bottom) {
             Button { editing = newVisit() } label: { Label("Lägg till besök", systemImage: "plus") }
@@ -99,9 +100,9 @@ struct TidslinjeScreen: View {
         let papers = e.paperIDs.count + e.receiptIDs.count
         Button { shown = e } label: {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: kind.symbol).foregroundStyle(module.ink(scheme)).frame(width: 24).padding(.top, 2).accessibilityHidden(true)
+                Image(systemName: kind.symbol).foregroundStyle(module.ink(scheme)).frame(minWidth: 24).padding(.top, 2).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
+                    AdaptiveRow(spacing: 6) {
                         Text(verbatim: Day.shown(e.day.isEmpty ? "Utan datum" : e.day)).font(.footnote).foregroundStyle(.secondary)
                         if store.showsBoth { Text(store.name(of: e.meta.personID)).font(.footnote).foregroundStyle(.secondary) }
                         if Visa.isPlanned(e, today: today) { MarkLabel(mark: .planned, word: VisaStatus.word(e.status == "klar" ? "planerad" : e.status)) }
@@ -109,7 +110,7 @@ struct TidslinjeScreen: View {
                     Text(e.title.isEmpty ? kind.word : e.title).font(.body).foregroundStyle(.primary)
                     if !e.contact.isEmpty { Text(e.contact).font(.subheadline).foregroundStyle(.secondary) }
                     if let c = e.cost { Text("Kostnad \(Sv.kronor(c))").font(.footnote) }
-                    HStack(spacing: 10) {
+                    AdaptiveRow(spacing: 10) {
                         VisaProvenance(meta: e.meta)
                         if papers > 0 { MarkLabel(mark: .original, word: "\(papers) original") }
                     }

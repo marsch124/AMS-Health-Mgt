@@ -142,7 +142,7 @@ struct RecoverySheetView: View {
                 .task { pdf = render() }
         }
         #if os(macOS)
-        .frame(minWidth: 560, minHeight: 620)
+        .macSheetFrame(minWidth: 560, minHeight: 620)
         #endif
     }
 
@@ -221,7 +221,7 @@ struct ExportOpenView: View {
             }
         }
         #if os(macOS)
-        .frame(minWidth: 480, minHeight: 320)
+        .macSheetFrame(minWidth: 480, minHeight: 320)
         #endif
     }
 

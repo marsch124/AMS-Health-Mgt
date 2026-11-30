@@ -45,7 +45,8 @@ struct TrendChart: View {
         .chartForegroundStyleScale(domain: names, range: colours)
         .chartSymbolScale(domain: names, range: shapes)
         .chartYScale(domain: .automatic(includesZero: false))
-        .chartXAxis(compact ? .hidden : .automatic)
+        // Three labels, not "automatic": on a phone the last one ("sep. 2026") was cut to "sep.…" at the right edge.
+        .chartXAxis { if !compact { AxisMarks(values: .automatic(desiredCount: 3)) { _ in AxisGridLine(); AxisValueLabel(format: .dateTime.month(.abbreviated).year(), collisionResolution: .greedy) } } }
         .chartYAxis(compact ? .hidden : .automatic)
         .chartLegend(compact || lines.count < 2 ? .hidden : .visible)
         .environment(\.locale, Locale(identifier: "sv_SE"))

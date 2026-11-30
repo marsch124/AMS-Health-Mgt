@@ -7,6 +7,7 @@ import HealthCore
 struct BlodScreen: View {
     @EnvironmentObject private var store: Store
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var mode: Mode = .latest
     @State private var adding = false
     private let module = Modules.module("livslangd")
@@ -29,14 +30,25 @@ struct BlodScreen: View {
                     }.foregroundStyle(module.ink(scheme))
                 } else {
                     Text(headline).font(.body).accessibilityIdentifier("blod-headline")
-                    Picker("Visa", selection: $mode) { ForEach(Mode.allCases) { Text($0.rawValue).tag($0) } }
-                        .pickerStyle(.segmented).accessibilityIdentifier("blod-mode")
+                    if typeSize.isAccessibilitySize {
+                        // A menu was cut off at the largest text size: two plain buttons stack instead.
+                        VStack(alignment: .leading, spacing: 6) {
+                            ForEach(Mode.allCases) { md in
+                                Button { mode = md } label: { Label(md.rawValue, systemImage: mode == md ? "checkmark.circle.fill" : "circle").frame(maxWidth: .infinity, alignment: .leading) }
+                                    .buttonStyle(.bordered).tint(module.ink(scheme)).frame(minHeight: 44)
+                            }
+                        }.accessibilityIdentifier("blod-mode")
+                    } else {
+                        Picker("Visa", selection: $mode) { ForEach(Mode.allCases) { Text($0.rawValue).tag($0) } }
+                            .adaptiveSegmented().accessibilityIdentifier("blod-mode")
+                    }
                     if mode == .latest { latest } else { everything }
                     Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary).padding(.top, 8)
                 }
             }
             .padding(.horizontal, Look.side).padding(.bottom, 12)
         }
+        .pictureScroll()
         .navigationTitle("Blodvärden")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

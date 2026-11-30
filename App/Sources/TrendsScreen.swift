@@ -26,6 +26,7 @@ struct TrendsScreen: View {
             }
             .padding(.horizontal, Look.side).padding(.bottom, 12)
         }
+        .pictureScroll()
         .navigationTitle("Kondition och kropp")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -50,7 +51,7 @@ struct TrendCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                Image(systemName: card.symbol).foregroundStyle(module.ink(scheme)).frame(width: 24)
+                Image(systemName: card.symbol).foregroundStyle(module.ink(scheme)).frame(minWidth: 24)
                 Text(card.name).font(.headline).foregroundStyle(module.ink(scheme))
                 Spacer(minLength: 0)
             }.accessibilityAddTraits(.isHeader)

@@ -42,6 +42,12 @@ final class ImportEngine: ObservableObject {
         static let on = "reading.on", seen = "reading.costSeen", confirmed = "reading.confirmed", corrected = "reading.corrected"
     }
 
+    /// Test-only (`-show:importDemo`): fills the tray with files in different states for a guide picture. Layout only.
+    func pictureDemo(_ demo: [Item], reading ids: Set<String>) {
+        guard RunMode.isUITest else { return }
+        items = demo; reading = ids
+    }
+
     func attach(_ s: Store) {
         guard store == nil else { return }
         store = s

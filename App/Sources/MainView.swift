@@ -7,7 +7,9 @@ struct MainView: View {
     @EnvironmentObject private var store: Store
     @Environment(\.horizontalSizeClass) private var width
     @State private var open: String? = MainView.startKey
-    @State private var path: [String] = MainView.startKey.map { [$0] } ?? []
+    /// A NavigationPath, not [String]: the screens inside push their own value types (BlodRoute, TrendTarget), and a typed
+    /// [String] path silently ignores those taps on the iPhone (a blood value could not be opened).
+    @State private var path = NavigationPath(MainView.startKey.map { [$0] } ?? [])
     @State private var showSettings = false
     @State private var showImport = false
     @State private var pictureSheet: PictureTarget? = PictureArgs.show.flatMap { PictureArgs.sheetKeys.contains($0) ? PictureTarget(id: $0) : nil }
@@ -22,7 +24,7 @@ struct MainView: View {
         Group {
             if width == .compact {
                 NavigationStack(path: $path) {
-                    Bands(open: Binding(get: { nil }, set: { if let k = $0 { path = [k] } }), showSettings: $showSettings, showImport: $showImport)
+                    Bands(open: Binding(get: { nil }, set: { if let k = $0 { path = NavigationPath([k]) } }), showSettings: $showSettings, showImport: $showImport)
                         .navigationDestination(for: String.self) { PartScreen(key: $0) }
                 }
             } else {
@@ -55,6 +57,7 @@ struct MainView: View {
 struct Bands: View {
     @EnvironmentObject private var store: Store
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var open: String?
     @Binding var showSettings: Bool
     @Binding var showImport: Bool
@@ -78,7 +81,7 @@ struct Bands: View {
                 ForEach(modules.filter { !$0.small }) { m in band(m) }
                 ForEach(modules.filter { $0.small }) { m in band(m) }
                 // Two slim neutral bands: who the person is, and the clean view to hold up at the clinic.
-                HStack(spacing: Look.gap) {
+                HStack(spacing: Look.gap) {   // the label wraps to two lines on a narrow phone instead of touching the edge
                     plainBand("Profil", symbol: "person.text.rectangle", key: "profil")
                     plainBand("Visa på mottagningen", symbol: "rectangle.portrait.and.arrow.forward", key: "visa")
                 }
@@ -89,6 +92,7 @@ struct Bands: View {
             }
             .padding(.horizontal, Look.side).padding(.bottom, 12)
         }
+        .pictureScroll()
         .navigationTitle("AMS Health Mgt")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -102,8 +106,9 @@ struct Bands: View {
 
     private func plainBand(_ title: String, symbol: String, key: String) -> some View {
         Button { open = key } label: {
-            Label(title, systemImage: symbol).font(.subheadline.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
-                .frame(maxWidth: .infinity, minHeight: 38)
+            Label(title, systemImage: symbol).font(.subheadline.weight(.medium)).lineLimit(typeSize.isAccessibilitySize ? nil : 2).multilineTextAlignment(.center)
+                .padding(.horizontal, 8).padding(.vertical, 4)
+                .frame(maxWidth: .infinity, maxHeight: .infinity).frame(minHeight: 38)
                 .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: Look.corner))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
@@ -114,10 +119,18 @@ struct Bands: View {
     @ViewBuilder private func band(_ m: Module) -> some View {
         let figure = Figures.line(for: m, data: store.data, person: store.personFilter)
         Button { if m.built { open = m.key } } label: {
-            HStack(spacing: 8) {
-                Image(systemName: m.symbol).font(.body).frame(width: 24)
-                Text(m.name).font(.headline)
-                Text(m.built ? figure : "kommer").font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
+            HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 8) {
+                Image(systemName: m.symbol).font(.body).frame(minWidth: 24)
+                // At the accessibility sizes the name and the figure stack instead of breaking words in the middle.
+                if typeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(m.name).font(.headline).lineLimit(1).minimumScaleFactor(0.6)
+                        Text(m.built ? figure : "kommer").font(.subheadline)
+                    }.padding(.vertical, 6)
+                } else {
+                    Text(m.name).font(.headline)
+                    Text(m.built ? figure : "kommer").font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
+                }
                 Spacer(minLength: 0)
                 if m.built { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.7) }
             }
@@ -142,7 +155,7 @@ struct PersonSwitch: View {
             ForEach(store.data.livePeople) { p in Text(p.name.components(separatedBy: " ").first ?? p.name).tag(p.id) }
             if store.data.livePeople.count > 1 { Text("Vi två").tag(DeviceSettings.both) }
         }
-        .pickerStyle(.segmented).labelsHidden()
+        .adaptiveSegmented().labelsHidden()
         .accessibilityIdentifier("person-switch")
         .padding(.top, 6)
     }
@@ -162,10 +175,10 @@ struct TodayStrip: View {
                     let m = Modules.module(item.module)
                     Button { open = item.module } label: {
                         HStack(spacing: 8) {
-                            Image(systemName: m.symbol).foregroundStyle(m.ink(scheme)).frame(width: 24)
+                            Image(systemName: m.symbol).foregroundStyle(m.ink(scheme)).frame(minWidth: 24)
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(item.text).font(.subheadline).foregroundStyle(.primary).multilineTextAlignment(.leading)
-                                HStack(spacing: 6) {
+                                AdaptiveRow(spacing: 6) {
                                     if store.showsBoth { Text(store.name(of: item.personID)).font(.footnote).foregroundStyle(.secondary) }
                                     if item.overdue { MarkLabel(mark: .overdue) }
                                     Text(Day.shown(item.day)).font(.footnote).foregroundStyle(.secondary)
@@ -248,7 +261,7 @@ struct PartScreen: View {
         case "kontakter": KontakterScreen()
         case "profil": ProfileScreen()
         case "visa": ShowScreen()
-        case "notion": NotionImportView()   // reached from Settings; "-open notion" for its screen test
+        case "notion": NotionImportView(embedded: true)   // reached from Settings; "-open notion" for its screen test
         case let k where k.hasPrefix("pic:"): PictureScreen(key: String(k.dropFirst(4)))   // test-only picture argument
         default: ComingScreen(module: Modules.module(key))
         }

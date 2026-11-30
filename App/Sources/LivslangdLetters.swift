@@ -20,7 +20,7 @@ struct LivslangdLetters: View {
                 Button { editing = l } label: {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(verbatim: l.programme.isEmpty ? "Kallelse" : l.programme).font(.subheadline).foregroundStyle(.primary)
-                        HStack(spacing: 6) {
+                        AdaptiveRow(spacing: 6) {
                             if store.showsBoth { Text(store.name(of: l.meta.personID)).font(.footnote).foregroundStyle(.secondary) }
                             MarkLabel(mark: l.doneDay.isEmpty ? .due : .done, word: Poang.letterStatus(l))
                         }
@@ -100,7 +100,7 @@ struct LivslangdLetterEditor: View {
                 }
             }
         }
-        .frame(minWidth: 420, minHeight: 460)
+        .macSheetFrame(minWidth: 420, minHeight: 460)
         .onAppear {
             received = !letter.receivedDay.isEmpty; booked = !letter.bookedDay.isEmpty; done = !letter.doneDay.isEmpty
             receivedDate = Day.date(letter.receivedDay) ?? Date(); bookedDate = Day.date(letter.bookedDay) ?? Date(); doneDate = Day.date(letter.doneDay) ?? Date()

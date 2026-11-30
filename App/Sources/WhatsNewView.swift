@@ -29,6 +29,7 @@ struct WhatsNewView: View {
                 .accessibilityIdentifier("whatsnew-\(release.version)")
             }
         }
+        .pictureScroll()
         .navigationTitle("Nyheter")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

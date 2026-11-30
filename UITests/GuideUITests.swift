@@ -12,7 +12,7 @@ final class GuideUITests: XCTestCase {
 
         // The guide row is at the bottom of Settings ("Om").
         let guideRow = app.descendants(matching: .any)["settings-guide"]
-        for _ in 0..<8 where !guideRow.exists { app.swipeUp() }
+        for _ in 0..<25 where !guideRow.exists { app.swipeUp() }
         XCTAssertTrue(guideRow.waitForExistence(timeout: 3))
         guideRow.tap()
 
@@ -20,13 +20,18 @@ final class GuideUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["guide-part-forsta"].waitForExistence(timeout: 3))
         // The two parts that are only words, and the last part with the list of signs.
         let signs = app.descendants(matching: .any)["guide-signs"]
-        for _ in 0..<20 where !signs.exists { app.swipeUp() }
+        // The guide now holds 13 tall pictures, so the list of signs at the end is a long way down.
+        for _ in 0..<60 where !signs.exists { app.swipeUp(velocity: .fast) }
         XCTAssertTrue(signs.exists)
-        XCTAssertTrue(app.descendants(matching: .any)["guide-part-inte"].exists || { app.swipeUp(); return app.descendants(matching: .any)["guide-part-inte"].exists }())
+        let inte = app.descendants(matching: .any)["guide-part-inte"]
+        for _ in 0..<10 where !inte.exists { app.swipeUp(velocity: .fast) }
+        XCTAssertTrue(inte.exists)
 
         // Back to Settings, then Nyheter.
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        let whatsNew = app.descendants(matching: .any)["settings-whatsnew"]
+        app.goBack()
+        XCTAssertTrue(app.descendants(matching: .any)["guide-view"].firstMatch.waitForNonExistence(timeout: 5), "back in Settings")
+        let whatsNew = app.descendants(matching: .any)["settings-whatsnew"].exists ? app.descendants(matching: .any)["settings-whatsnew"] : app.buttons["Nyheter"]
+        for _ in 0..<25 where !whatsNew.exists { app.swipeUp() }
         XCTAssertTrue(whatsNew.waitForExistence(timeout: 3))
         whatsNew.tap()
         XCTAssertTrue(app.descendants(matching: .any)["whatsnew-view"].waitForExistence(timeout: 5))

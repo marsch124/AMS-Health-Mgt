@@ -95,7 +95,7 @@ struct DoseForm: View {
             }
         }
         #if os(macOS)
-        .frame(minWidth: 480, minHeight: 600)
+        .macSheetFrame(minWidth: 480, minHeight: 600)
         #endif
         .accessibilityIdentifier("dose-form")
     }

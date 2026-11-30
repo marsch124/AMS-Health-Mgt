@@ -57,6 +57,7 @@ struct ShowScreen: View {
         }
         // Large and calm: never smaller than "xLarge", also when the reader's own size is smaller.
         .dynamicTypeSize(DynamicTypeSize.xLarge...)
+        .pictureScroll()
         .navigationTitle("Visa på mottagningen")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

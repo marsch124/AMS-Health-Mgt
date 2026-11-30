@@ -34,6 +34,7 @@ struct VaccinScreen: View {
             }
             .padding(.horizontal, Look.side).padding(.bottom, 24)
         }
+        .pictureScroll()
         .navigationTitle("Vaccin")
         .sheet(item: $editing) { DoseForm(existing: $0.dose) }
         .sheet(item: $cardOf) { VaccinCardView(personID: $0.id) }
@@ -59,7 +60,7 @@ struct VaccinScreen: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(rowTitle(u.personID, u.disease)).font(.subheadline.weight(.semibold))
             ForEach(u.planned) { p in
-                HStack(spacing: 6) {
+                AdaptiveRow(spacing: 6) {
                     MarkLabel(mark: .planned)
                     Text("\(p.doseLabel.isEmpty ? "Dos" : p.doseLabel) \(Day.shown(p.day))").font(.subheadline)
                 }
@@ -67,7 +68,7 @@ struct VaccinScreen: View {
             }
             ForEach(u.suggestions) { s in
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack(spacing: 6) {
+                    AdaptiveRow(spacing: 6) {
                         if s.lastDay < today { MarkLabel(mark: .overdue) }
                         Text("\(s.label) \(windowText(s))").font(.subheadline)
                     }
@@ -217,7 +218,7 @@ struct DoseRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            HStack(spacing: 10) {
+            AdaptiveRow(spacing: 10) {
                 if !dose.given { MarkLabel(mark: .planned) } else { MarkLabel(mark: dose.meta.provenance.mark) }
                 ForEach(dose.paperIDs, id: \.self) { PaperLink(paperID: $0) }
                 if dose.meta.provenance == .documentUnconfirmed {

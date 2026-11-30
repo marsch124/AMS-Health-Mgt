@@ -11,9 +11,18 @@ struct NotionImportView: View {
     @StateObject private var model = NotionImportModel()
     @State private var picking = false
     private let module = Modules.module("tidslinje")
+    /// true when it is pushed inside another NavigationStack (`-open:notion`): a nested stack there pops itself at once.
+    var embedded = false
 
     var body: some View {
-        NavigationStack {
+        Group {
+            if embedded { page } else { NavigationStack { page } }
+        }
+        .macSheetFrame(minWidth: 420, minHeight: 520)
+        .tint(module.ink(scheme))
+    }
+
+    private var page: some View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Look.gap) {
                     if let result = model.result { resultPage(result) } else { steps }
@@ -40,9 +49,6 @@ struct NotionImportView: View {
             .onAppear {
                 if RunMode.isUITest, ProcessInfo.processInfo.arguments.contains("-notionSample"), model.export == nil { model.loadSample(people: store.data.livePeople) }
             }
-        }
-        .frame(minWidth: 420, minHeight: 520)
-        .tint(module.ink(scheme))
     }
 
     // MARK: The three steps

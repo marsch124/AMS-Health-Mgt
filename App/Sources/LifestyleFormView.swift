@@ -77,7 +77,7 @@ struct LifestyleFormView: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.tint(m.fill).accessibilityIdentifier("form-save") }
             }
         }
-        .frame(minWidth: 460, minHeight: 600)
+        .macSheetFrame(minWidth: 460, minHeight: 600)
         .onAppear { if !loaded { personID = store.personForNew; load(); loaded = true } }
         .onChange(of: personID) { _, _ in if loaded { load() } }
         .accessibilityIdentifier("lifestyle-form")

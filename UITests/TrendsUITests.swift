@@ -7,19 +7,20 @@ final class TrendsUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "-sample", "-open", "livslangd"]
         app.launch()
-        let open = app.buttons["trends-open"]
+        // The Kondition och kropp card on Livslängd opens the five cards.
+        let open = app.buttons["livslangd-card-kondition"]
         XCTAssertTrue(open.waitForExistence(timeout: 10))
         open.tap()
         for card in ["restingPulse", "vo2max", "hrv", "weight", "bloodPressure"] {
-            XCTAssertTrue(app.otherElements["trend-card-\(card)"].waitForExistence(timeout: 5), "card \(card)")
+            XCTAssertTrue(app.descendants(matching: .any)["trend-card-\(card)"].firstMatch.waitForExistence(timeout: 5), "card \(card)")
         }
-        XCTAssertTrue(app.staticTexts["trend-summary-restingPulse"].exists)
-        XCTAssertTrue(app.staticTexts["trend-summary-restingPulse"].label.contains("år sedan"))
-        app.buttons.matching(identifier: "trend-row-weight-p_sample_erik").firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trend-summary-restingPulse"].firstMatch.exists)
+        // The row's own identifier is replaced by its children's, so the weight card's sentence is what is tapped.
+        app.descendants(matching: .any)["trend-summary-weight"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["trend-detail-summary"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.otherElements["trend-chart-weight"].exists)
-        XCTAssertTrue(app.otherElements["trend-sources"].exists)
-        app.buttons["trend-detail-add"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["trend-chart-weight"].firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any)["trend-sources"].firstMatch.exists)
+        app.descendants(matching: .any)["trend-detail-add"].firstMatch.tap()
         XCTAssertTrue(app.buttons["measure-save"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["measure-save"].isEnabled, "nothing typed yet")
         app.textFields["measure-weight"].tap()

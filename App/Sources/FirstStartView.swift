@@ -32,12 +32,15 @@ struct FirstStartView: View {
                     }
                 }
                 Section { Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary) }
-                Section {
-                    Button("Börja") { save() }.buttonStyle(MainButtonStyle(module: module)).disabled(!ready)
-                        .listRowInsets(EdgeInsets()).accessibilityIdentifier("first-start-save")
-                }
             }
             .formStyle(.grouped)
+            // The main button stays in view at the bottom: below the fold of a phone it was not seen at all.
+            .safeAreaInset(edge: .bottom) {
+                Button("Börja") { save() }.buttonStyle(MainButtonStyle(module: module)).disabled(!ready)
+                    .padding(.horizontal, Look.side).padding(.vertical, 8).background(.bar)
+                    .accessibilityIdentifier("first-start-save")
+            }
+            .pictureScroll()
             .navigationTitle("AMS Health Mgt")
         }
     }

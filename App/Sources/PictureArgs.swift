@@ -16,7 +16,7 @@ enum PictureArgs {
     static let sheetKeys: Set<String> = [
         "doseForm", "doseEdit", "card", "quarterly", "blodAdd", "blodEdit", "blodResearch", "trendAdd", "measureEdit",
         "contactForm", "profileEdit", "visitDetail", "visitEdit", "visitNew", "import", "confirm", "cutout", "settings",
-        "recovery", "exportOpen", "notionSheet", "erase", "letterEdit",
+        "recovery", "exportOpen", "notionSheet", "erase", "letterEdit", "importDemo",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -68,6 +68,7 @@ struct PictureSheet: View {
         case "visitEdit": if let e = store.data.timeline.first(where: { !$0.isRemoved }) { TidslinjeEditView(entry: e, module: Modules.module("tidslinje")).visaSheetFrame() }
         case "visitNew": TidslinjeEditView(entry: TimelineEntry(meta: Meta(personID: store.personForNew, provenance: .typed), day: Day.today, kind: "annat", status: "klar"), module: Modules.module("tidslinje")).visaSheetFrame()
         case "import": ImportTray()
+        case "importDemo": ImportTrayDemo()
         case "confirm": ImportConfirmView(paperID: store.data.papers.first { $0.id == "paper_lab26" }?.id ?? store.data.papers.first?.id ?? "")
         case "settings": SettingsView()
         case "recovery": RecoverySheetView()
@@ -88,7 +89,7 @@ struct PictureScreen: View {
     var body: some View {
         switch key {
         case "blod": BlodScreen()
-        case "blodDetail": if let v = store.data.labs.first(where: { !$0.isRemoved && $0.key == "hba1c" }) ?? store.data.labs.first(where: { !$0.isRemoved }) { BlodDetailView(valueID: v.id) }
+        case "blodDetail": if let v = store.data.labs.filter({ !$0.isRemoved && $0.key == "hba1c" }).max(by: { $0.sampleDay < $1.sampleDay }) ?? store.data.labs.first(where: { !$0.isRemoved }) { BlodDetailView(valueID: v.id) }
         case "hjarta": LivslangdHjartaScreen(personID: erik)
         case "bio": LivslangdBioScreen(personID: erik)
         case "checklist": LivslangdChecklistScreen()
@@ -101,6 +102,7 @@ struct PictureScreen: View {
         case "personEditor": if let p = store.data.livePeople.first { PersonEditor(person: p, isNew: false) }
         case "personNew": PersonEditor(person: Person(meta: Meta(personID: ""), order: 5), isNew: true)
         case "lock": LockView { }
+        case "waiting": WaitingView()
         case let k where k.hasPrefix("settings:"): SettingsPart(name: String(k.dropFirst(9)))
         default: Text("Okänd bild: \(key)")
         }
@@ -120,8 +122,55 @@ struct SettingsPart: View {
             case "log": SettingsLogSection(); SettingsRemindersSection()
             case "reading": ReadingSettingsSection(); DevicesSettingsSection()
             case "about": SettingsAboutSection()
+            // The two guide pictures: the same sections as the real Settings sheet, one after the other.
+            case "trygg": SettingsLockSection(); SettingsCloudSection(); SettingsBackupsSection()
+            case "paminnelser": SettingsRemindersSection()
             default: Text("Okänd del")
             }
         }.formStyle(.grouped).navigationTitle("Inställningar")
+    }
+}
+
+
+/// "-scroll:bottom" or "-scroll:<points>" scrolls the page it is attached to once it has appeared, so the lower half of a
+/// long page can be photographed. Does nothing outside `-uiTesting`.
+struct PictureScroll: ViewModifier {
+    @State private var position = ScrollPosition(edge: .top)
+    func body(content: Content) -> some View {
+        if RunMode.isUITest, let v = RunMode.value("scroll") {
+            content.scrollPosition($position)
+                .task {
+                    try? await Task.sleep(for: .seconds(1.2))
+                    if v == "bottom" { position.scrollTo(edge: .bottom) } else if let y = Double(v) { position.scrollTo(y: y) }
+                }
+        } else { content }
+    }
+}
+
+extension View {
+    func pictureScroll() -> some View { modifier(PictureScroll()) }
+}
+
+/// The import tray with three files in three states (Läses, Väntar, Klar) for the guide picture. Invented papers only.
+struct ImportTrayDemo: View {
+    @EnvironmentObject private var store: Store
+    @State private var ready = false
+    var body: some View {
+        Group { if ready { ImportTray() } else { Color.clear } }
+            .task {
+                let who = store.personForNew
+                func paper(_ id: String, _ title: String, _ status: Paper.Status) -> Paper {
+                    Paper(id: id, meta: Meta(personID: who, provenance: .typed), title: title, kind: "labbsvar", day: "2026-11-27", file: "Exempel/\(title).pdf",
+                          originalName: "\(title).pdf", pages: 1, status: status, summary: "", module: "livslangd", whoIssued: "Provlabbet Öst")
+                }
+                store.putAll([paper("demo_reading", "Labbsvar november 2026", .reading), paper("demo_waiting", "Kvitto tandläkare", .waiting)], in: \.papers, action: "bild")
+                ImportEngine.shared.attach(store)
+                ImportEngine.shared.pictureDemo([
+                    .init(name: "Labbsvar november 2026.pdf", paperID: "demo_reading"),
+                    .init(name: "Kvitto tandläkare.pdf", paperID: "demo_waiting"),
+                    .init(name: "provsvar.pdf", paperID: "paper_lab25"),
+                ], reading: ["demo_reading"])
+                ready = true
+            }
     }
 }
