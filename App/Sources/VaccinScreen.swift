@@ -54,9 +54,9 @@ struct VaccinScreen: View {
         let firstPlanned = mine.filter { !$0.given }.min { $0.day < $1.day }
         let nextLine = firstPlanned.map { "\(diseaseNames($0)) \(Day.shown($0.day))" } ?? ""
         let tiles = HStack(spacing: 8) {
-            VaccinTile(number: given, word: given == 1 ? "dos tagen" : "doser tagna", tint: .primary, id: "vaccin-summary")
-            VaccinTile(number: planned, word: planned == 0 ? "planerade" : (planned == 1 ? "planerad" : "planerade") + (nextLine.isEmpty ? "" : " · \(nextLine)"), tint: .primary, id: "vaccin-tile-planned")
-            VaccinTile(number: todo.count, word: "att göra klart", tint: todo.isEmpty ? .primary : Look.missing(scheme), id: "vaccin-tile-todo")
+            VaccinTile(value: "\(given)", word: given == 1 ? "dos tagen" : "doser tagna", tint: .primary, id: "vaccin-summary")
+            VaccinTile(value: "\(planned)", word: planned == 0 ? "planerade" : (planned == 1 ? "planerad" : "planerade") + (nextLine.isEmpty ? "" : " · \(nextLine)"), tint: .primary, id: "vaccin-tile-planned")
+            VaccinTile(value: "\(todo.count)", word: "att göra klart", tint: todo.isEmpty ? .primary : Look.missing(scheme), id: "vaccin-tile-todo")
         }
         .fixedSize(horizontal: false, vertical: true)
         let add = Button { editing = DoseEdit(dose: nil) } label: { Label("Lägg till dos", systemImage: "plus").padding(.horizontal, 14) }
@@ -347,13 +347,17 @@ struct VaccinCard<Content: View>: View {
     let symbol: String
     let title: String
     var trailing: String = ""
+    var titleID: String = ""
     @ViewBuilder var content: () -> Content
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
-                Label(title, systemImage: symbol).font(.subheadline.weight(.semibold)).foregroundStyle(module.ink(scheme))
-                    .accessibilityAddTraits(.isHeader)
+                Group {
+                    if symbol.isEmpty { Text(verbatim: title).accessibilityIdentifier(titleID) } else { Label(title, systemImage: symbol) }
+                }
+                .font(.subheadline.weight(.semibold)).foregroundStyle(module.ink(scheme))
+                .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 8)
                 if !trailing.isEmpty { Text(trailing).font(.footnote).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8) }
             }
@@ -367,13 +371,13 @@ struct VaccinCard<Content: View>: View {
 
 /// A big number with its words right beside it.
 struct VaccinTile: View {
-    let number: Int
+    let value: String
     let word: String
-    let tint: Color
+    var tint: Color = .primary
     let id: String
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("\(number)").font(.title2.weight(.semibold)).foregroundStyle(tint).accessibilityIdentifier(id)
+            Text(value).font(.title2.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(tint).accessibilityIdentifier(id)
             Text(word).font(.footnote).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 12).padding(.vertical, 6)
@@ -399,25 +403,31 @@ struct DoseLine<Third: View, Last: View>: View {
     static var lastWidth: CGFloat { 96 }
     let wide: Bool
     let day: String
+    /// Shown in place of the day when set (a period, "Används nu").
+    var dateText: String? = nil
+    var lead: AnyView? = nil
     let main: Text
     var caption: String = ""
     var chip: AnyView? = nil
+    var dw: CGFloat = 92
+    var tw: CGFloat = 170
+    var lw: CGFloat = 96
     @ViewBuilder var third: () -> Third
     @ViewBuilder var last: () -> Last
-    private var date: some View { Text(Day.shown(day)).font(.subheadline.weight(.semibold)).monospacedDigit() }
+    private var date: some View { Text(verbatim: dateText ?? (day.isEmpty ? "Utan datum" : Day.shown(day))).font(.subheadline.weight(.semibold)).monospacedDigit() }
     private var what: some View {
         VStack(alignment: .leading, spacing: 1) {
-            HStack(spacing: 6) { main.font(.subheadline); if let chip { chip } }
+            HStack(alignment: .firstTextBaseline, spacing: 6) { if let lead { lead }; main.font(.subheadline).multilineTextAlignment(.leading); if let chip { chip } }
             if !caption.isEmpty { Text(caption).font(.footnote).foregroundStyle(.secondary) }
         }
     }
     var body: some View {
         if wide {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                date.frame(width: Self.dayWidth, alignment: .leading)
+                date.frame(width: dw, alignment: .leading)
                 what.frame(maxWidth: .infinity, alignment: .leading)
-                third().frame(width: Self.thirdWidth, alignment: .leading)
-                last().frame(width: Self.lastWidth, alignment: .leading)
+                third().frame(width: tw, alignment: .leading)
+                last().frame(width: lw, alignment: .leading)
             }
         } else {
             VStack(alignment: .leading, spacing: 2) {
@@ -483,6 +493,7 @@ struct MoreButton: View {
 /// The paperclip with the number of papers; one tap opens the original (a menu when there are several).
 struct PaperCount: View {
     let paperIDs: [String]
+    var word: String? = nil
     @EnvironmentObject private var store: Store
     @State private var url: URL?
     private func show(_ id: String) {
@@ -490,7 +501,7 @@ struct PaperCount: View {
         _ = store.papers.read(paper)
         url = store.papers.url(of: paper)
     }
-    private var label: some View { Label("\(paperIDs.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) }
+    private var label: some View { Label(word ?? "\(paperIDs.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) }
     var body: some View {
         Group {
             if paperIDs.count == 1 {

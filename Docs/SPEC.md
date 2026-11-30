@@ -1,6 +1,6 @@
-# AMS Health Mgt 0.2 — written specification
+# AMS Health Mgt 0.3 — written specification
 
-Status: describes what is in the code of version 0.2 (Vaccin page rebuilt; the rest as written for 0.1 on 2026-11-30). Anything not built is said under "Not built". Function names are in `Core/Sources/HealthCore` unless a file is named. All user-facing text is Swedish; this document is English.
+Status: describes what is in the code of version 0.3 (Vaccin page rebuilt in 0.2, Tidslinje and Dokument rebuilt in 0.3; the rest as written for 0.1 on 2026-11-30). Anything not built is said under "Not built". Function names are in `Core/Sources/HealthCore` unless a file is named. All user-facing text is Swedish; this document is English.
 
 ## 1. What the app is
 
@@ -85,7 +85,12 @@ Cost (`ReadingFacts`, Settings › Läsning med Claude): price per million token
 Opened from Dokument. "Vems är det här?" (inline picker; changing it moves the paper and every value from it). Each value (dose, lab value or visit from this paper) stands beside a cut-out of the original page; unsure values are listed first, then in page order. Tapping the cut-out shows the whole page with a frame around the spot, zoom buttons (⌘+, ⌘−). "Ändra" opens `ImportEditLine` (Avbryt / Spara): the value as printed; a change counts as a correction (private accuracy count), an unchanged save only clears "osäker" and logs "kontrollerad". "Bekräfta alla N värden" confirms every open one (`store.confirm`, provenance → `documentConfirmed`), sets the paper `confirmed`. "Senare" closes.
 
 ### 4.7 Dokument (`DokumentScreen`)
-Search (title, issuer, summary, search text, original name). "Att göra klart (N)": papers that are waiting, failed, or have `unclear` bits; "Läs väntande (N)" when a key exists and reading is on; per bit "Löst" or "Stryk" (removes the bit and logs "löst"/"struken"), "Se värdena", per failed paper "Försök igen". "Alla dokument (N)": title, day, issuer, person when "Vi två", a status mark (Läses, Väntar, Ej bekräftad, Bekräftad, Misslyckades), count "N värden · M ej bekräftade", the paperclip "Original" (Quick Look) and "Bekräfta värden". With no paper: "Ta in ditt första dokument" and the Importera button.
+Layout since 0.3 (same look as Vaccin), top to bottom:
+1. **Three tiles**: "dokument" (count of papers), "att göra klart" (count; amber when not 0, the one amber meaning "something is left to do here"), "värden ej bekräftade" (count of unconfirmed values). Beside/under them the full-colour button "Importera" (before 0.3 a grey toolbar button).
+2. Search (title, issuer, summary, search text, original name).
+3. **"Att göra klart"** (card; same content as before 0.3): papers that are waiting, failed, or have `unclear` bits; "Läs väntande (N)" when a key exists and reading is on; per bit "Löst" or "Stryk" (removes the bit and logs "löst"/"struken"), "Se värdena", per failed paper "Försök igen".
+4. **"Alla dokument"** (card) in columns: Datum; Dokument (title, issuer in grey under it, person when "Vi två"); Status (the status mark with its word: Läses, Väntar, Ej bekräftad, Bekräftad, Misslyckades; and "N värden · M ej bekräftade"); last "Öppna" (paperclip, Quick Look on the original) and, when values wait, "Bekräfta värden". 15 documents are shown; "Visa alla N" opens the rest; while searching all matches are shown.
+With no paper: "Ta in ditt första dokument" and the Importera button.
 
 ### 4.8 Vaccin (`VaccinScreen`, `VaccinForm`, `VaccinCardView`, `VaccineRules`)
 Layout since 0.2, top to bottom (readable at a glance):
@@ -129,7 +134,15 @@ Files: `LivslangdScreen`, `LivslangdFormulas`, `LivslangdLetters`, `LifestyleFor
 The fixed line "Ärftlighet: registreras inte i appen" appears on the summary page only.
 
 ### 4.12 Tidslinje (`TidslinjeScreen`, `TidslinjeEditView`, `TidslinjeDetailView`)
-"Kommande" first, then one section per year with "2021 · 12 besök · 7 800 kr" (cost left out when no visit has one; the year as plain text, never grouped); "Utan datum" last. Search "Sök i besök" and chips per kind (13 kinds, `VisitKind`). A row: kind symbol, title, day, status mark for a planned visit (`Mark.planned` with the word Planerad/Bokad/Pågår), cost ("Kostnad 650 kr"), paperclip count. "Lägg till besök": kind, Rubrik, Dag (day, month or year), Status, Läkare eller mottagning (links a Contact), Belopp (kr), Anteckning; Avbryt/Spara. Detail shows its papers and receipts. Below: lists "Hälsoärenden", "Läkemedel och behandlingar", "Egenvård" exactly as brought over from Notion.
+Layout since 0.3, top to bottom:
+1. **Three tiles**: "besök" (count), "kommande" (count of planned visits), "kr totalt" (sum of all costs). The full-colour button "Lägg till besök" moved from the bottom edge to the top: beside the tiles on the Mac, under them on iPhone.
+2. Search "Sök i besök" and chips per kind (13 kinds, `VisitKind`), unchanged.
+3. **"Kommande"** is a card.
+4. **One card per year**; heading = the year (plain text, never grouped) with "N besök · X kr" (cost left out when no visit has one). Visits in columns: Datum; Besök (kind symbol + title, the contact in grey under it); Kostnad; Papper (paperclip + count). On iPhone each visit is two or three lines. A year shows 6 visits; "Visa alla N" opens the rest; while searching or filtering all matches are shown. "Utan datum" last.
+5. A tap on a visit opens it (unchanged). Right-click (Mac) / long-press (iPhone) gives Ändra and Ta bort. The swipe-left actions on iPhone are gone.
+6. The origin word ("Skrivet av mig · Notion") no longer stands on every row; it shows in the opened visit. A row names its origin only when it was read from a paper. A planned visit keeps its status mark (`Mark.planned`, the word Planerad/Bokad/Pågår).
+7. Under the visits, three cards (before 0.3 plain lists, content brought over from Notion): "Hälsoärenden" (columns: period; name with status under it; "Angivet av läkare" / "Egen anteckning"), "Läkemedel och behandlingar" (name with the substance under it; dose; "Används nu" or the period), "Egenvård" (day; what; types and dose). Each shows 5 rows; "Visa alla N" opens the rest.
+"Lägg till besök": kind, Rubrik, Dag (day, month or year), Status, Läkare eller mottagning (links a Contact), Belopp (kr), Anteckning; Avbryt/Spara. Detail shows its papers and receipts and the origin word. Guide pictures for Tidslinje and Dokument are redone for 0.3 (one iPhone screen each, no circles yet). Dokument lists newest first.
 
 ### 4.13 Kontakter (`KontakterScreen`)
 List with phone (call link), address (Apple Maps link), web, note. "Lägg till kontakt"; swipe or buttons: Ändra, Ta bort (undo). Two contacts with the same name offer "Slå ihop?": visits and "listad på" move to the oldest, empty fields are filled from the other, which is removed (undo).
@@ -147,7 +160,7 @@ One local notification at a time, at `summaryTime` (default 20:00), about the da
 Reads a folder with `notion-export.json` and `files` (format in `Docs/NOTION-EXPORT-FORMAT.md`). Maps the short names the export uses for the two people (its `people` list, plus `aliases`) to the two people in the app, previews what was found, imports visits, conditions, medicines, own care and attachments; nothing is guessed — what cannot be read is left empty and listed under "Att göra klart". A second import adds only what is new. Notion is never changed.
 
 ### 4.18 Guide, What's new, Signs (this lane)
-`GuideView` shows `Guide.shownParts`: per part a title, one picture (assets `guide-<key>-light` / `-dark`; a quiet "Bilden kommer" frame while missing), numbered circles from `GuideMarks.json` (the Vaccin circles need redoing for the 0.2 picture), a tap opens the bigger view, and 2–6 one-sentence lines (≤ 140 characters, tested). `Guide.signs` lists every `Mark` exactly once (tested) with `Mark.meaning` (one override: `.due`), every part's colour with its Swedish colour word, red = only "Försenad", amber = only "something is missing". `WhatsNewView` shows `Guide.releases`, newest first; `Guide.appVersion` must equal the newest release (tested). Pictures: see `Docs/GUIDE-PICTURES.md`.
+`GuideView` shows `Guide.shownParts`: per part a title, one picture (assets `guide-<key>-light` / `-dark`; a quiet "Bilden kommer" frame while missing), numbered circles from `GuideMarks.json` (the Vaccin circles were redone for the 0.2 picture: one iPhone screen, circles 1–6), a tap opens the bigger view, and 2–6 one-sentence lines (≤ 140 characters, tested). `Guide.signs` lists every `Mark` exactly once (tested) with `Mark.meaning` (one override: `.due`), every part's colour with its Swedish colour word, red = only "Försenad", amber = only "something is missing". `WhatsNewView` shows `Guide.releases`, newest first; `Guide.appVersion` must equal the newest release (tested). Pictures: see `Docs/GUIDE-PICTURES.md`.
 
 ## 5. The marks (`Mark`, Modules.swift)
 One meaning each, always with its word. Provenance: Bekräftad, Ej bekräftad, Skrivet av mig, Från en enhet. Due/overdue: Att göra, Försenad (the only red). Status: Klar, Senare, Hoppade över. Paper: Original (paperclip), Väntar, Läses, Misslyckades, Finns redan, Importera. Range: Inom/Utanför labbets intervall. Trend: Uppåt, Nedåt, Oförändrat (own earlier value only). Others: Vi två, Låst, Källa, Forskningsförslag (not advice), Planerad av mig. Part colours (day hex): Hälsoärenden 2F5DB7, Vaccin 3C8048, Kroppsvård C25707, Läkemedel 8527F5, Sinne 2C3E9F, Tandvård BB2773, Allergier 7B5600, Livslängd 74296E, Dokument 596D80, Tidslinje 4C3110, Kontakter 556930, Kostnader 6B5B4B; overdue red C5221F. No teal.

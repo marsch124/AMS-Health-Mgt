@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.2"
+    public static let appVersion = "0.3"
     public static let date = "30 november 2026"
 
     // MARK: - How it works
@@ -70,11 +70,12 @@ public enum Guide {
             "”Vems är det här?” flyttar papperet och alla dess värden till den andra personen.",
         ]),
         part("dokument", "Dokument och ”Att göra klart”", "doc.text.fill", "dokument", [
-            "Dokument listar papperen med titel, dag, utfärdare och ett tecken som visar hur långt de kommit.",
-            "”Att göra klart” samlar papper som väntar, inte gick att läsa eller har oklara bitar.",
+            "Tre rutor överst: ”dokument”, ”att göra klart” i bärnsten och ”värden ej bekräftade”; knappen ”Importera” tar in ett papper.",
+            "”Att göra klart” är ett kort med papper som väntar, inte gick att läsa eller har oklara bitar.",
             "”Läs väntande” läser alla väntande papper när nyckeln finns och läsningen är på.",
             "”Löst” markerar en oklar bit du har rättat; ”Stryk” tar bort en som inte spelar roll.",
-            "Gemet ”Original” öppnar papperet; sökrutan söker i titel, utfärdare och text.",
+            "”Alla dokument” står i kolumner: dag, titel med utfärdare under, status och värden; 15 visas, ”Visa alla N” öppnar resten.",
+            "Gemet ”Öppna” visar originalet och ”Bekräfta värden” kommer när värden väntar; sökrutan visar alla träffar.",
         ]),
         part("vaccin", "Vaccin", "syringe.fill", "vaccin", [
             "Tre rutor överst: ”doser tagna”, ”planerad” med nästa sjukdom och dag, och ”att göra klart” i bärnsten.",
@@ -109,12 +110,12 @@ public enum Guide {
             "Bygger en uppskattning på ej bekräftade värden står det på den, och ingen formel säger bra eller dåligt.",
         ]),
         part("tidslinje", "Tidslinje och Kontakter", "calendar.day.timeline.left", "tidslinje", [
-            "Tidslinjen samlar besök år för år, med antal besök och kostnad i årets rubrik.",
-            "”Lägg till besök” tar sort, dag, status (Planerad, Bokad, Pågår eller Klar), kostnad och anteckning.",
-            "Kommande besök står överst under ”Kommande”; sökrutan och sorterna filtrerar listan.",
-            "Hälsoärenden, läkemedel och egenvård som kommit från Notion visas som listor längst ner.",
-            "Kontakter är ert register över vårdcentral, tandläkare, labb och apotek, med ring, Kartor och webbadress.",
-            "Två kontakter med samma namn kan slås ihop; besöken flyttas med.",
+            "Tre rutor överst: ”besök”, ”kommande” och ”kr totalt”; knappen ”Lägg till besök” står bredvid eller under dem.",
+            "”Kommande” är ett kort; sökrutan ”Sök i besök” och sorterna filtrerar som förut.",
+            "Varje år är ett kort med antal besök och kostnad; kolumnerna är dag, besök, kostnad och papper (gem).",
+            "Sex besök visas per år; tryck öppnar ett besök, högerklick eller långtryck ger Ändra och Ta bort (svepet är borta).",
+            "Under besöken ligger tre kort: Hälsoärenden, Läkemedel och behandlingar, och Egenvård; varje kort visar fem rader.",
+            "Kontakter är ert register över vårdcentral, tandläkare, labb och apotek; två med samma namn kan slås ihop.",
         ]),
         part("visa", "Profil och Visa på mottagningen", "rectangle.portrait.and.arrow.forward", "tidslinje", [
             "Profil har namn, födelsedag, personnummer, ”Listad på”, ”Överkänslighet” och ”Läkemedel just nu”.",
@@ -231,7 +232,53 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
-        Release(version: "0.2", date: date, intro: "Vaccin-sidan är ombyggd så att den går att läsa med en blick. Resten är som i 0.1.", groups: [
+        Release(version: "0.3", date: date, intro: "Tidslinje och Dokument har fått samma utseende som Vaccin: rutor överst, kort och kolumner. Resten är som i 0.2.", groups: [
+            ReleaseGroup("Tidslinje: överblick", [
+                "Före: en lång lista. Nu: tre rutor överst ger svaret direkt.",
+                "”besök” visar antalet besök, ”kommande” antalet planerade besök och ”kr totalt” summan av alla kostnader.",
+                "Knappen ”Lägg till besök” har flyttat från nedre kanten till toppen: på Mac bredvid rutorna, på iPhone under dem.",
+                "Sökrutan ”Sök i besök” och sorterna är som förut.",
+            ]),
+            ReleaseGroup("Tidslinje: Kommande och år", [
+                "”Kommande” är nu ett kort.",
+                "Varje år är ett eget kort; rubriken är året med ”N besök · X kr”.",
+                "Besöken står i kolumner: Datum, Besök (märke och titel, kontakten i grått under), Kostnad och Papper (gem och antal).",
+                "På iPhone tar varje besök två eller tre rader.",
+                "Sex besök visas per år; ”Visa alla N” öppnar resten. Under sökning eller filter visas alla träffar.",
+            ]),
+            ReleaseGroup("Tidslinje: öppna, ändra, ta bort", [
+                "Tryck på ett besök öppnar det, som förut.",
+                "Högerklick (Mac) eller långtryck (iPhone) ger Ändra och Ta bort.",
+                "Svepet åt vänster på iPhone är borta; samma val finns nu med långtryck.",
+                "Ursprungsordet (”Skrivet av mig · Notion”) står inte längre på varje rad; det visas när besöket öppnas.",
+                "En rad nämner bara sitt ursprung när den lästs från ett papper.",
+            ]),
+            ReleaseGroup("Tidslinje: tre kort under besöken", [
+                "”Hälsoärenden” är ett kort med period, namn (status under) och ”Angivet av läkare” eller ”Egen anteckning”.",
+                "”Läkemedel och behandlingar” är ett kort med namn (verksamt ämne under), dos och ”Används nu” eller perioden.",
+                "”Egenvård” är ett kort med dag, vad, typer och dos.",
+                "Varje kort visar fem rader; ”Visa alla N” öppnar resten. Förut var de tre vanliga listor.",
+            ]),
+            ReleaseGroup("Dokument: överblick", [
+                "Tre rutor överst: ”dokument” (antal), ”att göra klart” (antal, bärnsten när det inte är 0) och ”värden ej bekräftade” (antal).",
+                "Knappen ”Importera” är nu en knapp i full färg överst; förut var den en grå knapp i verktygsraden.",
+            ]),
+            ReleaseGroup("Dokument: Att göra klart", [
+                "”Att göra klart” är nu ett kort med samma innehåll som förut: väntande och misslyckade papper, oklara bitar med Löst och Stryk, och ”Läs väntande (N)”.",
+            ]),
+            ReleaseGroup("Dokument: Alla dokument", [
+                "”Alla dokument” är nu ett kort med kolumner: Datum, Dokument (titel, utfärdaren i grått under) och Status.",
+                "Status visar märket med sitt ord och ”N värden · M ej bekräftade”.",
+                "Sist på raden: ”Öppna” (gem, öppnar originalet) och, när värden väntar, ”Bekräfta värden”.",
+                "15 dokument visas; ”Visa alla N” öppnar resten. En sökning visar alla träffar.",
+            ]),
+            ReleaseGroup("Tecken och guide", [
+                "Bärnsten har kvar sin enda betydelse: något saknas eller är kvar att göra här.",
+                "Guidens delar ”Tidslinje och Kontakter” och ”Dokument” beskriver de nya sidorna i sex korta rader vardera.",
+                "Bilderna till de två delarna och deras numrerade cirklar görs om för de nya sidorna.",
+            ]),
+        ]),
+        Release(version: "0.2", date: "30 november 2026", intro: "Vaccin-sidan är ombyggd så att den går att läsa med en blick. Resten är som i 0.1.", groups: [
             ReleaseGroup("Vaccin: överblick", [
                 "Före: en lång lista under varandra. Nu: tre rutor överst som ger svaret direkt.",
                 "”doser tagna” visar antalet givna doser.",

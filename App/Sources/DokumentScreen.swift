@@ -9,6 +9,9 @@ struct DokumentScreen: View {
     @State private var search = ""
     @State private var confirming: String?
     @State private var showImport = false
+    @State private var showAll = false
+    @State private var width: CGFloat = 700
+    @Environment(\.dynamicTypeSize) private var typeSize
     private let m = Modules.module("dokument")
 
     private var papers: [Paper] {
@@ -18,55 +21,92 @@ struct DokumentScreen: View {
         return all.filter { p in [p.title, p.whoIssued, p.summary, p.searchText, p.originalName].contains { $0.localizedStandardContains(q) } }
     }
 
+    private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
+
     var body: some View {
-        let list = papers
+        // Newest first; papers without a day last.
+        let list = papers.sorted { ($0.day.isEmpty ? "0" : $0.day) > ($1.day.isEmpty ? "0" : $1.day) }
+        let everything = store.data.of(store.data.papers, store.personFilter)
         let todo = list.filter { (($0.status == .waiting || $0.status == .failed) && !$0.keptUnread) || !$0.unclear.isEmpty }
         let waiting = engine.waitingIDs.count
-        Form {
-            if store.data.of(store.data.papers, store.personFilter).isEmpty {
-                Section {
+        let unconfirmed = everything.reduce(0) { $0 + store.data.valueCounts(ofPaper: $1.id).unconfirmed }
+        let searching = !search.trimmingCharacters(in: .whitespaces).isEmpty
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                topRow(count: everything.count, todo: todo.count, unconfirmed: unconfirmed)
+                if everything.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Ta in ditt första dokument").font(.headline)
                         Text("Labbsvar, utskrifter från 1177, vaccinationskort och kvitton. Allt sparas direkt och läses sedan i lugn och ro.").font(.subheadline).foregroundStyle(.secondary)
-                        Button { showImport = true } label: { Label(Mark.importing.word, systemImage: Mark.importing.symbol) }
-                            .buttonStyle(MainButtonStyle(module: m)).accessibilityIdentifier("dokument-first-import")
-                    }.padding(.vertical, 6)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(12).vaccinCardLook()
+                }
+                if !todo.isEmpty {
+                    VaccinCard(module: m, symbol: "pencil", title: "Att göra klart · \(todo.count)") {
+                        VStack(alignment: .leading, spacing: 0) {
+                            if waiting > 0 && engine.hasKey && engine.readingOn {
+                                Button { engine.readAllWaiting() } label: { Label("Läs väntande (\(waiting))", systemImage: Mark.reading.symbol) }
+                                    .buttonStyle(MainButtonStyle(module: m)).padding(12).accessibilityIdentifier("dokument-read-waiting")
+                                Divider()
+                            }
+                            ForEach(todo) { p in
+                                todoRow(p).frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 6)
+                                Divider()
+                            }
+                            Text("Papper som inte är lästa, inte gick att läsa eller maskera, eller har bitar som ingen kunde läsa.")
+                                .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 6)
+                        }
+                    }
+                }
+                if !list.isEmpty {
+                    let open = searching || showAll
+                    VaccinCard(module: m, symbol: "doc.text", title: "Alla dokument · \(list.count)") {
+                        VStack(spacing: 0) {
+                            if wide {
+                                HStack(spacing: 10) {
+                                    Text("Datum").frame(width: 92, alignment: .leading)
+                                    Text("Dokument").frame(maxWidth: .infinity, alignment: .leading)
+                                    Text("Status").frame(width: 200, alignment: .leading)
+                                    Text("Original").frame(width: 80, alignment: .leading)
+                                }
+                                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
+                                Divider()
+                            }
+                            ForEach(open ? list : Array(list.prefix(15))) { p in
+                                paperRow(p).padding(.horizontal, 12).padding(.vertical, 6)
+                                Divider()
+                            }
+                            if !searching && list.count > 15 {
+                                MoreButton(word: showAll ? "Visa färre" : "Visa alla \(list.count)", open: showAll) { showAll.toggle() }
+                            }
+                        }
+                    }
+                } else if searching {
+                    Text("Inget dokument innehåller ”\(search)”.").foregroundStyle(.secondary)
                 }
             }
-            if !todo.isEmpty {
-                Section {
-                    if waiting > 0 && engine.hasKey && engine.readingOn {
-                        Button { engine.readAllWaiting() } label: { Label("Läs väntande (\(waiting))", systemImage: Mark.reading.symbol) }
-                            .buttonStyle(MainButtonStyle(module: m)).accessibilityIdentifier("dokument-read-waiting")
-                    }
-                    ForEach(todo) { p in todoRow(p) }
-                } header: { PartHeading(text: "Att göra klart (\(todo.count))", module: m) }
-                footer: { Text("Papper som inte är lästa, inte gick att läsa eller maskera, eller har bitar som ingen kunde läsa.") }
-                .accessibilityIdentifier("dokument-todo")
-            }
-            if !list.isEmpty {
-                Section {
-                    ForEach(list) { p in paperRow(p) }
-                } header: { PartHeading(text: "Alla dokument (\(list.count))", module: m) }
-            } else if !search.isEmpty {
-                Text("Inget dokument innehåller ”\(search)”.").foregroundStyle(.secondary)
-            }
+            .padding(.horizontal, Look.side).padding(.bottom, 24)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         }
-        .formStyle(.grouped)
-        .accessibilityIdentifier("dokument-list")
         .searchable(text: $search, prompt: "Sök i titel, utfärdare och text")
         .pictureScroll()
         .navigationTitle("Dokument")
-        .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Button { showImport = true } label: { Label(Mark.importing.word, systemImage: Mark.importing.symbol) }
-                    .labelStyle(.titleAndIcon)
-                    .accessibilityIdentifier("dokument-import")
-            }
-        }
         .sheet(item: Binding(get: { confirming.map { PaperRef(id: $0) } }, set: { confirming = $0?.id })) { ref in ImportConfirmView(paperID: ref.id) }
         .sheet(isPresented: $showImport) { ImportTray() }
         .onAppear { engine.attach(store); engine.keyChanged() }
+    }
+
+    @ViewBuilder private func topRow(count: Int, todo: Int, unconfirmed: Int) -> some View {
+        let tiles = HStack(spacing: 8) {
+            VaccinTile(value: "\(count)", word: "dokument", id: "dokument-list")
+            VaccinTile(value: "\(todo)", word: "att göra klart", tint: todo == 0 ? .primary : Look.missing(scheme), id: "dokument-tile-todo")
+            VaccinTile(value: "\(unconfirmed)", word: "värden ej bekräftade", id: "dokument-tile-unconfirmed")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        let add = Button { showImport = true } label: { Label(Mark.importing.word, systemImage: Mark.importing.symbol).padding(.horizontal, 14) }
+            .buttonStyle(MainButtonStyle(module: m))
+            .accessibilityIdentifier("dokument-import")
+        if wide { HStack(spacing: 8) { tiles; add.frame(width: 190) } } else { VStack(spacing: 8) { tiles; add } }
     }
 
     private func statusMark(_ p: Paper) -> Mark {
@@ -88,26 +128,20 @@ struct DokumentScreen: View {
 
     private func paperRow(_ p: Paper) -> some View {
         let unconfirmed = store.data.valueCounts(ofPaper: p.id).unconfirmed
-        return VStack(alignment: .leading, spacing: 2) {
-            Text(p.title.isEmpty ? p.originalName : p.title).font(.headline)
-            HStack(spacing: 6) {
-                if !p.day.isEmpty { Text(verbatim: Day.shown(p.day)) }
-                if !p.whoIssued.isEmpty { Text(p.whoIssued) }
-                if store.showsBoth { Text(store.name(of: p.meta.personID)) }
-            }.font(.footnote).foregroundStyle(.secondary)
-            AdaptiveRow(spacing: 10) {
-                MarkLabel(mark: statusMark(p))
-                let line = countLine(p)
-                if !line.isEmpty { Text(line).font(.footnote) }
-            }
-            HStack(spacing: 12) {
-                PaperLink(paperID: p.id)
-                if unconfirmed > 0 {
-                    Button("Bekräfta värden") { confirming = p.id }.buttonStyle(.borderless).frame(minHeight: 44)
-                        .foregroundStyle(m.ink(scheme)).accessibilityIdentifier("dokument-confirm")
-                }
-            }
-        }
+        let line = countLine(p)
+        let caption = [p.whoIssued, store.showsBoth ? store.name(of: p.meta.personID) : ""].filter { !$0.isEmpty }.joined(separator: " · ")
+        return DoseLine(wide: wide, day: p.day, main: Text(p.title.isEmpty ? p.originalName : p.title), caption: caption, tw: 200, lw: 80,
+                        third: {
+                            VStack(alignment: .leading, spacing: 1) {
+                                MarkLabel(mark: statusMark(p))
+                                if !line.isEmpty { Text(line).font(.footnote).foregroundStyle(.secondary) }
+                                if unconfirmed > 0 {
+                                    Button("Bekräfta värden") { confirming = p.id }.buttonStyle(.borderless).font(.footnote.weight(.semibold))
+                                        .foregroundStyle(m.ink(scheme)).accessibilityIdentifier("dokument-confirm")
+                                }
+                            }
+                        },
+                        last: { PaperCount(paperIDs: [p.id], word: "Öppna") })
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(p.title), \(Day.shown(p.day)), \(p.whoIssued), \(statusMark(p).word), \(countLine(p))")
         .accessibilityIdentifier("dokument-row")
@@ -133,7 +167,7 @@ struct DokumentScreen: View {
                         Button("Stryk") { drop(u, from: p, action: "struken") }.accessibilityIdentifier("unclear-dismiss")
                         if store.data.valueCounts(ofPaper: p.id).unconfirmed > 0 { Button("Se värdena") { confirming = p.id } }
                     }
-                    .buttonStyle(.borderless).font(.footnote).frame(minHeight: 44)
+                    .buttonStyle(.borderless).font(.footnote.weight(.semibold)).foregroundStyle(m.ink(scheme)).frame(minHeight: 30)
                 }
             }
             if !p.unclear.isEmpty { Text("”Löst” när du har rättat det, ”Stryk” när det inte spelar någon roll.").font(.caption).foregroundStyle(.secondary) }
