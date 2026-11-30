@@ -1,0 +1,92 @@
+{
+  "_meta" : {
+    "group" : "browser",
+    "personnummer" : [
+
+    ],
+    "trap" : "A visit with fee 0 kr (paid 0, not missing); amount column right aligned far from its row label"
+  },
+  "day" : "2026-10-05",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempelportalen",
+  "issuerAddress" : "",
+  "issuerPhone" : "",
+  "kind" : "journal",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Utskrift av besök och avgifter från en webbportal.",
+  "title" : "Besök",
+  "unclear" : [
+
+  ],
+  "visits" : [
+    {
+      "day" : "2026-10-05",
+      "kind" : "lakarbesok",
+      "paidSEK" : 250,
+      "printed" : "Besök läkare",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Besök läkare",
+      "who" : "Ex. Vårdcentral Exempelstad"
+    },
+    {
+      "day" : "2026-08-19",
+      "kind" : "annat",
+      "paidSEK" : 0,
+      "printed" : "Besök sjuksköterska",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Besök sjuksköterska",
+      "who" : "Ex. Vårdcentral Exempelstad"
+    },
+    {
+      "day" : "2026-02-24",
+      "kind" : "lakarbesok",
+      "paidSEK" : 250,
+      "printed" : "Besök läkare",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Besök läkare",
+      "who" : "Ex. Vårdcentral Exempelstad"
+    },
+    {
+      "day" : "2026-01-13",
+      "kind" : "annat",
+      "paidSEK" : 250,
+      "printed" : "Fysioterapi",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Fysioterapi",
+      "who" : "Ex. Rehab"
+    }
+  ]
+}

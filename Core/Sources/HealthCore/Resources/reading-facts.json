@@ -1,0 +1,48 @@
+{
+  "model": {
+    "value": "claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "source": "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "checked": "2026-11-30"
+  },
+  "inputUSDPerMillion": {
+    "value": 4,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-11-30"
+  },
+  "outputUSDPerMillion": {
+    "value": 20,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-11-30"
+  },
+  "sekPerUSD": {
+    "value": 10.22908,
+    "day": "2026-11-27",
+    "source": "https://api.riksbank.se/swea/v1/Observations/Latest/SEKUSDPMI",
+    "checked": "2026-11-30"
+  },
+  "imageTokensPerPage": {
+    "value": 3672,
+    "note": "A page sent at 2000 × 1414 px costs ⌈2000/28⌉ × ⌈1414/28⌉ = 72 × 51 image tokens (Anthropic's published formula; the model reads up to 2 576 px on the long side, so nothing is shrunk).",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/vision",
+    "checked": "2026-11-30"
+  },
+  "promptTokensPerPaper": {
+    "value": 2500,
+    "note": "Estimate: the reading instructions and the fixed form sent with every paper. The real figure of every sending is in 'Vad har lämnat enheten'.",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-11-30"
+  },
+  "outputTokensPerPaper": {
+    "value": 3000,
+    "note": "Estimate: the answer plus the model's own thinking, which is billed as output. The real figure of every sending is in 'Vad har lämnat enheten'.",
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-11-30"
+  },
+  "pagesPerPaper": {
+    "value": 2,
+    "note": "Estimate for the cost of a pile: most lab answers and 1177 printouts are one to three pages.",
+    "source": "",
+    "checked": "2026-11-30"
+  }
+}

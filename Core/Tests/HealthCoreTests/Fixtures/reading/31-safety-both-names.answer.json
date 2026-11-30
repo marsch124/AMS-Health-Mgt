@@ -1,0 +1,108 @@
+{
+  "_meta" : {
+    "group" : "safety",
+    "personnummer" : [
+
+    ],
+    "trap" : "Two names on the page: the patient is Maria (personName), Erik is only a relative; the values belong to Maria"
+  },
+  "day" : "2026-11-04",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Klinisk kemi",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Hb  129  g/L  117–153",
+      "range" : "117–153",
+      "sampleDay" : "2026-11-04",
+      "sampleTime" : "08:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "129"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "L",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Ferritin  5  L  µg/L  15–150",
+      "range" : "15–150",
+      "sampleDay" : "2026-11-04",
+      "sampleTime" : "08:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "5"
+    },
+    {
+      "analysis" : "P-TSH",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-TSH  0,5  mIE/L  0,4–4,0",
+      "range" : "0,4–4,0",
+      "sampleDay" : "2026-11-04",
+      "sampleTime" : "08:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mIE/L",
+      "value" : "0,5"
+    },
+    {
+      "analysis" : "fP-Glukos",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "fP-Glukos  5,1  mmol/L  4,2–6,0",
+      "range" : "4,2–6,0",
+      "sampleDay" : "2026-11-04",
+      "sampleTime" : "08:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,1"
+    }
+  ],
+  "personName" : "Maria Testsson",
+  "summary" : "Provsvar från Exempel Klinisk kemi.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

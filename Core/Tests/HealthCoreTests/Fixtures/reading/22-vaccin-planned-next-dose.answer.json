@@ -1,0 +1,94 @@
+{
+  "_meta" : {
+    "group" : "vaccin",
+    "personnummer" : [
+
+    ],
+    "trap" : "A planned dose is not a given dose: expected as a dose with a future day, label 'Planerad dos 3' and no batch (open question for the lead)"
+  },
+  "day" : "2027-03-09",
+  "doses" : [
+    {
+      "batch" : "VC3120A",
+      "day" : "2026-03-10",
+      "doseLabel" : "Dos 1 av 3",
+      "doseNumber" : 1,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2026-03-10  FSME-Immun  Dos 1 av 3  VC3120A",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "VC3188D",
+      "day" : "2026-04-14",
+      "doseLabel" : "Dos 2 av 3",
+      "doseNumber" : 2,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2026-04-14  FSME-Immun  Dos 2 av 3  VC3188D",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "",
+      "day" : "2027-03-09",
+      "doseLabel" : "Planerad dos 3",
+      "doseNumber" : 3,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2027-03-09  FSME-Immun  Planerad dos 3  ",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    }
+  ],
+  "issuer" : "Exempel Vaccinationsmottagning",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "vaccination",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Vaccinationsplan med en planerad dos.",
+  "title" : "Vaccinationskort",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

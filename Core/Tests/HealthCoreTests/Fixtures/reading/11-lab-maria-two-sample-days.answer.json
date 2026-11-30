@@ -1,0 +1,148 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "Header says 2026-03-10 but the first three rows are 2026-02-03: sample day is per row, not per paper"
+  },
+  "day" : "2026-03-10",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Klinisk kemi",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Hb  131  g/L  117–153",
+      "range" : "117–153",
+      "sampleDay" : "2026-02-03",
+      "sampleTime" : "08:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "131"
+    },
+    {
+      "analysis" : "fP-Glukos",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "fP-Glukos  5,0  mmol/L  4,2–6,0",
+      "range" : "4,2–6,0",
+      "sampleDay" : "2026-02-03",
+      "sampleTime" : "08:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,0"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Ferritin  22  µg/L  15–150",
+      "range" : "15–150",
+      "sampleDay" : "2026-02-03",
+      "sampleTime" : "08:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "22"
+    },
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Hb  127  g/L  117–153",
+      "range" : "117–153",
+      "sampleDay" : "2026-03-10",
+      "sampleTime" : "08:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "127"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Ferritin  31  µg/L  15–150",
+      "range" : "15–150",
+      "sampleDay" : "2026-03-10",
+      "sampleTime" : "08:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "31"
+    },
+    {
+      "analysis" : "P-TSH",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-TSH  1,9  mIE/L  0,4–4,0",
+      "range" : "0,4–4,0",
+      "sampleDay" : "2026-03-10",
+      "sampleTime" : "08:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mIE/L",
+      "value" : "1,9"
+    }
+  ],
+  "personName" : "Maria Testsson",
+  "summary" : "Provsvar från Exempel Klinisk kemi.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

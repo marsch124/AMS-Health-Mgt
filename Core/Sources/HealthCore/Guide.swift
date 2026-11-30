@@ -1,0 +1,338 @@
+import Foundation
+
+// "Så fungerar det", "Nyheter" and "Tecken i appen": every text lives here as DATA so a test can check it
+// (one sentence per line, at most 140 characters, every Mark listed once). The screens only draw it.
+// 🚨 The truth is the code: a line describes only what is really on a screen in this version.
+
+public enum Guide {
+    /// The version the app shows and the newest release below must carry (a test checks it).
+    public static let appVersion = "0.1"
+    public static let date = "30 november 2026"
+
+    // MARK: - How it works
+
+    public enum PartKind: String, Sendable { case normal, signs }
+
+    /// One part of "Så fungerar det": one picture of the real screen (day and night) and a few one-sentence lines.
+    /// The picture's asset names are `guide-<key>-light` and `guide-<key>-dark`; line n belongs to circle n on the picture
+    /// (circles come from GuideMarks.json — a line without a circle there simply has a dot).
+    public struct Part: Identifiable, Sendable, Equatable {
+        public let key: String
+        public let title: String
+        /// An SF Symbol.
+        public let symbol: String
+        /// The module whose colour the part uses (a key in `Modules`); "" = the neutral colour.
+        public let module: String
+        /// false = not written yet; the view hides it.
+        public let ready: Bool
+        public let hasPicture: Bool
+        public let kind: PartKind
+        public let lines: [String]
+        public var id: String { key }
+        public var pictureName: String { "guide-" + key }
+    }
+
+    private static func part(_ key: String, _ title: String, _ symbol: String, _ module: String, picture: Bool = true, kind: PartKind = .normal, ready: Bool = true, _ lines: [String]) -> Part {
+        Part(key: key, title: title, symbol: symbol, module: module, ready: ready, hasPicture: picture, kind: kind, lines: lines)
+    }
+
+    public static let parts: [Part] = [
+        part("forsta", "Första skärmen", "square.stack.fill", "vaccin", [
+            "Varje del av appen är ett färgat band; tryck på bandet för att öppna den.",
+            "Bredvid namnet står en siffra, till exempel ”9 doser”.",
+            "Bleka band med ordet ”kommer” är delar som byggs i senare versioner.",
+            "Raden ”Idag” visar högst tre saker och är helt borta när inget ska göras.",
+            "Knappen ”Importera” tar in papper; kugghjulet uppe till höger öppnar Inställningar.",
+            "”Profil” och ”Visa på mottagningen” är två smala band under de färgade.",
+        ]),
+        part("personer", "Ni två och ”Vi två”", "person.2.fill", "kontakter", [
+            "Det som visas gäller den du valt överst: förnamnet på någon av er, eller ”Vi två”.",
+            "”Vi två” visar båda på en gång, med namnet vid varje rad.",
+            "En ny uppgift hör till den som använder enheten när ”Vi två” visas.",
+            "Vem som använder enheten väljer du i Inställningar under ”Vem använder appen här”.",
+            "Namnet skrivs i ändringsloggen vid varje ändring som görs på enheten.",
+            "Den andra personen läggs till i Inställningar med ”Lägg till en person till”.",
+        ]),
+        part("importera", "Ta in ett papper", "doc.viewfinder", "dokument", [
+            "”Importera” tar in PDF och bilder: ”Välj filer”, ”Skanna med kameran”, ”Klistra in” eller släpp filer i fönstret.",
+            "Överst väljer du ”Vems papper?”; namnet som står på papperet avgör om det går att läsa.",
+            "Originalet sparas orört först, som en vanlig fil i originalmappen.",
+            "Före sändning svärtar telefonen varje personnummer, och bara de svärtade sidbilderna skickas till Claude.",
+            "Läsningen kräver din egen nyckel i Inställningar under ”Läsning med Claude”.",
+            "Utan nyckel sparas papperet och väntar; samma fil tas aldrig in två gånger.",
+        ]),
+        part("bekrafta", "Kontrollera det som lästes", "checkmark.seal.fill", "dokument", [
+            "Allt som läses sparas som ”Ej bekräftad” tills någon av er har kontrollerat det.",
+            "I ”Bekräfta värden” står varje värde bredvid ett utklipp ur originalet.",
+            "Tryck på utklippet för att se hela sidan; ramen visar var värdet står.",
+            "”Ändra” rättar ett värde; värden som läsaren var osäker på står först.",
+            "Knappen ”Bekräfta alla” gör dem till ”Bekräftad”.",
+            "”Vems är det här?” flyttar papperet och alla dess värden till den andra personen.",
+        ]),
+        part("dokument", "Dokument och ”Att göra klart”", "doc.text.fill", "dokument", [
+            "Dokument listar papperen med titel, dag, utfärdare och ett tecken som visar hur långt de kommit.",
+            "”Att göra klart” samlar papper som väntar, inte gick att läsa eller har oklara bitar.",
+            "”Läs väntande” läser alla väntande papper när nyckeln finns och läsningen är på.",
+            "”Löst” markerar en oklar bit du har rättat; ”Stryk” tar bort en som inte spelar roll.",
+            "Gemet ”Original” öppnar papperet; sökrutan söker i titel, utfärdare och text.",
+        ]),
+        part("vaccin", "Vaccin", "syringe.fill", "vaccin", [
+            "Överst står en mening om antal doser och nästa dos.",
+            "”Lägg till dos” skriver in en dos; ”Planerad av mig” gör den till en kommande dos.",
+            "”Vaccinationskort” grupperar doserna per sjukdom; en dos utan produkt eller dosnummer väntar under ”Att göra klart”.",
+            "”Skydd” och ”Nästa” säger bara vad en namngiven regel säger, med källa och datum under ”Källa”.",
+            "Ger reglerna olika dagar visas båda; finns ingen regel står ”fråga vaccinationsmottagningen”.",
+            "”Visa kort” ger en stor ren sida, och ”Inför resa” länkar till 1177.",
+        ]),
+        part("blod", "Blodvärden", "drop.fill", "livslangd", [
+            "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
+            "”Senaste provet” visar senaste provtillfället; ”Alla värden” visar alla.",
+            "Värdena är grupperade, till exempel Blodfetter och Njurar; okända namn hamnar under ”Övrigt”.",
+            "Ett värde utanför labbets eget intervall får en romb och orden över eller under referens, aldrig rött.",
+            "Tryck på ett värde för diagrammet: verkliga mätningar som prickar, labbets intervall som en blek yta.",
+            "”Forskning” är dold tills du trycker, och i 0.1 finns inga namngivna intervall inlagda.",
+        ]),
+        part("kondition", "Kondition och kropp", "figure.run", "livslangd", [
+            "Fem kort: Vilopuls, VO2max, HRV, Vikt och Blodtryck.",
+            "Varje kort har en mening som jämför med ditt eget värde för ett år sedan.",
+            "Appen jämför aldrig med andra och säger inte om ett värde är bra eller dåligt.",
+            "Värden kommer från Garmin eller Apple Hälsa, eller skrivs in med ”Lägg till mätning” (vikt och blodtryck).",
+            "Två mätmetoder ritas aldrig på samma linje, till exempel ”Hemma” och ”Mottagning”.",
+            "Värden äldre än ett år visas som veckomedianer, de större svagare prickarna.",
+        ]),
+        part("livslangd", "Livslängd", "tree.fill", "livslangd", [
+            "Livslängd har fyra kort: Blodvärden, Hjärta och kärl, Kondition och kropp och Biologisk ålder.",
+            "Under dem finns ”Kvartalsformulär”, ett per person och kvartal, och ”Kallelser” för screening.",
+            "SCORE2 gäller 40–69 år och visas som ”Forskningsbaserad uppskattning” med varje indata; annars står ”Gäller inte för dig”.",
+            "Life's Essential 8 visar varje del för sig, och ett medel av de delar som finns, inte den publicerade totalen.",
+            "Biologisk ålder (PhenoAge) kräver alla nio blodvärden från samma provtagning, och kortet visar aldrig siffran.",
+            "Bygger en uppskattning på ej bekräftade värden står det på den, och ingen formel säger bra eller dåligt.",
+        ]),
+        part("tidslinje", "Tidslinje och Kontakter", "calendar.day.timeline.left", "tidslinje", [
+            "Tidslinjen samlar besök år för år, med antal besök och kostnad i årets rubrik.",
+            "”Lägg till besök” tar sort, dag, status (Planerad, Bokad, Pågår eller Klar), kostnad och anteckning.",
+            "Kommande besök står överst under ”Kommande”; sökrutan och sorterna filtrerar listan.",
+            "Hälsoärenden, läkemedel och egenvård som kommit från Notion visas som listor längst ner.",
+            "Kontakter är ert register över vårdcentral, tandläkare, labb och apotek, med ring, Kartor och webbadress.",
+            "Två kontakter med samma namn kan slås ihop; besöken flyttas med.",
+        ]),
+        part("visa", "Profil och Visa på mottagningen", "rectangle.portrait.and.arrow.forward", "tidslinje", [
+            "Profil har namn, födelsedag, personnummer, ”Listad på”, ”Överkänslighet” och ”Läkemedel just nu”.",
+            "Överkänslighet och läkemedel skrivs för hand tills delarna Allergier och Läkemedel finns.",
+            "Varje sådan rad visar när den ändrades och av vem.",
+            "”Visa på mottagningen” är en stor, lugn sida att hålla upp hos läkaren.",
+            "Den har överkänslighet, läkemedel, senaste dos per sjukdom och senaste blodprov, och säger att den inte är en journalhandling.",
+            "”Skriv ut” och ”Dela som PDF” ger samma sida på A4; personnumret står bara där.",
+        ]),
+        part("trygg", "Era uppgifter är säkra", "lock.shield.fill", "livslangd", [
+            "Uppgifterna ligger i en fil i appens egen mapp i iCloud och slås ihop post för post mellan era enheter.",
+            "En säkerhetskopia görs varje dag och läses tillbaka innan den räknas; ”Bevisa att kopian går att läsa” provar en.",
+            "Varje ändring sparas i ändringsloggen med vem, när, före och efter, och en tidigare version kan läggas tillbaka.",
+            "”Skapa krypterad export” ger en fil med allt, låst med en lösenfras på minst 10 tecken.",
+            "Låset öppnas med Face ID, Touch ID eller enhetens lösenord, och har enheten inget lösenord öppnas appen utan fråga.",
+            "Låset gäller appen, inte originalmappen: den som har en upplåst enhet kan öppna pappren i Filer.",
+        ]),
+        part("paminnelser", "Påminnelser", "bell.fill", "tandvard", [
+            "”Lugn sammanfattning kvällen före” är en enda påminnelse, klockan 20:00 från början.",
+            "Den säger bara hur många saker det är: ”Du har 2 saker i morgon.”",
+            "Aldrig ett ord om sjukdom, läkemedel, vaccin eller värde, eftersom den syns på låsskärmen.",
+            "”Visa på den här enheten” väljer per enhet, och ”Tillåt påminnelser” frågar Apple en gång.",
+            "”Säg till” sätter hur många dagar före en påfyllnadsdos den nämns på Idag; 30 från början.",
+            "Ett blodvärde utanför labbets intervall ligger kvar på Idag tills någon har öppnat det.",
+        ]),
+        part("tecken", "Tecken i appen", "info.circle.fill", "", picture: false, kind: .signs, [
+            "Varje tecken betyder en sak i hela appen, och står alltid bredvid sitt ord.",
+            "Varje del har sin egen färg på bandet, rubrikerna och knapparna.",
+            "Rött betyder bara ”Försenad”; ett värde utanför labbets intervall är aldrig rött.",
+            "Listan nedan är hela uppsättningen.",
+        ]),
+        part("inte", "Vad appen inte gör", "hand.raised.fill", "", picture: false, [
+            "Appen visar era egna uppgifter och publicerade källor med datum.",
+            "Den ger aldrig personliga medicinska råd och föreslår ingen behandling.",
+            "Den säger aldrig om ett värde är bra eller dåligt, utan jämför bara med ditt eget tidigare värde.",
+            "En låst iPhone kan inte visa ett nödkort från en app, så fyll i Apples Medicinskt ID.",
+            "Öppna appen Hälsa, tryck på din bild uppe till höger och välj Medicinskt ID.",
+            "Slå på att det visas vid låst skärm, så når en hjälpare det via Nödsamtal.",
+        ]),
+    ]
+
+    /// The parts the view shows.
+    public static var shownParts: [Part] { parts.filter(\.ready) }
+
+    // MARK: - Signs
+
+    public enum SignKind: String, Sendable { case mark, colour }
+
+    /// One mark or colour that means something, with its meaning in a few plain words.
+    public struct Sign: Identifiable, Equatable {
+        public let kind: SignKind
+        /// An SF Symbol (a mark), or nil for a colour.
+        public let symbol: String?
+        /// Day and night colour (a colour sign), or nil for a mark.
+        public let dayHex: String?
+        public let nightHex: String?
+        public let name: String
+        public let meaning: String
+        /// The mark this sign explains (marks only).
+        public let mark: Mark?
+        public var id: String { kind.rawValue + "-" + (mark?.rawValue ?? name) }
+    }
+
+    /// Where `Mark.meaning` does not match what the code does, the sign carries the true words instead.
+    /// FINDING for the lead: `Mark.due` says "Tryck på ringen när det är gjort", but no ring can be tapped anywhere in 0.1.
+    static let meaningOverrides: [Mark: String] = [
+        .due: "Något som väntar på att göras.",
+    ]
+
+    public static func meaning(of mark: Mark) -> String { meaningOverrides[mark] ?? mark.meaning }
+
+    /// The Swedish word for each part's colour.
+    static let colourWords: [String: String] = [
+        "arenden": "blå", "vaccin": "grön", "kroppsvard": "orange", "lakemedel": "violett", "sinne": "indigo", "tandvard": "rosa",
+        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun",
+    ]
+
+    /// Every mark (once, in the order of `Mark.allCases`), then every part's colour, then the one signal colour.
+    public static let signs: [Sign] = {
+        var out: [Sign] = Mark.allCases.map {
+            Sign(kind: .mark, symbol: $0.symbol, dayHex: nil, nightHex: nil, name: $0.word, meaning: meaning(of: $0), mark: $0)
+        }
+        for m in Modules.all {
+            let built = m.built ? "Bandet, rubrikerna och knapparna i \(m.name)." : "Bandet för \(m.name), som kommer i en senare version."
+            out.append(Sign(kind: .colour, symbol: m.symbol, dayHex: m.dayHex, nightHex: m.nightHex, name: "\(m.name) · \(colourWords[m.key] ?? "")", meaning: built, mark: nil))
+        }
+        out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
+        return out
+    }()
+
+    // MARK: - What's new
+
+    public struct ReleaseGroup: Identifiable, Sendable, Equatable {
+        public let title: String
+        public let lines: [String]
+        /// false = waits for another lane's report; the view hides it.
+        public let ready: Bool
+        public var id: String { title }
+        init(_ title: String, ready: Bool = true, _ lines: [String]) { self.title = title; self.lines = lines; self.ready = ready }
+    }
+
+    public struct Release: Identifiable, Sendable, Equatable {
+        public let version: String
+        public let date: String
+        public let intro: String
+        public let groups: [ReleaseGroup]
+        public var id: String { version }
+    }
+
+    /// Newest first.
+    public static let releases: [Release] = [
+        Release(version: "0.1", date: date, intro: "Första versionen. Allt här är nytt.", groups: [
+            ReleaseGroup("Första skärmen", [
+                "Ett färgat band för varje del, med en siffra bredvid namnet, till exempel ”9 doser”.",
+                "Ni väljer person överst: förnamnet på någon av er, eller ”Vi två” som visar båda.",
+                "Raden ”Idag” visar högst tre saker som ska göras och försvinner helt när inget ska göras.",
+                "Delar som inte är byggda än syns som bleka band med ordet ”kommer”.",
+                "Knappen ”Importera” längst ner tar in papper; på Mac öppnas den också med ⌘I.",
+                "Två smala band, ”Profil” och ”Visa på mottagningen”, ligger under de färgade.",
+                "En testversion slutar fungera 90 dagar efter att den byggts; från 15 dagar före säger första skärmen det.",
+            ]),
+            ReleaseGroup("Ta in papper", [
+                "”Välj filer”, ”Skanna med kameran” (iPhone och iPad), ”Klistra in” och att släppa filer i fönstret.",
+                "Du väljer ”Vems papper?”, men namnet som står på papperet avgör när det går att läsa.",
+                "Originalet sparas orört och först, som en vanlig fil i en mapp per person.",
+                "Samma fil tas inte in två gånger; den märks ”Finns redan”.",
+                "Två papper läses åt gången i bakgrunden, och fönstret kan stängas medan det pågår.",
+                "Före sändning läser telefonen själv papperet och svärtar varje personnummer; bara de svärtade sidbilderna skickas till Claude.",
+                "Utan nyckel, med läsningen avstängd eller när månadens tak är nått sparas papperet och väntar.",
+            ]),
+            ReleaseGroup("Kontrollera det som lästes", [
+                "Allt som läses sparas som ”Ej bekräftad” tills någon av er har kontrollerat det.",
+                "”Bekräfta värden” visar varje värde bredvid ett utklipp ur originalet; tryck för att se hela sidan.",
+                "”Ändra” rättar ett värde, och osäkra värden står först med skälet.",
+                "”Bekräfta alla” gör alla öppna värden till ”Bekräftad”; ”Senare” stänger utan att ändra.",
+                "”Vems är det här?” flyttar papperet och alla dess värden till den andra personen.",
+            ]),
+            ReleaseGroup("Dokument", [
+                "En lista med alla papper: titel, dag, utfärdare, tecken för hur långt de kommit och antal värden.",
+                "”Att göra klart” samlar papper som väntar, inte gick att läsa eller har oklara bitar, med ”Försök igen”, ”Löst” och ”Stryk”.",
+                "”Läs väntande” läser alla väntande papper på en gång.",
+                "Sökning i titel, utfärdare och text, och gemet ”Original” öppnar papperet var du än är.",
+            ]),
+            ReleaseGroup("Vaccin", [
+                "Överst en mening: antal doser och nästa dos.",
+                "”Lägg till dos” med produkt, sjukdomar, dag (även bara månad eller år), dosnummer, batchnummer och vaccinatör.",
+                "”Planerad av mig” för en dos du själv planerar, som visas under ”Kommande”.",
+                "”Vaccinationskort” per sjukdom, och ”Att göra klart” för doser som saknar produkt eller dosnummer.",
+                "”Skydd” och nästa dos enligt namngivna regler från 1177, Folkhälsomyndigheten och FASS, alltid med källa och datum.",
+                "Finns ingen regel står det ”fråga vaccinationsmottagningen”; en dag gissas aldrig.",
+                "Riskområden för TBE i er del av landet, och en påminnelse före fästingsäsongen.",
+                "”Visa kort” ger en stor, ren sida; ”Inför resa” länkar till 1177:s checklista.",
+            ]),
+            ReleaseGroup("Blodvärden", [
+                "Värdena står exakt som de är tryckta, med decimalkomma, prefix som ”fP-Glukos” och enhet; inget räknas om.",
+                "Grupperade (Blodfetter, Blodsocker, Njurar med flera) och med ”Senaste provet” eller ”Alla värden”.",
+                "En mening överst, och ett värde utanför labbets intervall får en romb och orden över eller under referens, aldrig rött.",
+                "Diagram per värde med prickar för verkliga mätningar och labbets intervall som en blek yta; olika enheter ritas var för sig.",
+                "”Lägg till värde” och ”Ändra” för hand, med förslag på namn.",
+                "Ett nytt värde utanför intervallet ligger kvar på Idag tills du har öppnat det.",
+                "”Forskning” är dold tills du trycker; inga namngivna intervall är inlagda i 0.1, och för LDL, ApoB och non-HDL kan du skriva in ditt läkarmål.",
+                "Träning de tre dygnen före ett prov står bredvid provet när det finns data från en klocka.",
+            ]),
+            ReleaseGroup("Kondition och kropp", [
+                "Fem kort: Vilopuls, VO2max, HRV, Vikt och Blodtryck, var och ett med en mening mot ditt eget värde för ett år sedan.",
+                "Aldrig en jämförelse med andra och aldrig ”bra” eller ”dåligt”.",
+                "Värden från Garmin och Apple Hälsa, eller ”Lägg till mätning” för vikt och blodtryck (”Hemma” eller ”Mottagning”).",
+                "En mätmetod per linje; värden äldre än ett år visas som veckomedianer.",
+            ]),
+            ReleaseGroup("Tidslinje och Kontakter", [
+                "Besök år för år med antal och kostnad per år, och ”Kommande” överst.",
+                "”Lägg till besök” med sort, dag, status, läkare eller mottagning, kostnad och anteckning; papper och kvitton som hör till besöket visas på det.",
+                "Sök och filtrera på sort.",
+                "Kontakter med telefon (ring med ett tryck), adress (öppnas i Kartor), webbadress och anteckning; dubbletter kan slås ihop.",
+            ]),
+            ReleaseGroup("Profil och Visa på mottagningen", [
+                "Profil: namn, födelsedag, personnummer, ”Listad på”, ”Överkänslighet” och ”Läkemedel just nu”, med datum och vem som ändrade.",
+                "”Visa på mottagningen”: en stor, lugn sida med överkänslighet, läkemedel, senaste dos per sjukdom och senaste blodprov.",
+                "Varje rad visar var uppgiften kommer ifrån, och sidan säger att den inte är en journalhandling.",
+                "”Skriv ut” och ”Dela som PDF” ger samma sida på A4.",
+            ]),
+            ReleaseGroup("Trygghet", [
+                "Uppgifterna ligger i en fil i appens mapp i iCloud och slås ihop post för post mellan iPhone, iPad och Mac.",
+                "En säkerhetskopia varje dag (60 sparas), läst tillbaka innan den räknas; ”Återställ” sparar först en kopia av hur det ser ut nu.",
+                "”Bevisa att kopian går att läsa” jämför en ny kopia med allt som finns.",
+                "Ändringsloggen visar vem, när, före och efter, och en tidigare version kan läggas tillbaka.",
+                "”Skapa krypterad export” med alla uppgifter, loggen och originalpapperen, ett återställningsblad att skriva ut och ”Öppna ett exportarkiv”.",
+                "Lås med Face ID, Touch ID eller enhetens lösenord, och ”Lås igen efter” Direkt, 5, 15 eller 60 minuter.",
+                "”Radera en persons uppgifter” visar exakt vad som tas bort och vad som inte kan nås.",
+                "Originalmappen väljs en gång per enhet; låset gäller appen, inte den mappen.",
+            ]),
+            ReleaseGroup("Påminnelser", [
+                "En lugn sammanfattning kvällen före, bara med ett antal (”Du har 2 saker i morgon.”) och aldrig vad det gäller.",
+                "Tid, per enhet och hur många dagar före en påfyllnadsdos som den nämns väljs i Inställningar.",
+            ]),
+            ReleaseGroup("Enheter och Notion", [
+                "Garmin (en nyckel per person) och Apple Hälsa på iPhone, som bara läses; appen skriver ingenting dit.",
+                "En källa per mått, så att två mätmetoder aldrig hamnar på samma linje.",
+                "”Importera från Notion” läser en exportfil och gissar ingenting; det som saknas hamnar under ”Att göra klart”.",
+            ]),
+            ReleaseGroup("Så fungerar det och Nyheter", [
+                "Den här guiden, med en bild av den riktiga skärmen per del och ”Tecken i appen”.",
+                "Nyheter, med varje version, den nyaste överst.",
+            ]),
+            ReleaseGroup("Livslängd, översikt och formler", [
+                "Fyra kort: Blodvärden, Hjärta och kärl, Kondition och kropp och Biologisk ålder (kortet visar aldrig åldern).",
+                "”Kvartalsformulär”: ett per person och kvartal om rökning, sjukdomar formlerna frågar om, medicin, rörelse, sömn och kost; det syns på Idag.",
+                "SCORE2 (ESC 2021, region med måttlig risk) för 40–69 år: ”Forskningsbaserad uppskattning: X % risk inom 10 år”, med varje indata listad.",
+                "Utanför formelns gränser (till exempel 70 år eller äldre, e-cigarett, tidigare hjärt-kärlsjukdom) står ”Gäller inte för dig”, utan siffra.",
+                "Life's Essential 8: varje del för sig och ett medel av de delar som finns; kost räknas inte in utan visas som egen skattning.",
+                "Biologisk ålder enligt PhenoAge i hela år, bara när alla nio värden kommer från en provtagning och inget är ett ”<”- eller ”>”-värde.",
+                "Ingen felmarginal anges eftersom artikeln inte ger någon, och ingen kurva visas förrän tre provtagningar finns.",
+                "”Vad ett blodprov behöver innehålla” listar de nio värdena; ”Bygger på ej bekräftade värden” står där något är obekräftat.",
+                "”Kallelser”: program, mottagen, bokad och klar för mammografi, cellprov, tarmcancerscreening, bukaorta och prostatatest.",
+            ]),
+            ReleaseGroup("Kommer senare", [
+                "Hälsoärenden, Läkemedel, Tandvård, Kroppsvård, Sinne, Allergier och Kostnader syns som bleka band med ordet ”kommer”.",
+            ]),
+        ]),
+    ]
+}

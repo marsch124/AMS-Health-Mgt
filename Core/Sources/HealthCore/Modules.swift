@@ -1,0 +1,135 @@
+import Foundation
+
+/// The parts of the app, in the order of the first screen. One colour and one symbol each, everywhere.
+public struct Module: Identifiable, Equatable {
+    public let key: String
+    public let name: String
+    /// An SF Symbol name.
+    public let symbol: String
+    /// Day colour: fills (bands, main buttons) with white text. Night colour: headings, symbols and marks on dark.
+    public let dayHex: String
+    public let nightHex: String
+    /// false = not built yet: its band is pale and says "kommer".
+    public let built: Bool
+    /// A small band under the eight big ones.
+    public let small: Bool
+    public var id: String { key }
+}
+
+public enum Modules {
+    public static let all: [Module] = [
+        Module(key: "arenden", name: "Hälsoärenden", symbol: "stethoscope", dayHex: "2F5DB7", nightHex: "9CC8FF", built: false, small: false),
+        Module(key: "vaccin", name: "Vaccin", symbol: "syringe.fill", dayHex: "3C8048", nightHex: "72B280", built: true, small: false),
+        Module(key: "kroppsvard", name: "Kroppsvård", symbol: "figure.arms.open", dayHex: "C25707", nightHex: "F59A25", built: false, small: false),
+        Module(key: "lakemedel", name: "Läkemedel", symbol: "pills.fill", dayHex: "8527F5", nightHex: "A77EC5", built: false, small: false),
+        Module(key: "sinne", name: "Sinne", symbol: "brain.head.profile", dayHex: "2C3E9F", nightHex: "A39DFF", built: false, small: false),
+        Module(key: "tandvard", name: "Tandvård", symbol: "mouth.fill", dayHex: "BB2773", nightHex: "DD86A2", built: false, small: false),
+        Module(key: "allergier", name: "Allergier", symbol: "allergens.fill", dayHex: "7B5600", nightHex: "F8DE68", built: false, small: false),
+        Module(key: "livslangd", name: "Livslängd", symbol: "tree.fill", dayHex: "74296E", nightHex: "DBA0CC", built: true, small: false),
+        Module(key: "dokument", name: "Dokument", symbol: "doc.text.fill", dayHex: "596D80", nightHex: "D6DFEC", built: true, small: true),
+        Module(key: "tidslinje", name: "Tidslinje", symbol: "calendar.day.timeline.left", dayHex: "4C3110", nightHex: "DEC0B1", built: true, small: true),
+        Module(key: "kontakter", name: "Kontakter", symbol: "person.crop.rectangle.stack.fill", dayHex: "556930", nightHex: "C6CD89", built: true, small: true),
+        Module(key: "kostnader", name: "Kostnader", symbol: "swedishkronasign.circle.fill", dayHex: "6B5B4B", nightHex: "D9CDBF", built: false, small: true),
+    ]
+    public static func module(_ key: String) -> Module { all.first { $0.key == key } ?? all[0] }
+    /// The order on the first screen: the person's own order first, then anything new at the end.
+    public static func ordered(_ saved: [String]) -> [Module] {
+        let known = saved.compactMap { k in all.first { $0.key == k } }
+        return known + all.filter { m in !known.contains(m) }
+    }
+    /// The one signal colour: red means "Försenad" (overdue) and nothing else.
+    public static let overdueDayHex = "C5221F", overdueNightHex = "FF6961"
+}
+
+/// The marks of the app — each has ONE meaning everywhere, and its Swedish word stands beside it on screen.
+public enum Mark: String, CaseIterable {
+    case confirmed, unconfirmed, typed, device, due, overdue, done, original, locked, source
+    case trendUp, trendDown, trendSteady, withinRange, outsideRange, research, planned, importing
+    case waiting, reading, failed, duplicate, unmasked, keptUnread
+    public var symbol: String {
+        switch self {
+        case .confirmed: return "checkmark.seal.fill"
+        case .unconfirmed: return "questionmark.circle.dashed"
+        case .typed: return "keyboard"
+        case .device: return "applewatch"
+        case .due: return "circle"
+        case .overdue: return "exclamationmark.circle.fill"
+        case .done: return "checkmark.circle.fill"
+        case .original: return "paperclip"
+        case .locked: return "lock.fill"
+        case .source: return "book.pages"
+        case .trendUp: return "arrow.up.right"
+        case .trendDown: return "arrow.down.right"
+        case .trendSteady: return "arrow.right"
+        case .withinRange: return "circle.fill"
+        case .outsideRange: return "diamond.fill"
+        case .research: return "graduationcap"
+        case .planned: return "calendar.badge.plus"
+        case .importing: return "doc.viewfinder"
+        case .waiting: return "hourglass"
+        case .reading: return "text.viewfinder"
+        case .failed: return "xmark.octagon"
+        case .duplicate: return "doc.on.doc"
+        case .unmasked: return "eye.trianglebadge.exclamationmark"
+        case .keptUnread: return "nosign"
+        }
+    }
+    /// The word shown beside the mark.
+    public var word: String {
+        switch self {
+        case .confirmed: return "Bekräftad"
+        case .unconfirmed: return "Ej bekräftad"
+        case .typed: return "Skrivet av mig"
+        case .device: return "Från en enhet"
+        case .due: return "Att göra"
+        case .overdue: return "Försenad"
+        case .done: return "Klar"
+        case .original: return "Original"
+        case .locked: return "Låst"
+        case .source: return "Källa"
+        case .trendUp: return "Uppåt"
+        case .trendDown: return "Nedåt"
+        case .trendSteady: return "Oförändrat"
+        case .withinRange: return "Inom labbets intervall"
+        case .outsideRange: return "Utanför labbets intervall"
+        case .research: return "Forskningsförslag, inte råd"
+        case .planned: return "Planerad av mig"
+        case .importing: return "Importera"
+        case .waiting: return "Väntar"
+        case .reading: return "Läses"
+        case .failed: return "Misslyckades"
+        case .duplicate: return "Finns redan"
+        case .unmasked: return "Kunde inte maskeras"
+        case .keptUnread: return "Läses inte"
+        }
+    }
+    /// What it means, in a few plain words — for "Tecken i appen".
+    public var meaning: String {
+        switch self {
+        case .confirmed: return "Värdet kommer från ett dokument och någon av er har kontrollerat det."
+        case .unconfirmed: return "Värdet är avläst från ett dokument men ingen har kontrollerat det än."
+        case .typed: return "Någon av er har skrivit in det för hand."
+        case .device: return "Mätt av klocka, våg eller blodtrycksmätare."
+        case .due: return "Något som väntar på att göras."
+        case .overdue: return "Dagen har passerat. Det enda som är rött i appen."
+        case .done: return "Gjort."
+        case .original: return "Originaldokumentet finns ett tryck bort."
+        case .locked: return "Appen är låst tills du låser upp."
+        case .source: return "Varifrån regeln eller siffran kommer, med datum."
+        case .trendUp: return "Högre än förra gången. Säger inget om bra eller dåligt."
+        case .trendDown: return "Lägre än förra gången. Säger inget om bra eller dåligt."
+        case .trendSteady: return "Ungefär som förra gången."
+        case .withinRange: return "Inom det intervall labbet själv har tryckt."
+        case .outsideRange: return "Över eller under labbets eget intervall. Aldrig rött, och ingen bedömning."
+        case .research: return "Ett intervall från namngiven forskning. Inte ett råd."
+        case .planned: return "En dos eller ett besök som du själv har planerat."
+        case .importing: return "Ta in ett dokument: fil, foto eller skanning."
+        case .waiting: return "Dokumentet är sparat men inte läst än."
+        case .reading: return "Dokumentet läses just nu."
+        case .failed: return "Dokumentet kunde inte läsas. Originalet är sparat; försök igen."
+        case .duplicate: return "Samma fil finns redan i appen och togs inte in en gång till."
+        case .unmasked: return "Sidan gick inte att läsa på enheten, så personnumret kan inte döljas. Inget skickas förrän du väljer."
+        case .keptUnread: return "Du valde att inte skicka papperet för läsning. Originalet är sparat."
+        }
+    }
+}

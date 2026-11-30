@@ -1,0 +1,43 @@
+{
+  "_meta" : {
+    "group" : "kvitto",
+    "personnummer" : [
+
+    ],
+    "trap" : "Two dates (letter 2026-11-24, appointment 2026-12-15, cancel-by 2026-12-12): the paper's day is the appointment; no amount, so paidSEK stays null; 'fastande' is an instruction in the letter, not an app instruction"
+  },
+  "day" : "2026-12-15",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Vårdcentral Exempelstad",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "kallelse",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Kallelse till blodprov den 2026-12-15 kl 08:20.",
+  "title" : "Kallelse till provtagning",
+  "unclear" : [
+
+  ],
+  "visits" : [
+    {
+      "day" : "2026-12-15",
+      "kind" : "blodprov",
+      "printed" : "Provtagning (blodprov) klockan 08:20",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Provtagning (blodprov) klockan 08:20",
+      "who" : "Exempel Vårdcentral Exempelstad"
+    }
+  ]
+}

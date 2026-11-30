@@ -1,0 +1,1039 @@
+{
+ "checked": "2026-11-30",
+ "diseases": [
+  {
+   "key": "tbe",
+   "name": "TBE (fästingburen hjärninflammation)",
+   "protects": "TBE är en virussjukdom som sprids med fästingar och som kan ge inflammation i hjärnan eller hjärnhinnorna.",
+   "source": {
+    "name": "1177: Vaccination mot TBE",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-tbe/",
+    "pageDate": "2026-06-02",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "covid19",
+   "name": "Covid-19",
+   "protects": "Vaccinet skyddar mot covid-19.",
+   "source": {
+    "name": "1177: Om vaccin mot covid-19",
+    "url": "https://www.1177.se/sjukdomar--besvar/lungor-och-luftvagar/inflammation-och-infektion-ilungor-och-luftror/om-covid-19--coronavirus/om-vaccin-mot-covid-19/",
+    "pageDate": "ingen datering på sidan",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "baltros",
+   "name": "Bältros",
+   "protects": "Vaccinet skyddar mot bältros, som orsakas av samma virus som vattkoppor.",
+   "source": {
+    "name": "Folkhälsomyndigheten: Vaccination mot bältros",
+    "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-baltros/",
+    "pageDate": "2026-04-28",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "stelkramp",
+   "name": "Stelkramp",
+   "protects": "Vaccinet skyddar mot stelkramp, en allvarlig sjukdom som kan uppstå när bakterier från jord kommer in i ett sår.",
+   "source": {
+    "name": "1177: Vaccination mot stelkramp",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-stelkramp/",
+    "pageDate": "2022-12-23",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "difteri",
+   "name": "Difteri",
+   "protects": "Vaccinet skyddar mot difteri.",
+   "source": {
+    "name": "1177: Vaccination mot difteri",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-difteri/",
+    "pageDate": "2025-05-27",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "kikhosta",
+   "name": "Kikhosta",
+   "protects": "Vaccinet skyddar mot kikhosta.",
+   "source": {
+    "name": "Folkhälsomyndigheten: Vaccination mot kikhosta",
+    "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-kikhosta/",
+    "pageDate": "2026-06-11",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "polio",
+   "name": "Polio",
+   "protects": "Vaccinet skyddar mot polio, en sjukdom som smittar via avföring och förorenat vatten.",
+   "source": {
+    "name": "1177: Vaccination mot polio",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-polio/",
+    "pageDate": "2024-07-31",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "influensa",
+   "name": "Influensa",
+   "protects": "Vaccinet minskar risken för att bli allvarligt sjuk av influensa.",
+   "source": {
+    "name": "1177: Vaccination mot influensa",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-influensa/",
+    "pageDate": "2026-09-15",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "pneumokocker",
+   "name": "Pneumokocker",
+   "protects": "Vaccinet minskar risken för allvarliga infektioner, bland annat lunginflammation, bihåleinflammation, öroninflammation och hjärnhinneinflammation.",
+   "source": {
+    "name": "1177: Vaccination mot pneumokocker",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-pneumokocker/",
+    "pageDate": "2026-09-01",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "hepatit-a",
+   "name": "Hepatit A",
+   "protects": "Vaccinet skyddar mot hepatit A, en virussjukdom som främst sprids via avföring förorenad mat och dryck.",
+   "source": {
+    "name": "1177: Vaccination mot hepatit A",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-hepatit-a/",
+    "pageDate": "2022-11-08",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "hepatit-b",
+   "name": "Hepatit B",
+   "protects": "Vaccinet skyddar mot hepatit B, en virussjukdom som kan bli kronisk, och minskar risken att smittan sprids vidare.",
+   "source": {
+    "name": "1177: Vaccination mot hepatit B",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-hepatit-b/",
+    "pageDate": "2024-09-13",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "gula-febern",
+   "name": "Gula febern",
+   "protects": "Vaccinet skyddar mot gula febern, en virussjukdom som sprids av myggor.",
+   "source": {
+    "name": "1177: Vaccination mot gula febern",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-gula-febern/",
+    "pageDate": "2023-10-25",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "tyfoid",
+   "name": "Tyfoidfeber",
+   "protects": "Vaccinet skyddar mot tyfoidfeber, en bakteriell infektion som smittar via förorenade livsmedel och dryck.",
+   "source": {
+    "name": "1177: Vaccination mot tyfoidfeber",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-tyfoidfeber/",
+    "pageDate": "2024-07-31",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "mpr",
+   "name": "Mässling, påssjuka och röda hund (MPR)",
+   "protects": "Vaccinet skyddar mot mässling, påssjuka och röda hund.",
+   "source": {
+    "name": "1177: Vaccination mot mässling",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-massling/",
+    "pageDate": "2026-08-21",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "hpv",
+   "name": "HPV",
+   "protects": "Vaccinet skyddar mot cellförändringar och vissa cancersjukdomar, och vissa vaccin ger även skydd mot könsvårtor (kondylom).",
+   "source": {
+    "name": "1177: Vaccination mot HPV",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-hpv/",
+    "pageDate": "2025-09-24",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "kolera",
+   "name": "Kolera",
+   "protects": "Vaccinet skyddar mot kolera, en sjukdom som smittar via mat och dryck.",
+   "source": {
+    "name": "1177: Vaccination mot kolera",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-kolera/",
+    "pageDate": "2023-02-23",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "rabies",
+   "name": "Rabies",
+   "protects": "Vaccinet ger skydd mot rabies, en virussjukdom som oftast sprids via saliv från infekterade hundar och andra däggdjur.",
+   "source": {
+    "name": "1177: Vaccination mot rabies",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-rabies/",
+    "pageDate": "2024-10-10",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "japansk-encefalit",
+   "name": "Japansk hjärninflammation",
+   "protects": "Vaccinet skyddar mot japansk hjärninflammation, en ovanlig men livshotande virussjukdom som sprids av myggor.",
+   "source": {
+    "name": "1177: Vaccination mot japansk hjärninflammation",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-japansk-hjarninflammation/",
+    "pageDate": "2022-10-17",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "key": "meningokocker",
+   "name": "Meningokocker (epidemisk hjärnhinneinflammation)",
+   "protects": "Vaccinet skyddar mot meningokocker, de bakterier som orsakar epidemisk hjärnhinneinflammation.",
+   "source": {
+    "name": "1177: Vaccination mot epidemisk hjärnhinneinflammation",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-epidemisk-hjarnhinneinflammation/",
+    "pageDate": "2022-10-14",
+    "checked": "2026-11-30"
+   }
+  }
+ ],
+ "products": [
+  {
+   "name": "FSME-Immun",
+   "match": [
+    "fsme-immun"
+   ],
+   "diseases": [
+    "tbe"
+   ],
+   "source": {
+    "name": "FASS: FSME-IMMUN Vuxen",
+    "url": "https://fass.se/health/product/20040206000026/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Encepur",
+   "match": [
+    "encepur"
+   ],
+   "diseases": [
+    "tbe"
+   ],
+   "source": {
+    "name": "FASS: Encepur",
+    "url": "https://fass.se/health/product/19981009000025/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Comirnaty",
+   "match": [
+    "comirnaty"
+   ],
+   "diseases": [
+    "covid19"
+   ],
+   "source": {
+    "name": "FASS: Comirnaty XFG",
+    "url": "https://fass.se/health/product/20260624000037/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Spikevax",
+   "match": [
+    "spikevax"
+   ],
+   "diseases": [
+    "covid19"
+   ],
+   "source": {
+    "name": "FASS: Spikevax LP.8.1",
+    "url": "https://fass.se/health/product/20250611000027/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Shingrix",
+   "match": [
+    "shingrix"
+   ],
+   "diseases": [
+    "baltros"
+   ],
+   "source": {
+    "name": "FASS: Shingrix",
+    "url": "https://fass.se/product/20161129000037/pl",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "diTeBooster",
+   "match": [
+    "ditebooster"
+   ],
+   "diseases": [
+    "difteri",
+    "stelkramp"
+   ],
+   "source": {
+    "name": "FASS: diTeBooster",
+    "url": "https://www.fass.se/LIF/product?docType=3&userType=2&nplId=20060518000057",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Boostrix",
+   "match": [
+    "boostrix"
+   ],
+   "diseases": [
+    "difteri",
+    "stelkramp",
+    "kikhosta"
+   ],
+   "source": {
+    "name": "FASS: Boostrix",
+    "url": "https://fass.se/health/product/20070220000016/smpc",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Twinrix",
+   "match": [
+    "twinrix"
+   ],
+   "diseases": [
+    "hepatit-a",
+    "hepatit-b"
+   ],
+   "source": {
+    "name": "FASS: Twinrix Vuxen",
+    "url": "https://fass.se/health/product/19960920000017/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Havrix",
+   "match": [
+    "havrix"
+   ],
+   "diseases": [
+    "hepatit-a"
+   ],
+   "source": {
+    "name": "FASS: Havrix",
+    "url": "https://fass.se/health/product/20240917000081/smpc",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Engerix-B",
+   "match": [
+    "engerix"
+   ],
+   "diseases": [
+    "hepatit-b"
+   ],
+   "source": {
+    "name": "FASS: Engerix-B",
+    "url": "https://fass.se/LIF/product?nplId=20041213000146&userType=0",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Stamaril",
+   "match": [
+    "stamaril"
+   ],
+   "diseases": [
+    "gula-febern"
+   ],
+   "source": {
+    "name": "FASS: Stamaril",
+    "url": "https://fass.se/health/product/19940408000036/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Dukoral",
+   "match": [
+    "dukoral"
+   ],
+   "diseases": [
+    "kolera"
+   ],
+   "source": {
+    "name": "FASS: Dukoral",
+    "url": "https://fass.se/health/product/20220315000111/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Typhim Vi",
+   "match": [
+    "typhim"
+   ],
+   "diseases": [
+    "tyfoid"
+   ],
+   "source": {
+    "name": "FASS: Typhim Vi",
+    "url": "https://fass.se/health/product/19930205000070/smpc",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Vivotif",
+   "match": [
+    "vivotif"
+   ],
+   "diseases": [
+    "tyfoid"
+   ],
+   "source": {
+    "name": "FASS: Vivotif",
+    "url": "https://fass.se/health/product/20170329000044/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Prevenar 20",
+   "match": [
+    "prevenar"
+   ],
+   "diseases": [
+    "pneumokocker"
+   ],
+   "source": {
+    "name": "FASS: Prevenar 20",
+    "url": "https://fass.se/health/product/20210208000021/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "name": "Vaxigrip",
+   "match": [
+    "vaxigrip"
+   ],
+   "diseases": [
+    "influensa"
+   ],
+   "source": {
+    "name": "FASS: Vaxigrip",
+    "url": "https://fass.se/health/product/20240322000041/fass-text",
+    "pageDate": "produktsida",
+    "checked": "2026-11-30"
+   }
+  }
+ ],
+ "schedules": [
+  {
+   "id": "tbe-1177-under50",
+   "name": "1177: TBE, under 50 år vid första dosen",
+   "by": "1177",
+   "diseases": [
+    "tbe"
+   ],
+   "kind": "series",
+   "products": [
+    "FSME-Immun",
+    "Encepur"
+   ],
+   "ageBasis": "firstDose",
+   "minAge": null,
+   "maxAgeExclusive": 50,
+   "steps": [
+    {
+     "label": "Dos 2",
+     "after": {
+      "months": 1
+     },
+     "upTo": {
+      "months": 3
+     }
+    },
+    {
+     "label": "Dos 3",
+     "after": {
+      "months": 5
+     },
+     "upTo": {
+      "months": 12
+     }
+    },
+    {
+     "label": "Dos 4",
+     "after": {
+      "years": 3
+     }
+    }
+   ],
+   "repeatEvery": {
+    "years": 10
+   },
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": null,
+   "note": "Dos 2 en till tre månader efter dos 1, dos 3 fem till tolv månader efter dos 2, dos 4 tre år efter dos 3, därefter vart tionde år.",
+   "source": {
+    "name": "1177: Vaccination mot TBE",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-tbe/",
+    "pageDate": "2026-06-02",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "tbe-1177-50plus",
+   "name": "1177: TBE, 50 år eller äldre vid första dosen",
+   "by": "1177",
+   "diseases": [
+    "tbe"
+   ],
+   "kind": "series",
+   "products": [
+    "FSME-Immun",
+    "Encepur"
+   ],
+   "ageBasis": "firstDose",
+   "minAge": 50,
+   "maxAgeExclusive": null,
+   "steps": [
+    {
+     "label": "Dos 2",
+     "after": {
+      "months": 1
+     }
+    },
+    {
+     "label": "Dos 3",
+     "after": {
+      "months": 1
+     },
+     "upTo": {
+      "months": 3
+     }
+    },
+    {
+     "label": "Dos 4",
+     "after": {
+      "months": 5
+     },
+     "upTo": {
+      "months": 12
+     }
+    },
+    {
+     "label": "Dos 5",
+     "after": {
+      "years": 3
+     }
+    }
+   ],
+   "repeatEvery": {
+    "years": 5
+   },
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": null,
+   "note": "Fyra doser första året, dos 5 tre år efter dos 4, därefter vart femte år.",
+   "source": {
+    "name": "1177: Vaccination mot TBE",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-tbe/",
+    "pageDate": "2026-06-02",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "tbe-fass-fsme-16-59",
+   "name": "FASS FSME-IMMUN Vuxen: 16 till under 60 år",
+   "by": "FASS FSME-IMMUN",
+   "diseases": [
+    "tbe"
+   ],
+   "kind": "series",
+   "products": [
+    "FSME-Immun"
+   ],
+   "ageBasis": "dueDay",
+   "minAge": 16,
+   "maxAgeExclusive": 60,
+   "steps": [
+    {
+     "label": "Dos 2",
+     "after": {
+      "days": 14
+     },
+     "upTo": {
+      "months": 3
+     }
+    },
+    {
+     "label": "Dos 3",
+     "after": {
+      "months": 5
+     },
+     "upTo": {
+      "months": 12
+     }
+    },
+    {
+     "label": "Påfyllnadsdos",
+     "after": {
+      "years": 3
+     }
+    }
+   ],
+   "repeatEvery": {
+    "years": 5
+   },
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": null,
+   "note": "Första påfyllnadsdosen tre år efter dos 3, därefter vart femte år.",
+   "source": {
+    "name": "FASS: produktresumé FSME-IMMUN Vuxen, avsnitt 4.2",
+    "url": "https://fass.se/health/product/20040206000026/smpc",
+    "pageDate": "översyn 2024-10-17",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "tbe-fass-fsme-60plus",
+   "name": "FASS FSME-IMMUN Vuxen: 60 år och äldre",
+   "by": "FASS FSME-IMMUN",
+   "diseases": [
+    "tbe"
+   ],
+   "kind": "series",
+   "products": [
+    "FSME-Immun"
+   ],
+   "ageBasis": "dueDay",
+   "minAge": 60,
+   "maxAgeExclusive": null,
+   "steps": [
+    {
+     "label": "Dos 2",
+     "after": {
+      "days": 14
+     },
+     "upTo": {
+      "months": 3
+     }
+    },
+    {
+     "label": "Dos 3",
+     "after": {
+      "months": 5
+     },
+     "upTo": {
+      "months": 12
+     }
+    },
+    {
+     "label": "Påfyllnadsdos",
+     "after": {
+      "years": 3
+     }
+    }
+   ],
+   "repeatEvery": {
+    "years": 3
+   },
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": null,
+   "note": "Påfyllnadsdoser vart tredje år.",
+   "source": {
+    "name": "FASS: produktresumé FSME-IMMUN Vuxen, avsnitt 4.2",
+    "url": "https://fass.se/health/product/20040206000026/smpc",
+    "pageDate": "översyn 2024-10-17",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "tbe-fass-encepur-12-49",
+   "name": "FASS Encepur: 12 till 49 år",
+   "by": "FASS Encepur",
+   "diseases": [
+    "tbe"
+   ],
+   "kind": "series",
+   "products": [
+    "Encepur"
+   ],
+   "ageBasis": "dueDay",
+   "minAge": 12,
+   "maxAgeExclusive": 50,
+   "steps": [
+    {
+     "label": "Dos 2",
+     "after": {
+      "days": 14
+     },
+     "upTo": {
+      "months": 3
+     }
+    },
+    {
+     "label": "Dos 3",
+     "after": {
+      "months": 9
+     },
+     "upTo": {
+      "months": 12
+     }
+    },
+    {
+     "label": "Påfyllnadsdos",
+     "after": {
+      "years": 3
+     }
+    }
+   ],
+   "repeatEvery": null,
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": null,
+   "note": "Första påfyllnadsdosen tre år efter dos 3. Därefter var 5:e–10:e år, anpassat efter individens immunstatus: då anger appen ingen dag.",
+   "source": {
+    "name": "FASS: produktresumé Encepur, avsnitt 4.2",
+    "url": "https://fass.se/health/product/19981009000025/smpc",
+    "pageDate": "översyn 2026-05-18",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "tbe-fass-encepur-50plus",
+   "name": "FASS Encepur: över 49 år",
+   "by": "FASS Encepur",
+   "diseases": [
+    "tbe"
+   ],
+   "kind": "series",
+   "products": [
+    "Encepur"
+   ],
+   "ageBasis": "dueDay",
+   "minAge": 50,
+   "maxAgeExclusive": null,
+   "steps": [
+    {
+     "label": "Dos 2",
+     "after": {
+      "days": 14
+     },
+     "upTo": {
+      "months": 3
+     }
+    },
+    {
+     "label": "Dos 3",
+     "after": {
+      "months": 9
+     },
+     "upTo": {
+      "months": 12
+     }
+    },
+    {
+     "label": "Påfyllnadsdos",
+     "after": {
+      "years": 3
+     }
+    }
+   ],
+   "repeatEvery": {
+    "years": 3
+   },
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": null,
+   "note": "Första påfyllnadsdosen tre år efter dos 3, därefter vart tredje år.",
+   "source": {
+    "name": "FASS: produktresumé Encepur, avsnitt 4.2",
+    "url": "https://fass.se/health/product/19981009000025/smpc",
+    "pageDate": "översyn 2026-05-18",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "dt-fhm-20",
+   "name": "Folkhälsomyndigheten: påfyllnadsdos mot difteri och stelkramp vart 20:e år",
+   "by": "Folkhälsomyndigheten",
+   "diseases": [
+    "difteri",
+    "stelkramp"
+   ],
+   "kind": "series",
+   "products": [
+    "diTeBooster",
+    "Boostrix"
+   ],
+   "ageBasis": "none",
+   "minAge": null,
+   "maxAgeExclusive": null,
+   "steps": [],
+   "repeatEvery": {
+    "years": 20
+   },
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": null,
+   "note": "Vuxna: påfyllnadsdos vart 20:e år. Första påfyllnadsdosen som vuxen vid 30 år (född 2001 eller tidigare) eller 35 år (född 2002 eller senare).",
+   "source": {
+    "name": "Folkhälsomyndigheten: Vaccination mot difteri",
+    "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-difteri/",
+    "pageDate": "2025-11-06",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "baltros-fhm",
+   "name": "Folkhälsomyndigheten: bältrosvaccin, två doser",
+   "by": "Folkhälsomyndigheten",
+   "diseases": [
+    "baltros"
+   ],
+   "kind": "series",
+   "products": [
+    "Shingrix"
+   ],
+   "ageBasis": "none",
+   "minAge": null,
+   "maxAgeExclusive": null,
+   "steps": [
+    {
+     "label": "Dos 2",
+     "after": {
+      "months": 2
+     },
+     "upTo": {
+      "months": 6
+     }
+    }
+   ],
+   "repeatEvery": null,
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": 2,
+   "text": null,
+   "note": "Två doser med 2–6 månaders mellanrum.",
+   "source": {
+    "name": "Folkhälsomyndigheten: Vaccination mot bältros",
+    "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-baltros/",
+    "pageDate": "2026-04-28",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "gula-no-reminder",
+   "name": "1177: gula febern, livslångt skydd",
+   "by": "1177",
+   "diseases": [
+    "gula-febern"
+   ],
+   "kind": "noReminder",
+   "products": null,
+   "ageBasis": "none",
+   "minAge": null,
+   "maxAgeExclusive": null,
+   "steps": [],
+   "repeatEvery": null,
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": "Ingen påminnelse: 1177 skriver att en dos ger livslångt skydd. Resa som kräver bevis på vaccinationen kräver ändå pappersintyget.",
+   "note": "Folkhälsomyndigheten (uppdaterad 2026-01-16) skriver att WHO har fastställt att en dos ger livslångt skydd. FASS-texten för Stamaril säger att skyddet kvarstår minst 10 år och kan vara livslångt.",
+   "source": {
+    "name": "1177: Vaccination mot gula febern",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-gula-febern/",
+    "pageDate": "2023-10-25",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "covid-season-fhm",
+   "name": "Folkhälsomyndigheten: covid-19, säsongen 2026/27",
+   "by": "Folkhälsomyndigheten",
+   "diseases": [
+    "covid19"
+   ],
+   "kind": "info",
+   "products": null,
+   "ageBasis": "none",
+   "minAge": null,
+   "maxAgeExclusive": null,
+   "steps": [],
+   "repeatEvery": null,
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": "Säsongen 2026/27: en dos i höst för alla som är 75 år och äldre samt vissa andra grupper. Om det gäller dig avgör vaccinationsmottagningen.",
+   "note": null,
+   "source": {
+    "name": "Folkhälsomyndigheten: Vaccination mot covid-19",
+    "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-covid-19/",
+    "pageDate": "2026-10-05",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "id": "influensa-1177",
+   "name": "1177: influensa, varje år",
+   "by": "1177",
+   "diseases": [
+    "influensa"
+   ],
+   "kind": "info",
+   "products": null,
+   "ageBasis": "none",
+   "minAge": null,
+   "maxAgeExclusive": null,
+   "steps": [],
+   "repeatEvery": null,
+   "repeatLabel": "Påfyllnadsdos",
+   "completeAfter": null,
+   "text": "Den som rekommenderas vaccination tar det varje år. Om det gäller dig avgör vaccinationsmottagningen.",
+   "note": null,
+   "source": {
+    "name": "1177: Vaccination mot influensa",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-influensa/",
+    "pageDate": "2026-09-15",
+    "checked": "2026-11-30"
+   }
+  }
+ ],
+ "protection": [
+  {
+   "disease": "hepatit-b",
+   "minDoses": 3,
+   "minMonthsFromFirst": null,
+   "lifelong": true,
+   "years": null,
+   "atLeast": false,
+   "ruleName": "1177: efter tredje dosen skydd resten av livet",
+   "note": null,
+   "source": {
+    "name": "1177: Vaccination mot hepatit B",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-hepatit-b/",
+    "pageDate": "2024-09-13",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "disease": "hepatit-a",
+   "minDoses": 2,
+   "minMonthsFromFirst": 6,
+   "lifelong": false,
+   "years": 30,
+   "atLeast": true,
+   "ruleName": "1177: andra dosen minst sex månader efter första ger skydd i minst 30 år",
+   "note": null,
+   "source": {
+    "name": "1177: Vaccination mot hepatit A",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-hepatit-a/",
+    "pageDate": "2022-11-08",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "disease": "gula-febern",
+   "minDoses": 1,
+   "minMonthsFromFirst": null,
+   "lifelong": true,
+   "years": null,
+   "atLeast": false,
+   "ruleName": "1177: livslångt skydd",
+   "note": "FASS-texten för Stamaril säger att skyddet kvarstår minst 10 år och kan vara livslångt.",
+   "source": {
+    "name": "1177: Vaccination mot gula febern",
+    "url": "https://www.1177.se/undersokning-behandling/vaccinationer/vaccination-mot-gula-febern/",
+    "pageDate": "2023-10-25",
+    "checked": "2026-11-30"
+   }
+  }
+ ],
+ "season": {
+  "startMonthDay": "04-01",
+  "endMonthDay": "10-31",
+  "reminderFromMonthDay": "02-01",
+  "verified": false,
+  "note": "Månaderna är inte bekräftade på någon officiell sida 2026-11-30 och fästingsäsongen varierar. Datumen är en egen avgränsning för påminnelsen.",
+  "source": {
+   "name": "Folkhälsomyndigheten: Vaccination mot TBE",
+   "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-tbe/",
+   "pageDate": "2026-09-22",
+   "checked": "2026-11-30"
+  }
+ },
+ "riskAreas": [
+  {
+   "municipality": "Norrköping",
+   "area": 1,
+   "source": {
+    "name": "Folkhälsomyndigheten: Riskområden för TBE",
+    "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-tbe/riskomraden-for-tbe/",
+    "pageDate": "2026-05-05",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "municipality": "Valdemarsvik",
+   "area": 1,
+   "source": {
+    "name": "Folkhälsomyndigheten: Riskområden för TBE",
+    "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-tbe/riskomraden-for-tbe/",
+    "pageDate": "2026-05-05",
+    "checked": "2026-11-30"
+   }
+  },
+  {
+   "municipality": "Söderköping",
+   "area": 2,
+   "source": {
+    "name": "Folkhälsomyndigheten: Riskområden för TBE",
+    "url": "https://www.folkhalsomyndigheten.se/vara-amnesomraden/vaccinationer/vaccinationer-a-o/vaccination-mot-tbe/riskomraden-for-tbe/",
+    "pageDate": "2026-05-05",
+    "checked": "2026-11-30"
+   }
+  }
+ ],
+ "travel": {
+  "line": "Råd om vaccinationer för ett resmål ges av en vaccinationsklinik.",
+  "source": {
+   "name": "1177: Checklista inför resan",
+   "url": "https://www.1177.se/ostergotland/liv--halsa/reserad-och-vaccinationer/allmanna-reserad/checklista-infor-resan/",
+   "pageDate": "2026-05-22",
+   "checked": "2026-11-30"
+  }
+ }
+}

@@ -1,0 +1,168 @@
+{
+  "_meta" : {
+    "group" : "browser",
+    "personnummer" : [
+
+    ],
+    "trap" : "An image, not a PDF: no text layer; one row from another year at the bottom"
+  },
+  "day" : "2026-03-14",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempelportalen",
+  "issuerAddress" : "",
+  "issuerPhone" : "",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-Hb  152  g/L  134–170",
+      "range" : "134–170",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "152"
+    },
+    {
+      "analysis" : "fP-Glukos",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "fP-Glukos  5,4  mmol/L  4,2–6,0",
+      "range" : "4,2–6,0",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,4"
+    },
+    {
+      "analysis" : "fP-Kolesterol",
+      "flag" : "H",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "fP-Kolesterol  5,6  H  mmol/L  <5,0",
+      "range" : "<5,0",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,6"
+    },
+    {
+      "analysis" : "P-CRP",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "P-CRP  <5  mg/L  <10",
+      "range" : "<10",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mg/L",
+      "value" : "<5"
+    },
+    {
+      "analysis" : "B-HbA1c",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-HbA1c  36  mmol/mol  27–42",
+      "range" : "27–42",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/mol",
+      "value" : "36"
+    },
+    {
+      "analysis" : "P-ALP",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "P-ALP  1,2  µkat/L  0,60–1,80",
+      "range" : "0,60–1,80",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µkat/L",
+      "value" : "1,2"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "S-Ferritin  95  µg/L  30–400",
+      "range" : "30–400",
+      "sampleDay" : "2025-03-12",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "95"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Skärmbild av en lista med provsvar.",
+  "title" : "Provsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

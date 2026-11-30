@@ -1,0 +1,118 @@
+{
+  "_meta" : {
+    "group" : "browser",
+    "personnummer" : [
+
+    ],
+    "trap" : "Place is abbreviated ('Ex.'); the series 'Dos 1 … Dos 3' is split over a page break; 'Påfyllnadsdos' has no number or series total"
+  },
+  "day" : "2021-09-07",
+  "doses" : [
+    {
+      "batch" : "VA1827B",
+      "day" : "2019-03-12",
+      "doseLabel" : "Dos 1",
+      "doseNumber" : 1,
+      "place" : "Ex. Vaccinationsmottagning",
+      "printed" : "2019-03-12  FSME-Immun  Dos 1  VA1827B",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    },
+    {
+      "batch" : "VA1936C",
+      "day" : "2019-04-16",
+      "doseLabel" : "Dos 2",
+      "doseNumber" : 2,
+      "place" : "Ex. Vaccinationsmottagning",
+      "printed" : "2019-04-16  FSME-Immun  Dos 2  VA1936C",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    },
+    {
+      "batch" : "VB2044A",
+      "day" : "2020-03-10",
+      "doseLabel" : "Dos 3",
+      "doseNumber" : 3,
+      "place" : "Ex. Vaccinationsmottagning",
+      "printed" : "2020-03-10  FSME-Immun  Dos 3  VB2044A",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    },
+    {
+      "batch" : "BX5521F",
+      "day" : "2021-09-07",
+      "doseLabel" : "Påfyllnadsdos",
+      "doseNumber" : 0,
+      "place" : "Ex. Vårdcentral Exempelstad",
+      "printed" : "2021-09-07  Boostrix  Påfyllnadsdos  BX5521F",
+      "product" : "Boostrix",
+      "protectsAgainst" : [
+        "difteri",
+        "stelkramp",
+        "kikhosta"
+      ],
+      "seriesTotal" : 0,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    }
+  ],
+  "issuer" : "Exempelportalen",
+  "issuerAddress" : "",
+  "issuerPhone" : "",
+  "kind" : "vaccination",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Utskrift av vaccinationer från en webbportal.",
+  "title" : "Vaccinationer",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "_meta" : {
+    "group" : "vaccin",
+    "personnummer" : [
+
+    ],
+    "trap" : "Second person: name must be Maria; Erik's 2022-05-03 Havrix has the same day and similar batch (HV7710K vs HV7710L)"
+  },
+  "day" : "2024-03-05",
+  "doses" : [
+    {
+      "batch" : "BX4412A",
+      "day" : "2020-06-09",
+      "doseLabel" : "Påfyllnadsdos",
+      "doseNumber" : 0,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2020-06-09  Boostrix  Påfyllnadsdos  BX4412A",
+      "product" : "Boostrix",
+      "protectsAgainst" : [
+        "difteri",
+        "stelkramp",
+        "kikhosta"
+      ],
+      "seriesTotal" : 0,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "HV7710L",
+      "day" : "2022-05-03",
+      "doseLabel" : "Dos 1 av 2",
+      "doseNumber" : 1,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2022-05-03  Havrix 1440  Dos 1 av 2  HV7710L",
+      "product" : "Havrix 1440",
+      "protectsAgainst" : [
+        "hepatit A"
+      ],
+      "seriesTotal" : 2,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "HV7902B",
+      "day" : "2022-11-08",
+      "doseLabel" : "Dos 2 av 2",
+      "doseNumber" : 2,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2022-11-08  Havrix 1440  Dos 2 av 2  HV7902B",
+      "product" : "Havrix 1440",
+      "protectsAgainst" : [
+        "hepatit A"
+      ],
+      "seriesTotal" : 2,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "VD5521C",
+      "day" : "2024-03-05",
+      "doseLabel" : "Dos 1 av 3",
+      "doseNumber" : 1,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2024-03-05  FSME-Immun  Dos 1 av 3  VD5521C",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    }
+  ],
+  "issuer" : "Exempel Vaccinationsmottagning",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "vaccination",
+  "labs" : [
+
+  ],
+  "personName" : "Maria Testsson",
+  "summary" : "Vaccinationsintyg för Maria.",
+  "title" : "Vaccinationskort",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

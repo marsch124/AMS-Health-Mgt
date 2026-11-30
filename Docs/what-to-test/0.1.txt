@@ -1,0 +1,12 @@
+AMS Health Mgt 0.1 - what to test (first version, for the two of us)
+1. Start the app and add the two of you (name, born as 1968-04-12, sex for the formulas). Try the switch: Erik, Maria, Vi två.
+2. Settings: pick the papers folder once on each device (Originalmappen). The lock covers the app, not that folder.
+3. Bring one real paper in with the big Importera button (lab answer, vaccination card, 1177 printout): Välj filer, Skanna or paste.
+4. Reading papers needs your own Claude key: Settings > Läsning med Claude. Without it papers are saved and wait. Check the cost lines.
+5. Open the paper under Dokument > Bekräfta värden. Compare each value with the cut-out and confirm. Does a personnummer ever show unblacked?
+6. Look at Vaccin: the card, Skydd, next dose with its source, Visa kort. Do the days make sense? Is anything missing or wrong?
+7. Look at Livslängd > Blodvärden and Kondition och kropp; add a weight and a blood pressure. (Overview and formulas come with the next build.)
+8. Try Tidslinje, Kontakter, Profil and Visa på mottagningen (print, or share the PDF).
+9. Settings: make a safety copy, press Bevisa, look at the change log. Does iCloud sync iPhone and Mac within a minute or two?
+10. Read Settings > Så fungerar det and Nyheter: is every sentence true to what you see? Tell me any English word or mark you do not understand.
+This test build stops working after 90 days; the first screen warns 15 days before.

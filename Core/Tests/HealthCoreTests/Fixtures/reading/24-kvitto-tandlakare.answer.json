@@ -1,0 +1,76 @@
+{
+  "_meta" : {
+    "group" : "kvitto",
+    "personnummer" : [
+
+    ],
+    "trap" : "Four money columns per line: the patient paid the LAST one (800, 450, 1 080), not the clinic price; amounts over 1 000 use a space; the total 2 330 is not a line"
+  },
+  "day" : "2026-10-08",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Tandvård",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "kvitto",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Kvitto från tandläkare.",
+  "title" : "Tandläkarkvitto",
+  "unclear" : [
+
+  ],
+  "visits" : [
+    {
+      "day" : "2026-10-08",
+      "kind" : "tandlakare",
+      "paidSEK" : 800,
+      "printed" : "Undersökning, bas",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Undersökning, bas",
+      "who" : "Exempel Tandvård"
+    },
+    {
+      "day" : "2026-10-08",
+      "kind" : "tandlakare",
+      "paidSEK" : 450,
+      "printed" : "Röntgen, 2 bilder",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Röntgen, 2 bilder",
+      "who" : "Exempel Tandvård"
+    },
+    {
+      "day" : "2026-10-08",
+      "kind" : "tandlakare",
+      "paidSEK" : 1080,
+      "printed" : "Fyllning, 1 yta",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Fyllning, 1 yta",
+      "who" : "Exempel Tandvård"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "Not clinical analyses: no ranges, no prefixes, units like ml/kg/min and km/h; 'Laktattröskel (4 mmol/L)' has a number inside the name"
+  },
+  "day" : "2026-02-07",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Idrottslabb",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "VO2max",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "VO2max  52  ml/kg/min",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "ml/kg/min",
+      "value" : "52"
+    },
+    {
+      "analysis" : "Maxpuls",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "Maxpuls  184  slag/min",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "slag/min",
+      "value" : "184"
+    },
+    {
+      "analysis" : "Vilopuls",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "Vilopuls  52  slag/min",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "slag/min",
+      "value" : "52"
+    },
+    {
+      "analysis" : "Laktat vila",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "Laktat vila  1,1  mmol/L",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "1,1"
+    },
+    {
+      "analysis" : "Aerob tröskel (2 mmol/L)",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "Aerob tröskel (2 mmol/L)  11,8  km/h",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "km/h",
+      "value" : "11,8"
+    },
+    {
+      "analysis" : "Laktattröskel (4 mmol/L)",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "Laktattröskel (4 mmol/L)  14,2  km/h",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "km/h",
+      "value" : "14,2"
+    },
+    {
+      "analysis" : "Puls vid laktattröskel",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "Puls vid laktattröskel  172  slag/min",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "slag/min",
+      "value" : "172"
+    },
+    {
+      "analysis" : "Löpekonomi",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "Löpekonomi  205  ml/kg/km",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "ml/kg/km",
+      "value" : "205"
+    },
+    {
+      "analysis" : "Kroppsfett",
+      "flag" : "",
+      "lab" : "Exempel Idrottslabb",
+      "npu" : "",
+      "printed" : "Kroppsfett  17,8  %",
+      "range" : "",
+      "sampleDay" : "2026-02-07",
+      "sampleTime" : "13:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "%",
+      "value" : "17,8"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Provsvar från Exempel Idrottslabb.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

@@ -1,0 +1,39 @@
+# Pictures for "Så fungerar det"
+
+One picture of the REAL screen per part, in day and night, with INVENTED values only (the sample people Erik and Maria Testsson, launch arguments `-uiTesting -sample`; `-look light` / `-look dark` forces day or night; `-open <part>` opens a part). No real data, ever.
+
+## Asset names
+Add two image sets to `App/Resources/Assets.xcassets` per part: `guide-<part>-light` and `guide-<part>-dark` (not one set with a dark variant: the app picks the name from the current look). Until an asset exists the guide shows a quiet frame with "Bilden kommer".
+
+Size: a normal iPhone screenshot (logical 393 x 852 pt, taken at 3x) is fine; the guide shows it at most 340 pt wide, and bigger in the viewer.
+
+## What each picture must show
+| Name (without -light / -dark) | Screen | Must show |
+|---|---|---|
+| guide-forsta | First screen, person switch = Erik | The switch (Erik, Maria, Vi två), the Idag strip with two items, the bands with their figures (Vaccin "9 doser", Livslängd, Dokument, Tidslinje, Kontakter), pale bands marked "kommer", Profil and Visa på mottagningen, the Importera button |
+| guide-personer | First screen with "Vi två" chosen | The switch with "Vi två" selected and names beside the rows of the Idag strip |
+| guide-importera | Importera (the tray) with three files | "Vems papper?", "Välj filer", "Skanna med kameran", "Klistra in", and rows in states Läses, Väntar and Klar |
+| guide-bekrafta | "Bekräfta värden" for one lab paper | "Vems är det här?", values each beside a cut-out of the original, one "Ej bekräftad" line with its reason, the "Bekräfta alla" button |
+| guide-dokument | Dokument | "Att göra klart" with one waiting paper, "Läs väntande", "Löst"/"Stryk", the list with marks and the paperclip "Original" |
+| guide-vaccin | Vaccin | The sentence on top, "Kommande", "Vaccinationskort" with a batch number, "Skydd" with a "Källa" row opened, "Inför resa" |
+| guide-blod | Blodvärden (Senaste provet) | The sentence, the switch Senaste provet / Alla värden, groups, one row outside the lab's range with the diamond and "över referens", "Lägg till värde" |
+| guide-kondition | Kondition och kropp | The five cards each with its sentence and small dot chart, "Lägg till mätning" |
+| guide-livslangd | Livslängd overview | The four cards (Blodvärden, Hjärta och kärl, Kondition och kropp, Biologisk ålder without a number), then Kvartalsformulär with each person's line and Kallelser |
+| guide-tidslinje | Tidslinje | "Kommande", a year heading with count and cost, the kind chips, rows with a planned mark and a paperclip count |
+| guide-visa | Visa på mottagningen | The large page: name, Överkänslighet, Läkemedel just nu, Vaccinationer, Blodprov, "Skriv ut" and "Dela som PDF" |
+| guide-trygg | Settings, scrolled to Lås / iCloud / Säkerhetskopior | The lock row with its footnote, iCloud state, one safety copy with "Återställ", "Gör en kopia nu", "Bevisa att kopian går att läsa" |
+| guide-paminnelser | Settings, scrolled to Påminnelser | The toggle "Lugn sammanfattning kvällen före", the time, "Visa på den här enheten", the stepper "Säg till 30 dagar innan en påfyllnadsdos" |
+
+"Tecken i appen" (key `tecken`) and "Vad appen inte gör" (key `inte`) have NO picture; the signs list is drawn by the app.
+
+## Numbered circles: `App/Sources/GuideMarks.json`
+Ships as `{}`. Fill it for a busy picture; the key is the part key (without `guide-`):
+
+```json
+{
+  "forsta": { "size": [393, 852], "marks": [[1, 60, 130], [2, 300, 240], [3, 60, 700]] }
+}
+```
+- `size`: the picture's width and height in points; circle positions are in that frame, origin top-left.
+- `marks`: `[number, x, y]`. Number n is the circle that belongs to LINE n of the part in `Core/Sources/HealthCore/Guide.swift` (the first line is 1). A line with no circle gets a dot.
+- Put a circle only where it helps; if a part has no entry, its picture simply has no circles.

@@ -1,0 +1,148 @@
+{
+  "_meta" : {
+    "group" : "browser",
+    "personnummer" : [
+
+    ],
+    "trap" : "Same analysis on two days in one list: each line keeps its own sample day; 0,5 and 5 on the same page"
+  },
+  "day" : "2026-05-20",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempelportalen",
+  "issuerAddress" : "",
+  "issuerPhone" : "",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-Hb  129  g/L  117–153",
+      "range" : "117–153",
+      "sampleDay" : "2026-05-20",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "129"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "L",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "S-Ferritin  5  L  µg/L  15–150",
+      "range" : "15–150",
+      "sampleDay" : "2026-05-20",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "5"
+    },
+    {
+      "analysis" : "P-TSH",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "P-TSH  0,5  mIE/L  0,4–4,0",
+      "range" : "0,4–4,0",
+      "sampleDay" : "2026-05-20",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mIE/L",
+      "value" : "0,5"
+    },
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-Hb  126  g/L  117–153",
+      "range" : "117–153",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "126"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "L",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "S-Ferritin  9  L  µg/L  15–150",
+      "range" : "15–150",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "9"
+    },
+    {
+      "analysis" : "P-TSH",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "P-TSH  0,6  mIE/L  0,4–4,0",
+      "range" : "0,4–4,0",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mIE/L",
+      "value" : "0,6"
+    }
+  ],
+  "personName" : "Maria Testsson",
+  "summary" : "Utskrift av provsvar från en webbportal.",
+  "title" : "Provsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

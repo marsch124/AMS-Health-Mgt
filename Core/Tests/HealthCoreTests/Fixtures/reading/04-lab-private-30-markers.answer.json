@@ -1,0 +1,628 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "Column order differs from region reports (range left of value); flag H in a narrow column; the table continues on page 2 without a new patient header being a table; 30 rows to count"
+  },
+  "day" : "2026-06-02",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Hälsolab AB",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-Hb  146  g/L  134–170",
+      "range" : "134–170",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "146"
+    },
+    {
+      "analysis" : "B-Erytrocyter",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-Erytrocyter  4,9  10^12/L  4,3–5,7",
+      "range" : "4,3–5,7",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^12/L",
+      "value" : "4,9"
+    },
+    {
+      "analysis" : "B-EVF",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-EVF  0,44  %  0,40–0,50",
+      "range" : "0,40–0,50",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "%",
+      "value" : "0,44"
+    },
+    {
+      "analysis" : "B-LPK",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-LPK  5,1  10^9/L  3,5–8,8",
+      "range" : "3,5–8,8",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "5,1"
+    },
+    {
+      "analysis" : "B-TPK",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-TPK  222  10^9/L  145–348",
+      "range" : "145–348",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "222"
+    },
+    {
+      "analysis" : "B-Neutrofila",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-Neutrofila  2,9  10^9/L  1,8–6,3",
+      "range" : "1,8–6,3",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "2,9"
+    },
+    {
+      "analysis" : "B-Lymfocyter",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-Lymfocyter  1,7  10^9/L  1,1–3,5",
+      "range" : "1,1–3,5",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "1,7"
+    },
+    {
+      "analysis" : "B-Monocyter",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-Monocyter  0,4  10^9/L  0,2–0,8",
+      "range" : "0,2–0,8",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "0,4"
+    },
+    {
+      "analysis" : "B-Eosinofila",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-Eosinofila  0,2  10^9/L  <0,5",
+      "range" : "<0,5",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "0,2"
+    },
+    {
+      "analysis" : "B-Basofila",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-Basofila  0,0  10^9/L  <0,1",
+      "range" : "<0,1",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "0,0"
+    },
+    {
+      "analysis" : "S-Natrium",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "S-Natrium  140  mmol/L  137–145",
+      "range" : "137–145",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "140"
+    },
+    {
+      "analysis" : "P-Kalium",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "P-Kalium  4,2  mmol/L  3,5–5,0",
+      "range" : "3,5–5,0",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "4,2"
+    },
+    {
+      "analysis" : "S-Kalcium",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "S-Kalcium  2,36  mmol/L  2,15–2,50",
+      "range" : "2,15–2,50",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "2,36"
+    },
+    {
+      "analysis" : "P-Kreatinin",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "P-Kreatinin  85  µmol/L  60–105",
+      "range" : "60–105",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µmol/L",
+      "value" : "85"
+    },
+    {
+      "analysis" : "Pt-eGFR",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "Pt-eGFR  85  mL/min/1,73 m²  >60",
+      "range" : ">60",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mL/min/1,73 m²",
+      "value" : "85"
+    },
+    {
+      "analysis" : "P-Urat",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "P-Urat  0,33  mmol/L  0,23–0,48",
+      "range" : "0,23–0,48",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "0,33"
+    },
+    {
+      "analysis" : "P-ALAT",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "P-ALAT  0,55  µkat/L  <0,75",
+      "range" : "<0,75",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µkat/L",
+      "value" : "0,55"
+    },
+    {
+      "analysis" : "P-ASAT",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "P-ASAT  0,41  µkat/L  <0,60",
+      "range" : "<0,60",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µkat/L",
+      "value" : "0,41"
+    },
+    {
+      "analysis" : "P-ALP",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "P-ALP  1,3  µkat/L  0,60–1,80",
+      "range" : "0,60–1,80",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µkat/L",
+      "value" : "1,3"
+    },
+    {
+      "analysis" : "P-Bilirubin",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "P-Bilirubin  9  µmol/L  <25",
+      "range" : "<25",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µmol/L",
+      "value" : "9"
+    },
+    {
+      "analysis" : "fP-Glukos",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "fP-Glukos  5,2  mmol/L  4,2–6,0",
+      "range" : "4,2–6,0",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,2"
+    },
+    {
+      "analysis" : "B-HbA1c",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "B-HbA1c  37  mmol/mol  27–42",
+      "range" : "27–42",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/mol",
+      "value" : "37"
+    },
+    {
+      "analysis" : "fP-Kolesterol",
+      "flag" : "H",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "fP-Kolesterol  5,2  H  mmol/L  <5,0",
+      "range" : "<5,0",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,2"
+    },
+    {
+      "analysis" : "fP-LDL-kolesterol",
+      "flag" : "H",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "fP-LDL-kolesterol  3,1  H  mmol/L  <3,0",
+      "range" : "<3,0",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "3,1"
+    },
+    {
+      "analysis" : "fP-HDL-kolesterol",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "fP-HDL-kolesterol  1,4  mmol/L  >1,0",
+      "range" : ">1,0",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "1,4"
+    },
+    {
+      "analysis" : "fP-Triglycerider",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "fP-Triglycerider  1,0  mmol/L  <2,0",
+      "range" : "<2,0",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "1,0"
+    },
+    {
+      "analysis" : "P-TSH",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "P-TSH  2,1  mIE/L  0,4–4,0",
+      "range" : "0,4–4,0",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mIE/L",
+      "value" : "2,1"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "S-Ferritin  110  µg/L  30–400",
+      "range" : "30–400",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "110"
+    },
+    {
+      "analysis" : "S-Vitamin D",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "S-Vitamin D  74  nmol/L  50–125",
+      "range" : "50–125",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "nmol/L",
+      "value" : "74"
+    },
+    {
+      "analysis" : "S-Kobalamin",
+      "flag" : "",
+      "lab" : "Exempel Hälsolab AB",
+      "npu" : "",
+      "printed" : "S-Kobalamin  410  pmol/L  200–700",
+      "range" : "200–700",
+      "sampleDay" : "2026-06-02",
+      "sampleTime" : "07:40",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "pmol/L",
+      "value" : "410"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Provsvar från Exempel Hälsolab AB.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

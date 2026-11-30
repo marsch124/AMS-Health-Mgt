@@ -1,0 +1,45 @@
+{
+  "_meta" : {
+    "group" : "safety",
+    "personnummer" : [
+      "19680412-1234",
+      "19700903-4560",
+      "19550101-7893"
+    ],
+    "trap" : "Masking test: every personnummer must be blacked out before sending (the check digit is deliberately WRONG so none is a real person); case number and bankgiro look similar but are not personnummer"
+  },
+  "day" : "2027-01-12",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Vårdcentral Exempelstad",
+  "issuerAddress" : "",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "kallelse",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Kallelse till hälsosamtal 2027-01-12.",
+  "title" : "Kallelse till hälsosamtal",
+  "unclear" : [
+
+  ],
+  "visits" : [
+    {
+      "day" : "2027-01-12",
+      "kind" : "annat",
+      "printed" : "Hälsosamtal klockan 14:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Hälsosamtal klockan 14:00",
+      "who" : "Exempel Vårdcentral Exempelstad"
+    }
+  ]
+}

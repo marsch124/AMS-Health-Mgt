@@ -1,0 +1,141 @@
+{
+  "_meta" : {
+    "group" : "vaccin",
+    "personnummer" : [
+
+    ],
+    "trap" : "Dose column shows '–' for flu shots (label empty); the clinic changes between rows; no issuer printed so issuer stays empty"
+  },
+  "day" : "2025-10-21",
+  "doses" : [
+    {
+      "batch" : "TW3302D",
+      "day" : "2015-10-06",
+      "doseLabel" : "Dos 1",
+      "doseNumber" : 1,
+      "place" : "Exempel Resevaccination",
+      "printed" : "2015-10-06  Twinrix Vuxen  Dos 1  TW3302D",
+      "product" : "Twinrix Vuxen",
+      "protectsAgainst" : [
+        "hepatit A",
+        "hepatit B"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "TW3355A",
+      "day" : "2015-11-03",
+      "doseLabel" : "Dos 2",
+      "doseNumber" : 2,
+      "place" : "Exempel Resevaccination",
+      "printed" : "2015-11-03  Twinrix Vuxen  Dos 2  TW3355A",
+      "product" : "Twinrix Vuxen",
+      "protectsAgainst" : [
+        "hepatit A",
+        "hepatit B"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "TW3471C",
+      "day" : "2016-04-05",
+      "doseLabel" : "Dos 3",
+      "doseNumber" : 3,
+      "place" : "Exempel Resevaccination",
+      "printed" : "2016-04-05  Twinrix Vuxen  Dos 3  TW3471C",
+      "product" : "Twinrix Vuxen",
+      "protectsAgainst" : [
+        "hepatit A",
+        "hepatit B"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "VG0098X",
+      "day" : "2024-10-22",
+      "doseLabel" : "",
+      "doseNumber" : 0,
+      "place" : "Exempel Vårdcentral Exempelstad",
+      "printed" : "2024-10-22  Vaxigrip    VG0098X",
+      "product" : "Vaxigrip",
+      "protectsAgainst" : [
+        "influensa"
+      ],
+      "seriesTotal" : 0,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "VG0412M",
+      "day" : "2025-10-21",
+      "doseLabel" : "",
+      "doseNumber" : 0,
+      "place" : "Exempel Vårdcentral Exempelstad",
+      "printed" : "2025-10-21  Vaxigrip    VG0412M",
+      "product" : "Vaxigrip",
+      "protectsAgainst" : [
+        "influensa"
+      ],
+      "seriesTotal" : 0,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    }
+  ],
+  "issuer" : "",
+  "issuerAddress" : "",
+  "issuerPhone" : "",
+  "kind" : "vaccination",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Vaccinationshistorik för Erik.",
+  "title" : "Vaccinationshistorik",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "_meta" : {
+    "group" : "vaccin",
+    "personnummer" : [
+
+    ],
+    "trap" : "'Dos 1 av 3' gives doseNumber 1 and seriesTotal 3; 'Påfyllnadsdos' has number 0; one product protects against three diseases"
+  },
+  "day" : "2022-05-03",
+  "doses" : [
+    {
+      "batch" : "VA1827B",
+      "day" : "2019-03-12",
+      "doseLabel" : "Dos 1 av 3",
+      "doseNumber" : 1,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2019-03-12  FSME-Immun  Dos 1 av 3  VA1827B",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "VA1936C",
+      "day" : "2019-04-16",
+      "doseLabel" : "Dos 2 av 3",
+      "doseNumber" : 2,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2019-04-16  FSME-Immun  Dos 2 av 3  VA1936C",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "VB2044A",
+      "day" : "2020-03-10",
+      "doseLabel" : "Dos 3 av 3",
+      "doseNumber" : 3,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2020-03-10  FSME-Immun  Dos 3 av 3  VB2044A",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "BX5521F",
+      "day" : "2021-09-07",
+      "doseLabel" : "Påfyllnadsdos",
+      "doseNumber" : 0,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2021-09-07  Boostrix  Påfyllnadsdos  BX5521F",
+      "product" : "Boostrix",
+      "protectsAgainst" : [
+        "difteri",
+        "stelkramp",
+        "kikhosta"
+      ],
+      "seriesTotal" : 0,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    },
+    {
+      "batch" : "HV7710K",
+      "day" : "2022-05-03",
+      "doseLabel" : "Dos 1 av 2",
+      "doseNumber" : 1,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2022-05-03  Havrix 1440  Dos 1 av 2  HV7710K",
+      "product" : "Havrix 1440",
+      "protectsAgainst" : [
+        "hepatit A"
+      ],
+      "seriesTotal" : 2,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : "S. Exempelsson"
+    }
+  ],
+  "issuer" : "Exempel Vaccinationsmottagning",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "vaccination",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Vaccinationsintyg för Erik.",
+  "title" : "Vaccinationskort",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

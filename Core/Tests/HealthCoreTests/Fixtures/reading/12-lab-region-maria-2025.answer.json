@@ -1,0 +1,208 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "Year-apart pair with paper 03: ferritin 9 vs 5, TSH 0,6 vs 0,5; no comment line this time"
+  },
+  "day" : "2025-05-14",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Klinisk kemi",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Hb  126  g/L  117–153",
+      "range" : "117–153",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "126"
+    },
+    {
+      "analysis" : "Erc-EVF",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "Erc-EVF  0,37  %  31 - 46",
+      "range" : "31 - 46",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "%",
+      "value" : "0,37"
+    },
+    {
+      "analysis" : "P-Kreatinin",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-Kreatinin  57  µmol/L  45 - 90",
+      "range" : "45 - 90",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µmol/L",
+      "value" : "57"
+    },
+    {
+      "analysis" : "P-TSH",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-TSH  0,6  mIE/L  0,4–4,0",
+      "range" : "0,4–4,0",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mIE/L",
+      "value" : "0,6"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "L",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Ferritin  9  L  µg/L  15–150",
+      "range" : "15–150",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "9"
+    },
+    {
+      "analysis" : "S-Vitamin D",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Vitamin D  55  nmol/L",
+      "range" : "",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "nmol/L",
+      "value" : "55"
+    },
+    {
+      "analysis" : "S-CRP",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-CRP  <5  mg/L  <10",
+      "range" : "<10",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mg/L",
+      "value" : "<5"
+    },
+    {
+      "analysis" : "P-ALP",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-ALP  1,3  µkat/L  0,60–1,80",
+      "range" : "0,60–1,80",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µkat/L",
+      "value" : "1,3"
+    },
+    {
+      "analysis" : "fP-Glukos",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "fP-Glukos  5,3  mmol/L  4,2–6,0",
+      "range" : "4,2–6,0",
+      "sampleDay" : "2025-05-14",
+      "sampleTime" : "09:10",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,3"
+    }
+  ],
+  "personName" : "Maria Testsson",
+  "summary" : "Provsvar från Exempel Klinisk kemi.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

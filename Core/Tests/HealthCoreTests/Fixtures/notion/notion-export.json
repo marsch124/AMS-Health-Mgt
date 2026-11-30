@@ -1,0 +1,525 @@
+{
+ "format": 1,
+ "exportedAt": "2026-11-30T10:00:00Z",
+ "people": {
+  "P1": "Erik Testsson",
+  "P2": "Maria Testsson"
+ },
+ "visits": [
+  {
+   "notionID": "v01",
+   "url": "https://example.invalid/v1",
+   "title": "Rygg och nacke",
+   "user": "P1",
+   "date": "2024-02-05",
+   "types": [
+    "Kiropraktor - std"
+   ],
+   "status": "Done",
+   "contact": "Exempel Kiropraktik",
+   "sek": 650,
+   "description": "Performed Treatment",
+   "body": "Justering av ländrygg.",
+   "conditionIDs": [
+    "c1"
+   ],
+   "files": [
+    {
+     "name": "kvitto-kiro.pdf",
+     "path": "files/v01/kvitto-kiro.pdf",
+     "kind": "receipt"
+    }
+   ]
+  },
+  {
+   "notionID": "v02",
+   "url": "https://example.invalid/v2",
+   "title": "Kontroll av kindtand",
+   "user": "P2",
+   "date": "2024-03-11",
+   "types": [
+    "Dentist"
+   ],
+   "status": "Done",
+   "contact": "Exempeltandläkarna",
+   "sek": 1200,
+   "body": "Hål lagat."
+  },
+  {
+   "notionID": "v03",
+   "url": "https://example.invalid/v3",
+   "title": "Besök vårdcentral",
+   "user": "P1",
+   "date": "2024-04-02",
+   "types": [
+    "Läkarbesök - Doctors appointment"
+   ],
+   "status": "Done",
+   "contact": "Vårdcentralen Exempelgården",
+   "conditionIDs": [
+    "c1"
+   ],
+   "medicineIDs": [
+    "m1"
+   ]
+  },
+  {
+   "notionID": "v04",
+   "url": "https://example.invalid/v4",
+   "title": "Vaccination Bältros 1 (3)",
+   "user": "P2",
+   "date": "2023-10-12",
+   "types": [
+    "Vaccine"
+   ],
+   "status": "Done",
+   "contact": "Vaccinmottagningen Hamnen",
+   "sek": 1500,
+   "body": "Shingrix\nBatch: AB12345",
+   "files": [
+    {
+     "name": "vaccinkort.pdf",
+     "path": "files/v04/vaccinkort.pdf",
+     "kind": "file"
+    },
+    {
+     "name": "kvitto.pdf",
+     "path": "files/v04/kvitto.pdf",
+     "kind": "receipt"
+    }
+   ]
+  },
+  {
+   "notionID": "v05",
+   "url": "https://example.invalid/v5",
+   "title": "COVID Vaccin #03",
+   "user": "P1",
+   "date": "2022-11-05",
+   "types": [
+    "Vaccine"
+   ],
+   "status": "Done",
+   "contact": "Exempelvaccin",
+   "body": "Pfizer - COMIRNATY Original/Omicron\nBatchnr FK1234"
+  },
+  {
+   "notionID": "v06",
+   "url": "https://example.invalid/v6",
+   "title": "Tagit COVID Vaccin #05",
+   "user": "P1",
+   "date": "2023-10-20",
+   "types": [
+    "Vaccine"
+   ],
+   "status": "Done",
+   "contact": "Exempelvaccin"
+  },
+  {
+   "notionID": "v07",
+   "url": "https://example.invalid/v7",
+   "title": "TBE 2 (3)",
+   "user": "P1",
+   "date": "2022-08-17",
+   "types": [
+    "Vaccine"
+   ],
+   "status": "Done",
+   "contact": "Vaccinmottagningen Hamnen",
+   "body": "FSME-Immun Lot VNR1B07"
+  },
+  {
+   "notionID": "v08",
+   "url": "https://example.invalid/v8",
+   "title": "TBE-vaccin",
+   "user": "P2",
+   "date": "2021-05-03",
+   "types": [
+    "Vaccine"
+   ],
+   "status": "Done",
+   "body": "Encepur"
+  },
+  {
+   "notionID": "v09",
+   "url": "https://example.invalid/v9",
+   "title": "Vaccination",
+   "user": "P2",
+   "date": "2020-01-15",
+   "types": [
+    "Vaccine"
+   ],
+   "status": "Done",
+   "body": "Något oläsligt"
+  },
+  {
+   "notionID": "v10",
+   "url": "https://example.invalid/v10",
+   "title": "Vaccination Hepatit A och B",
+   "user": "P1",
+   "date": "2026-12-20",
+   "types": [
+    "Vaccine"
+   ],
+   "status": "Planned",
+   "body": "Twinrix"
+  },
+  {
+   "notionID": "v11",
+   "url": "https://example.invalid/v11",
+   "title": "Samtal om stress",
+   "user": "P1",
+   "date": "2024-05-06",
+   "types": [
+    "Samtal Coaching Terapi"
+   ],
+   "status": "Done",
+   "sek": 900,
+   "contact": "Exempelcoaching"
+  },
+  {
+   "notionID": "v12",
+   "url": "https://example.invalid/v12",
+   "title": "Massage nacke",
+   "user": "P2",
+   "date": "2024-06-01",
+   "types": [
+    "Massage"
+   ],
+   "status": "Done",
+   "sek": 550
+  },
+  {
+   "notionID": "v13",
+   "url": "https://example.invalid/v13",
+   "title": "Årlig hälsokontroll",
+   "user": "P1",
+   "date": "2024-09-09",
+   "types": [
+    "Hälsokontroll"
+   ],
+   "status": "Done",
+   "contact": "Exempelkliniken",
+   "sek": 2100,
+   "body": "Blodtryck och längd."
+  },
+  {
+   "notionID": "v14",
+   "url": "https://example.invalid/v14",
+   "title": "Blodprov hösten",
+   "user": "P1",
+   "date": "2024-09-09",
+   "types": [
+    "Blodprov"
+   ],
+   "status": "Done",
+   "contact": "Provlabbet Öst"
+  },
+  {
+   "notionID": "v15",
+   "url": "https://example.invalid/v15",
+   "title": "Konditionstest",
+   "user": "P2",
+   "date": "2024-10-01",
+   "types": [
+    "Fystest"
+   ],
+   "status": "Done",
+   "body": "Cykeltest."
+  },
+  {
+   "notionID": "v16",
+   "url": "https://example.invalid/v16",
+   "title": "Ansiktsbehandling",
+   "user": "P2",
+   "date": "2024-11-11",
+   "types": [
+    "Ansiktsbehandling"
+   ],
+   "status": "Done",
+   "sek": 800
+  },
+  {
+   "notionID": "v17",
+   "url": "https://example.invalid/v17",
+   "title": "Akupunktur",
+   "user": "P1",
+   "date": "2024-12-02",
+   "types": [
+    "Kina-terapi"
+   ],
+   "status": "Done",
+   "sek": 700
+  },
+  {
+   "notionID": "v18",
+   "url": "https://example.invalid/v18",
+   "title": "Digitalt samtal",
+   "user": "P1",
+   "date": "2025-01-14",
+   "types": [
+    "Web meeting"
+   ],
+   "status": "Done",
+   "body": "Via video."
+  },
+  {
+   "notionID": "v19",
+   "url": "https://example.invalid/v19",
+   "title": "Okänd sorts besök",
+   "user": "",
+   "date": "2025-02-03",
+   "types": [],
+   "status": "Done"
+  },
+  {
+   "notionID": "v20",
+   "url": "https://example.invalid/v20",
+   "title": "Bokad tid hos tandläkare",
+   "user": "P2",
+   "date": "2026-12-15",
+   "types": [
+    "Dentist"
+   ],
+   "status": "Scheduled",
+   "contact": "Exempeltandläkarna"
+  },
+  {
+   "notionID": "v21",
+   "url": "https://example.invalid/v21",
+   "title": "Planerat läkarbesök",
+   "user": "P1",
+   "date": "2027-01-20",
+   "types": [
+    "Läkarbesök - Doctors appointment"
+   ],
+   "status": "Planned"
+  },
+  {
+   "notionID": "v22",
+   "url": "https://example.invalid/v22",
+   "title": "Besök utan datum",
+   "user": "P1",
+   "date": "",
+   "types": [
+    "Massage"
+   ],
+   "status": "Done"
+  },
+  {
+   "notionID": "v23",
+   "url": "https://example.invalid/v23",
+   "title": "Pågående behandling",
+   "user": "P1",
+   "date": "2026-11-01",
+   "types": [
+    "Kina-terapi"
+   ],
+   "status": "In progress",
+   "endDate": "2026-12-31"
+  },
+  {
+   "notionID": "v24",
+   "url": "https://example.invalid/v24",
+   "title": "Gemensamt samtal",
+   "user": "",
+   "date": "2025-03-03",
+   "types": [
+    "Samtal Coaching Terapi"
+   ],
+   "status": "Done",
+   "sek": 1200
+  },
+  {
+   "notionID": "v25",
+   "url": "https://example.invalid/v25",
+   "title": "Kiropraktor igen",
+   "user": "P1",
+   "date": "2025-04-14",
+   "types": [
+    "Kiropraktor - std"
+   ],
+   "status": "Done",
+   "sek": 650
+  }
+ ],
+ "conditions": [
+  {
+   "notionID": "c1",
+   "name": "Ryggskott",
+   "user": "P1",
+   "types": [
+    "Ryggskott"
+   ],
+   "start": "2024-02-01",
+   "end": "",
+   "status": "Mild - Treatment successful",
+   "description": "Plötslig smärta",
+   "consequences": "Vila några dagar",
+   "body": "Började efter lyft.",
+   "files": []
+  },
+  {
+   "notionID": "c2",
+   "name": "Pollenallergi",
+   "user": "P1",
+   "types": [
+    "🌿 Allergi"
+   ],
+   "start": "2015-05-01",
+   "status": "Ongoing"
+  },
+  {
+   "notionID": "c3",
+   "name": "Tennisarmbåge",
+   "user": "P2",
+   "types": [
+    "Skada"
+   ],
+   "start": "2023-06-01",
+   "end": "2023-09-01",
+   "status": "Healed"
+  },
+  {
+   "notionID": "c4",
+   "name": "Förkylning",
+   "user": "",
+   "start": "2025-01-02"
+  }
+ ],
+ "medicines": [
+  {
+   "notionID": "m1",
+   "name": "Desloratadin",
+   "user": "P1B",
+   "substance": "Desloratadin",
+   "tradeName": "Aerius",
+   "format": "💊 Pill",
+   "package": "30 st",
+   "dosage": "5 mg",
+   "instructions": "En tablett vid behov",
+   "area": "🤧 Allergy",
+   "inUse": true,
+   "start": "2020-04-01",
+   "efficiency": "Fungerar bra",
+   "conditionIDs": [
+    "c2"
+   ],
+   "visitIDs": [
+    "v03"
+   ]
+  },
+  {
+   "notionID": "m2",
+   "name": "Nässpray",
+   "user": "P2",
+   "format": "Spray",
+   "area": "Allergy",
+   "inUse": false
+  },
+  {
+   "notionID": "m3",
+   "name": "Ibuprofensalva",
+   "user": "P1",
+   "format": "Cream /Salva",
+   "inUse": true,
+   "conditionIDs": [
+    "c1"
+   ]
+  },
+  {
+   "notionID": "m4",
+   "name": "Hostmedicin",
+   "user": "P2",
+   "format": "Liquid",
+   "inUse": false
+  },
+  {
+   "notionID": "m5",
+   "name": "Ögondroppar vid pollen",
+   "user": "P1",
+   "format": "Eyedrop",
+   "inUse": true,
+   "conditionIDs": [
+    "c2"
+   ]
+  }
+ ],
+ "ownCare": [
+  {
+   "notionID": "o1",
+   "title": "Vila och värme",
+   "user": "P1",
+   "date": "2024-02-02",
+   "types": [
+    "Vila"
+   ],
+   "dosage": [
+    "M = Morning"
+   ],
+   "conditionIDs": [
+    "c1"
+   ]
+  },
+  {
+   "notionID": "o2",
+   "title": "Stretching",
+   "user": "P1",
+   "date": "2024-02-03",
+   "types": [
+    "Träning"
+   ],
+   "dosage": [],
+   "conditionIDs": [
+    "c1"
+   ]
+  },
+  {
+   "notionID": "o3",
+   "title": "Tejp",
+   "user": "P2",
+   "date": "2023-06-10",
+   "types": [
+    "Stöd"
+   ],
+   "dosage": [
+    "E = Evening"
+   ],
+   "conditionIDs": [
+    "c3"
+   ]
+  },
+  {
+   "notionID": "o4",
+   "title": "Ögonbad",
+   "user": "",
+   "date": "2025-01-03"
+  }
+ ],
+ "pages": [
+  {
+   "notionID": "p1",
+   "title": "Tänder",
+   "path": "Friskvård / Tänder",
+   "user": "",
+   "body": "Borsta två gånger om dagen.\nTandtråd på kvällen.",
+   "files": []
+  },
+  {
+   "notionID": "p2",
+   "title": "Sömn",
+   "path": "Friskvård / Sömn",
+   "user": "P1",
+   "body": "Samma tider varje dag."
+  },
+  {
+   "notionID": "p3",
+   "title": "Idéer",
+   "path": "Idéer",
+   "user": "P2",
+   "body": ""
+  }
+ ],
+ "aliases": {
+  "P1B": "P1"
+ }
+}

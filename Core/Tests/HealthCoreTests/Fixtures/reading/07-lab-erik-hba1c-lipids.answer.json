@@ -1,0 +1,188 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "HbA1c in mmol/mol (never %); 'fP-' prefix means fasting; no flags at all"
+  },
+  "day" : "2026-09-15",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Klinisk kemi",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-HbA1c",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-HbA1c  38  mmol/mol  27–42",
+      "range" : "27–42",
+      "sampleDay" : "2026-09-15",
+      "sampleTime" : "08:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/mol",
+      "value" : "38"
+    },
+    {
+      "analysis" : "fP-Glukos",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "fP-Glukos  5,6  mmol/L  4,2–6,0",
+      "range" : "4,2–6,0",
+      "sampleDay" : "2026-09-15",
+      "sampleTime" : "08:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,6"
+    },
+    {
+      "analysis" : "fP-Kolesterol",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "fP-Kolesterol  4,9  mmol/L  <5,0",
+      "range" : "<5,0",
+      "sampleDay" : "2026-09-15",
+      "sampleTime" : "08:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "4,9"
+    },
+    {
+      "analysis" : "fP-LDL-kolesterol",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "fP-LDL-kolesterol  2,9  mmol/L  <3,0",
+      "range" : "<3,0",
+      "sampleDay" : "2026-09-15",
+      "sampleTime" : "08:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "2,9"
+    },
+    {
+      "analysis" : "fP-HDL-kolesterol",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "fP-HDL-kolesterol  1,5  mmol/L  >1,0",
+      "range" : ">1,0",
+      "sampleDay" : "2026-09-15",
+      "sampleTime" : "08:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "1,5"
+    },
+    {
+      "analysis" : "fP-Triglycerider",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "fP-Triglycerider  1,0  mmol/L  <2,0",
+      "range" : "<2,0",
+      "sampleDay" : "2026-09-15",
+      "sampleTime" : "08:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "1,0"
+    },
+    {
+      "analysis" : "P-ALP",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-ALP  0,95  µkat/L  0,60–1,80",
+      "range" : "0,60–1,80",
+      "sampleDay" : "2026-09-15",
+      "sampleTime" : "08:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µkat/L",
+      "value" : "0,95"
+    },
+    {
+      "analysis" : "P-CRP",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-CRP  <5  mg/L  <10",
+      "range" : "<10",
+      "sampleDay" : "2026-09-15",
+      "sampleTime" : "08:00",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mg/L",
+      "value" : "<5"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Provsvar från Exempel Klinisk kemi.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

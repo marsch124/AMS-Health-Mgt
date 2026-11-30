@@ -1,0 +1,73 @@
+{
+  "_meta" : {
+    "group" : "kvitto",
+    "personnummer" : [
+
+    ],
+    "trap" : "No field for prescriptions in ReadResult: expected as visits (kind annat, day = giltig till, no amount); 'Uttag kvar 0' is a real zero"
+  },
+  "day" : "2026-11-30",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Vårdcentral Exempelstad",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "recept",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Lista över recept med uttag kvar.",
+  "title" : "Receptöversikt",
+  "unclear" : [
+
+  ],
+  "visits" : [
+    {
+      "day" : "2027-03-31",
+      "kind" : "annat",
+      "printed" : "Atorvastatin 20 mg tablett, 1 tablett dagligen, uttag kvar 2, giltig till 2027-03-31",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Atorvastatin 20 mg tablett, 1 tablett dagligen, uttag kvar 2, giltig till 2027-03-31",
+      "who" : "Exempel Vårdcentral Exempelstad"
+    },
+    {
+      "day" : "2027-06-30",
+      "kind" : "annat",
+      "printed" : "Ramipril 5 mg kapsel, 1 kapsel dagligen, uttag kvar 5, giltig till 2027-06-30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Ramipril 5 mg kapsel, 1 kapsel dagligen, uttag kvar 5, giltig till 2027-06-30",
+      "who" : "Exempel Vårdcentral Exempelstad"
+    },
+    {
+      "day" : "2026-12-31",
+      "kind" : "annat",
+      "printed" : "Metformin 500 mg tablett, 1 tablett två gånger dagligen, uttag kvar 0, giltig till 2026-12-31",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Metformin 500 mg tablett, 1 tablett två gånger dagligen, uttag kvar 0, giltig till 2026-12-31",
+      "who" : "Exempel Vårdcentral Exempelstad"
+    }
+  ]
+}

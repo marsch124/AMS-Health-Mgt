@@ -1,0 +1,44 @@
+{
+  "_meta" : {
+    "group" : "kvitto",
+    "personnummer" : [
+
+    ],
+    "trap" : "Low-contrast grey text on grey, slightly rotated, speckle noise; JPG"
+  },
+  "day" : "2026-08-26",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Rehab",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "kvitto",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Skannat fysioterapikvitto, 350 kr.",
+  "title" : "Kvitto",
+  "unclear" : [
+
+  ],
+  "visits" : [
+    {
+      "day" : "2026-08-26",
+      "kind" : "annat",
+      "paidSEK" : 350,
+      "printed" : "Fysioterapi, behandling 45 min",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Fysioterapi, behandling 45 min",
+      "who" : "Exempel Rehab"
+    }
+  ]
+}

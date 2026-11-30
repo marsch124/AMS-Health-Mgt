@@ -1,0 +1,348 @@
+{
+  "_meta" : {
+    "group" : "browser",
+    "personnummer" : [
+
+    ],
+    "trap" : "Page header/footer with web address and 'Sida 2 av 3'; table broken across pages; three different sample days; flag shown as 'H' glued to the value"
+  },
+  "day" : "2026-03-14",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempelportalen",
+  "issuerAddress" : "",
+  "issuerPhone" : "",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-Hb  152  g/L  134–170",
+      "range" : "134–170",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "152"
+    },
+    {
+      "analysis" : "B-LPK",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-LPK  6,2  10^9/L  3,5–8,8",
+      "range" : "3,5–8,8",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "6,2"
+    },
+    {
+      "analysis" : "B-TPK",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-TPK  245  10^9/L  145–348",
+      "range" : "145–348",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "245"
+    },
+    {
+      "analysis" : "Erc-MCV",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "Erc-MCV  91  fL  82–98",
+      "range" : "82–98",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "fL",
+      "value" : "91"
+    },
+    {
+      "analysis" : "S-Natrium",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "S-Natrium  141  mmol/L  137–145",
+      "range" : "137–145",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "141"
+    },
+    {
+      "analysis" : "P-Kalium",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "P-Kalium  4,1  mmol/L  3,5–5,0",
+      "range" : "3,5–5,0",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "4,1"
+    },
+    {
+      "analysis" : "P-Kreatinin",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "P-Kreatinin  88  µmol/L  60–105",
+      "range" : "60–105",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µmol/L",
+      "value" : "88"
+    },
+    {
+      "analysis" : "Pt-eGFR",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "Pt-eGFR  82  mL/min/1,73 m²  >60",
+      "range" : ">60",
+      "sampleDay" : "2026-03-14",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mL/min/1,73 m²",
+      "value" : "82"
+    },
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-Hb  148  g/L  134–170",
+      "range" : "134–170",
+      "sampleDay" : "2025-03-12",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "148"
+    },
+    {
+      "analysis" : "B-LPK",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-LPK  5,8  10^9/L  3,5–8,8",
+      "range" : "3,5–8,8",
+      "sampleDay" : "2025-03-12",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "5,8"
+    },
+    {
+      "analysis" : "B-TPK",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-TPK  231  10^9/L  145–348",
+      "range" : "145–348",
+      "sampleDay" : "2025-03-12",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "231"
+    },
+    {
+      "analysis" : "Erc-MCV",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "Erc-MCV  90  fL  82–98",
+      "range" : "82–98",
+      "sampleDay" : "2025-03-12",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "fL",
+      "value" : "90"
+    },
+    {
+      "analysis" : "S-Natrium",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "S-Natrium  140  mmol/L  137–145",
+      "range" : "137–145",
+      "sampleDay" : "2025-03-12",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "140"
+    },
+    {
+      "analysis" : "P-Kalium",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "P-Kalium  4,3  mmol/L  3,5–5,0",
+      "range" : "3,5–5,0",
+      "sampleDay" : "2025-03-12",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "4,3"
+    },
+    {
+      "analysis" : "B-HbA1c",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "B-HbA1c  36  mmol/mol  27–42",
+      "range" : "27–42",
+      "sampleDay" : "2024-03-05",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/mol",
+      "value" : "36"
+    },
+    {
+      "analysis" : "fP-Glukos",
+      "flag" : "",
+      "lab" : "",
+      "npu" : "",
+      "printed" : "fP-Glukos  5,5  mmol/L  4,2–6,0",
+      "range" : "4,2–6,0",
+      "sampleDay" : "2024-03-05",
+      "sampleTime" : "",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,5"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Utskrift av provsvar från en webbportal.",
+  "title" : "Provsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

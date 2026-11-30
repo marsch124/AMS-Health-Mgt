@@ -1,0 +1,266 @@
+import SwiftUI
+import HealthCore
+
+/// Look 2, "Flikar": one column of slim colour bands, like the index tabs of a record folder.
+/// iPhone: the bands are the first screen. iPad and Mac: the bands are the sidebar, the part opens beside it.
+struct MainView: View {
+    @EnvironmentObject private var store: Store
+    @Environment(\.horizontalSizeClass) private var width
+    @State private var open: String? = MainView.startKey
+    @State private var path: [String] = MainView.startKey.map { [$0] } ?? []
+    @State private var showSettings = false
+    @State private var showImport = false
+    @State private var pictureSheet: PictureTarget? = PictureArgs.show.flatMap { PictureArgs.sheetKeys.contains($0) ? PictureTarget(id: $0) : nil }
+
+    /// "-open:" part, or a deeper screen from "-show:" (test-only).
+    private static var startKey: String? {
+        if let s = PictureArgs.show, !PictureArgs.sheetKeys.contains(s) { return "pic:" + s }
+        return RunMode.openKey
+    }
+
+    var body: some View {
+        Group {
+            if width == .compact {
+                NavigationStack(path: $path) {
+                    Bands(open: Binding(get: { nil }, set: { if let k = $0 { path = [k] } }), showSettings: $showSettings, showImport: $showImport)
+                        .navigationDestination(for: String.self) { PartScreen(key: $0) }
+                }
+            } else {
+                NavigationSplitView {
+                    Bands(open: $open, showSettings: $showSettings, showImport: $showImport)
+                        .navigationSplitViewColumnWidth(min: 300, ideal: 340, max: 420)
+                } detail: {
+                    NavigationStack { PartScreen(key: open ?? "vaccin") }.id(open ?? "vaccin")
+                }
+            }
+        }
+        .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $showImport) { ImportTray() }
+        .sheet(item: $pictureSheet) { PictureSheet(key: $0.id) }   // test-only picture argument
+        .onReceive(NotificationCenter.default.publisher(for: .importPapers)) { _ in showImport = true }
+        // Files opened into the app from Files, Mail or Finder (import lane): filed at once, the tray shows them.
+        // (They come through the lock: RootGate holds them back until the app is unlocked.)
+        .onReceive(NotificationCenter.default.publisher(for: .openedFile)) { note in
+            guard let url = note.object as? URL else { return }
+            ImportEngine.shared.attach(store); ImportEngine.shared.add(urls: [url], person: store.personForNew); showImport = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .lockedWhileOpen)) { _ in
+            store.showToast("Appen låstes medan den var öppen. Det som inte var sparat finns inte kvar.")
+        }
+        .overlay(alignment: .bottom) { ToastView() }
+    }
+}
+
+/// The bands: person switch, Idag (folds away when nothing is due), the parts, Importera.
+struct Bands: View {
+    @EnvironmentObject private var store: Store
+    @Environment(\.colorScheme) private var scheme
+    @Binding var open: String?
+    @Binding var showSettings: Bool
+    @Binding var showImport: Bool
+
+    private var modules: [Module] { Modules.ordered(store.data.settings.tileOrder) }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: Look.gap) {
+                PersonSwitch()
+                if store.needsUpdate { Notice(text: "En nyare version av appen har sparat era uppgifter. Uppdatera den här enheten först — den visar allt men sparar inget.", symbol: "arrow.down.app") }
+                if let n = store.storageNotice { Notice(text: n, symbol: "icloud").accessibilityIdentifier("storage-notice") }
+                if store.fileState == .damaged {
+                    // The person's own choice, said in words: go on with what this device holds.
+                    Button("Behåll det som finns på den här enheten") { store.keepThisDevice() }
+                        .font(.footnote.weight(.semibold)).frame(minHeight: 44).accessibilityIdentifier("keep-this-device")
+                }
+                if let p = store.saveProblem { Notice(text: "Kunde inte spara: \(p)", symbol: "exclamationmark.triangle") }
+                ExpiryNotice()   // nothing until 15 days before this test build stops opening
+                TodayStrip(open: $open)
+                ForEach(modules.filter { !$0.small }) { m in band(m) }
+                ForEach(modules.filter { $0.small }) { m in band(m) }
+                // Two slim neutral bands: who the person is, and the clean view to hold up at the clinic.
+                HStack(spacing: Look.gap) {
+                    plainBand("Profil", symbol: "person.text.rectangle", key: "profil")
+                    plainBand("Visa på mottagningen", symbol: "rectangle.portrait.and.arrow.forward", key: "visa")
+                }
+                Button { showImport = true } label: { Label(Mark.importing.word, systemImage: Mark.importing.symbol) }
+                    .buttonStyle(MainButtonStyle(module: Modules.module("dokument")))
+                    .padding(.top, 6)
+                    .accessibilityIdentifier("import-button")
+            }
+            .padding(.horizontal, Look.side).padding(.bottom, 12)
+        }
+        .navigationTitle("AMS Health Mgt")
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { showSettings = true } label: { Label("Inställningar", systemImage: "gearshape") }.accessibilityIdentifier("settings")
+            }
+        }
+    }
+
+    private func plainBand(_ title: String, symbol: String, key: String) -> some View {
+        Button { open = key } label: {
+            Label(title, systemImage: symbol).font(.subheadline.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
+                .frame(maxWidth: .infinity, minHeight: 38)
+                .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: Look.corner))
+                .contentShape(RoundedRectangle(cornerRadius: Look.corner))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("band-\(key)")
+    }
+
+    @ViewBuilder private func band(_ m: Module) -> some View {
+        let figure = Figures.line(for: m, data: store.data, person: store.personFilter)
+        Button { if m.built { open = m.key } } label: {
+            HStack(spacing: 8) {
+                Image(systemName: m.symbol).font(.body).frame(width: 24)
+                Text(m.name).font(.headline)
+                Text(m.built ? figure : "kommer").font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 0)
+                if m.built { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.7) }
+            }
+            .foregroundStyle(m.built ? Color.white : m.ink(scheme))
+            .padding(.horizontal, 12)
+            .frame(maxWidth: .infinity, minHeight: m.small ? 38 : 44, alignment: .leading)
+            .background(m.built ? m.fill : m.ink(scheme).opacity(0.14), in: RoundedRectangle(cornerRadius: Look.corner))
+            .contentShape(RoundedRectangle(cornerRadius: Look.corner))
+        }
+        .buttonStyle(.plain)
+        .disabled(!m.built)
+        .accessibilityIdentifier("band-\(m.key)")
+        .accessibilityLabel(m.built ? "\(m.name), \(figure)" : "\(m.name), kommer i en senare version")
+    }
+}
+
+/// Erik · Maria · Vi två.
+struct PersonSwitch: View {
+    @EnvironmentObject private var store: Store
+    var body: some View {
+        Picker("Person", selection: Binding(get: { store.activePersonID }, set: { store.show(person: $0) })) {
+            ForEach(store.data.livePeople) { p in Text(p.name.components(separatedBy: " ").first ?? p.name).tag(p.id) }
+            if store.data.livePeople.count > 1 { Text("Vi två").tag(DeviceSettings.both) }
+        }
+        .pickerStyle(.segmented).labelsHidden()
+        .accessibilityIdentifier("person-switch")
+        .padding(.top, 6)
+    }
+}
+
+/// "Idag": at most three things. With nothing due the strip is not there at all (his pick).
+struct TodayStrip: View {
+    @EnvironmentObject private var store: Store
+    @Environment(\.colorScheme) private var scheme
+    @Binding var open: String?
+    var body: some View {
+        let items = Today.items(store.data, person: store.personFilter)
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Idag").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.vertical, 4)
+                ForEach(items.prefix(3)) { item in
+                    let m = Modules.module(item.module)
+                    Button { open = item.module } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: m.symbol).foregroundStyle(m.ink(scheme)).frame(width: 24)
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text(item.text).font(.subheadline).foregroundStyle(.primary).multilineTextAlignment(.leading)
+                                HStack(spacing: 6) {
+                                    if store.showsBoth { Text(store.name(of: item.personID)).font(.footnote).foregroundStyle(.secondary) }
+                                    if item.overdue { MarkLabel(mark: .overdue) }
+                                    Text(Day.shown(item.day)).font(.footnote).foregroundStyle(.secondary)
+                                }
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.vertical, 4).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("today-\(item.kind.rawValue)")
+                }
+                if items.count > 3 { Text("och \(items.count - 3) till").font(.footnote).foregroundStyle(.secondary).padding(.bottom, 4) }
+            }
+            .padding(.horizontal, 12).padding(.bottom, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Look.corner))
+            .accessibilityIdentifier("today-strip")
+        }
+    }
+}
+
+struct Notice: View {
+    let text: String
+    let symbol: String
+    var body: some View {
+        Label(text, systemImage: symbol).font(.footnote).padding(10).frame(maxWidth: .infinity, alignment: .leading)
+            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Look.corner))
+    }
+}
+
+struct ToastView: View {
+    @EnvironmentObject private var store: Store
+    var body: some View {
+        if let t = store.toast {
+            HStack(spacing: 12) {
+                Text(t.text).font(.subheadline)
+                if let undo = t.undo { Button("Ångra") { undo(); store.hideToast() }.font(.subheadline.weight(.semibold)) }
+            }
+            .padding(.horizontal, 14).padding(.vertical, 10)
+            .background(.regularMaterial, in: Capsule())
+            .padding(.bottom, 12)
+            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .accessibilityIdentifier("toast")
+        }
+    }
+}
+
+/// The figure beside each part's name on its band ("9 doser · 1 planerad") — a figure always stands beside its name.
+enum Figures {
+    static func line(for m: Module, data: AppData, person: String) -> String {
+        switch m.key {
+        case "vaccin":
+            let d = data.of(data.doses, person)
+            let given = d.filter(\.given).count, planned = d.count - given
+            return planned > 0 ? "\(given) doser · \(planned) planerad\(planned == 1 ? "" : "e")" : "\(given) doser"
+        case "livslangd":
+            let n = data.of(data.labs, person).count
+            return n == 0 ? "inga blodvärden än" : "\(n) blodvärden"
+        case "dokument":
+            let p = data.of(data.papers, person)
+            let waiting = p.filter { $0.status == .waiting || $0.status == .reading || !$0.unclear.isEmpty }.count
+            return waiting > 0 ? "\(p.count) st · \(waiting) att göra klart" : "\(p.count) st"
+        case "tidslinje": return "\(data.of(data.timeline, person).count) besök"
+        case "kontakter": return "\(data.contacts.filter { !$0.isRemoved }.count) st"
+        default: return ""
+        }
+    }
+}
+
+/// Opens the right screen for a part.
+struct PartScreen: View {
+    let key: String
+    var body: some View {
+        switch key {
+        case "vaccin": VaccinScreen()
+        case "livslangd": LivslangdScreen()
+        case "dokument": DokumentScreen()
+        case "tidslinje": TidslinjeScreen()
+        case "kontakter": KontakterScreen()
+        case "profil": ProfileScreen()
+        case "visa": ShowScreen()
+        case "notion": NotionImportView()   // reached from Settings; "-open notion" for its screen test
+        case let k where k.hasPrefix("pic:"): PictureScreen(key: String(k.dropFirst(4)))   // test-only picture argument
+        default: ComingScreen(module: Modules.module(key))
+        }
+    }
+}
+
+struct ComingScreen: View {
+    let module: Module
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        ContentUnavailableView("\(module.name) kommer", systemImage: module.symbol, description: Text("Den här delen byggs i en senare version."))
+            .foregroundStyle(module.ink(scheme))
+            .navigationTitle(module.name)
+    }
+}

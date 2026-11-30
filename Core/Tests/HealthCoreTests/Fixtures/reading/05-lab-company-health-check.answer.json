@@ -1,0 +1,228 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "Not all lines are blood samples: '128/82' mmHg is a pair of numbers (not a range or a date); several lines have no range; BMI has one"
+  },
+  "day" : "2026-04-22",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Företagshälsa",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "Blodtryck",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "Blodtryck  128/82  mmHg",
+      "range" : "",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmHg",
+      "value" : "128/82"
+    },
+    {
+      "analysis" : "Puls vila",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "Puls vila  64  slag/min",
+      "range" : "",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "slag/min",
+      "value" : "64"
+    },
+    {
+      "analysis" : "Vikt",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "Vikt  84,2  kg",
+      "range" : "",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "kg",
+      "value" : "84,2"
+    },
+    {
+      "analysis" : "Längd",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "Längd  181  cm",
+      "range" : "",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "cm",
+      "value" : "181"
+    },
+    {
+      "analysis" : "Midjemått",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "Midjemått  94  cm",
+      "range" : "",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "cm",
+      "value" : "94"
+    },
+    {
+      "analysis" : "BMI",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "BMI  25,7  kg/m²  18,5–25,0",
+      "range" : "18,5–25,0",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "kg/m²",
+      "value" : "25,7"
+    },
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "B-Hb  149  g/L  134–170",
+      "range" : "134–170",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "149"
+    },
+    {
+      "analysis" : "fP-Glukos",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "fP-Glukos  5,3  mmol/L  4,2–6,0",
+      "range" : "4,2–6,0",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,3"
+    },
+    {
+      "analysis" : "fP-Kolesterol",
+      "flag" : "*",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "fP-Kolesterol  5,1  *  mmol/L  <5,0",
+      "range" : "<5,0",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "5,1"
+    },
+    {
+      "analysis" : "B-HbA1c",
+      "flag" : "",
+      "lab" : "Exempel Företagshälsa",
+      "npu" : "",
+      "printed" : "B-HbA1c  35  mmol/mol  27–42",
+      "range" : "27–42",
+      "sampleDay" : "2026-04-22",
+      "sampleTime" : "10:30",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/mol",
+      "value" : "35"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Provsvar från Exempel Företagshälsa.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

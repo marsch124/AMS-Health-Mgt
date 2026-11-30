@@ -1,0 +1,127 @@
+import SwiftUI
+import HealthCore
+#if os(macOS)
+import AppKit
+#endif
+
+/// Test-only picture arguments (active only with `-uiTesting`): they put a screen that sits one tap deeper on the
+/// window, so it can be photographed without clicking. See Docs/PICTURE-ARGS.md for the list.
+///   -show:<key>    a sheet or a deeper screen (keys below)     -person:erik|maria|both   who is shown
+///   -size:1100x700 the window's size (Mac)
+enum PictureArgs {
+    static var show: String? { RunMode.isUITest ? RunMode.value("show") : nil }
+    static var person: String? { RunMode.isUITest ? RunMode.value("person") : nil }
+
+    /// Keys that open as a real sheet over the app (so the sheet's own size and buttons are seen).
+    static let sheetKeys: Set<String> = [
+        "doseForm", "doseEdit", "card", "quarterly", "blodAdd", "blodEdit", "blodResearch", "trendAdd", "measureEdit",
+        "contactForm", "profileEdit", "visitDetail", "visitEdit", "visitNew", "import", "confirm", "cutout", "settings",
+        "recovery", "exportOpen", "notionSheet", "erase", "letterEdit",
+    ]
+
+    /// Applies "-person:" once the store exists.
+    @MainActor static func apply(to store: Store) {
+        guard let p = person else { return }
+        switch p {
+        case "both": store.show(person: DeviceSettings.both)
+        case "erik": store.show(person: Sample.erik)
+        case "maria": store.show(person: Sample.maria)
+        default: break
+        }
+    }
+
+    /// "-size:1100x700": the window is set to this content size (the owner's small Mac).
+    static func applySize() {
+        #if os(macOS)
+        guard RunMode.isUITest, let s = RunMode.value("size") else { return }
+        let parts = s.split(separator: "x").compactMap { Double($0) }
+        guard parts.count == 2 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            NSApp.windows.first(where: { $0.isVisible || $0.canBecomeMain })?.setContentSize(NSSize(width: parts[0], height: parts[1]))
+        }
+        #endif
+    }
+}
+
+struct PictureTarget: Identifiable { let id: String }
+
+/// The sheet for a `-show:` key.
+struct PictureSheet: View {
+    let key: String
+    @EnvironmentObject private var store: Store
+    private var mod: Module { Modules.module("kontakter") }
+    private var erik: String { store.data.livePeople.first?.id ?? "" }
+
+    var body: some View {
+        switch key {
+        case "doseForm": DoseForm(existing: nil)
+        case "doseEdit": DoseForm(existing: store.data.doses.first { $0.given && !$0.isRemoved })
+        case "card": VaccinCardView(personID: erik)
+        case "quarterly": LifestyleFormView()
+        case "blodAdd": BlodEditView(existing: nil)
+        case "blodEdit": BlodEditView(existing: store.data.labs.first { !$0.isRemoved })
+        case "blodResearch": if let v = store.data.labs.first(where: { !$0.isRemoved && $0.isOutside }) ?? store.data.labs.first { BlodResearchSheet(value: v) }
+        case "trendAdd": EnheterMeasureForm(card: nil, editing: nil)
+        case "contactForm": if let c = store.data.contacts.first(where: { !$0.isRemoved }) { KontaktEditView(contact: c, module: Modules.module("kontakter")).visaSheetFrame() }
+        case "profileEdit": if let p = store.data.livePeople.first { ProfilEditView(person: p, module: Modules.module("profil")).visaSheetFrame() }
+        case "visitDetail": if let e = store.data.timeline.first(where: { !$0.isRemoved }) { TidslinjeDetailView(entryID: e.id, module: Modules.module("tidslinje")) { _ in } }
+        case "visitEdit": if let e = store.data.timeline.first(where: { !$0.isRemoved }) { TidslinjeEditView(entry: e, module: Modules.module("tidslinje")).visaSheetFrame() }
+        case "visitNew": TidslinjeEditView(entry: TimelineEntry(meta: Meta(personID: store.personForNew, provenance: .typed), day: Day.today, kind: "annat", status: "klar"), module: Modules.module("tidslinje")).visaSheetFrame()
+        case "import": ImportTray()
+        case "confirm": ImportConfirmView(paperID: store.data.papers.first { $0.id == "paper_lab26" }?.id ?? store.data.papers.first?.id ?? "")
+        case "settings": SettingsView()
+        case "recovery": RecoverySheetView()
+        case "exportOpen": ExportOpenView()
+        case "notionSheet": NotionImportView()
+        case "erase": if let p = store.data.livePeople.first { EraseConfirmView(person: p) { } }
+        default: Text("Okänd bild: \(key)")
+        }
+    }
+}
+
+/// A deeper screen for a `-show:` key, shown in the detail column in place of the part.
+struct PictureScreen: View {
+    let key: String
+    @EnvironmentObject private var store: Store
+    private var erik: String { store.personFilter.isEmpty ? (store.data.livePeople.first?.id ?? "") : store.personFilter }
+
+    var body: some View {
+        switch key {
+        case "blod": BlodScreen()
+        case "blodDetail": if let v = store.data.labs.first(where: { !$0.isRemoved && $0.key == "hba1c" }) ?? store.data.labs.first(where: { !$0.isRemoved }) { BlodDetailView(valueID: v.id) }
+        case "hjarta": LivslangdHjartaScreen(personID: erik)
+        case "bio": LivslangdBioScreen(personID: erik)
+        case "checklist": LivslangdChecklistScreen()
+        case "trends": TrendsScreen()
+        case "trendDetail": TrendDetailView(card: .weight, personID: erik)
+        case "trendDetailPulse": TrendDetailView(card: .restingPulse, personID: erik)
+        case "guide": GuideView()
+        case "whatsnew": WhatsNewView()
+        case "changelog": ChangeLogView()
+        case "personEditor": if let p = store.data.livePeople.first { PersonEditor(person: p, isNew: false) }
+        case "personNew": PersonEditor(person: Person(meta: Meta(personID: ""), order: 5), isNew: true)
+        case "lock": LockView { }
+        case let k where k.hasPrefix("settings:"): SettingsPart(name: String(k.dropFirst(9)))
+        default: Text("Okänd bild: \(key)")
+        }
+    }
+}
+
+/// One Settings section on its own, so a long Form can be photographed part by part.
+struct SettingsPart: View {
+    let name: String
+    var body: some View {
+        Form {
+            switch name {
+            case "people": SettingsPeopleSection()
+            case "device": SettingsDeviceSection(); SettingsLockSection()
+            case "papers": SettingsPapersSection(); SettingsCloudSection()
+            case "backups": SettingsBackupsSection(); SettingsExportSection()
+            case "log": SettingsLogSection(); SettingsRemindersSection()
+            case "reading": ReadingSettingsSection(); DevicesSettingsSection()
+            case "about": SettingsAboutSection()
+            default: Text("Okänd del")
+            }
+        }.formStyle(.grouped).navigationTitle("Inställningar")
+    }
+}

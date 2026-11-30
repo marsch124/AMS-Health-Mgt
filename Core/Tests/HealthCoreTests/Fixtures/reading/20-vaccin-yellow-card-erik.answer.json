@@ -1,0 +1,116 @@
+{
+  "_meta" : {
+    "group" : "vaccin",
+    "personnummer" : [
+
+    ],
+    "trap" : "Expected: dose 2 `sure: false` (batch left empty) and an entry in `unclear`; handwriting 1/l/I confusion; stamp text must not be read as a vaccine; rotated page; JPG"
+  },
+  "day" : "2023-01-17",
+  "doses" : [
+    {
+      "batch" : "VA1827B",
+      "day" : "2019-03-12",
+      "doseLabel" : "Dos 1",
+      "doseNumber" : 1,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2019-03-12  FSME-Immun  Dos 1  VA1827B",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    },
+    {
+      "batch" : "",
+      "day" : "2019-04-16",
+      "doseLabel" : "Dos 2",
+      "doseNumber" : 2,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2019-04-16  FSME-Immun  Dos 2  ",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : false,
+      "vaccinator" : ""
+    },
+    {
+      "batch" : "VB2044A",
+      "day" : "2020-03-10",
+      "doseLabel" : "Dos 3",
+      "doseNumber" : 3,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2020-03-10  FSME-Immun  Dos 3  VB2044A",
+      "product" : "FSME-Immun",
+      "protectsAgainst" : [
+        "TBE"
+      ],
+      "seriesTotal" : 3,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    },
+    {
+      "batch" : "SM8821",
+      "day" : "2023-01-17",
+      "doseLabel" : "",
+      "doseNumber" : 0,
+      "place" : "Exempel Vaccinationsmottagning",
+      "printed" : "2023-01-17  Gula febern (Stamaril)    SM8821",
+      "product" : "Gula febern (Stamaril)",
+      "protectsAgainst" : [
+        "gula febern"
+      ],
+      "seriesTotal" : 0,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    }
+  ],
+  "issuer" : "",
+  "issuerAddress" : "",
+  "issuerPhone" : "",
+  "kind" : "vaccination",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Handskrivet vaccinationskort med stämplar.",
+  "title" : "Vaccinationskort",
+  "unclear" : [
+    "Batchnummer för dos 2 är delvis täckt av en stämpel"
+  ],
+  "visits" : [
+
+  ]
+}

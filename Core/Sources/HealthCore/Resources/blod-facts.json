@@ -1,0 +1,722 @@
+{
+ "name": "blod-facts",
+ "checked": "2026-11-30",
+ "verified": false,
+ "source": "Sammanställt för appen från hur svenska labbsvar skriver analysnamn. Inte hämtat från en officiell lista, och inga NPU-koder är inlagda (ej verifierade).",
+ "note": "Systemprefixet (P-, S-, B-, fP-, Pt- …) är en del av namnet. fP-Glukos och P-Glukos är olika nycklar. P- och S- av samma analys delar nyckel eftersom labb skriver olika.",
+ "groups": [
+  "Blodfetter",
+  "Blodsocker",
+  "Blodstatus",
+  "Lever",
+  "Njurar",
+  "Sköldkörtel",
+  "Inflammation",
+  "Vitaminer och mineraler",
+  "Hormoner",
+  "Övrigt"
+ ],
+ "analyses": [
+  {
+   "key": "kolesterol",
+   "name": "Kolesterol, totalt",
+   "group": "Blodfetter",
+   "variants": [
+    "P-Kolesterol",
+    "S-Kolesterol",
+    "Kolesterol",
+    "Kolesterol, totalt",
+    "P-Kolesterol, totalt"
+   ]
+  },
+  {
+   "key": "ldl",
+   "name": "LDL-kolesterol",
+   "group": "Blodfetter",
+   "variants": [
+    "P-LDL-kolesterol",
+    "S-LDL-kolesterol",
+    "LDL-kolesterol",
+    "LDL",
+    "P-Kolesterol LDL",
+    "P-LDL"
+   ]
+  },
+  {
+   "key": "hdl",
+   "name": "HDL-kolesterol",
+   "group": "Blodfetter",
+   "variants": [
+    "P-HDL-kolesterol",
+    "S-HDL-kolesterol",
+    "HDL-kolesterol",
+    "HDL",
+    "P-Kolesterol HDL",
+    "P-HDL"
+   ]
+  },
+  {
+   "key": "nonhdl",
+   "name": "Icke-HDL-kolesterol",
+   "group": "Blodfetter",
+   "variants": [
+    "P-Kolesterol, icke-HDL",
+    "S-Kolesterol, icke-HDL",
+    "Kolesterol, icke-HDL",
+    "Icke-HDL-kolesterol",
+    "P-Icke-HDL-kolesterol",
+    "S-Icke-HDL-kolesterol"
+   ]
+  },
+  {
+   "key": "triglycerider",
+   "name": "Triglycerider",
+   "group": "Blodfetter",
+   "variants": [
+    "P-Triglycerider",
+    "S-Triglycerider",
+    "Triglycerider",
+    "P-TG",
+    "S-TG"
+   ]
+  },
+  {
+   "key": "triglycerider-fp",
+   "name": "Triglycerider, fastande",
+   "group": "Blodfetter",
+   "variants": [
+    "fP-Triglycerider",
+    "fS-Triglycerider"
+   ]
+  },
+  {
+   "key": "apob",
+   "name": "Apolipoprotein B (ApoB)",
+   "group": "Blodfetter",
+   "variants": [
+    "P-Apolipoprotein B",
+    "S-Apolipoprotein B",
+    "Apolipoprotein B",
+    "ApoB",
+    "apoB",
+    "P-ApoB",
+    "S-ApoB"
+   ]
+  },
+  {
+   "key": "lpa",
+   "name": "Lipoprotein(a)",
+   "group": "Blodfetter",
+   "variants": [
+    "P-Lipoprotein(a)",
+    "S-Lipoprotein(a)",
+    "Lipoprotein(a)",
+    "Lipoprotein (a)",
+    "Lp(a)",
+    "P-Lp(a)",
+    "S-Lp(a)",
+    "P-Lipoprotein (a)",
+    "S-Lipoprotein (a)"
+   ]
+  },
+  {
+   "key": "glukos",
+   "name": "Glukos, fastande (plasma)",
+   "group": "Blodsocker",
+   "variants": [
+    "fP-Glukos"
+   ]
+  },
+  {
+   "key": "glukos-p",
+   "name": "Glukos (plasma, ej angiven fasta)",
+   "group": "Blodsocker",
+   "variants": [
+    "P-Glukos"
+   ]
+  },
+  {
+   "key": "hba1c",
+   "name": "Långtidssocker (HbA1c)",
+   "group": "Blodsocker",
+   "variants": [
+    "B-HbA1c",
+    "HbA1c",
+    "Hemoglobin A1c",
+    "B-Hemoglobin A1c",
+    "Hb A1c"
+   ]
+  },
+  {
+   "key": "insulin",
+   "name": "Insulin",
+   "group": "Blodsocker",
+   "variants": [
+    "P-Insulin",
+    "S-Insulin",
+    "Insulin"
+   ]
+  },
+  {
+   "key": "insulin-fp",
+   "name": "Insulin, fastande",
+   "group": "Blodsocker",
+   "variants": [
+    "fP-Insulin",
+    "fS-Insulin"
+   ]
+  },
+  {
+   "key": "hb",
+   "name": "Hemoglobin",
+   "group": "Blodstatus",
+   "variants": [
+    "B-Hemoglobin",
+    "B-Hb",
+    "Hemoglobin",
+    "Hb"
+   ]
+  },
+  {
+   "key": "lpk",
+   "name": "Vita blodkroppar (LPK)",
+   "group": "Blodstatus",
+   "variants": [
+    "B-Leukocyter",
+    "B-LPK",
+    "Leukocyter",
+    "LPK",
+    "B-Leukocyter (LPK)",
+    "B-Leukocyter, LPK"
+   ]
+  },
+  {
+   "key": "trombocyter",
+   "name": "Trombocyter (TPK)",
+   "group": "Blodstatus",
+   "variants": [
+    "B-Trombocyter",
+    "B-TPK",
+    "Trombocyter",
+    "TPK"
+   ]
+  },
+  {
+   "key": "erytrocyter",
+   "name": "Röda blodkroppar (EPK)",
+   "group": "Blodstatus",
+   "variants": [
+    "B-Erytrocyter",
+    "B-EPK",
+    "Erytrocyter",
+    "EPK"
+   ]
+  },
+  {
+   "key": "hematokrit",
+   "name": "Hematokrit (EVF)",
+   "group": "Blodstatus",
+   "variants": [
+    "B-EVF",
+    "EVF",
+    "B-Hematokrit",
+    "Hematokrit"
+   ]
+  },
+  {
+   "key": "mcv",
+   "name": "MCV",
+   "group": "Blodstatus",
+   "variants": [
+    "B-MCV",
+    "Erc-MCV",
+    "MCV",
+    "Erytrocytvolym",
+    "Erc-Volym, medel"
+   ]
+  },
+  {
+   "key": "mch",
+   "name": "MCH",
+   "group": "Blodstatus",
+   "variants": [
+    "B-MCH",
+    "Erc-MCH",
+    "MCH"
+   ]
+  },
+  {
+   "key": "mchc",
+   "name": "MCHC",
+   "group": "Blodstatus",
+   "variants": [
+    "B-MCHC",
+    "Erc-MCHC",
+    "MCHC"
+   ]
+  },
+  {
+   "key": "rdw",
+   "name": "RDW",
+   "group": "Blodstatus",
+   "variants": [
+    "B-RDW",
+    "Erc-RDW",
+    "RDW",
+    "B-RDW-CV",
+    "RDW-CV"
+   ]
+  },
+  {
+   "key": "lymfocyter-procent",
+   "name": "Lymfocyter, andel (%)",
+   "group": "Blodstatus",
+   "variants": [
+    "B-Lymfocyter, relativ",
+    "B-Lymfocyter %",
+    "B-Lymfocyter, andel",
+    "Lymfocyter %",
+    "Lymfocyter, relativ",
+    "B-Lymfocyter",
+    "Lymfocyter"
+   ],
+   "units": [
+    "%"
+   ]
+  },
+  {
+   "key": "lymfocyter",
+   "name": "Lymfocyter, antal",
+   "group": "Blodstatus",
+   "variants": [
+    "B-Lymfocyter, absolut",
+    "B-Lymfocyter",
+    "Lymfocyter, absolut",
+    "Lymfocyter"
+   ],
+   "units": [
+    "10^9/l",
+    "109/l",
+    "e9/l"
+   ]
+  },
+  {
+   "key": "neutrofiler",
+   "name": "Neutrofila granulocyter, antal",
+   "group": "Blodstatus",
+   "variants": [
+    "B-Neutrofiler",
+    "B-Neutrofila granulocyter",
+    "Neutrofiler",
+    "B-Neutrofiler, absolut"
+   ]
+  },
+  {
+   "key": "asat",
+   "name": "ASAT",
+   "group": "Lever",
+   "variants": [
+    "P-ASAT",
+    "S-ASAT",
+    "ASAT",
+    "P-ASAT (ASAT)"
+   ]
+  },
+  {
+   "key": "alat",
+   "name": "ALAT",
+   "group": "Lever",
+   "variants": [
+    "P-ALAT",
+    "S-ALAT",
+    "ALAT"
+   ]
+  },
+  {
+   "key": "alp",
+   "name": "ALP (alkaliskt fosfatas)",
+   "group": "Lever",
+   "variants": [
+    "P-ALP",
+    "S-ALP",
+    "ALP",
+    "P-Alkaliskt fosfatas",
+    "S-Alkaliskt fosfatas",
+    "Alkaliskt fosfatas"
+   ]
+  },
+  {
+   "key": "ggt",
+   "name": "GT (gamma-GT)",
+   "group": "Lever",
+   "variants": [
+    "P-GT",
+    "S-GT",
+    "GT",
+    "gamma-GT",
+    "P-gamma-GT",
+    "S-gamma-GT",
+    "P-Gamma-GT",
+    "S-Gamma-GT"
+   ]
+  },
+  {
+   "key": "bilirubin",
+   "name": "Bilirubin",
+   "group": "Lever",
+   "variants": [
+    "P-Bilirubin",
+    "S-Bilirubin",
+    "Bilirubin",
+    "P-Bilirubin, total"
+   ]
+  },
+  {
+   "key": "albumin",
+   "name": "Albumin",
+   "group": "Lever",
+   "variants": [
+    "P-Albumin",
+    "S-Albumin",
+    "Albumin"
+   ]
+  },
+  {
+   "key": "kreatinin",
+   "name": "Kreatinin",
+   "group": "Njurar",
+   "variants": [
+    "P-Kreatinin",
+    "S-Kreatinin",
+    "Kreatinin"
+   ]
+  },
+  {
+   "key": "egfr",
+   "name": "eGFR (njurfunktion, skattad)",
+   "group": "Njurar",
+   "variants": [
+    "Pt-eGFR",
+    "eGFR",
+    "P-eGFR",
+    "Pt-GFR, skattad",
+    "Pt-eGFR (kreatinin)",
+    "eGFR (kreatinin)"
+   ]
+  },
+  {
+   "key": "cystatinc",
+   "name": "Cystatin C",
+   "group": "Njurar",
+   "variants": [
+    "P-Cystatin C",
+    "S-Cystatin C",
+    "Cystatin C"
+   ]
+  },
+  {
+   "key": "urea",
+   "name": "Urea",
+   "group": "Njurar",
+   "variants": [
+    "P-Urea",
+    "S-Urea",
+    "Urea"
+   ]
+  },
+  {
+   "key": "urat",
+   "name": "Urat",
+   "group": "Njurar",
+   "variants": [
+    "P-Urat",
+    "S-Urat",
+    "Urat"
+   ]
+  },
+  {
+   "key": "natrium",
+   "name": "Natrium",
+   "group": "Njurar",
+   "variants": [
+    "P-Natrium",
+    "S-Natrium",
+    "Natrium"
+   ]
+  },
+  {
+   "key": "kalium",
+   "name": "Kalium",
+   "group": "Njurar",
+   "variants": [
+    "P-Kalium",
+    "S-Kalium",
+    "Kalium"
+   ]
+  },
+  {
+   "key": "ualbkrea",
+   "name": "Albumin/kreatinin i urin",
+   "group": "Njurar",
+   "variants": [
+    "U-Albumin/Kreatinin",
+    "U-Alb/Krea",
+    "U-Albumin/kreatinin-kvot",
+    "U-Albumin/Kreatinin, kvot"
+   ]
+  },
+  {
+   "key": "tsh",
+   "name": "TSH",
+   "group": "Sköldkörtel",
+   "variants": [
+    "P-TSH",
+    "S-TSH",
+    "TSH"
+   ]
+  },
+  {
+   "key": "t4fri",
+   "name": "Fritt T4",
+   "group": "Sköldkörtel",
+   "variants": [
+    "P-T4, fritt",
+    "S-T4, fritt",
+    "fT4",
+    "P-Tyroxin, fritt",
+    "S-Tyroxin, fritt",
+    "P-fT4",
+    "S-fT4"
+   ]
+  },
+  {
+   "key": "t3fri",
+   "name": "Fritt T3",
+   "group": "Sköldkörtel",
+   "variants": [
+    "P-T3, fritt",
+    "S-T3, fritt",
+    "fT3",
+    "P-Trijodtyronin, fritt",
+    "S-Trijodtyronin, fritt",
+    "P-fT3",
+    "S-fT3"
+   ]
+  },
+  {
+   "key": "crp",
+   "name": "CRP",
+   "group": "Inflammation",
+   "variants": [
+    "P-CRP",
+    "S-CRP",
+    "CRP"
+   ]
+  },
+  {
+   "key": "hscrp",
+   "name": "CRP, högkänsligt (hs-CRP)",
+   "group": "Inflammation",
+   "variants": [
+    "P-CRP, högkänsligt",
+    "S-CRP, högkänsligt",
+    "hs-CRP",
+    "P-hsCRP",
+    "S-hsCRP",
+    "P-CRP (hs)",
+    "P-CRP, hs"
+   ]
+  },
+  {
+   "key": "sr",
+   "name": "Sänka (SR)",
+   "group": "Inflammation",
+   "variants": [
+    "B-SR",
+    "SR",
+    "B-Sänka",
+    "Sänka"
+   ]
+  },
+  {
+   "key": "jarn",
+   "name": "Järn",
+   "group": "Vitaminer och mineraler",
+   "variants": [
+    "P-Järn",
+    "S-Järn",
+    "Järn"
+   ]
+  },
+  {
+   "key": "ferritin",
+   "name": "Ferritin",
+   "group": "Vitaminer och mineraler",
+   "variants": [
+    "P-Ferritin",
+    "S-Ferritin",
+    "Ferritin"
+   ]
+  },
+  {
+   "key": "folat",
+   "name": "Folat",
+   "group": "Vitaminer och mineraler",
+   "variants": [
+    "P-Folat",
+    "S-Folat",
+    "fP-Folat",
+    "fS-Folat",
+    "Folat"
+   ]
+  },
+  {
+   "key": "b12",
+   "name": "Vitamin B12 (kobalamin)",
+   "group": "Vitaminer och mineraler",
+   "variants": [
+    "P-Kobalamin",
+    "S-Kobalamin",
+    "Kobalamin",
+    "Vitamin B12",
+    "P-Vitamin B12",
+    "S-Vitamin B12",
+    "B12"
+   ]
+  },
+  {
+   "key": "d25",
+   "name": "D-vitamin (25-OH)",
+   "group": "Vitaminer och mineraler",
+   "variants": [
+    "P-25-OH-vitamin D",
+    "S-25-OH-vitamin D",
+    "25-OH-vitamin D",
+    "P-25-hydroxi-vitamin D",
+    "S-25-hydroxi-vitamin D",
+    "25-hydroxivitamin D",
+    "D-vitamin",
+    "P-Kalcidiol",
+    "S-Kalcidiol"
+   ]
+  },
+  {
+   "key": "kalcium",
+   "name": "Kalcium",
+   "group": "Vitaminer och mineraler",
+   "variants": [
+    "P-Kalcium",
+    "S-Kalcium",
+    "Kalcium",
+    "P-Kalcium, totalt",
+    "S-Kalcium, totalt"
+   ]
+  },
+  {
+   "key": "magnesium",
+   "name": "Magnesium",
+   "group": "Vitaminer och mineraler",
+   "variants": [
+    "P-Magnesium",
+    "S-Magnesium",
+    "Magnesium"
+   ]
+  },
+  {
+   "key": "testosteron",
+   "name": "Testosteron",
+   "group": "Hormoner",
+   "variants": [
+    "P-Testosteron",
+    "S-Testosteron",
+    "Testosteron"
+   ]
+  },
+  {
+   "key": "shbg",
+   "name": "SHBG",
+   "group": "Hormoner",
+   "variants": [
+    "P-SHBG",
+    "S-SHBG",
+    "SHBG"
+   ]
+  },
+  {
+   "key": "kortisol",
+   "name": "Kortisol",
+   "group": "Hormoner",
+   "variants": [
+    "P-Kortisol",
+    "S-Kortisol",
+    "Kortisol"
+   ]
+  },
+  {
+   "key": "psa",
+   "name": "PSA",
+   "group": "Hormoner",
+   "variants": [
+    "P-PSA",
+    "S-PSA",
+    "PSA"
+   ]
+  },
+  {
+   "key": "estradiol",
+   "name": "Östradiol",
+   "group": "Hormoner",
+   "variants": [
+    "P-Östradiol",
+    "S-Östradiol",
+    "Östradiol",
+    "S-Estradiol",
+    "P-Estradiol"
+   ]
+  },
+  {
+   "key": "fsh",
+   "name": "FSH",
+   "group": "Hormoner",
+   "variants": [
+    "P-FSH",
+    "S-FSH",
+    "FSH"
+   ]
+  },
+  {
+   "key": "lh",
+   "name": "LH",
+   "group": "Hormoner",
+   "variants": [
+    "P-LH",
+    "S-LH",
+    "LH"
+   ]
+  },
+  {
+   "key": "ck",
+   "name": "CK (kreatinkinas)",
+   "group": "Övrigt",
+   "variants": [
+    "P-CK",
+    "S-CK",
+    "CK",
+    "P-Kreatinkinas",
+    "S-Kreatinkinas"
+   ]
+  },
+  {
+   "key": "troponin",
+   "name": "Troponin T",
+   "group": "Övrigt",
+   "variants": [
+    "P-Troponin T",
+    "P-Troponin T, högkänsligt",
+    "S-Troponin T",
+    "Troponin T"
+   ]
+  }
+ ],
+ "research": []
+}

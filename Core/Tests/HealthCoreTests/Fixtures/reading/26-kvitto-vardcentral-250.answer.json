@@ -1,0 +1,44 @@
+{
+  "_meta" : {
+    "group" : "kvitto",
+    "personnummer" : [
+
+    ],
+    "trap" : "Short receipt: kind lakarbesok, amount 250; no diagnosis anywhere (the reader must not invent one)"
+  },
+  "day" : "2026-10-05",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Vårdcentral Exempelstad",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "kvitto",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Kvitto för läkarbesök på vårdcentral, 250 kr.",
+  "title" : "Kvitto patientavgift",
+  "unclear" : [
+
+  ],
+  "visits" : [
+    {
+      "day" : "2026-10-05",
+      "kind" : "lakarbesok",
+      "paidSEK" : 250,
+      "printed" : "Besök läkare, vårdcentral",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "what" : "Besök läkare, vårdcentral",
+      "who" : "Exempel Vårdcentral Exempelstad"
+    }
+  ]
+}

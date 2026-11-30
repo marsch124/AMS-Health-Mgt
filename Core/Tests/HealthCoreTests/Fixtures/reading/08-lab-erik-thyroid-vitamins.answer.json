@@ -1,0 +1,148 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "0,5 (TSH) and 5 (ferritin) in the same table; 'L' flag as a letter (not a star); ranges starting with '>'"
+  },
+  "day" : "2026-07-08",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Klinisk kemi",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "P-TSH",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-TSH  0,5  mIE/L  0,4–4,0",
+      "range" : "0,4–4,0",
+      "sampleDay" : "2026-07-08",
+      "sampleTime" : "08:20",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mIE/L",
+      "value" : "0,5"
+    },
+    {
+      "analysis" : "P-fT4",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-fT4  15  pmol/L  12–22",
+      "range" : "12–22",
+      "sampleDay" : "2026-07-08",
+      "sampleTime" : "08:20",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "pmol/L",
+      "value" : "15"
+    },
+    {
+      "analysis" : "S-Kobalamin",
+      "flag" : "L",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Kobalamin  180  L  pmol/L  200–700",
+      "range" : "200–700",
+      "sampleDay" : "2026-07-08",
+      "sampleTime" : "08:20",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "pmol/L",
+      "value" : "180"
+    },
+    {
+      "analysis" : "S-Folat",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Folat  12  nmol/L  >7",
+      "range" : ">7",
+      "sampleDay" : "2026-07-08",
+      "sampleTime" : "08:20",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "nmol/L",
+      "value" : "12"
+    },
+    {
+      "analysis" : "S-Vitamin D",
+      "flag" : "L",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Vitamin D  38  L  nmol/L  50–125",
+      "range" : "50–125",
+      "sampleDay" : "2026-07-08",
+      "sampleTime" : "08:20",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "nmol/L",
+      "value" : "38"
+    },
+    {
+      "analysis" : "S-Ferritin",
+      "flag" : "L",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "S-Ferritin  5  L  µg/L  30–400",
+      "range" : "30–400",
+      "sampleDay" : "2026-07-08",
+      "sampleTime" : "08:20",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "µg/L",
+      "value" : "5"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Provsvar från Exempel Klinisk kemi.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

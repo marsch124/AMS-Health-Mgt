@@ -1,0 +1,168 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "Text values ('Neg', 'Spår') are values as printed; '<3' value and '<3,0' range; unit missing on two lines; flag H on a text value"
+  },
+  "day" : "2026-08-11",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Klinisk kemi",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "U-Albumin",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "U-Albumin  <3  mg/L  <20",
+      "range" : "<20",
+      "sampleDay" : "2026-08-11",
+      "sampleTime" : "09:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mg/L",
+      "value" : "<3"
+    },
+    {
+      "analysis" : "U-Kreatinin",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "U-Kreatinin  11,4  mmol/L",
+      "range" : "",
+      "sampleDay" : "2026-08-11",
+      "sampleTime" : "09:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mmol/L",
+      "value" : "11,4"
+    },
+    {
+      "analysis" : "U-Albumin/Kreatinin",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "U-Albumin/Kreatinin  <3  mg/mmol  <3,0",
+      "range" : "<3,0",
+      "sampleDay" : "2026-08-11",
+      "sampleTime" : "09:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mg/mmol",
+      "value" : "<3"
+    },
+    {
+      "analysis" : "P-Cystatin C",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-Cystatin C  0,98  mg/L  0,60–1,00",
+      "range" : "0,60–1,00",
+      "sampleDay" : "2026-08-11",
+      "sampleTime" : "09:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mg/L",
+      "value" : "0,98"
+    },
+    {
+      "analysis" : "Pt-eGFR",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "Pt-eGFR  91  mL/min/1,73 m²  >60",
+      "range" : ">60",
+      "sampleDay" : "2026-08-11",
+      "sampleTime" : "09:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mL/min/1,73 m²",
+      "value" : "91"
+    },
+    {
+      "analysis" : "U-Glukos",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "U-Glukos  Neg  Neg",
+      "range" : "Neg",
+      "sampleDay" : "2026-08-11",
+      "sampleTime" : "09:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "",
+      "value" : "Neg"
+    },
+    {
+      "analysis" : "U-Protein",
+      "flag" : "H",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "U-Protein  Spår  H  Neg",
+      "range" : "Neg",
+      "sampleDay" : "2026-08-11",
+      "sampleTime" : "09:15",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "",
+      "value" : "Spår"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Provsvar från Exempel Klinisk kemi.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

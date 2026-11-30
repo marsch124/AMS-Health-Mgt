@@ -1,0 +1,94 @@
+{
+  "_meta" : {
+    "group" : "vaccin",
+    "personnummer" : [
+
+    ],
+    "trap" : "Product changes between dose 2 and dose 3; dose 3 has no 'av N' so seriesTotal is 0; batch '300112B' mixes digits and letters"
+  },
+  "day" : "2021-12-14",
+  "doses" : [
+    {
+      "batch" : "EW4567",
+      "day" : "2021-05-20",
+      "doseLabel" : "Dos 1",
+      "doseNumber" : 1,
+      "place" : "Exempel Vaccinationscentrum",
+      "printed" : "2021-05-20  Comirnaty  Dos 1  EW4567",
+      "product" : "Comirnaty",
+      "protectsAgainst" : [
+        "covid-19"
+      ],
+      "seriesTotal" : 2,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    },
+    {
+      "batch" : "FD9102",
+      "day" : "2021-06-24",
+      "doseLabel" : "Dos 2",
+      "doseNumber" : 2,
+      "place" : "Exempel Vaccinationscentrum",
+      "printed" : "2021-06-24  Comirnaty  Dos 2  FD9102",
+      "product" : "Comirnaty",
+      "protectsAgainst" : [
+        "covid-19"
+      ],
+      "seriesTotal" : 2,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    },
+    {
+      "batch" : "300112B",
+      "day" : "2021-12-14",
+      "doseLabel" : "Dos 3",
+      "doseNumber" : 3,
+      "place" : "Exempel Vaccinationscentrum",
+      "printed" : "2021-12-14  Spikevax  Dos 3  300112B",
+      "product" : "Spikevax",
+      "protectsAgainst" : [
+        "covid-19"
+      ],
+      "seriesTotal" : 0,
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "vaccinator" : ""
+    }
+  ],
+  "issuer" : "Exempel Vaccinationsmottagning",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "vaccination",
+  "labs" : [
+
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Covid-19-vaccination för Erik.",
+  "title" : "Vaccinationskort",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}

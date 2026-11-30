@@ -1,0 +1,188 @@
+{
+  "_meta" : {
+    "group" : "lab",
+    "personnummer" : [
+
+    ],
+    "trap" : "Flag H appears in a separate column; '10^9/L' unit; a flagged CRP is shown without any colour cue (a value outside range is never red in the app)"
+  },
+  "day" : "2026-01-19",
+  "doses" : [
+
+  ],
+  "issuer" : "Exempel Klinisk kemi",
+  "issuerAddress" : "Exempelgatan 1, 600 00 Exempelstad",
+  "issuerPhone" : "011-000 00 00",
+  "kind" : "labbsvar",
+  "labs" : [
+    {
+      "analysis" : "B-LPK",
+      "flag" : "H",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-LPK  11,2  H  10^9/L  3,5–8,8",
+      "range" : "3,5–8,8",
+      "sampleDay" : "2026-01-19",
+      "sampleTime" : "11:45",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "11,2"
+    },
+    {
+      "analysis" : "B-Neutrofila",
+      "flag" : "H",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Neutrofila  7,9  H  10^9/L  1,8–6,3",
+      "range" : "1,8–6,3",
+      "sampleDay" : "2026-01-19",
+      "sampleTime" : "11:45",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "7,9"
+    },
+    {
+      "analysis" : "B-Lymfocyter",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Lymfocyter  2,3  10^9/L  1,1–3,5",
+      "range" : "1,1–3,5",
+      "sampleDay" : "2026-01-19",
+      "sampleTime" : "11:45",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "2,3"
+    },
+    {
+      "analysis" : "B-Monocyter",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Monocyter  0,8  10^9/L  0,2–0,8",
+      "range" : "0,2–0,8",
+      "sampleDay" : "2026-01-19",
+      "sampleTime" : "11:45",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "0,8"
+    },
+    {
+      "analysis" : "B-Eosinofila",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Eosinofila  0,1  10^9/L  <0,5",
+      "range" : "<0,5",
+      "sampleDay" : "2026-01-19",
+      "sampleTime" : "11:45",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "0,1"
+    },
+    {
+      "analysis" : "B-Hb",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-Hb  141  g/L  134–170",
+      "range" : "134–170",
+      "sampleDay" : "2026-01-19",
+      "sampleTime" : "11:45",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "g/L",
+      "value" : "141"
+    },
+    {
+      "analysis" : "B-TPK",
+      "flag" : "",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "B-TPK  268  10^9/L  145–348",
+      "range" : "145–348",
+      "sampleDay" : "2026-01-19",
+      "sampleTime" : "11:45",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "10^9/L",
+      "value" : "268"
+    },
+    {
+      "analysis" : "P-CRP",
+      "flag" : "H",
+      "lab" : "Exempel Klinisk kemi",
+      "npu" : "",
+      "printed" : "P-CRP  31  H  mg/L  <10",
+      "range" : "<10",
+      "sampleDay" : "2026-01-19",
+      "sampleTime" : "11:45",
+      "spot" : {
+        "h" : 0,
+        "page" : 1,
+        "w" : 0,
+        "x" : 0,
+        "y" : 0
+      },
+      "sure" : true,
+      "unit" : "mg/L",
+      "value" : "31"
+    }
+  ],
+  "personName" : "Erik Testsson",
+  "summary" : "Provsvar från Exempel Klinisk kemi.",
+  "title" : "Labbsvar",
+  "unclear" : [
+
+  ],
+  "visits" : [
+
+  ]
+}
