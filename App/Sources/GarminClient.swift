@@ -31,12 +31,20 @@ enum GarminKeys {
         #endif
         return q
     }
+    /// "Is a key saved?" is asked on every redraw of the pages that show device values, so the answer is remembered here and the
+    /// Keychain is asked once per person; saving and removing a key (the only ways it changes on this device) keep it right.
+    private static let lock = NSLock()
+    private static var known: [String: Bool] = [:]
+    private static func remember(_ saved: Bool?, _ person: String) { lock.lock(); known[person] = saved; lock.unlock() }
+
     @discardableResult static func save(_ key: String, person: String) -> Bool {
         remove(person: person)
         var item = match(person)
         item[kSecValueData as String] = Data(key.trimmingCharacters(in: .whitespacesAndNewlines).utf8)
         item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        return SecItemAdd(item as CFDictionary, nil) == errSecSuccess
+        let ok = SecItemAdd(item as CFDictionary, nil) == errSecSuccess
+        remember(ok ? true : nil, person)
+        return ok
     }
     static func read(person: String) -> String? {
         var q = match(person)
@@ -46,8 +54,18 @@ enum GarminKeys {
         guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data, let t = String(data: d, encoding: .utf8), !t.isEmpty else { return nil }
         return t
     }
-    static func remove(person: String) { SecItemDelete(match(person) as CFDictionary) }
-    static func isSaved(person: String) -> Bool { read(person: person) != nil }
+    static func remove(person: String) { SecItemDelete(match(person) as CFDictionary); remember(false, person) }
+    /// Asks only whether the item is there (the key itself is not fetched). Only a clear yes or no is remembered:
+    /// "the Keychain cannot be read right now" is asked again next time.
+    static func isSaved(person: String) -> Bool {
+        lock.lock(); let have = known[person]; lock.unlock()
+        if let have { return have }
+        var q = match(person)
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        let status = SecItemCopyMatching(q as CFDictionary, nil)
+        if status == errSecSuccess || status == errSecItemNotFound { remember(status == errSecSuccess, person) }
+        return status == errSecSuccess
+    }
 }
 
 actor GarminClient {

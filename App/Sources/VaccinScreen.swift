@@ -13,6 +13,7 @@ struct VaccinScreen: View {
     @State private var cardOf: CardTarget?
     @State private var width: CGFloat = 700
     @State private var allFinishing = false
+    @State private var fillingMany = false
     @State private var openOlder: Set<String> = []
     @State private var openDetail: Set<String> = []
     private let m = Modules.module("vaccin")
@@ -44,6 +45,7 @@ struct VaccinScreen: View {
         .navigationTitle("Vaccin")
         .sheet(item: $editing) { DoseForm(existing: $0.dose) }
         .sheet(item: $cardOf) { VaccinCardView(personID: $0.id) }
+        .sheet(isPresented: $fillingMany) { DoseBulkForm() }
     }
 
     // MARK: Tiles and the main button
@@ -116,6 +118,17 @@ struct VaccinScreen: View {
         if !list.isEmpty {
             VaccinCard(module: m, symbol: "pencil", title: "Att göra klart · \(list.count)", trailing: "saknar produkt eller dosnummer") {
                 VStack(spacing: 0) {
+                    // Several doses of the same vaccine: tick them and write the product once.
+                    let noProduct = list.filter { $0.product.trimmingCharacters(in: .whitespaces).isEmpty }.count
+                    if noProduct > 1 {
+                        line {
+                            AdaptiveStack(wide: wide) {
+                                Text("\(noProduct) doser saknar produkt. Samma vaccin på flera? Fyll i dem på en gång.").font(.footnote).foregroundStyle(.secondary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                SmallButton(word: "Fyll i flera", module: m) { fillingMany = true }.accessibilityIdentifier("vaccin-fill-many")
+                            }
+                        }
+                    }
                     ForEach(allFinishing ? list : Array(list.prefix(3))) { d in
                         line {
                             DoseLine(wide: wide, day: d.day,
@@ -325,201 +338,6 @@ struct DoseEdit: Identifiable {
     var id: String { dose?.id ?? "new" }
 }
 struct CardTarget: Identifiable { let id: String }
-
-// MARK: - The pieces of the page
-
-extension Look {
-    /// Amber: "something is missing here — fill it in". Its only meaning in the app.
-    static func missing(_ scheme: ColorScheme) -> Color { Color(hex: scheme == .dark ? Guide.missingNightHex : Guide.missingDayHex) }
-}
-
-extension View {
-    func vaccinCardLook() -> some View {
-        self.background(.background.secondary, in: RoundedRectangle(cornerRadius: Look.corner))
-            .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(Color.primary.opacity(0.10)))
-            .clipShape(RoundedRectangle(cornerRadius: Look.corner))
-    }
-}
-
-/// A card with a heading in the part's colour.
-struct VaccinCard<Content: View>: View {
-    let module: Module
-    let symbol: String
-    let title: String
-    var trailing: String = ""
-    var titleID: String = ""
-    @ViewBuilder var content: () -> Content
-    @Environment(\.colorScheme) private var scheme
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 6) {
-                Group {
-                    if symbol.isEmpty { Text(verbatim: title).accessibilityIdentifier(titleID) } else { Label(title, systemImage: symbol) }
-                }
-                .font(.subheadline.weight(.semibold)).foregroundStyle(module.ink(scheme))
-                .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 8)
-                if !trailing.isEmpty { Text(trailing).font(.footnote).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8) }
-            }
-            .padding(.horizontal, 12).padding(.vertical, 8)
-            Divider()
-            content()
-        }
-        .vaccinCardLook()
-    }
-}
-
-/// A big number with its words right beside it.
-struct VaccinTile: View {
-    let value: String
-    let word: String
-    var tint: Color = .primary
-    let id: String
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(value).font(.title2.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(tint).accessibilityIdentifier(id)
-            Text(word).font(.footnote).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.horizontal, 12).padding(.vertical, 6)
-        .frame(maxWidth: .infinity, minHeight: 56, maxHeight: .infinity, alignment: .topLeading)
-        .vaccinCardLook()
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// Side by side when wide, stacked when narrow.
-struct AdaptiveStack<Content: View>: View {
-    let wide: Bool
-    @ViewBuilder var content: () -> Content
-    var body: some View {
-        if wide { HStack(alignment: .firstTextBaseline, spacing: 8, content: content) } else { VStack(alignment: .leading, spacing: 2, content: content) }
-    }
-}
-
-/// One dose line: date · what · a third column · a last column. Wide: four columns. Narrow: two lines.
-struct DoseLine<Third: View, Last: View>: View {
-    static var dayWidth: CGFloat { 92 }
-    static var thirdWidth: CGFloat { 170 }
-    static var lastWidth: CGFloat { 96 }
-    let wide: Bool
-    let day: String
-    /// Shown in place of the day when set (a period, "Används nu").
-    var dateText: String? = nil
-    var lead: AnyView? = nil
-    let main: Text
-    var caption: String = ""
-    var chip: AnyView? = nil
-    var dw: CGFloat = 92
-    var tw: CGFloat = 170
-    var lw: CGFloat = 96
-    @ViewBuilder var third: () -> Third
-    @ViewBuilder var last: () -> Last
-    private var date: some View { Text(verbatim: dateText ?? (day.isEmpty ? "Utan datum" : Day.shown(day))).font(.subheadline.weight(.semibold)).monospacedDigit() }
-    private var what: some View {
-        VStack(alignment: .leading, spacing: 1) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) { if let lead { lead }; main.font(.subheadline).multilineTextAlignment(.leading); if let chip { chip } }
-            if !caption.isEmpty { Text(caption).font(.footnote).foregroundStyle(.secondary) }
-        }
-    }
-    var body: some View {
-        if wide {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                date.frame(width: dw, alignment: .leading)
-                what.frame(maxWidth: .infinity, alignment: .leading)
-                third().frame(width: tw, alignment: .leading)
-                last().frame(width: lw, alignment: .leading)
-            }
-        } else {
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) { date; Spacer(minLength: 4); last() }
-                what
-                third()
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-}
-
-/// Amber chip: what is missing on a dose.
-struct MissingChip: View {
-    let dose: VaccineDose
-    @Environment(\.colorScheme) private var scheme
-    private var word: String {
-        let noProduct = dose.product.trimmingCharacters(in: .whitespaces).isEmpty
-        let noNumber = dose.doseNumber == 0 && dose.doseLabel.trimmingCharacters(in: .whitespaces).isEmpty
-        return noProduct && noNumber ? "Produkt och dosnummer saknas" : noProduct ? "Produkt saknas" : "Dosnummer saknas"
-    }
-    var body: some View {
-        Text(word).font(.footnote).lineLimit(1)
-            .padding(.horizontal, 8).padding(.vertical, 1)
-            .foregroundStyle(Look.missing(scheme))
-            .background(Look.missing(scheme).opacity(0.15), in: Capsule())
-            .accessibilityIdentifier("chip-missing")
-    }
-}
-
-/// A small outlined button in the part's colour ("Fyll i", "Ändra").
-struct SmallButton: View {
-    let word: String
-    let module: Module
-    let action: () -> Void
-    @Environment(\.colorScheme) private var scheme
-    var body: some View {
-        Button(action: action) {
-            Text(word).font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
-                .padding(.horizontal, 10).padding(.vertical, 3)
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-/// "Visa alla 12" / "2 äldre doser" — opens the rest of a list in place.
-struct MoreButton: View {
-    let word: String
-    let open: Bool
-    let action: () -> Void
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 4) { Text(word); Image(systemName: open ? "chevron.up" : "chevron.down").font(.caption2) }
-                .font(.footnote).foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 7).contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-/// The paperclip with the number of papers; one tap opens the original (a menu when there are several).
-struct PaperCount: View {
-    let paperIDs: [String]
-    var word: String? = nil
-    @EnvironmentObject private var store: Store
-    @State private var url: URL?
-    private func show(_ id: String) {
-        guard let paper = store.data.paper(id) else { return }
-        _ = store.papers.read(paper)
-        url = store.papers.url(of: paper)
-    }
-    private var label: some View { Label(word ?? "\(paperIDs.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) }
-    var body: some View {
-        Group {
-            if paperIDs.count == 1 {
-                Button { show(paperIDs[0]) } label: { label }.buttonStyle(.borderless)
-            } else {
-                Menu {
-                    ForEach(Array(paperIDs.enumerated()), id: \.offset) { i, id in
-                        Button(store.data.paper(id)?.title.isEmpty == false ? store.data.paper(id)!.title : "Original \(i + 1)") { show(id) }
-                    }
-                } label: { label }
-                .menuStyle(.borderlessButton).fixedSize()
-            }
-        }
-        .quickLookPreview($url)
-        .accessibilityLabel("Öppna originalet, \(paperIDs.count) papper")
-        .accessibilityIdentifier("paper-link")
-    }
-}
 
 // MARK: - Protection, next dose, source
 

@@ -55,12 +55,30 @@ final class EnheterHub: ObservableObject {
     /// Reads the folder again (another device may have written a series through iCloud).
     func reload() {
         guard let folder else { return }
-        series = folder.all()
-        choices = folder.loadChoices()
         var t: [String: TrainingLog] = [:]
         for p in store?.data.livePeople ?? [] { if let log = folder.loadTraining(person: p.id) { t[p.id] = log } }
-        training = t
-        appleLine = HealthKitReader.shortHistoryLine(series.filter { $0.person == store?.device.operatorID })
+        apply(series: folder.all(), choices: folder.loadChoices(), training: t)
+    }
+
+    /// The same reading, off the main thread: Settings asks for it while the page is being scrolled, and the files can be in iCloud.
+    func reloadInBackground() async {
+        guard let folder else { return }
+        let people = store?.data.livePeople.map(\.id) ?? []
+        let read = await Task.detached(priority: .userInitiated) { () -> ([Series], SeriesChoices, [String: TrainingLog]) in
+            var t: [String: TrainingLog] = [:]
+            for id in people { if let log = folder.loadTraining(person: id) { t[id] = log } }
+            return (folder.all(), folder.loadChoices(), t)
+        }.value
+        apply(series: read.0, choices: read.1, training: read.2)
+    }
+
+    /// Only what really differs is set: an unchanged folder re-draws nothing.
+    private func apply(series s: [Series], choices c: SeriesChoices, training t: [String: TrainingLog]) {
+        if series != s { series = s }
+        if choices != c { choices = c }
+        if training != t { training = t }
+        let line = HealthKitReader.shortHistoryLine(s.filter { $0.person == store?.device.operatorID })
+        if appleLine != line { appleLine = line }
     }
 
     /// Refresh when the app opens (and when it comes back to the front), at most every half hour.

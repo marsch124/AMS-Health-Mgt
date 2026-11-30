@@ -47,7 +47,7 @@ struct ReadingSettingsSection: View {
             footer: {
                 Text("Före sändning läser telefonen själv papperet och svärtar varje personnummer. Bara de svärtade sidbilderna skickas; originalet ändras aldrig. Utan nyckel eller med läsningen avstängd sparas papperen ändå och väntar.")
             }
-            .onAppear { engine.attach(store); engine.keyChanged(); engine.costSeen = true; ceiling = store.data.settings.readingCeilingSEK > 0 ? Sv.text(store.data.settings.readingCeilingSEK, decimals: 0) : "" }
+            .onAppear { engine.attach(store); engine.keyChanged(); if !engine.costSeen { engine.costSeen = true }; ceiling = store.data.settings.readingCeilingSEK > 0 ? Sv.text(store.data.settings.readingCeilingSEK, decimals: 0) : "" }
 
             Section {
                 let month = SentLine.monthKronor(engine.sent, now: Date())

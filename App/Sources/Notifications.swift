@@ -19,9 +19,13 @@ enum SummaryNotifier {
     }
 
     static func reschedule(_ store: Store) async {
+        // A test run never talks to the notification service; and the service is never asked on the main thread
+        // (on an iOS 27 simulator it did not answer, and the app froze just after it opened).
+        guard !store.isTestRun else { return }
+        let id = identifier
+        await Task.detached { UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [id]) }.value
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [identifier])
-        guard !store.isTestRun, store.device.summaryHere, !store.needsUpdate else { return }
+        guard store.device.summaryHere, !store.needsUpdate else { return }
         let s = await status()
         guard s == .authorized || s == .provisional else { return }
         guard let plan = Reminders.plan(store.data, now: Date(), time: store.data.settings.summaryTime) else { return }

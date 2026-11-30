@@ -64,7 +64,8 @@ final class ImportEngine: ObservableObject {
         loadSent()
     }
 
-    func keyChanged() { hasKey = ReadingClient.hasKey }
+    /// Sets the value only when it differs, so asking again re-draws nothing.
+    func keyChanged() { let now = ReadingClient.hasKey; if now != hasKey { hasKey = now } }
 
     // MARK: Bringing files in
 

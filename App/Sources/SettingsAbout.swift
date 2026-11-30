@@ -5,10 +5,11 @@ import HealthCore
 
 /// When this build was made: the date of the app's own executable.
 enum AppBuild {
-    static var date: Date {
+    /// Read once: the file does not change while the app runs.
+    static let date: Date = {
         guard let url = Bundle.main.executableURL, let v = try? url.resourceValues(forKeys: [.contentModificationDateKey, .creationDateKey]) else { return Date() }
         return v.contentModificationDate ?? v.creationDate ?? Date()
-    }
+    }()
 }
 
 struct SettingsAboutSection: View {

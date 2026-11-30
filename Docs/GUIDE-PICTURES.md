@@ -15,12 +15,12 @@ Size: a normal iPhone screenshot (logical 393 x 852 pt, taken at 3x) is fine; th
 | guide-importera | Importera (the tray) with three files | "Vems papper?", "Välj filer", "Skanna med kameran", "Klistra in", and rows in states Läses, Väntar and Klar |
 | guide-bekrafta | "Bekräfta värden" for one lab paper | "Vems är det här?", values each beside a cut-out of the original, one "Ej bekräftad" line with its reason, the "Bekräfta alla" button |
 | guide-dokument | Dokument | "Att göra klart" with one waiting paper, "Läs väntande", "Löst"/"Stryk", the list with marks and the paperclip "Original" |
-| guide-vaccin | Vaccin | The sentence on top, "Kommande", "Vaccinationskort" with a batch number, "Skydd" with a "Källa" row opened, "Inför resa" |
+| guide-vaccin | Vaccin, launched with `-vaccinTodo`, person Erik | The three tiles, "Lägg till dos", "Kommande", "Att göra klart" with "Fyll i flera" and amber chips, the start of "Vaccinationskort" |
 | guide-blod | Blodvärden (Senaste provet) | The sentence, the switch Senaste provet / Alla värden, groups, one row outside the lab's range with the diamond and "över referens", "Lägg till värde" |
 | guide-kondition | Kondition och kropp | The five cards each with its sentence and small dot chart, "Lägg till mätning" |
-| guide-livslangd | Livslängd overview | The four cards (Blodvärden, Hjärta och kärl, Kondition och kropp, Biologisk ålder without a number), then Kvartalsformulär with each person's line and Kallelser |
+| guide-livslangd | Livslängd, person Erik | The three tiles, "Fyll i kvartalsformuläret", the "Översikt" card with its four rows (Biologisk ålder without a number), "Kvartalsformulär", the start of "Kallelser" |
 | guide-tidslinje | Tidslinje | "Kommande", a year heading with count and cost, the kind chips, rows with a planned mark and a paperclip count |
-| guide-visa | Visa på mottagningen | The large page: name, Överkänslighet, Läkemedel just nu, Vaccinationer, Blodprov, "Skriv ut" and "Dela som PDF" |
+| guide-visa | Profil, person Erik | The three tiles, "Ändra profil", the card with the name (Född, Personnummer, Listad på), "Frågas vid varje besök", "Visa på mottagningen" |
 | guide-trygg | Settings, scrolled to Lås / iCloud / Säkerhetskopior | The lock row with its footnote, iCloud state, one safety copy with "Återställ", "Gör en kopia nu", "Bevisa att kopian går att läsa" |
 | guide-paminnelser | Settings, scrolled to Påminnelser | The toggle "Lugn sammanfattning kvällen före", the time, "Visa på den här enheten", the stepper "Säg till 30 dagar innan en påfyllnadsdos" |
 

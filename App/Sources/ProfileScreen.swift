@@ -6,39 +6,63 @@ import HealthCore
 struct ProfileScreen: View {
     @EnvironmentObject private var store: Store
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     private let module = Modules.module("tidslinje")
     @State private var picked = ""
     @State private var editing: Person?
     @State private var showing = false
+    @State private var width: CGFloat = 700
+
+    private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
 
     var body: some View {
         let person = visaPerson(store, picked: picked)
-        List {
-            Section { VisaPersonPicker(picked: $picked) }.listRowSeparator(.hidden)
-            if let p = person {
-                Section {
-                    Text(p.name).font(.title2.weight(.semibold)).accessibilityIdentifier("profil-name")
-                    if !p.born.isEmpty {
-                        let age = Day.age(born: p.born, on: Day.today).map { " (\($0) år)" } ?? ""
-                        field("Född", Day.shown(p.born) + age)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                VisaPersonPicker(picked: $picked)
+                if let p = person {
+                    let listed = store.data.contacts.first { $0.id == p.listedAtID && !$0.isRemoved }?.name ?? ""
+                    let hyperAt = p.hypersensitivityAt ?? p.meta.modifiedAt
+                    let medsAt = p.medicinesNowAt ?? p.meta.modifiedAt
+                    topRow(p, listed: listed, older: min(hyperAt, medsAt))
+                    VaccinCard(module: module, symbol: "person", title: p.name, titleID: "profil-name") {
+                        VStack(spacing: 0) {
+                            field("Född") {
+                                if p.born.isEmpty { MissingChip(word: "Födelsedag saknas") } else {
+                                    Text(verbatim: Day.shown(p.born) + (Day.age(born: p.born, on: Day.today).map { " (\($0) år)" } ?? "")).font(.subheadline)
+                                }
+                            }
+                            if !p.personnummer.isEmpty { field("Personnummer") { Text(verbatim: p.personnummer).font(.subheadline).monospacedDigit() } }
+                            field("Listad på") {
+                                if listed.isEmpty { MissingChip(word: "Listad på saknas") } else { Text(verbatim: listed).font(.subheadline) }
+                            }
+                        }
                     }
-                    if !p.personnummer.isEmpty { field("Personnummer", p.personnummer) }
-                    field("Listad på", store.data.contacts.first { $0.id == p.listedAtID && !$0.isRemoved }?.name ?? "Inte angivet")
-                }
-                Section {
-                    lineBlock("Överkänslighet", p.hypersensitivity, at: p.hypersensitivityAt ?? p.meta.modifiedAt, by: p.hypersensitivityBy.isEmpty ? p.meta.changedBy : p.hypersensitivityBy, id: "profil-hyper")
-                    lineBlock("Läkemedel just nu", p.medicinesNow, at: p.medicinesNowAt ?? p.meta.modifiedAt, by: p.medicinesNowBy.isEmpty ? p.meta.changedBy : p.medicinesNowBy, id: "profil-meds")
-                } header: { Text("Frågas vid varje besök").font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme)) }
-                Section {
-                    Button { editing = p } label: { Label("Ändra", systemImage: "pencil").frame(maxWidth: .infinity, minHeight: 44) }
-                        .buttonStyle(MainButtonStyle(module: module)).accessibilityIdentifier("profil-edit")
-                    Button { showing = true } label: { Label("Visa på mottagningen", systemImage: "rectangle.on.rectangle").frame(maxWidth: .infinity, minHeight: 44) }
-                        .accessibilityIdentifier("profil-show")
+                    VaccinCard(module: module, symbol: "stethoscope", title: "Frågas vid varje besök") {
+                        VStack(spacing: 0) {
+                            if wide {
+                                HStack(spacing: 10) {
+                                    Text("Senast ändrad").frame(width: Self.dayWidth, alignment: .leading)
+                                    Text("Rad").frame(maxWidth: .infinity, alignment: .leading)
+                                    Text("Vem").frame(width: Self.byWidth, alignment: .leading)
+                                    Text("").frame(width: Self.lastWidth, alignment: .leading)
+                                }
+                                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
+                                Divider()
+                            }
+                            line("Överkänslighet", p.hypersensitivity, at: hyperAt, by: p.hypersensitivityBy.isEmpty ? p.meta.changedBy : p.hypersensitivityBy, id: "profil-hyper", person: p)
+                            line("Läkemedel just nu", p.medicinesNow, at: medsAt, by: p.medicinesNowBy.isEmpty ? p.meta.changedBy : p.medicinesNowBy, id: "profil-meds", person: p)
+                        }
+                    }
+                    Button { showing = true } label: { Label("Visa på mottagningen", systemImage: "rectangle.on.rectangle") }
+                        .frame(minHeight: 44).accessibilityIdentifier("profil-show")
                     Text("Överkänslighet och läkemedel skrivs för hand tills delarna Allergier och Läkemedel finns.").font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    ContentUnavailableView("Ingen person än", systemImage: "person").frame(maxWidth: .infinity)
                 }
-            } else {
-                ContentUnavailableView("Ingen person än", systemImage: "person")
             }
+            .padding(.horizontal, Look.side).padding(.bottom, 24)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         }
         .pictureScroll()
         .navigationTitle("Profil")
@@ -51,19 +75,56 @@ struct ProfileScreen: View {
         }
     }
 
-    private func field(_ name: String, _ value: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) { Text(name).font(.subheadline).foregroundStyle(.secondary); Text(value).font(.body) }
-            .accessibilityElement(children: .combine)
+    private static let dayWidth: CGFloat = 100
+    private static let byWidth: CGFloat = 140
+    private static let lastWidth: CGFloat = 70
+
+    @ViewBuilder private func topRow(_ p: Person, listed: String, older: Date) -> some View {
+        let age = p.born.isEmpty ? nil : Day.age(born: p.born, on: Day.today)
+        let days = older == .distantPast ? nil : Day.days(from: Day.text(older), to: Day.today)
+        let missing = (p.born.isEmpty ? 1 : 0) + (listed.isEmpty ? 1 : 0)
+        let tiles = HStack(spacing: 8) {
+            VaccinTile(value: age.map { "\($0)" } ?? "—", word: p.born.isEmpty ? "födelsedag saknas" : "år · född \(Day.shown(p.born))", id: "profil-tile-age")
+            VaccinTile(value: days.map { "\(max(0, $0))" } ?? "—", word: "dagar sedan översyn", id: "profil-tile-days")
+            VaccinTile(value: "\(missing)", word: "uppgifter saknas", tint: missing == 0 ? .primary : Look.missing(scheme), id: "profil-tile-missing")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        let edit = Button { editing = p } label: { Label("Ändra profil", systemImage: "pencil").padding(.horizontal, 14) }
+            .buttonStyle(MainButtonStyle(module: module))
+            .accessibilityIdentifier("profil-edit")
+        if wide { HStack(spacing: 8) { tiles; edit.frame(width: 190) } } else { VStack(spacing: 8) { tiles; edit } }
     }
 
-    private func lineBlock(_ title: String, _ text: String, at: Date, by: String, id: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(module.ink(scheme))
-            Text(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Summary.nothingEntered : text).font(.body)
-            let day = at == .distantPast ? "okänt datum" : Day.text(at)
-            Text("Senast ändrad \(day)" + (by.isEmpty ? "" : " av \(by)")).font(.footnote).foregroundStyle(.secondary)
+    /// Label | value when wide, label over value when narrow.
+    private func field<Value: View>(_ name: String, @ViewBuilder value: @escaping () -> Value) -> some View {
+        CardLine {
+            Group {
+                if wide {
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(name).font(.subheadline).foregroundStyle(.secondary).frame(width: 130, alignment: .leading)
+                        value().frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                } else {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(name).font(.footnote).foregroundStyle(.secondary)
+                        value()
+                    }
+                }
+            }
+            .accessibilityElement(children: .combine)
         }
-        .accessibilityElement(children: .combine).accessibilityIdentifier(id)
+    }
+
+    private func line(_ title: String, _ text: String, at: Date, by: String, id: String, person: Person) -> some View {
+        let shown = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return CardLine {
+            DoseLine(wide: wide, day: "", dateText: at == .distantPast ? "okänt datum" : Day.text(at),
+                     main: Text(title).fontWeight(.semibold).foregroundStyle(module.ink(scheme)) + Text(verbatim: "\n" + (shown.isEmpty ? Summary.nothingEntered : shown)),
+                     dw: Self.dayWidth, tw: Self.byWidth, lw: Self.lastWidth,
+                     third: { if !by.isEmpty { Text(verbatim: "av \(by)").font(.footnote).foregroundStyle(.secondary) } },
+                     last: { SmallButton(word: "Ändra", module: module) { editing = person } })
+            .accessibilityElement(children: .combine).accessibilityIdentifier(id)
+        }
     }
 }
 

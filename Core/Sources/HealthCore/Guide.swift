@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.3"
+    public static let appVersion = "0.4"
     public static let date = "30 november 2026"
 
     // MARK: - How it works
@@ -80,7 +80,7 @@ public enum Guide {
         part("vaccin", "Vaccin", "syringe.fill", "vaccin", [
             "Tre rutor överst: ”doser tagna”, ”planerad” med nästa sjukdom och dag, och ”att göra klart” i bärnsten.",
             "”Kommande” visar dag först, sedan sjukdom med fet stil, dosen och ”Planerad av mig”; en regel står med källa och datum.",
-            "”Att göra klart” nämner sjukdomen på varje rad; en bärnstensfärgad bricka säger vad som saknas och ”Fyll i” öppnar dosen.",
+            "”Att göra klart” har en bärnstensbricka och ”Fyll i” per dos; ”Fyll i flera” ger samma produkt åt alla doser du kryssar för.",
             "”Vaccinationskort” är ett kort per sjukdom med doserna i kolumner, de nyaste först; ”N äldre doser” öppnar resten.",
             "Skyddet och nästa dos står till höger på kortet; tryck där för skyddets detaljer och källor, alltid enligt en namngiven regel.",
             "Längst ner ligger ”Inför resa” med länken till 1177; ”Lägg till dos” skriver in en ny dos.",
@@ -102,12 +102,12 @@ public enum Guide {
             "Värden äldre än ett år visas som veckomedianer, de större svagare prickarna.",
         ]),
         part("livslangd", "Livslängd", "tree.fill", "livslangd", [
-            "Livslängd har fyra kort: Blodvärden, Hjärta och kärl, Kondition och kropp och Biologisk ålder.",
-            "Under dem finns ”Kvartalsformulär”, ett per person och kvartal, och ”Kallelser” för screening.",
-            "SCORE2 gäller 40–69 år och visas som ”Forskningsbaserad uppskattning” med varje indata; annars står ”Gäller inte för dig”.",
-            "Life's Essential 8 visar varje del för sig, och ett medel av de delar som finns, inte den publicerade totalen.",
-            "Biologisk ålder (PhenoAge) kräver alla nio blodvärden från samma provtagning, och kortet visar aldrig siffran.",
-            "Bygger en uppskattning på ej bekräftade värden står det på den, och ingen formel säger bra eller dåligt.",
+            "Tre rutor överst: ”provtagningar”, ”formulär att göra” (bärnsten när det inte är 0) och ”kallelser öppna”.",
+            "Knappen ”Fyll i kvartalsformuläret” står bredvid rutorna på Mac och under dem på iPhone.",
+            "”Översikt” har fyra rader i kolumner: dag, område med sin siffra, ”Mot förr” mot ditt eget värde för ett år sedan, och ›.",
+            "Pilen › öppnar Blodvärden, Hjärta och kärl (SCORE2 och Life's Essential 8), Kondition och kropp eller Biologisk ålder.",
+            "Biologisk ålder (PhenoAge) kräver nio blodvärden från en provtagning, och den här sidan visar aldrig åldern.",
+            "”Kvartalsformulär” visar varje person med senaste dag, och kortet ”Kallelser” har ”Ändra” och ”Lägg till kallelse”.",
         ]),
         part("tidslinje", "Tidslinje och Kontakter", "calendar.day.timeline.left", "tidslinje", [
             "Tre rutor överst: ”besök”, ”kommande” och ”kr totalt”; knappen ”Lägg till besök” står bredvid eller under dem.",
@@ -115,14 +115,14 @@ public enum Guide {
             "Varje år är ett kort med antal besök och kostnad; kolumnerna är dag, besök, kostnad och papper (gem).",
             "Sex besök visas per år; tryck öppnar ett besök, högerklick eller långtryck ger Ändra och Ta bort (svepet är borta).",
             "Under besöken ligger tre kort: Hälsoärenden, Läkemedel och behandlingar, och Egenvård; varje kort visar fem rader.",
-            "Kontakter är ert register över vårdcentral, tandläkare, labb och apotek; två med samma namn kan slås ihop.",
+            "Kontakter har rutor och kolumner för namn, telefon, adress och webb; två med samma namn kan slås ihop.",
         ]),
         part("visa", "Profil och Visa på mottagningen", "rectangle.portrait.and.arrow.forward", "tidslinje", [
-            "Profil har namn, födelsedag, personnummer, ”Listad på”, ”Överkänslighet” och ”Läkemedel just nu”.",
-            "Överkänslighet och läkemedel skrivs för hand tills delarna Allergier och Läkemedel finns.",
-            "Varje sådan rad visar när den ändrades och av vem.",
-            "”Visa på mottagningen” är en stor, lugn sida att hålla upp hos läkaren.",
-            "Den har överkänslighet, läkemedel, senaste dos per sjukdom och senaste blodprov, och säger att den inte är en journalhandling.",
+            "Överst väljer du person, och tre rutor visar ålder, dagar sedan översyn och ”uppgifter saknas”.",
+            "Knappen ”Ändra profil” står bredvid rutorna på Mac och under dem på iPhone.",
+            "Kortet med namnet visar Född, Personnummer när det finns och Listad på; en bärnstensbricka säger vad som saknas.",
+            "”Frågas vid varje besök” har Överkänslighet och Läkemedel just nu, med dag, vem som ändrade och ”Ändra”.",
+            "”Visa på mottagningen” är en stor, lugn sida att hålla upp hos läkaren, och den är inte en journalhandling.",
             "”Skriv ut” och ”Dela som PDF” ger samma sida på A4; personnumret står bara där.",
         ]),
         part("trygg", "Era uppgifter är säkra", "lock.shield.fill", "livslangd", [
@@ -206,7 +206,7 @@ public enum Guide {
             let built = m.built ? "Bandet, rubrikerna och knapparna i \(m.name)." : "Bandet för \(m.name), som kommer i en senare version."
             out.append(Sign(kind: .colour, symbol: m.symbol, dayHex: m.dayHex, nightHex: m.nightHex, name: "\(m.name) · \(colourWords[m.key] ?? "")", meaning: built, mark: nil))
         }
-        out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas här; tryck för att fylla i det.", mark: nil))
+        out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
         return out
     }()
@@ -232,7 +232,77 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
-        Release(version: "0.3", date: date, intro: "Tidslinje och Dokument har fått samma utseende som Vaccin: rutor överst, kort och kolumner. Resten är som i 0.2.", groups: [
+        Release(version: "0.4", date: date, intro: "Livslängd, Kontakter och Profil har fått samma utseende som Vaccin, Tidslinje och Dokument. Under Vaccin fyller du nu i flera doser på en gång.", groups: [
+            ReleaseGroup("Livslängd: överblick", [
+                "Före: fyra färgade kort under varandra; nu: tre rutor överst som ger svaret direkt.",
+                "”provtagningar” visar antalet provtagningar av blod.",
+                "”formulär att göra” visar hur många av er som har kvartalsformuläret kvar detta kvartal, i bärnsten när det inte är 0.",
+                "”kallelser öppna” visar antalet kallelser som inte är markerade som klara.",
+                "Knappen ”Fyll i kvartalsformuläret” är nu en knapp i full färg överst: på Mac bredvid rutorna, på iPhone under dem.",
+            ]),
+            ReleaseGroup("Livslängd: Översikt", [
+                "”Översikt” är ett kort per person; med ”Vi två” står förnamnet i rubriken.",
+                "Fyra rader i kolumner: Datum (dagen för det nyaste värdet), Område med sin siffra, ”Mot förr” och pilen ›.",
+                "Områdena är desamma som förut: Blodvärden, Hjärta och kärl, Kondition och kropp och Biologisk ålder.",
+                "”Mot förr” jämför med ditt eget värde för ett år sedan, med pil och ord.",
+                "Pilen › öppnar området, som förut; den biologiska åldern visas fortfarande aldrig på den här sidan.",
+                "På iPhone tar varje rad två eller tre rader.",
+            ]),
+            ReleaseGroup("Livslängd: Kvartalsformulär och Kallelser", [
+                "”Kvartalsformulär” är ett kort: en rad per person med dagen det senast fylldes i och ”Att göra detta kvartal” eller ”Ifyllt detta kvartal”.",
+                "”Kallelser · N” är ett kort med kolumner: Mottagen, Program (med namnet vid ”Vi två”), status och en liten knapp ”Ändra”.",
+                "Fem kallelser visas; ”Visa alla N” öppnar resten.",
+                "Knappen ”Lägg till kallelse” sitter nu i kortet; förut var Kallelser en vanlig lista med knappen under rubriken.",
+            ]),
+            ReleaseGroup("Kontakter", [
+                "Före: en vanlig lista med knappen vid nedre kanten; nu: tre rutor överst och kort.",
+                "”kontakter” visar antalet, ”besök hos dem” antalet besök som pekar på en kontakt och ”utan telefon” antalet utan nummer.",
+                "”utan telefon” är i bärnsten när det inte är 0.",
+                "Knappen ”Lägg till kontakt” är en knapp i full färg överst; på Mac öppnas den också med ⌘N, som förut.",
+                "”Slå ihop? · N” är ett kort när två kontakter har samma namn, med knappen ”Slå ihop” på varje rad; bekräftelsen är som förut.",
+                "”Alla kontakter · N” är ett kort med kolumner: Namn (sort och antal besök i grått under), Telefon, Adress och Webb.",
+                "Telefon visar ”Ring …”, eller en bärnstensfärgad bricka ”Telefon saknas”; adressen öppnas i Kartor.",
+                "12 kontakter visas; ”Visa alla N” öppnar resten.",
+                "Tryck på namnet för att ändra kontakten; högerklick (Mac) eller långtryck (iPhone) ger Ändra och Ta bort.",
+                "Svepet åt vänster på iPhone är borta, som i Tidslinje i 0.3.",
+            ]),
+            ReleaseGroup("Profil", [
+                "Före: en vanlig lista; nu: personvalet överst som förut, tre rutor och två kort.",
+                "Första rutan visar åldern med ”år · född <dag>”.",
+                "”dagar sedan översyn” räknar från den äldsta ändringen av Överkänslighet och Läkemedel just nu.",
+                "”uppgifter saknas” räknar om födelsedag och Listad på saknas, i bärnsten när det inte är 0.",
+                "Knappen ”Ändra profil” är en knapp i full färg överst: på Mac bredvid rutorna, på iPhone under dem.",
+                "Ett kort med personens namn visar Född, Personnummer (bara när det är ifyllt) och Listad på; en bärnstensbricka säger vad som saknas.",
+                "Kortet ”Frågas vid varje besök” har Överkänslighet och Läkemedel just nu, var och en med dag först, vem som ändrade och ”Ändra”.",
+                "”Visa på mottagningen” ligger under korten, som förut.",
+            ]),
+            ReleaseGroup("Vaccin: fyll i flera doser", [
+                "Före: varje dos som saknade produkt öppnades en och en med ”Fyll i”; nu fyller du i många på en gång.",
+                "Kortet ”Att göra klart” har en liten knapp ”Fyll i flera” som öppnar sidan ”Fyll i flera doser”.",
+                "Sidan listar varje dos som saknar produkt, ordnad efter sjukdom, med en ruta att kryssa för; ”Kryssa alla” tar en hel grupp.",
+                "Under listan skriver du ”Produkt”, med samma ”Förslag” som för en enskild dos.",
+                "”Skyddar mot” gäller bara kryssade doser som inte har någon sjukdom än; en dos som redan nämner sin sjukdom behåller den.",
+                "”Spara” går att trycka när minst en dos är kryssad och en produkt är skriven, och säger antalet, till exempel ”Spara 3 doser”.",
+                "”Avbryt” ändrar ingenting; på Mac är Escape samma som Avbryt.",
+                "Varje ändrad dos får en egen rad i ändringsloggen, så varje dos kan läggas tillbaka för sig.",
+                "En dos som också saknar dosnummer ligger kvar i ”Att göra klart” med brickan ”Dosnummer saknas”.",
+            ]),
+            ReleaseGroup("Inställningar", [
+                "Före: de nedre delarna av Inställningar dröjde ett ögonblick när du rullade ner; nu finns de där direkt.",
+                "Orsaken är mätt: appen frågade nyckelringen om Garmin-nyckeln vid varje omritning, 40 gånger på väg ner; nu en gång per person.",
+                "Delen ”Enheter” läste dessutom sina filer just när den rullades fram; nu läses de i bakgrunden.",
+                "Mätt på iPhone-simulatorn: 6 märkbara hack på väg ner till botten blev 0 till 1.",
+                "Påminnelsen kvällen före ställs nu in i bakgrunden, så appen kan inte fastna när den öppnas.",
+            ]),
+            ReleaseGroup("Tecken och guide", [
+                "Nytt tecken: den kryssade rutan ”Vald”, en rad du har kryssat för; den står i ”Tecken i appen”.",
+                "Bärnsten har kvar sin enda betydelse, något saknas här, och används nu också i Livslängd, Kontakter och Profil.",
+                "Guidens delar ”Livslängd”, ”Profil och Visa på mottagningen” och ”Tidslinje och Kontakter” beskriver de nya sidorna.",
+                "Guidens del ”Vaccin” nämner ”Fyll i flera”.",
+                "Bilderna till de ändrade delarna och deras numrerade cirklar görs om för de nya sidorna.",
+            ]),
+        ]),
+        Release(version: "0.3", date: "30 november 2026", intro: "Tidslinje och Dokument har fått samma utseende som Vaccin: rutor överst, kort och kolumner. Resten är som i 0.2.", groups: [
             ReleaseGroup("Tidslinje: överblick", [
                 "Före: en lång lista. Nu: tre rutor överst ger svaret direkt.",
                 "”besök” visar antalet besök, ”kommande” antalet planerade besök och ”kr totalt” summan av alla kostnader.",

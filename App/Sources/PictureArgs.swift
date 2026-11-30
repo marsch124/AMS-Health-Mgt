@@ -16,7 +16,7 @@ enum PictureArgs {
     static let sheetKeys: Set<String> = [
         "doseForm", "doseEdit", "card", "quarterly", "blodAdd", "blodEdit", "blodResearch", "trendAdd", "measureEdit",
         "contactForm", "profileEdit", "visitDetail", "visitEdit", "visitNew", "import", "confirm", "cutout", "settings",
-        "recovery", "exportOpen", "notionSheet", "erase", "letterEdit", "importDemo",
+        "recovery", "exportOpen", "notionSheet", "erase", "letterEdit", "importDemo", "doseBulk",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -56,6 +56,7 @@ struct PictureSheet: View {
         switch key {
         case "doseForm": DoseForm(existing: nil)
         case "doseEdit": DoseForm(existing: store.data.doses.first { $0.given && !$0.isRemoved })
+        case "doseBulk": DoseBulkForm()
         case "card": VaccinCardView(personID: erik)
         case "quarterly": LifestyleFormView()
         case "blodAdd": BlodEditView(existing: nil)

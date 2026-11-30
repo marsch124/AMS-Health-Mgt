@@ -405,6 +405,24 @@ public enum VaccineRules {
             || (d.doseNumber == 0 && d.doseLabel.trimmingCharacters(in: .whitespaces).isEmpty)
     }
 
+    /// One vaccine for many doses at once ("Fyll i flera"). The product goes on every dose. What it protects against is set
+    /// ONLY on a dose that names no disease yet: from `diseases`, or — when that is empty — from the known product.
+    /// Nothing else on a dose changes. Returns only the doses that changed (each is saved and logged on its own).
+    public static func applyProduct(_ product: String, diseases: [String], to doses: [VaccineDose], facts: VaccineFacts = .shared) -> [VaccineDose] {
+        let name = product.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty else { return [] }
+        let chosen = diseases.isEmpty ? (facts.product(named: name)?.diseases ?? []) : diseases
+        // The order of the facts, so the card reads the same however the boxes were ticked.
+        let order = facts.diseases.map(\.key)
+        let ordered = order.filter { chosen.contains($0) } + chosen.filter { !order.contains($0) }.sorted()
+        return doses.compactMap { d in
+            var x = d
+            x.product = name
+            if x.diseases.isEmpty { x.diseases = ordered }
+            return x == d ? nil : x
+        }
+    }
+
     /// "2019", "2019-06" or "2019-06-12" as typed; nil when it is not a real day. Month and year alone stay as they are.
     public static func normalizedDay(_ typed: String) -> String? {
         let t = typed.trimmingCharacters(in: .whitespaces)

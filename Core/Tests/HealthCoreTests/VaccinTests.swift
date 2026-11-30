@@ -163,4 +163,23 @@ final class VaccinTests: XCTestCase {
         guard case .ask = VaccineRules.next(d, person: maria, disease: "kikhosta") else { return XCTFail("no adult pertussis rule") }
         XCTAssertFalse(VaccineRules.headline(d, person: "").isEmpty)
     }
+
+    func testOneProductGoesOnManyDosesAndADiseaseOnlyWhereItIsMissing() {
+        func dose(_ id: String, _ product: String, _ diseases: [String]) -> VaccineDose {
+            VaccineDose(id: id, meta: Meta(personID: "p1", provenance: .typed), product: product, diseases: diseases, day: "2020-05-0\(id.count)", doseLabel: "", doseNumber: 0, seriesTotal: 0,
+                        batch: "B7", place: "Exempelkliniken", vaccinator: "", country: "Sverige")
+        }
+        let doses = [dose("a", "", ["tbe"]), dose("bb", "", []), dose("ccc", "FSME-Immun", ["tbe"]), dose("dddd", "", ["gula-febern"])]
+        // A known product and no disease chosen: the product goes on all, the product's disease only on the dose without one.
+        let out = VaccineRules.applyProduct("  FSME-Immun ", diseases: [], to: doses)
+        XCTAssertEqual(out.map(\.id), ["a", "bb", "dddd"], "the dose that already had this product did not change")
+        XCTAssertTrue(out.allSatisfy { $0.product == "FSME-Immun" })
+        XCTAssertEqual(out.first { $0.id == "bb" }?.diseases, ["tbe"])
+        XCTAssertEqual(out.first { $0.id == "dddd" }?.diseases, ["gula-febern"], "a dose keeps the disease it names")
+        XCTAssertEqual(out.first { $0.id == "a" }?.batch, "B7", "nothing else changes")
+        // A chosen disease wins over the product's own, still only where the dose has none; an unknown product leaves it empty.
+        XCTAssertEqual(VaccineRules.applyProduct("FSME-Immun", diseases: ["stelkramp"], to: doses).first { $0.id == "bb" }?.diseases, ["stelkramp"])
+        XCTAssertEqual(VaccineRules.applyProduct("Okänt märke", diseases: [], to: doses).first { $0.id == "bb" }?.diseases, [])
+        XCTAssertTrue(VaccineRules.applyProduct("   ", diseases: ["tbe"], to: doses).isEmpty, "no product, no change")
+    }
 }

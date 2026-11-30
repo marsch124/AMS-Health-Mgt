@@ -45,7 +45,7 @@ public enum Modules {
 public enum Mark: String, CaseIterable {
     case confirmed, unconfirmed, typed, device, due, overdue, done, original, locked, source
     case trendUp, trendDown, trendSteady, withinRange, outsideRange, research, planned, importing
-    case waiting, reading, failed, duplicate, unmasked, keptUnread
+    case waiting, reading, failed, duplicate, unmasked, keptUnread, selected
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -72,6 +72,7 @@ public enum Mark: String, CaseIterable {
         case .duplicate: return "doc.on.doc"
         case .unmasked: return "eye.trianglebadge.exclamationmark"
         case .keptUnread: return "nosign"
+        case .selected: return "checkmark.square.fill"
         }
     }
     /// The word shown beside the mark.
@@ -101,6 +102,7 @@ public enum Mark: String, CaseIterable {
         case .duplicate: return "Finns redan"
         case .unmasked: return "Kunde inte maskeras"
         case .keptUnread: return "Läses inte"
+        case .selected: return "Vald"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -130,6 +132,7 @@ public enum Mark: String, CaseIterable {
         case .duplicate: return "Samma fil finns redan i appen och togs inte in en gång till."
         case .unmasked: return "Sidan gick inte att läsa på enheten, så personnumret kan inte döljas. Inget skickas förrän du väljer."
         case .keptUnread: return "Du valde att inte skicka papperet för läsning. Originalet är sparat."
+        case .selected: return "En rad du har kryssat för. En tom ruta är inte vald."
         }
     }
 }

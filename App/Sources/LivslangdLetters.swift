@@ -5,40 +5,60 @@ import HealthCore
 /// programmes is only names, each with its 1177 page and the day it was checked.
 struct LivslangdLetters: View {
     @Binding var editing: CheckupLetter?
+    var wide: Bool = false
     @EnvironmentObject private var store: Store
+    @State private var showAll = false
     private let m = Modules.module("livslangd")
 
     var body: some View {
         let letters = store.data.of(store.data.letters, store.personFilter).sorted { ($0.receivedDay, $0.id) > ($1.receivedDay, $1.id) }
-        VStack(alignment: .leading, spacing: Look.gap) {
-            PartHeading(text: "Kallelser", module: m)
-            if letters.isEmpty {
-                Text("Fick du en kallelse till mammografi, cellprov eller liknande? Lägg till den här, så syns när den är bokad och klar.")
-                    .font(.footnote).foregroundStyle(.secondary)
-            }
-            ForEach(letters) { l in
-                Button { editing = l } label: {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(verbatim: l.programme.isEmpty ? "Kallelse" : l.programme).font(.subheadline).foregroundStyle(.primary)
-                        AdaptiveRow(spacing: 6) {
-                            if store.showsBoth { Text(store.name(of: l.meta.personID)).font(.footnote).foregroundStyle(.secondary) }
-                            MarkLabel(mark: l.doneDay.isEmpty ? .due : .done, word: Poang.letterStatus(l))
-                        }
+        VaccinCard(module: m, symbol: "envelope", title: letters.isEmpty ? "Kallelser" : "Kallelser · \(letters.count)", titleID: "livslangd-letters") {
+            VStack(spacing: 0) {
+                if letters.isEmpty {
+                    Text("Fick du en kallelse till mammografi, cellprov eller liknande? Lägg till den här, så syns när den är bokad och klar.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
+                    Divider()
+                } else if wide {
+                    HStack(spacing: 10) {
+                        Text("Mottagen").frame(width: 92, alignment: .leading)
+                        Text("Program").frame(maxWidth: .infinity, alignment: .leading)
+                        Text("Läge").frame(width: 200, alignment: .leading)
+                        Text("").frame(width: 70)
                     }
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
+                    .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
+                    Divider()
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("letter-\(l.id)")
-                .accessibilityHint("Öppnar kallelsen för ändring")
+                ForEach(showAll ? letters : Array(letters.prefix(5))) { l in
+                    CardLine {
+                        DoseLine(wide: wide, day: l.receivedDay,
+                                 main: Text(verbatim: l.programme.isEmpty ? "Kallelse" : l.programme).fontWeight(.semibold)
+                                    + Text(verbatim: store.showsBoth ? " · \(store.name(of: l.meta.personID))" : ""),
+                                 caption: l.note, tw: 200, lw: 70,
+                                 third: { MarkLabel(mark: l.doneDay.isEmpty ? .due : .done, word: Poang.letterStatus(l)) },
+                                 last: {
+                                     SmallButton(word: "Ändra", module: m) { editing = l }
+                                         .accessibilityIdentifier("letter-\(l.id)")
+                                         .accessibilityHint("Öppnar kallelsen för ändring")
+                                 })
+                        .contentShape(Rectangle())
+                        .onTapGesture { editing = l }
+                    }
+                }
+                if letters.count > 5 {
+                    MoreButton(word: showAll ? "Visa färre" : "Visa alla \(letters.count)", open: showAll) { showAll.toggle() }
+                    Divider()
+                }
+                HStack {
+                    SmallButton(word: "Lägg till kallelse", module: m) {
+                        editing = CheckupLetter(meta: Meta(personID: store.personForNew, provenance: .typed), receivedDay: Day.today)
+                    }
+                    .accessibilityIdentifier("livslangd-add-letter")
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 12).padding(.vertical, 8)
             }
-            Button {
-                editing = CheckupLetter(meta: Meta(personID: store.personForNew, provenance: .typed), receivedDay: Day.today)
-            } label: { Label("Lägg till kallelse", systemImage: "plus") }
-            .frame(minHeight: 44)
-            .accessibilityIdentifier("livslangd-add-letter")
         }
-        .accessibilityIdentifier("livslangd-letters")
     }
 }
 

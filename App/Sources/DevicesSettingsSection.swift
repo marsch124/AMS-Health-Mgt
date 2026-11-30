@@ -5,7 +5,6 @@ import HealthCore
 /// and for each measure the ONE source it is read from. Also when things were last fetched and how many days each series holds.
 struct DevicesSettingsSection: View {
     @EnvironmentObject private var store: Store
-    @ObservedObject private var hub = EnheterHub.shared
 
     var body: some View {
         Group {
@@ -15,7 +14,7 @@ struct DevicesSettingsSection: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }
-        .task { hub.attach(store); hub.reload() }
+        .task { EnheterHub.shared.attach(store); await EnheterHub.shared.reloadInBackground() }
     }
 }
 

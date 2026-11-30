@@ -12,7 +12,7 @@ On the Mac use ONLY dashed arguments with the colon form: a bare word after a fl
 | `-open:<part>` | vaccin, livslangd, dokument, tidslinje, kontakter, profil, visa, notion (`-notionSample` fills it) |
 | `-person:erik|maria|both` | who is shown ("both" = Vi två) |
 | `-size:1100x700` | window content size (Mac) |
-| `-show:<key>` (sheet) | doseForm, doseEdit, card, quarterly, blodAdd, blodEdit, blodResearch, trendAdd, contactForm, profileEdit, visitDetail, visitEdit, visitNew, import, confirm, settings, recovery, exportOpen, notionSheet, erase. Opens over the app; combine with `-open:` to choose what is behind it |
+| `-show:<key>` (sheet) | doseForm, doseEdit, doseBulk ("Fyll i flera doser"; combine with `-vaccinTodo`), card, quarterly, blodAdd, blodEdit, blodResearch, trendAdd, contactForm, profileEdit, visitDetail, visitEdit, visitNew, import, confirm, settings, recovery, exportOpen, notionSheet, erase. Opens over the app; combine with `-open:` to choose what is behind it |
 | `-show:<key>` (screen) | blod, blodDetail, hjarta, bio, checklist, trends, trendDetail, trendDetailPulse, guide, whatsnew, changelog, personEditor, personNew, lock, `settings:people|device|papers|backups|log|reading|about`. Shown in the detail column in place of a part |
 
 More test-only arguments (added by the iPhone walk):
