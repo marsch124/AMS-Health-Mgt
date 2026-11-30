@@ -19,6 +19,7 @@ enum PictureArgs {
         "recovery", "exportOpen", "notionSheet", "erase", "letterEdit", "importDemo", "doseBulk",
         "medForm", "medEdit", "medSkip", "medStop",
         "arendeForm", "arendeStep", "arendeQuestion", "arendeAnswer", "arendeDiary", "arendeAfter", "arendeLink", "arendeVisitNew",
+        "tandWork", "tandWorkEdit", "tandTooth", "tandSupport",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -83,6 +84,10 @@ struct PictureSheet: View {
         case "medEdit": if let med = pictureMedicine { LakemedelForm(existing: med) }
         case "medSkip": if let med = pictureMedicine { LakemedelSkipSheet(medicine: med, slot: "20:00", day: Day.today) }
         case "medStop": if let med = pictureMedicine { LakemedelStopSheet(medicine: med) }
+        case "tandWork": TandvardWorkForm()
+        case "tandWorkEdit": if let w = store.data.dentalWorks.first(where: { $0.id == "dw_crown36" && !$0.isRemoved }) { TandvardWorkForm(existing: w) }
+        case "tandTooth": TandvardToothSheet(personID: erik, fdi: 36)
+        case "tandSupport": TandvardSupportSheet(personID: erik)
         case "erase": if let p = store.data.livePeople.first { EraseConfirmView(person: p) { } }
         case let k where k.hasPrefix("arende"): ArendenPictureSheet(key: k)
         default: Text("Okänd bild: \(key)")

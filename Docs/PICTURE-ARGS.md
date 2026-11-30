@@ -55,3 +55,14 @@ Open the page with `-open:arenden`. The sample (Erik) has the case "Värk i hög
 | `-show:arendeAfter` (sheet) | "Efter besöket" for yesterday's visit |
 | `-show:arendeLink` (sheet) | "Koppla ett besök" |
 | `-show:arendeVisitNew` (sheet) | the visit form opened from the case ("Hör till ärende" ticked) |
+
+## Tandvård (0.6, tandform lane)
+
+Open the page with `-open:tandvard`; `-tooth:36` starts with tooth 36 picked on the chart (Erik, sample).
+
+| Key | What it shows |
+|---|---|
+| `-show:tandWork` (sheet) | "Ny åtgärd" |
+| `-show:tandWorkEdit` (sheet) | "Ändra åtgärd" for Erik's crown on tooth 36 (`dw_crown36`) |
+| `-show:tandTooth` (sheet) | "Tand 36" (Erik) |
+| `-show:tandSupport` (sheet) | "Mitt tandvårdsstöd" (Erik) |
