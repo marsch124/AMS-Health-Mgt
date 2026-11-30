@@ -51,7 +51,7 @@ public struct Summary: Equatable {
         let p = data.person(id)
         var s = Summary(fullName: p?.name ?? "", born: p?.born ?? "", personnummer: (p?.personnummer ?? "").trimmingCharacters(in: .whitespaces),
                         printedOn: today, sections: [])
-        s.sections = [attention(p), medicines(p), vaccinations(data, id), labs(data, id)]
+        s.sections = [attention(p), medicines(data, p), vaccinations(data, id), labs(data, id)]
         return s
     }
 
@@ -76,10 +76,15 @@ public struct Summary: Equatable {
         return SummarySection(title: "Överkänslighet", lines: lines, emptyNote: nothingEntered)
     }
 
-    static func medicines(_ p: Person?) -> SummarySection {
-        let lines = p.map { personLine($0.medicinesNow, at: $0.medicinesNowAt, by: $0.medicinesNowBy, fallback: $0.meta) } ?? []
+    /// The medicines IN USE from the real list (name, strength, dose, why, start, who prescribed — the order a GP reads), then the
+    /// person's old typed line right under it, labelled "Egen rad från förr" — never dropped silently.
+    static func medicines(_ data: AppData, _ p: Person?) -> SummarySection {
+        var lines = p.map { LakemedelRules.summaryLines(data, person: $0.id) } ?? []
+        let old = p.map { personLine($0.medicinesNow, at: $0.medicinesNowAt, by: $0.medicinesNowBy, fallback: $0.meta) } ?? []
+        lines += old.map { SummaryLine(text: $0.text, detail: oldLineLabel + " · " + $0.detail) }
         return SummarySection(title: "Läkemedel just nu", lines: lines, emptyNote: nothingEntered)
     }
+    public static let oldLineLabel = "Egen rad från förr"
 
     /// The words for the vaccine keys in the records; a key not listed is shown as written.
     static let diseaseWords: [String: String] = [

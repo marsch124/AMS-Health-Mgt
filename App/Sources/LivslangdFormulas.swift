@@ -56,7 +56,7 @@ struct LivslangdFormulaFacts: View {
                 PartHeading(text: "Om formeln", module: m)
                 Text(verbatim: "\(f.name) (\(f.year))").font(.subheadline.weight(.semibold))
                 Text(verbatim: f.publication).font(.footnote)
-                if let url = URL(string: f.url) { Link(destination: url) { Label("Publikationen", systemImage: Mark.source.symbol).font(.footnote) } }
+                if let url = URL(string: f.url) { PartLink(destination: url) { Label("Publikationen", systemImage: Mark.source.symbol).font(.footnote) } }
                 Text(verbatim: "Kontrollerad \(f.checked). \(f.verifiedAgainst)").font(.footnote).foregroundStyle(.secondary)
                 PartHeading(text: "Gäller för", module: m)
                 ForEach(f.limits, id: \.self) { Text(verbatim: "• " + $0).font(.footnote) }
@@ -217,7 +217,7 @@ struct LivslangdChecklistScreen: View {
                 Text("Det här är information om formeln, inte ett råd om vilka prover du ska ta. Fråga mottagningen vad som går att ta.")
                     .font(.footnote).foregroundStyle(.secondary)
                 if let f = Poang.facts.formulas["phenoage"], let url = URL(string: f.url) {
-                    Link(destination: url) { Label("Källa: \(f.name), kontrollerad \(f.checked)", systemImage: Mark.source.symbol).font(.footnote) }
+                    PartLink(destination: url) { Label("Källa: \(f.name), kontrollerad \(f.checked)", systemImage: Mark.source.symbol).font(.footnote) }
                 }
             }
             .padding(.horizontal, Look.side).padding(.bottom, 16)

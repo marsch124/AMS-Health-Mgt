@@ -181,4 +181,15 @@ extension SafeReadingTests {
         let text = String(data: try JSONEncoder.app.encode(e.data), encoding: .utf8)!
         XCTAssertFalse(text.contains("Shingrix")); XCTAssertTrue(text.contains("Kept"))
     }
+
+    func testADraggedBandTakesTheTargetsPlaceAndStaysInItsGroup() {
+        let order = Modules.all.map(\.key)
+        // From above: "arenden" dropped on "kroppsvard" lands just under it.
+        XCTAssertEqual(Array(Modules.moved(order, dragged: "arenden", onto: "kroppsvard").prefix(3)), ["vaccin", "kroppsvard", "arenden"])
+        // From below: "livslangd" dropped on "arenden" lands just over it.
+        XCTAssertEqual(Modules.moved(order, dragged: "livslangd", onto: "arenden").first, "livslangd")
+        // A big band never moves into the small ones, and a band dropped on itself changes nothing.
+        XCTAssertEqual(Modules.moved(order, dragged: "vaccin", onto: "dokument"), order)
+        XCTAssertEqual(Modules.moved(order, dragged: "vaccin", onto: "vaccin"), order)
+    }
 }

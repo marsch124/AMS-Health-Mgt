@@ -167,7 +167,7 @@ struct KontakterScreen: View {
         if c.phone.trimmingCharacters(in: .whitespaces).isEmpty {
             MissingChip(word: "Telefon saknas")
         } else if let link = Visa.telephoneLink(c.phone), let url = URL(string: link) {
-            Link(destination: url) { Label("Ring \(c.phone)", systemImage: "phone").multilineTextAlignment(.leading) }
+            PartLink(destination: url) { Label("Ring \(c.phone)", systemImage: "phone").multilineTextAlignment(.leading) }
                 .font(.subheadline).accessibilityIdentifier("kontakter-phone-\(c.id)")
         } else { Label(c.phone, systemImage: "phone").font(.subheadline) }
     }
@@ -175,7 +175,7 @@ struct KontakterScreen: View {
     @ViewBuilder private func address(_ c: Contact) -> some View {
         if !c.address.isEmpty {
             if let q = c.address.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed), let url = URL(string: "https://maps.apple.com/?q=\(q)") {
-                Link(destination: url) { Label("\(c.address) — öppna i Kartor", systemImage: "map").multilineTextAlignment(.leading) }
+                PartLink(destination: url) { Label("\(c.address) — öppna i Kartor", systemImage: "map").multilineTextAlignment(.leading) }
                     .font(.subheadline).accessibilityIdentifier("kontakter-map-\(c.id)")
             } else { Label(c.address, systemImage: "map").font(.subheadline) }
         }
@@ -183,7 +183,7 @@ struct KontakterScreen: View {
 
     @ViewBuilder private func web(_ c: Contact) -> some View {
         if !c.web.isEmpty, let url = URL(string: c.web.contains("://") ? c.web : "https://" + c.web) {
-            Link(destination: url) { Label(c.web, systemImage: "safari").multilineTextAlignment(.leading) }.font(.subheadline)
+            PartLink(destination: url) { Label(c.web, systemImage: "safari").multilineTextAlignment(.leading) }.font(.subheadline)
         }
     }
 }

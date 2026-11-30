@@ -25,10 +25,18 @@ OUT="${TMPDIR:-/tmp}/AMSHealthMgt-release"; mkdir -p "$OUT"
 xcodegen generate >/dev/null
 one() {   # one <name> <destination>
   echo "== archive $1 build $BUILD"
+  # Always from nothing: a build folder left from the last release once kept a NEW facts file out of the app (0.5).
+  rm -rf "${OUT:?}/dd-$1" "${OUT:?}/$1.xcarchive"
   xcodebuild archive -project AMSHealthMgt.xcodeproj -scheme AMSHealthMgt -destination "$2" \
     -archivePath "$OUT/$1.xcarchive" -derivedDataPath "$OUT/dd-$1" CURRENT_PROJECT_VERSION="$BUILD" \
     -allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
     2>&1 | grep -E "error:|warning: .*provision|ARCHIVE (SUCCEEDED|FAILED)" | sort -u
+  # Every facts file of the Core package must be inside the archived app, or nothing is uploaded.
+  for f in Core/Sources/HealthCore/Resources/*.json; do
+    if [ -z "$(find "$OUT/$1.xcarchive/Products" -name "$(basename "$f")" -path "*AMSHealthMgt.app*" | head -1)" ]; then
+      echo "release.sh: $(basename "$f") is NOT inside the archived $1 app — stopped before upload" >&2; exit 1
+    fi
+  done
   echo "== upload $1"
   rm -rf "${OUT:?}/export-$1"
   xcodebuild -exportArchive -archivePath "$OUT/$1.xcarchive" -exportOptionsPlist Tools/ExportOptions.plist -exportPath "$OUT/export-$1" \

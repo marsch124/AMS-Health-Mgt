@@ -2,7 +2,11 @@ import Foundation
 
 /// One line on the "Idag" strip. At most three are shown; on a day with none the strip folds away.
 public struct TodayItem: Identifiable, Equatable {
-    public enum Kind: String { case plannedDose, booster, outOfRange, unclear, letter, form }
+    public enum Kind: String { case plannedDose, booster, outOfRange, unclear, letter, form
+        // 0.5 — Hälsoärenden: before a booked visit, the 30-second note after a visit, a next step with a day.
+        case visitPrep, afterVisit, nextStep
+        // 0.5 — Läkemedel: medicines due today, a prescription about to run out, the list to compare before a visit.
+        case medicine, prescription, listCheck }
     public var id: String
     public var kind: Kind
     /// Which part it belongs to (a module key) — gives the symbol and the colour.
@@ -38,6 +42,8 @@ public enum Today {
         out += VaccineRules.todayItems(data, person: person, today: today, noticeDays: data.settings.boosterNoticeDays)
         // The two-minute form, once each quarter per person (his words).
         out += Poang.todayItems(data, person: person, today: today)
+        out += ArendenRules.todayItems(data, person: person, today: today)
+        out += LakemedelRules.todayItems(data, person: person, today: today)
         out += extra.flatMap { $0(data, person, today) }
         return out.sorted { ($0.overdue ? 0 : 1, $0.day) < ($1.overdue ? 0 : 1, $1.day) }
     }

@@ -27,3 +27,31 @@ More test-only arguments (added by the iPhone walk):
 A sheet is a second window on the Mac: `screencapture -l` of the largest window (file without `-2`) shows the sheet over the dimmed app.
 Pictures are taken from the window of the process (`CGWindowListCopyWindowInfo`), never by bringing it to the front.
 | `-vaccinTodo` | blanks the product of the four newest sample doses, so the Vaccin page shows "Att göra klart" with amber chips |
+
+## Läkemedel (0.5)
+
+| Argument | Meaning |
+|---|---|
+| `-open:lakemedel` | the Läkemedel page (tiles, Idag, Används nu, Recept, Används inte nu, Källor och hjälp) |
+| `-show:medDetail` | (screen) the detail page of the sample prescription medicine "Exempeltablett 10 mg" |
+| `-show:medForm` | (sheet) "Nytt läkemedel" |
+| `-show:medEdit` | (sheet) "Ändra läkemedel" for the sample prescription medicine (two moments, reminder on, uttag kvar, giltig till) |
+| `-show:medSkip` | (sheet) "Varför?" for skipping the 20:00 moment |
+| `-show:medStop` | (sheet) "Sluta använda" |
+
+## Hälsoärenden (0.5, arenden lane)
+
+Open the page with `-open:arenden`. The sample (Erik) has the case "Värk i höger knä" (`cond_knae`) and a visit booked in two days.
+
+| Key | What it shows |
+|---|---|
+| `-show:arendeCase` (screen) | the case folder of "Värk i höger knä" (`-scroll:bottom` / `-scroll:<points>` for the lower cards) |
+| `-show:arendePrep` (screen) | "Inför besöket" for the booked visit |
+| `-show:arendeForm` (sheet) | change the case (Ändra ärendet) |
+| `-show:arendeStep` (sheet) | new next step, with the PARAGON switch |
+| `-show:arendeQuestion` (sheet) | new question for the next visit |
+| `-show:arendeAnswer` (sheet) | "Vad svarade läkaren?" for the first open question |
+| `-show:arendeDiary` (sheet) | "Skriv i dagboken" with the 0-10 picker |
+| `-show:arendeAfter` (sheet) | "Efter besöket" for yesterday's visit |
+| `-show:arendeLink` (sheet) | "Koppla ett besök" |
+| `-show:arendeVisitNew` (sheet) | the visit form opened from the case ("Hör till ärende" ticked) |

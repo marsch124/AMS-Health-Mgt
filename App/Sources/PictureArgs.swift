@@ -17,6 +17,8 @@ enum PictureArgs {
         "doseForm", "doseEdit", "card", "quarterly", "blodAdd", "blodEdit", "blodResearch", "trendAdd", "measureEdit",
         "contactForm", "profileEdit", "visitDetail", "visitEdit", "visitNew", "import", "confirm", "cutout", "settings",
         "recovery", "exportOpen", "notionSheet", "erase", "letterEdit", "importDemo", "doseBulk",
+        "medForm", "medEdit", "medSkip", "medStop",
+        "arendeForm", "arendeStep", "arendeQuestion", "arendeAnswer", "arendeDiary", "arendeAfter", "arendeLink", "arendeVisitNew",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -51,6 +53,8 @@ struct PictureSheet: View {
     @EnvironmentObject private var store: Store
     private var mod: Module { Modules.module("kontakter") }
     private var erik: String { store.data.livePeople.first?.id ?? "" }
+    /// The prescription medicine of the sample (two moments, a reminder), else the first one.
+    private var pictureMedicine: Medicine? { store.data.medicines.first { $0.id == "med_rx1" && !$0.isRemoved } ?? store.data.medicines.first { !$0.isRemoved } }
 
     var body: some View {
         switch key {
@@ -75,7 +79,12 @@ struct PictureSheet: View {
         case "recovery": RecoverySheetView()
         case "exportOpen": ExportOpenView()
         case "notionSheet": NotionImportView()
+        case "medForm": LakemedelForm(existing: nil)
+        case "medEdit": if let med = pictureMedicine { LakemedelForm(existing: med) }
+        case "medSkip": if let med = pictureMedicine { LakemedelSkipSheet(medicine: med, slot: "20:00", day: Day.today) }
+        case "medStop": if let med = pictureMedicine { LakemedelStopSheet(medicine: med) }
         case "erase": if let p = store.data.livePeople.first { EraseConfirmView(person: p) { } }
+        case let k where k.hasPrefix("arende"): ArendenPictureSheet(key: k)
         default: Text("Okänd bild: \(key)")
         }
     }
@@ -97,11 +106,14 @@ struct PictureScreen: View {
         case "trends": TrendsScreen()
         case "trendDetail": TrendDetailView(card: .weight, personID: erik)
         case "trendDetailPulse": TrendDetailView(card: .restingPulse, personID: erik)
+        case "medDetail": if let med = store.data.medicines.first(where: { $0.id == "med_rx1" && !$0.isRemoved }) ?? store.data.medicines.first(where: { !$0.isRemoved }) { LakemedelDetailView(medicineID: med.id) }
         case "guide": GuideView()
         case "whatsnew": WhatsNewView()
         case "changelog": ChangeLogView()
         case "personEditor": if let p = store.data.livePeople.first { PersonEditor(person: p, isNew: false) }
         case "personNew": PersonEditor(person: Person(meta: Meta(personID: ""), order: 5), isNew: true)
+        case "arendeCase": ArendenPictureTarget.caseFolder(store)
+        case "arendePrep": ArendenPictureTarget.prep(store)
         case "lock": LockView { }
         case "waiting": WaitingView()
         case let k where k.hasPrefix("settings:"): SettingsPart(name: String(k.dropFirst(9)))
@@ -141,7 +153,7 @@ struct PictureScroll: ViewModifier {
         if RunMode.isUITest, let v = RunMode.value("scroll") {
             content.scrollPosition($position)
                 .task {
-                    try? await Task.sleep(for: .seconds(1.2))
+                    try? await Task.sleep(for: .seconds(2.5))
                     if v == "bottom" { position.scrollTo(edge: .bottom) } else if let y = Double(v) { position.scrollTo(y: y) }
                 }
         } else { content }

@@ -1,0 +1,13 @@
+AMS Health Mgt 0.5 - what to test (Hälsoärenden and Läkemedel)
+1. Update BOTH iPhone and Mac to 0.5 before you change anything. A device still on 0.4 shows everything but saves nothing.
+2. First screen: hold a band and drag it up or down (Mac: drag). Does it stay where you put it on the other device? Big and small bands stay in their own groups.
+3. Open Hälsoärenden. Is every old case from Notion there, with its visits and own care? Tidslinje now has one grey line where the three lists were.
+4. Make a new case with "Nytt ärende". Add a step, a question and a diary line with a number 0-10. After three numbers, do the sentence and the dots make sense?
+5. Open a booked visit's "Inför besöket", and after a visit try "Vad sa läkaren?". Is "Inte nu" clear? Try "Lägg även i PARAGON" on one step.
+6. Open Läkemedel. Are your old medicines there? Add a real one: sort, dose, times, and "Uttag kvar" and "Giltig till" typed from the prescription.
+7. In "Idag" press "Tagit", "Senare" and "Hoppa över" (with a reason), then "Ångra". For a when-needed medicine press "Tagit nu" twice.
+8. Switch on "Påminn vid klockslaget" for one medicine. Does the lock screen say only "Dags för din påminnelse"?
+9. Press "Jämfört idag" after comparing with 1177. Check "Källor och hjälp": is every line clear, and does the Janusmed warning read right?
+10. Profil and Visa på mottagningen: do the medicines in use show from the list, with your old line under "Egen rad från förr"?
+11. Do small buttons and links (Ring, Kartor, web links, the paperclip) now have the colour of their part?
+12. Read Settings > Så fungerar det and Nyheter: is every sentence true to what you see? Tell me any word or mark you do not understand.

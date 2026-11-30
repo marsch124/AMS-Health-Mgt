@@ -1,0 +1,75 @@
+{
+ "checked": "2026-11-30",
+ "facts": [
+  {
+   "key": "recept1177",
+   "title": "Se dina läkemedel och recept på 1177",
+   "text": "Appen kan inte hämta recept från 1177 — det kräver BankID. Skriv av uttag kvar och giltig till härifrån:",
+   "note": "",
+   "phone": "",
+   "url": "https://www.1177.se/om-1177/nar-du-loggar-in-pa-1177.se/det-har-kan-du-gora-nar-du-loggat-in/fornya-recept-och-hall-koll-pa-dina-lakemedel/se-dina-lakemedel-och-recept/",
+   "sourceName": "1177: Se dina läkemedel och recept",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "giltighet",
+   "title": "Hur länge ett recept gäller",
+   "text": "Ett recept gäller oftast ett år, men det kan gälla kortare tid. Titta på receptet.",
+   "note": "",
+   "phone": "",
+   "url": "https://www.1177.se/undersokning-behandling/behandling-med-lakemedel/att-fa-recept-och-att-kopa-lakemedel/nar-du-far-ett-recept/",
+   "sourceName": "1177: När du får ett recept",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "lista",
+   "title": "Läkemedelslista till läkarbesöket",
+   "text": "1177 råder dig att alltid ta med din läkemedelslista till läkarbesöket.",
+   "note": "",
+   "phone": "",
+   "url": "https://www.1177.se/Gavleborg/undersokning-behandling/behandling-med-lakemedel/rad-om-lakemedel/tips-om-lakemedel-infor-lakarbesok/",
+   "sourceName": "1177: Tips om läkemedel inför läkarbesök",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "fass",
+   "title": "Sök på FASS",
+   "text": "FASS visar läkemedel med namn och förpackningar. Söker du på läkemedlets namn kan du jämföra med förpackningen.",
+   "note": "",
+   "phone": "",
+   "url": "https://fass.se/",
+   "sourceName": "FASS",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "janusmed",
+   "title": "Janusmed interaktioner",
+   "text": "Gjord för hälso- och sjukvårdspersonal. Du läser på eget ansvar — det är inte medicinsk rådgivning.",
+   "note": "Appen kontrollerar inga krockar mellan läkemedel. Fråga läkare eller apotek.",
+   "phone": "",
+   "url": "https://janusmed.se/interaktioner",
+   "sourceName": "Janusmed: användarvillkor",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "gic",
+   "title": "Giftinformationscentralen",
+   "text": "Akut: ring 112 och begär Giftinformationscentralen.",
+   "note": "Mindre akut, dygnet runt:",
+   "phone": "010-456 67 00",
+   "url": "https://www.1177.se/olyckor--skador/akuta-rad---forsta-hjalpen/forgiftning/",
+   "sourceName": "1177: Förgiftning",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "tel1177",
+   "title": "1177 på telefon",
+   "text": "Du kan ringa 1177 dygnet runt.",
+   "note": "",
+   "phone": "1177",
+   "url": "https://www.1177.se/om-1177/nar-du-ringer-1177/",
+   "sourceName": "1177: När du ringer 1177",
+   "checked": "2026-11-30"
+  }
+ ]
+}

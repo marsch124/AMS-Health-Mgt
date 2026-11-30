@@ -94,7 +94,7 @@ struct LivslangdLetterEditor: View {
                     }
                     .accessibilityIdentifier("letter-programme")
                     if let p = Poang.facts.programmes.first(where: { $0.name == letter.programme }), let url = URL(string: p.source) {
-                        Link(destination: url) { Label("Om programmet på 1177, kontrollerat \(p.checked)", systemImage: Mark.source.symbol).font(.footnote) }
+                        PartLink(destination: url) { Label("Om programmet på 1177, kontrollerat \(p.checked)", systemImage: Mark.source.symbol).font(.footnote) }
                     }
                 } footer: { Text("Programmen i Region Östergötland enligt 1177. Appen räknar inte ut när du kallas.") }
                 Section {

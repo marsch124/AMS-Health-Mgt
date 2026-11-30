@@ -119,14 +119,16 @@ public struct Person: Record {
     public var order: Int
     /// "Målvärde enligt din läkare" per lab key ("ldl" → "under 2,6 mmol/L"), typed by the person from what a doctor said. Never a research number.
     public var doctorTargets: [String: String]
+    /// The day the person last compared the app's medicine list with the one at the pharmacy or on 1177 (0.5). "" = never.
+    public var medicineListCheckedDay: String
     public init(id: String = newID("person"), meta: Meta = Meta(), name: String = "", born: String = "", sex: String = "", personnummer: String = "",
                 hypersensitivity: String = "", medicinesNow: String = "", listedAtID: String = "", order: Int = 0, doctorTargets: [String: String] = [:],
-                hypersensitivityAt: Date? = nil, hypersensitivityBy: String = "", medicinesNowAt: Date? = nil, medicinesNowBy: String = "") {
-        self.id = id; self.meta = meta; self.name = name; self.born = born; self.sex = sex; self.personnummer = personnummer
+                hypersensitivityAt: Date? = nil, hypersensitivityBy: String = "", medicinesNowAt: Date? = nil, medicinesNowBy: String = "", medicineListCheckedDay: String = "") {
+        self.id = id; self.meta = meta; self.name = name; self.born = born; self.sex = sex; self.personnummer = personnummer; self.medicineListCheckedDay = medicineListCheckedDay
         self.hypersensitivity = hypersensitivity; self.medicinesNow = medicinesNow; self.listedAtID = listedAtID; self.order = order; self.doctorTargets = doctorTargets
         self.hypersensitivityAt = hypersensitivityAt; self.hypersensitivityBy = hypersensitivityBy; self.medicinesNowAt = medicinesNowAt; self.medicinesNowBy = medicinesNowBy
     }
-    enum CodingKeys: String, CodingKey { case id, meta, name, born, sex, personnummer, hypersensitivity, medicinesNow, listedAtID, order, doctorTargets, hypersensitivityAt, hypersensitivityBy, medicinesNowAt, medicinesNowBy }
+    enum CodingKeys: String, CodingKey { case id, meta, name, born, sex, personnummer, hypersensitivity, medicinesNow, listedAtID, order, doctorTargets, hypersensitivityAt, hypersensitivityBy, medicinesNowAt, medicinesNowBy, medicineListCheckedDay }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); name = try c.get(.name, ""); born = try c.get(.born, ""); sex = try c.get(.sex, "")
@@ -134,6 +136,7 @@ public struct Person: Record {
         listedAtID = try c.get(.listedAtID, ""); order = try c.get(.order, 0); doctorTargets = try c.get(.doctorTargets, [:])
         hypersensitivityAt = try c.opt(.hypersensitivityAt); hypersensitivityBy = try c.get(.hypersensitivityBy, "")
         medicinesNowAt = try c.opt(.medicinesNowAt); medicinesNowBy = try c.get(.medicinesNowBy, "")
+        medicineListCheckedDay = try c.get(.medicineListCheckedDay, "")
     }
 }
 
@@ -385,17 +388,24 @@ public struct TimelineEntry: Record {
     /// Receipts are papers too; kept apart so costs can show them.
     public var receiptIDs: [String]
     public var directoryID: String
+    /// The 30-second note right after a visit (0.5): what the doctor said, and what happens next — typed by the person.
+    public var said: String
+    public var next: String
+    /// When the after-visit question was answered or put away ("Inte nu"), so it leaves the Today strip.
+    public var afterAskedAt: Date?
     public init(id: String = newID("visit"), meta: Meta = Meta(), day: String = "", endDay: String = "", kind: String = "annat", title: String = "", text: String = "", contact: String = "",
-                cost: Double? = nil, status: String = "klar", conditionIDs: [String] = [], paperIDs: [String] = [], receiptIDs: [String] = [], directoryID: String = "") {
+                cost: Double? = nil, status: String = "klar", conditionIDs: [String] = [], paperIDs: [String] = [], receiptIDs: [String] = [], directoryID: String = "", said: String = "", next: String = "", afterAskedAt: Date? = nil) {
         self.id = id; self.meta = meta; self.day = day; self.endDay = endDay; self.kind = kind; self.title = title; self.text = text; self.contact = contact
         self.cost = cost; self.status = status; self.conditionIDs = conditionIDs; self.paperIDs = paperIDs; self.receiptIDs = receiptIDs; self.directoryID = directoryID
+        self.said = said; self.next = next; self.afterAskedAt = afterAskedAt
     }
-    enum CodingKeys: String, CodingKey { case id, meta, day, endDay, kind, title, text, contact, cost, status, conditionIDs, paperIDs, receiptIDs, directoryID }
+    enum CodingKeys: String, CodingKey { case id, meta, day, endDay, kind, title, text, contact, cost, status, conditionIDs, paperIDs, receiptIDs, directoryID, said, next, afterAskedAt }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); day = try c.get(.day, ""); endDay = try c.get(.endDay, ""); kind = try c.get(.kind, "annat")
         title = try c.get(.title, ""); text = try c.get(.text, ""); contact = try c.get(.contact, ""); cost = try c.opt(.cost); status = try c.get(.status, "klar")
         conditionIDs = try c.get(.conditionIDs, []); paperIDs = try c.get(.paperIDs, []); receiptIDs = try c.get(.receiptIDs, []); directoryID = try c.get(.directoryID, "")
+        said = try c.get(.said, ""); next = try c.get(.next, ""); afterAskedAt = try c.opt(.afterAskedAt)
     }
 }
 
@@ -431,7 +441,7 @@ public struct Condition: Record {
     }
 }
 
-/// A medicine, supplement or other treatment someone told me to take (the full Medicines part comes later).
+/// A medicine, supplement, pharmacy or herbal product — ONE list for all of them (the Läkemedel part, 0.5).
 public struct Medicine: Record {
     public static let kindName = "Läkemedel"
     public var id: String
@@ -452,20 +462,112 @@ public struct Medicine: Record {
     public var conditionIDs: [String]
     public var visitIDs: [String]
     public var paperIDs: [String]
+    // — added in 0.5 (format 2) —
+    /// "recept", "receptfritt", "naturlakemedel", "vaxtbaserat", "kosttillskott", "annat"; "" = not said.
+    public var kind: String
+    /// The strength as printed ("5 mg", "20 µg").
+    public var strength: String
+    /// Why it is taken, as written ("mot pollenallergi").
+    public var reason: String
+    /// Who prescribed or recommended it, as written.
+    public var prescriber: String
+    /// ATC code and Swedish product number (varunummer) — only when printed on a paper or typed by the person. Never invented.
+    public var atc: String
+    public var productNumber: String
+    /// When it is taken: each either a time ("08:00") or a routine in the person's words ("Efter frukost"). Empty = no fixed moment.
+    public var slots: [String]
+    /// "Vid behov": taken when needed, never listed as due.
+    public var asNeeded: Bool
+    /// A separate alert at the time itself (the lock screen never names the medicine).
+    public var timeCritical: Bool
+    /// A prescription in the Swedish terms: "uttag kvar" and "giltig till" (day). nil / "" = not said.
+    public var withdrawalsLeft: Int?
+    public var validUntil: String
+    /// Why it was stopped, as written.
+    public var stopReason: String
+    public var note: String
     public init(id: String = newID("med"), meta: Meta = Meta(), name: String = "", substance: String = "", tradeName: String = "", form: String = "", package: String = "",
                 dosage: String = "", instructions: String = "", area: String = "", inUse: Bool = false, startDay: String = "", endDay: String = "", effect: String = "",
-                conditionIDs: [String] = [], visitIDs: [String] = [], paperIDs: [String] = []) {
+                conditionIDs: [String] = [], visitIDs: [String] = [], paperIDs: [String] = [],
+                kind: String = "", strength: String = "", reason: String = "", prescriber: String = "", atc: String = "", productNumber: String = "", slots: [String] = [],
+                asNeeded: Bool = false, timeCritical: Bool = false, withdrawalsLeft: Int? = nil, validUntil: String = "", stopReason: String = "", note: String = "") {
+        self.kind = kind; self.strength = strength; self.reason = reason; self.prescriber = prescriber; self.atc = atc; self.productNumber = productNumber; self.slots = slots
+        self.asNeeded = asNeeded; self.timeCritical = timeCritical; self.withdrawalsLeft = withdrawalsLeft; self.validUntil = validUntil; self.stopReason = stopReason; self.note = note
         self.id = id; self.meta = meta; self.name = name; self.substance = substance; self.tradeName = tradeName; self.form = form; self.package = package
         self.dosage = dosage; self.instructions = instructions; self.area = area; self.inUse = inUse; self.startDay = startDay; self.endDay = endDay
         self.effect = effect; self.conditionIDs = conditionIDs; self.visitIDs = visitIDs; self.paperIDs = paperIDs
     }
-    enum CodingKeys: String, CodingKey { case id, meta, name, substance, tradeName, form, package, dosage, instructions, area, inUse, startDay, endDay, effect, conditionIDs, visitIDs, paperIDs }
+    enum CodingKeys: String, CodingKey { case id, meta, name, substance, tradeName, form, package, dosage, instructions, area, inUse, startDay, endDay, effect, conditionIDs, visitIDs, paperIDs,
+                              kind, strength, reason, prescriber, atc, productNumber, slots, asNeeded, timeCritical, withdrawalsLeft, validUntil, stopReason, note }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); name = try c.get(.name, ""); substance = try c.get(.substance, ""); tradeName = try c.get(.tradeName, "")
         form = try c.get(.form, ""); package = try c.get(.package, ""); dosage = try c.get(.dosage, ""); instructions = try c.get(.instructions, ""); area = try c.get(.area, "")
         inUse = try c.get(.inUse, false); startDay = try c.get(.startDay, ""); endDay = try c.get(.endDay, ""); effect = try c.get(.effect, "")
         conditionIDs = try c.get(.conditionIDs, []); visitIDs = try c.get(.visitIDs, []); paperIDs = try c.get(.paperIDs, [])
+        kind = try c.get(.kind, ""); strength = try c.get(.strength, ""); reason = try c.get(.reason, ""); prescriber = try c.get(.prescriber, ""); atc = try c.get(.atc, "")
+        productNumber = try c.get(.productNumber, ""); slots = try c.get(.slots, []); asNeeded = try c.get(.asNeeded, false); timeCritical = try c.get(.timeCritical, false)
+        withdrawalsLeft = try c.opt(.withdrawalsLeft); validUntil = try c.get(.validUntil, ""); stopReason = try c.get(.stopReason, ""); note = try c.get(.note, "")
+    }
+}
+
+/// One moment a medicine was due, and what the person did: taken, later, or skipped (with why). 0.5.
+/// The id is made from the medicine, the day and the moment (`Intake.id(...)`), so the same tick on two devices is ONE record.
+public struct Intake: Record {
+    public static let kindName = "Intag"
+    public var id: String
+    public var meta: Meta
+    public var medicineID: String
+    public var day: String
+    /// The moment as it stands on the medicine ("08:00", "Efter frukost"); "" for a medicine taken when needed.
+    public var slot: String
+    /// "tagit", "senare", "hoppat".
+    public var status: String
+    public var why: String
+    public var at: Date?
+    public static func id(medicine: String, day: String, slot: String) -> String { "intake_\(medicine)_\(day)_\(slot)" }
+    public init(id: String = newID("intake"), meta: Meta = Meta(), medicineID: String = "", day: String = "", slot: String = "", status: String = "tagit", why: String = "", at: Date? = nil) {
+        self.id = id; self.meta = meta; self.medicineID = medicineID; self.day = day; self.slot = slot; self.status = status; self.why = why; self.at = at
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, medicineID, day, slot, status, why, at }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); medicineID = try c.get(.medicineID, ""); day = try c.get(.day, ""); slot = try c.get(.slot, "")
+        status = try c.get(.status, "tagit"); why = try c.get(.why, ""); at = try c.opt(.at)
+    }
+}
+
+/// A line inside a health issue's case folder (0.5): a question for the next visit, a next step, or a diary line.
+public struct CaseNote: Record {
+    public static let kindName = "Ärendeanteckning"
+    public var id: String
+    public var meta: Meta
+    public var conditionID: String
+    /// "fraga" (a question for the next visit), "steg" (a next step / follow-up), "dagbok" (symptom diary).
+    public var kind: String
+    /// The day it was written (diary: the day it is about).
+    public var day: String
+    public var text: String
+    /// Diary only: how it felt, 0–10, when the person chose to say. nil = not said.
+    public var level: Int?
+    /// A next step's day, when it has one ("" = no day).
+    public var dueDay: String
+    /// A question that was asked / a step that was done.
+    public var doneAt: Date?
+    /// What the doctor answered (questions), typed by the person.
+    public var answer: String
+    /// The visit it was asked at or came from.
+    public var visitID: String
+    public init(id: String = newID("note"), meta: Meta = Meta(), conditionID: String = "", kind: String = "dagbok", day: String = "", text: String = "", level: Int? = nil,
+                dueDay: String = "", doneAt: Date? = nil, answer: String = "", visitID: String = "") {
+        self.id = id; self.meta = meta; self.conditionID = conditionID; self.kind = kind; self.day = day; self.text = text; self.level = level
+        self.dueDay = dueDay; self.doneAt = doneAt; self.answer = answer; self.visitID = visitID
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, conditionID, kind, day, text, level, dueDay, doneAt, answer, visitID }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); conditionID = try c.get(.conditionID, ""); kind = try c.get(.kind, "dagbok"); day = try c.get(.day, "")
+        text = try c.get(.text, ""); level = try c.opt(.level); dueDay = try c.get(.dueDay, ""); doneAt = try c.opt(.doneAt); answer = try c.get(.answer, ""); visitID = try c.get(.visitID, "")
     }
 }
 
@@ -605,6 +707,9 @@ public struct AppData: Codable, Equatable {
     public var contacts: [Contact] = []
     public var letters: [CheckupLetter] = []
     public var forms: [LifestyleForm] = []
+    /// 0.5: what happened each time a medicine was due, and the lines inside the case folders.
+    public var intakes: [Intake] = []
+    public var caseNotes: [CaseNote] = []
     public var settings = AppSettings()
     /// People whose data was erased on purpose ("Radera en persons uppgifter"). Every device checks this list:
     /// a record for one of these ids is never accepted again, so an old device cannot bring the data back.
@@ -614,13 +719,13 @@ public struct AppData: Codable, Equatable {
     /// field to anything in here: a device still on an older version then says "Uppdatera den här enheten först"
     /// and does not write the file — it would save it without the fields it does not know.
     public var format = AppData.currentFormat
-    public static let currentFormat = 1   // 0.1: 1, the first format (nothing was released before it, so the lanes' new fields are all part of 1)
+    public static let currentFormat = 2   // 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay)
     public init() {}
     /// Entries of the file this version could not read, per list — kept exactly and written back exactly.
     /// (A hand edit, a repair tool, a newer version's change: whatever it was, it is never thrown away.)
     public var unreadable: [String: [JSONValue]] = [:]
     public var unreadableCount: Int { unreadable.values.reduce(0) { $0 + $1.count } }
-    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, settings, erasedPersonIDs, savedAt, format }
+    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, settings, erasedPersonIDs, savedAt, format }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         func list<T: Decodable>(_ key: CodingKeys) throws -> [T] {
@@ -631,6 +736,7 @@ public struct AppData: Codable, Equatable {
         people = try list(.people); papers = try list(.papers); doses = try list(.doses); labs = try list(.labs); measurements = try list(.measurements)
         timeline = try list(.timeline); conditions = try list(.conditions); medicines = try list(.medicines); ownCare = try list(.ownCare)
         contacts = try list(.contacts); letters = try list(.letters); forms = try list(.forms)
+        intakes = try list(.intakes); caseNotes = try list(.caseNotes)
         // Only the format number can make the whole file unreadable (without it nobody knows which version wrote it).
         settings = (try? c.get(.settings, AppSettings())) ?? AppSettings()
         savedAt = (try? c.get(.savedAt, .distantPast)) ?? .distantPast
@@ -647,6 +753,7 @@ public struct AppData: Codable, Equatable {
         try list(people, .people); try list(papers, .papers); try list(doses, .doses); try list(labs, .labs); try list(measurements, .measurements)
         try list(timeline, .timeline); try list(conditions, .conditions); try list(medicines, .medicines); try list(ownCare, .ownCare)
         try list(contacts, .contacts); try list(letters, .letters); try list(forms, .forms)
+        try list(intakes, .intakes); try list(caseNotes, .caseNotes)
         try c.encode(settings, forKey: .settings); try c.encode(erasedPersonIDs, forKey: .erasedPersonIDs)
         try c.encode(savedAt, forKey: .savedAt); try c.encode(format, forKey: .format)
     }
@@ -666,6 +773,8 @@ public struct AppData: Codable, Equatable {
         out.contacts = mergeRecords(a.contacts, b.contacts)
         out.letters = mergeRecords(a.letters, b.letters)
         out.forms = mergeRecords(a.forms, b.forms)
+        out.intakes = mergeRecords(a.intakes, b.intakes)
+        out.caseNotes = mergeRecords(a.caseNotes, b.caseNotes)
         out.settings = b.settings.modifiedAt > a.settings.modifiedAt ? b.settings : a.settings
         out.erasedPersonIDs = Array(Set(a.erasedPersonIDs).union(b.erasedPersonIDs)).sorted()
         for key in Set(a.unreadable.keys).union(b.unreadable.keys) {
@@ -683,13 +792,13 @@ public struct AppData: Codable, Equatable {
         func live<T: Record>(_ r: [T]) -> Int { r.filter { !$0.isRemoved }.count }
         return ["people": live(people), "papers": live(papers), "doses": live(doses), "labs": live(labs), "measurements": live(measurements),
                 "timeline": live(timeline), "conditions": live(conditions), "medicines": live(medicines), "ownCare": live(ownCare),
-                "contacts": live(contacts), "letters": live(letters), "forms": live(forms)]
+                "contacts": live(contacts), "letters": live(letters), "forms": live(forms), "intakes": live(intakes), "caseNotes": live(caseNotes)]
     }
     public var isEmpty: Bool { counts.values.allSatisfy { $0 == 0 } }
     /// Truly nothing: no record of any kind (not even a removed one), nothing unreadable, nobody erased.
     public var holdsNothing: Bool {
         people.isEmpty && papers.isEmpty && doses.isEmpty && labs.isEmpty && measurements.isEmpty && timeline.isEmpty && conditions.isEmpty
-            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
+            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
     }
 }
 

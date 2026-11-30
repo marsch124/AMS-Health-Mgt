@@ -63,6 +63,21 @@ struct Bands: View {
     @Binding var showImport: Bool
 
     private var modules: [Module] { Modules.ordered(store.data.settings.tileOrder) }
+    /// The band a dragged band is held over right now (it gets an outline, so the drop place is seen).
+    @State private var dropTarget: String?
+    #if os(macOS)
+    /// Where each band stands, and the band being dragged with how far it has been moved (Mac only).
+    @State private var bandFrames: [String: CGRect] = [:]
+    @State private var lifted: String?
+    @State private var liftedBy: CGFloat = 0
+    #endif
+    private var dragWords: String {
+        #if os(macOS)
+        return "Dra en flik upp eller ner för att ändra ordningen."
+        #else
+        return "Håll kvar på en flik och dra den upp eller ner för att ändra ordningen."
+        #endif
+    }
 
     var body: some View {
         ScrollView {
@@ -89,7 +104,12 @@ struct Bands: View {
                     .buttonStyle(MainButtonStyle(module: Modules.module("dokument")))
                     .padding(.top, 6)
                     .accessibilityIdentifier("import-button")
+                // The gesture is said on the screen itself (his rule): the bands are arranged by dragging, never with arrows.
+                Label(dragWords, systemImage: "line.3.horizontal").font(.footnote).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 2)
+                    .accessibilityIdentifier("bands-drag-words")
             }
+            .coordinateSpace(.named("bands"))
             .padding(.horizontal, Look.side).padding(.bottom, 12)
         }
         .pictureScroll()
@@ -118,32 +138,74 @@ struct Bands: View {
 
     @ViewBuilder private func band(_ m: Module) -> some View {
         let figure = Figures.line(for: m, data: store.data, person: store.personFilter)
-        Button { if m.built { open = m.key } } label: {
-            HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 8) {
-                Image(systemName: m.symbol).font(.body).frame(minWidth: 24)
-                // At the accessibility sizes the name and the figure stack instead of breaking words in the middle.
-                if typeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(m.name).font(.headline).lineLimit(1).minimumScaleFactor(0.6)
-                        Text(m.built ? figure : "kommer").font(.subheadline)
-                    }.padding(.vertical, 6)
-                } else {
-                    Text(m.name).font(.headline)
-                    Text(m.built ? figure : "kommer").font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
-                }
-                Spacer(minLength: 0)
-                if m.built { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.7) }
+        let spoken = m.built ? "\(m.name), \(figure)" : "\(m.name), kommer i en senare version"
+        let face = HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 8) {
+            Image(systemName: m.symbol).font(.body).frame(minWidth: 24)
+            // At the accessibility sizes the name and the figure stack instead of breaking words in the middle.
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(m.name).font(.headline).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(m.built ? figure : "kommer").font(.subheadline)
+                }.padding(.vertical, 6)
+            } else {
+                Text(m.name).font(.headline)
+                Text(m.built ? figure : "kommer").font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
             }
-            .foregroundStyle(m.built ? Color.white : m.ink(scheme))
-            .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, minHeight: m.small ? 38 : 44, alignment: .leading)
-            .background(m.built ? m.fill : m.ink(scheme).opacity(0.14), in: RoundedRectangle(cornerRadius: Look.corner))
-            .contentShape(RoundedRectangle(cornerRadius: Look.corner))
+            Spacer(minLength: 0)
+            if m.built { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.7) }
         }
-        .buttonStyle(.plain)
-        .disabled(!m.built)
-        .accessibilityIdentifier("band-\(m.key)")
-        .accessibilityLabel(m.built ? "\(m.name), \(figure)" : "\(m.name), kommer i en senare version")
+        .foregroundStyle(m.built ? Color.white : m.ink(scheme))
+        .padding(.horizontal, 12)
+        .frame(maxWidth: .infinity, minHeight: m.small ? 38 : 44, alignment: .leading)
+        .background(m.built ? m.fill : m.ink(scheme).opacity(0.14), in: RoundedRectangle(cornerRadius: Look.corner))
+        .contentShape(RoundedRectangle(cornerRadius: Look.corner))
+        .overlay { if dropTarget == m.key { RoundedRectangle(cornerRadius: Look.corner).strokeBorder(Color.primary, lineWidth: 2) } }
+        #if os(macOS)
+        // The Mac: a click opens the part, a drag moves the band. (Apple's drag and drop does not start from a button
+        // on the Mac, so the band is a plain view with its own click and its own drag.)
+        face
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("bands")) } action: { bandFrames[m.key] = $0 }
+            .offset(y: lifted == m.key ? liftedBy : 0)
+            .shadow(color: .black.opacity(lifted == m.key ? 0.3 : 0), radius: 8, y: 3)
+            .zIndex(lifted == m.key ? 1 : 0)
+            .onTapGesture { if m.built { open = m.key } }
+            .gesture(DragGesture(minimumDistance: 6, coordinateSpace: .named("bands"))
+                .onChanged { v in
+                    lifted = m.key; liftedBy = v.translation.height
+                    dropTarget = bandFrames.first { key, frame in
+                        key != m.key && frame.minY <= v.location.y && v.location.y <= frame.maxY && Modules.module(key).small == m.small
+                    }?.key
+                }
+                .onEnded { _ in
+                    if let target = dropTarget { arrange(m.key, onto: target) }
+                    lifted = nil; liftedBy = 0; dropTarget = nil
+                })
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(spoken)
+            .accessibilityIdentifier("band-\(m.key)")
+            .accessibilityAction { if m.built { open = m.key } }
+        #else
+        Button { if m.built { open = m.key } } label: { face }
+            .buttonStyle(.plain)
+            .disabled(!m.built)
+            .accessibilityIdentifier("band-\(m.key)")
+            .accessibilityLabel(spoken)
+            // Outside `.disabled`, so a part that is not built yet can be moved too.
+            .draggable(m.key)
+            .dropDestination(for: String.self) { keys, _ in
+                guard let dragged = keys.first else { return false }
+                return arrange(dragged, onto: m.key)
+            } isTargeted: { over in dropTarget = over ? m.key : (dropTarget == m.key ? nil : dropTarget) }
+        #endif
+    }
+
+    /// Puts the dragged band in the target's place and saves the order (it follows the data to every device).
+    @discardableResult private func arrange(_ dragged: String, onto target: String) -> Bool {
+        let now = modules.map(\.key), new = Modules.moved(now, dragged: dragged, onto: target)
+        guard new != now else { return false }
+        store.updateSettings { $0.tileOrder = new }
+        return true
     }
 }
 
@@ -242,6 +304,8 @@ enum Figures {
             let p = data.of(data.papers, person)
             let waiting = p.filter { $0.status == .waiting || $0.status == .reading || !$0.unclear.isEmpty }.count
             return waiting > 0 ? "\(p.count) st · \(waiting) att göra klart" : "\(p.count) st"
+        case "arenden": return ArendenRules.figure(data, person: person)
+        case "lakemedel": return LakemedelRules.figure(data, person: person)
         case "tidslinje": return "\(data.of(data.timeline, person).count) besök"
         case "kontakter": return "\(data.contacts.filter { !$0.isRemoved }.count) st"
         default: return ""
@@ -252,8 +316,14 @@ enum Figures {
 /// Opens the right screen for a part.
 struct PartScreen: View {
     let key: String
-    var body: some View {
+    @Environment(\.colorScheme) private var scheme
+    /// Links and small buttons on a part's page take the PART's colour, not the app's one accent colour.
+    private var partTint: Color? { Modules.all.first { $0.key == key }?.ink(scheme) }
+    var body: some View { page.tint(partTint).environment(\.partInk, partTint) }
+    @ViewBuilder private var page: some View {
         switch key {
+        case "arenden": ArendenScreen()
+        case "lakemedel": LakemedelScreen()
         case "vaccin": VaccinScreen()
         case "livslangd": LivslangdScreen()
         case "dokument": DokumentScreen()

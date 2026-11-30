@@ -37,7 +37,7 @@ public enum DataGuard {
             }
         }
         go(&d.people); go(&d.papers); go(&d.doses); go(&d.labs); go(&d.measurements); go(&d.timeline); go(&d.conditions)
-        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms)
+        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes)
         return (d, changed)
     }
 
@@ -61,7 +61,7 @@ public enum DataGuard {
             }
         }
         go(&d.people); go(&d.papers); go(&d.doses); go(&d.labs); go(&d.measurements); go(&d.timeline); go(&d.conditions)
-        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms)
+        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes)
         // Entries this version could not read are checked as raw text: an erased person's are dropped altogether.
         for (key, raws) in d.unreadable {
             let kept = raws.filter { raw in
@@ -104,7 +104,7 @@ public enum DataGuard {
             out[keyPath: path] = list
         }
         go(\.people); go(\.papers); go(\.doses); go(\.labs); go(\.measurements); go(\.timeline); go(\.conditions)
-        go(\.medicines); go(\.ownCare); go(\.contacts); go(\.letters); go(\.forms)
+        go(\.medicines); go(\.ownCare); go(\.contacts); go(\.letters); go(\.forms); go(\.intakes); go(\.caseNotes)
         out.settings.modifiedAt = now
         out.erasedPersonIDs = Array(Set(copy.erasedPersonIDs).union(current.erasedPersonIDs)).sorted()
         out.unreadable = AppData.merged(current, copy).unreadable

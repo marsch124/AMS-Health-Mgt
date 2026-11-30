@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.4"
+    public static let appVersion = "0.5"
     public static let date = "30 november 2026"
 
     // MARK: - How it works
@@ -39,8 +39,8 @@ public enum Guide {
     public static let parts: [Part] = [
         part("forsta", "Första skärmen", "square.stack.fill", "vaccin", [
             "Varje del av appen är ett färgat band; tryck på bandet för att öppna den.",
-            "Bredvid namnet står en siffra, till exempel ”9 doser”.",
-            "Bleka band med ordet ”kommer” är delar som byggs i senare versioner.",
+            "Bredvid namnet står en siffra, till exempel ”7 doser”.",
+            "Dra ett band upp eller ner för att ändra ordningen; bleka band med ordet ”kommer” byggs i en senare version.",
             "Raden ”Idag” visar högst tre saker och är helt borta när inget ska göras.",
             "Knappen ”Importera” tar in papper; kugghjulet uppe till höger öppnar Inställningar.",
             "”Profil” och ”Visa på mottagningen” är två smala band under de färgade.",
@@ -77,6 +77,14 @@ public enum Guide {
             "”Alla dokument” står i kolumner: dag, titel med utfärdare under, status och värden; 15 visas, ”Visa alla N” öppnar resten.",
             "Gemet ”Öppna” visar originalet och ”Bekräfta värden” kommer när värden väntar; sökrutan visar alla träffar.",
         ]),
+        part("arenden", "Hälsoärenden", "stethoscope", "arenden", [
+            "Tre rutor överst: ”pågående”, ”frågor till nästa besök” och ”nästa steg”; de räknar bara pågående ärenden.",
+            "Knappen ”Nytt ärende” startar en mapp för en skada, en sjukdom eller något du vill följa.",
+            "”Att göra nu” visar ”Inför besöket”, ”Vad sa läkaren?” och steg vars dag har kommit, med knappen ”Markera klar”.",
+            "”Pågående” har en rad per ärende med antal frågor och steg; tryck på raden för att öppna ärendets mapp.",
+            "”Avslutade” visar period, namn och status som du skrev den; 15 rader visas, ”Visa alla N” öppnar resten.",
+            "”Egenvård utan ärende” samlar det du gjort för dig själv och som inte hör till något ärende.",
+        ]),
         part("vaccin", "Vaccin", "syringe.fill", "vaccin", [
             "Tre rutor överst: ”doser tagna”, ”planerad” med nästa sjukdom och dag, och ”att göra klart” i bärnsten.",
             "”Kommande” visar dag först, sedan sjukdom med fet stil, dosen och ”Planerad av mig”; en regel står med källa och datum.",
@@ -84,6 +92,14 @@ public enum Guide {
             "”Vaccinationskort” är ett kort per sjukdom med doserna i kolumner, de nyaste först; ”N äldre doser” öppnar resten.",
             "Skyddet och nästa dos står till höger på kortet; tryck där för skyddets detaljer och källor, alltid enligt en namngiven regel.",
             "Längst ner ligger ”Inför resa” med länken till 1177; ”Lägg till dos” skriver in en ny dos.",
+        ]),
+        part("lakemedel", "Läkemedel", "pills.fill", "lakemedel", [
+            "Tre rutor överst: ”används nu”, ”kvar att ta idag” och ”recept går ut snart”.",
+            "Knappen ”Lägg till läkemedel” samlar recept, receptfria, växtbaserade medel och kosttillskott i en lista.",
+            "”Idag” har en rad per läkemedel och tillfälle med ”Tagit”, ”Senare” och ”Hoppa över”; ”Ångra” tar tillbaka.",
+            "”Används nu” visar dos, tider och sort; för recept också uttag kvar och giltig till; tryck på namnet för detaljer.",
+            "”Recept” säger att 1177 kräver BankID, så uttag kvar och giltig till skriver du själv; ”Jämfört idag” sparar dagen.",
+            "Sist kommer ”Används inte nu” och ”Källor och hjälp”; appen kontrollerar aldrig krockar mellan läkemedel.",
         ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
@@ -114,14 +130,14 @@ public enum Guide {
             "”Kommande” är ett kort; sökrutan ”Sök i besök” och sorterna filtrerar som förut.",
             "Varje år är ett kort med antal besök och kostnad; kolumnerna är dag, besök, kostnad och papper (gem).",
             "Sex besök visas per år; tryck öppnar ett besök, högerklick eller långtryck ger Ändra och Ta bort (svepet är borta).",
-            "Under besöken ligger tre kort: Hälsoärenden, Läkemedel och behandlingar, och Egenvård; varje kort visar fem rader.",
+            "Under besöken står bara en grå rad: Hälsoärenden och egenvård finns nu under Hälsoärenden, läkemedel under Läkemedel.",
             "Kontakter har rutor och kolumner för namn, telefon, adress och webb; två med samma namn kan slås ihop.",
         ]),
         part("visa", "Profil och Visa på mottagningen", "rectangle.portrait.and.arrow.forward", "tidslinje", [
             "Överst väljer du person, och tre rutor visar ålder, dagar sedan översyn och ”uppgifter saknas”.",
             "Knappen ”Ändra profil” står bredvid rutorna på Mac och under dem på iPhone.",
             "Kortet med namnet visar Född, Personnummer när det finns och Listad på; en bärnstensbricka säger vad som saknas.",
-            "”Frågas vid varje besök” har Överkänslighet och Läkemedel just nu, med dag, vem som ändrade och ”Ändra”.",
+            "”Frågas vid varje besök” har Överkänslighet och Läkemedel just nu; läkemedlen kommer från listan, din gamla rad står under.",
             "”Visa på mottagningen” är en stor, lugn sida att hålla upp hos läkaren, och den är inte en journalhandling.",
             "”Skriv ut” och ”Dela som PDF” ger samma sida på A4; personnumret står bara där.",
         ]),
@@ -232,6 +248,108 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.5", date: date, intro: "Två nya delar: Hälsoärenden och Läkemedel. Första skärmen ordnas nu genom att dra banden. Båda enheterna måste uppdateras.", groups: [
+            ReleaseGroup("Hälsoärenden: ny del", [
+                "Ny del i blått: varje skada, sjukdom eller sak du vill följa är ett ärende med en egen mapp.",
+                "Före: Hälsoärenden var en lista längst ner i Tidslinje, hämtad från de gamla anteckningarna. Nu: en egen sida; allt som togs över finns kvar.",
+                "Tre rutor överst: ”pågående”, ”frågor till nästa besök” och ”nästa steg”; de räknar bara pågående ärenden.",
+                "Knappen ”Nytt ärende” är i full färg; på Mac öppnas den också med ⌘N.",
+                "Kortet ”Att göra nu” finns bara när något väntar: ”Inför besöket” de två dagarna före ett bokat besök, ”Vad sa läkaren?” efter ett besök och steg vars dag har kommit.",
+                "Ett steg tickas av med knappen ”Markera klar” (en ring). ”Försenad” i rött visas bara när stegets dag har passerat.",
+                "”Pågående” har en rad per ärende: startdag, namn, ”Angivet av läkare” eller ”Egen anteckning” och antal frågor och steg.",
+                "”Avslutade” visar period, namn och status som du skrev den; ”Egenvård utan ärende” visar egenvård som inte hör till något ärende. 15 rader visas, ”Visa alla N” öppnar resten.",
+                "Utan ärenden står ”Lägg till ditt första ärende”. Med ”Vi två” står förnamnet före dagen.",
+                "Bandet på första skärmen visar till exempel ”1 pågående · 2 frågor”.",
+                "Idag får tre nya rader: ”Inför besöket: …”, ”Vad sa läkaren? …” och ”Nästa steg: …”.",
+            ]),
+            ReleaseGroup("Ärendemappen", [
+                "Överst står namn, typer, period (”Pågår, sedan …”), status och ”Angivet av läkare” eller ”Egen anteckning”. ICD-10 visas bara om du själv skrivit en kod från ett papper.",
+                "Två lika stora knappar: ”Ändra” och ”Avsluta ärendet” (slutdag blir idag); ett avslutat ärende har ”Öppna igen”.",
+                "”Nästa steg”: öppna steg med dag först; ”Lägg till steg”, knappen ”Markera klar”, och ”Visa klara” med märket ”Klar”.",
+                "Valfri strömbrytare ”Lägg även i PARAGON” (av från början) skickar stegets text till din uppgiftsapp PARAGON på enheten.",
+                "”Frågor till nästa besök”: skriv frågan, tryck ”Ställd” när du frågat och skriv läkarens svar; ”Visa besvarade” visar svaret och vid vilket besök.",
+                "”Besök”: ”Lägg till besök” (ärendet är förkryssat) och ”Koppla ett besök” som redan finns. Ett bokat besök har märket ”Bokad”.",
+                "”Läkemedel” och ”Egenvård” i mappen visar bara läsning; läkemedel ändras under Läkemedel.",
+                "”Dagbok”: skriv hur det varit, med en egen siffra 0–10 om du vill. Från tre siffror kommer en mening (”Senast 3 av 10 …, förra gången 4 av 10”) och ett prickdiagram.",
+                "Appen bedömer aldrig en siffra; den jämför bara med din egen förra. ”Dokument” och ”Kostnader” (”Besök med kostnad: 2 · Summa 850 kr”) visas när det finns något.",
+                "Ett ärende, steg, fråga eller dagboksrad tas bort med ”Ta bort” och kan ångras direkt.",
+                "Ännu inte: att ändra ett steg, en fråga eller en dagboksrad; de kan tas bort eller öppnas igen.",
+            ]),
+            ReleaseGroup("Inför och efter besöket", [
+                "”Inför besöket” är en sida med dina öppna frågor och en lista över vad som ändrats sedan förra besöket i samma ärende.",
+                "Listan kan ha: dagboksrader, läkemedel som startat eller slutat, blodvärden, dokument, steg klara och steg kvar; tomma rader utelämnas.",
+                "Är inget nytt står ”Inget nytt sedan förra besöket”.",
+                "”Efter besöket” öppnas med ”Vad sa läkaren?” och frågar ”Vad händer sen?”; en strömbrytare gör svaret till ett nästa steg.",
+                "”Inte nu” lägger frågan åt sidan; den försvinner från Idag och du kan skriva svaret senare under besöket i ärendet.",
+                "Besöksformuläret i Tidslinje har ett nytt avsnitt ”Hör till ärende” där du kryssar för ett eller flera ärenden.",
+                "Ligger dagen framåt och status är ”Klar” står en grå rad: ”Dagen ligger framåt. Välj Bokad eller Planerad.”",
+                "Ännu inte: att lägga ett besök i kalendern.",
+            ]),
+            ReleaseGroup("Läkemedel: ny del", [
+                "Ny del i violett: en lista för recept, receptfria läkemedel, växtbaserade produkter och kosttillskott.",
+                "Före: läkemedel var en rad text i Profil och en lista längst ner i Tidslinje. Nu: en egen sida; det som togs över från de gamla anteckningarna finns kvar.",
+                "Tre rutor: ”används nu”, ”kvar att ta idag” och ”recept går ut snart” (giltig till inom 30 dagar, passerad eller 0 uttag kvar).",
+                "Knappen ”Lägg till läkemedel” är i full färg; på Mac öppnas den också med ⌘N.",
+                "Bandet visar till exempel ”3 används nu · 2 kvar idag”; Idag får ”2 läkemedel kvar att ta idag”.",
+                "Formuläret har namn, sort, styrka, substans, form, dos, varför, vem som skrev ut, tider eller ”Vid behov”, period, recept, ATC-kod, varunummer, ärenden och anteckning.",
+                "Skriv bara av ATC-kod och varunummer från förpackningen eller receptet; appen hittar inte på några.",
+                "Detaljsidan visar bara fält som är ifyllda, och ”Senaste intag” för 14 dagar. ”Sök på FASS” öppnar en sökning på namnet.",
+                "”Sluta använda” frågar slutdag och varför; ”Börja använda igen” tar tillbaka det. Under ”Används inte nu” står de som slutat.",
+                "Läkemedel kopplas till ett ärende med ”Hör till ärende”.",
+            ]),
+            ReleaseGroup("Läkemedel: kortet Idag", [
+                "En rad per läkemedel och tillfälle, klockslag först, sedan rutiner som ”Efter frukost”.",
+                "Tre lika stora knappar: ”Tagit” (märket ”Klar” med klockslaget), ”Senare” (märket ”Senare”) och ”Hoppa över”.",
+                "”Hoppa över” frågar ”Varför?” (valfritt); raden säger sedan ”Hoppade över — …”. ”Ångra” tar bort valet så knapparna kommer tillbaka.",
+                "Vid behov har en knapp, ”Tagit nu”; varje tryck är ett intag, och raden säger ”Idag: 07:15 · 13:40”.",
+                "Två nya märken i ”Tecken i appen”: ”Senare” och ”Hoppade över”; båda betyder en sak.",
+            ]),
+            ReleaseGroup("Läkemedel: recept", [
+                "Appen kan inte hämta recept från 1177, för det kräver BankID. Uttag kvar och giltig till skriver du själv, från receptet.",
+                "Kortet ”Recept” har en länk till 1177 och ”Jämförd med 1177 eller apoteket: …” med knappen ”Jämfört idag”.",
+                "Idag nämner ett recept 30 dagar före sista dagen, efter att det gått ut och när inga uttag finns kvar.",
+                "Idag säger ”Jämför läkemedelslistan inför besöket” när ett läkarbesök är inom två dagar och listan inte jämförts på över 30 dagar.",
+                "Kortet ”Källor och hjälp”: FASS, Janusmed (för vårdpersonal, på eget ansvar), Giftinformationen, 1177 och att ta med listan till läkaren; varje fakta har källa och datum.",
+                "Appen kontrollerar aldrig krockar mellan läkemedel och ger inga råd om att börja eller sluta; fråga läkare eller apotek.",
+                "Ännu inte: recept inlästa från papper med Claude; papper sparas, men läkemedlen skrivs för hand.",
+            ]),
+            ReleaseGroup("Läkemedel: påminnelser", [
+                "Strömbrytaren ”Påminn vid klockslaget” finns i formuläret när läkemedlet har ett klockslag.",
+                "Låsskärmen visar bara ”Dags för din påminnelse”, aldrig namnet.",
+                "Påminnelser följer samma val som kvällssammanfattningen: ”Visa på den här enheten”.",
+                "Apple frågar om tillstånd första gången du slår på en påminnelse.",
+                "Kvällssammanfattningen ”Du har N saker i morgon” räknar inte läkemedel och recept, så den inte kommer varje kväll.",
+            ]),
+            ReleaseGroup("Profil och Visa på mottagningen", [
+                "Före: ”Läkemedel just nu” var en rad du skrev. Nu: listan över läkemedel som används, med dos, tider, varför, start och vem som skrev ut.",
+                "Samma lista står i Profil under ”Frågas vid varje besök”, i ”Visa på mottagningen” och i PDF-sammanställningen.",
+                "Din gamla rad står kvar under som ”Egen rad från förr”; ingenting försvinner.",
+            ]),
+            ReleaseGroup("Tidslinje", [
+                "Före: tre listor längst ner (Hälsoärenden, Läkemedel och behandlingar, Egenvård). Nu: en grå rad som säger var de finns.",
+                "Raden lyder: ”Hälsoärenden och egenvård finns nu under Hälsoärenden, läkemedel under Läkemedel.” Allt som togs över från de gamla anteckningarna finns kvar där.",
+            ]),
+            ReleaseGroup("Första skärmen", [
+                "Före: banden låg i fast ordning. Nu: du ordnar dem genom att dra.",
+                "iPhone: håll kvar på en flik och dra den upp eller ner. Mac: dra en flik upp eller ner.",
+                "Stora band och små band är två grupper; ett band stannar i sin grupp.",
+                "Bandet du håller över får en ram, så du ser var det landar.",
+                "Hälsoärenden och Läkemedel är inte längre bleka; fem band säger ännu ”kommer”.",
+            ]),
+            ReleaseGroup("Färger", [
+                "Före: små knappar och länkar på en del-sida hade appens rosa färg, till exempel ”Ring”, ”öppna i Kartor”, webblänkar och gemet.",
+                "Nu: de tar delens egen färg.",
+                "Rött betyder fortfarande bara ”Försenad”, och Läkemedel och Hälsoärenden använder inte bärnsten.",
+            ]),
+            ReleaseGroup("Bra att veta", [
+                "Uppdatera BÅDE iPhone och Mac till 0.5 innan du ändrar något: formatet på uppgifterna är nu 2.",
+                "En enhet som ännu har 0.4 visar allt men sparar ingenting, och säger ”Uppdatera den här enheten först”.",
+                "Dina uppgifter ändras inte av uppdateringen; fälten som tillkom är tomma på äldre rader.",
+                "Ännu inte: Tandvård, Kroppsvård, Sinne, Allergier och Kostnader som egna delar, och SCORE2 för 70 år och äldre.",
+                "Ännu inte: ett eget Apple-konto för henne.",
+                "Guidens delar ”Hälsoärenden” och ”Läkemedel” är nya; ”Första skärmen”, ”Tidslinje” och ”Profil och Visa på mottagningen” är ändrade, och deras bilder görs om.",
+            ]),
+        ]),
         Release(version: "0.4", date: date, intro: "Livslängd, Kontakter och Profil har fått samma utseende som Vaccin, Tidslinje och Dokument. Under Vaccin fyller du nu i flera doser på en gång.", groups: [
             ReleaseGroup("Livslängd: överblick", [
                 "Före: fyra färgade kort under varandra; nu: tre rutor överst som ger svaret direkt.",

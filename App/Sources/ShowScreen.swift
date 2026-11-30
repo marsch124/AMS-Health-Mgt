@@ -40,10 +40,10 @@ struct ShowScreen: View {
                     Text(Disclaimer.line).font(.callout).foregroundStyle(.secondary)
                     HStack(spacing: 12) {
                         Button { printPage(s) } label: { Label("Skriv ut", systemImage: "printer").frame(maxWidth: .infinity, minHeight: 44) }
-                            .buttonStyle(MainButtonStyle(module: module)).keyboardShortcut("p", modifiers: .command).accessibilityIdentifier("visa-print")
+                            .buttonStyle(MainButtonStyle(module: module)).frame(maxWidth: .infinity).keyboardShortcut("p", modifiers: .command).accessibilityIdentifier("visa-print")
                         if let url = pdfURL {
-                            ShareLink(item: url) { Label("Dela som PDF", systemImage: "square.and.arrow.up").font(.headline).frame(maxWidth: .infinity, minHeight: 44) }
-                                .buttonStyle(.bordered).accessibilityIdentifier("visa-share")
+                            ShareLink(item: url) { Label("Dela som PDF", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 44) }
+                                .buttonStyle(MainButtonStyle(module: module)).frame(maxWidth: .infinity).accessibilityIdentifier("visa-share")
                         }
                     }
                     .padding(.top, 4)

@@ -291,7 +291,7 @@ struct VaccinScreen: View {
                 }
                 Text(facts.travel.line).font(.footnote).accessibilityIdentifier("vaccin-travel")
                 if let url = URL(string: facts.travel.source.url) {
-                    Link(destination: url) { Label("1177: Checklista inför resan", systemImage: "arrow.up.right.square") }
+                    PartLink(destination: url) { Label("1177: Checklista inför resan", systemImage: "arrow.up.right.square") }
                         .font(.subheadline)
                     Text("\(facts.travel.source.name) · uppdaterad \(facts.travel.source.pageDate)").font(.footnote).foregroundStyle(.secondary)
                 }
@@ -372,7 +372,7 @@ struct ProtectionRow: View {
                         VStack(alignment: .leading, spacing: 0) {
                             Text(s.name).font(.footnote)
                             Text("uppdaterad \(s.pageDate) · kontrollerad \(s.checked)").font(.footnote).foregroundStyle(.secondary)
-                            if let u = URL(string: s.url) { Link("Öppna sidan", destination: u).font(.footnote).frame(minHeight: 44, alignment: .leading) }
+                            if let u = URL(string: s.url) { PartLink(destination: u) { Text("Öppna sidan") }.font(.footnote).frame(minHeight: 44, alignment: .leading) }
                         }
                     }
                 }

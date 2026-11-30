@@ -8,10 +8,19 @@ struct TidslinjeEditView: View {
     let module: Module
     @State private var entry: TimelineEntry
     @State private var costText: String
+    @Environment(\.colorScheme) private var scheme
+    /// The person's cases (and any case the visit already points to), to pick from.
+    private var ownCases: [Condition] {
+        store.data.conditions.filter { !$0.isRemoved && ($0.meta.personID == entry.meta.personID || entry.meta.personID.isEmpty || entry.conditionIDs.contains($0.id)) }
+            .sorted { ($0.endDay.isEmpty ? 0 : 1, $0.name) < ($1.endDay.isEmpty ? 0 : 1, $1.name) }
+    }
     private var isNew: Bool { !store.data.timeline.contains { $0.id == entry.id } }
 
-    init(entry: TimelineEntry, module: Module) {
+    /// `preLinked`: a case (Hälsoärende) the visit belongs to from the start — used by the case folder's "Lägg till besök".
+    init(entry: TimelineEntry, module: Module, preLinked: String = "") {
         self.module = module
+        var entry = entry
+        if !preLinked.isEmpty, !entry.conditionIDs.contains(preLinked) { entry.conditionIDs.append(preLinked) }
         _entry = State(initialValue: entry)
         _costText = State(initialValue: entry.cost.map { Sv.text($0) } ?? "")
     }
@@ -42,6 +51,28 @@ struct TidslinjeEditView: View {
                     }
                     if !dayOK { Text("Skriv dagen som 2026-11-30, eller bara månad eller år.").font(.footnote).foregroundStyle(.secondary) }
                     Picker("Status", selection: $entry.status) { ForEach(VisaStatus.all, id: \.key) { Text($0.word).tag($0.key) } }
+                    if entry.day > Day.today, Day.isExact(entry.day), entry.status == "klar" {
+                        Text("Dagen ligger framåt. Välj Bokad eller Planerad.").font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
+                if !ownCases.isEmpty {
+                    Section("Hör till ärende") {
+                        ForEach(ownCases) { c in
+                            Button {
+                                if entry.conditionIDs.contains(c.id) { entry.conditionIDs.removeAll { $0 == c.id } } else { entry.conditionIDs.append(c.id) }
+                            } label: {
+                                HStack {
+                                    Image(systemName: entry.conditionIDs.contains(c.id) ? Mark.selected.symbol : "square").foregroundStyle(module.ink(scheme))
+                                    Text(c.name).foregroundStyle(.primary)
+                                    Spacer(minLength: 0)
+                                }
+                                .frame(minHeight: 44).contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(entry.conditionIDs.contains(c.id) ? .isSelected : [])
+                            .accessibilityIdentifier("tidslinje-edit-case-\(c.id)")
+                        }
+                    }
                 }
                 Section("Vem") {
                     TextField("Läkare eller mottagning", text: Binding(get: { entry.contact }, set: { entry.contact = $0; entry.directoryID = "" }))

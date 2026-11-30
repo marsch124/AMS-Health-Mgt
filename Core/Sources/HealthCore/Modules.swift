@@ -18,10 +18,10 @@ public struct Module: Identifiable, Equatable {
 
 public enum Modules {
     public static let all: [Module] = [
-        Module(key: "arenden", name: "Hälsoärenden", symbol: "stethoscope", dayHex: "2F5DB7", nightHex: "9CC8FF", built: false, small: false),
+        Module(key: "arenden", name: "Hälsoärenden", symbol: "stethoscope", dayHex: "2F5DB7", nightHex: "9CC8FF", built: true, small: false),
         Module(key: "vaccin", name: "Vaccin", symbol: "syringe.fill", dayHex: "3C8048", nightHex: "72B280", built: true, small: false),
         Module(key: "kroppsvard", name: "Kroppsvård", symbol: "figure.arms.open", dayHex: "C25707", nightHex: "F59A25", built: false, small: false),
-        Module(key: "lakemedel", name: "Läkemedel", symbol: "pills.fill", dayHex: "8527F5", nightHex: "A77EC5", built: false, small: false),
+        Module(key: "lakemedel", name: "Läkemedel", symbol: "pills.fill", dayHex: "8527F5", nightHex: "A77EC5", built: true, small: false),
         Module(key: "sinne", name: "Sinne", symbol: "brain.head.profile", dayHex: "2C3E9F", nightHex: "A39DFF", built: false, small: false),
         Module(key: "tandvard", name: "Tandvård", symbol: "mouth.fill", dayHex: "BB2773", nightHex: "DD86A2", built: false, small: false),
         Module(key: "allergier", name: "Allergier", symbol: "allergens.fill", dayHex: "7B5600", nightHex: "F8DE68", built: false, small: false),
@@ -37,6 +37,16 @@ public enum Modules {
         let known = saved.compactMap { k in all.first { $0.key == k } }
         return known + all.filter { m in !known.contains(m) }
     }
+    /// A band dragged onto another takes its place: dragged from above it lands just under the target, from below just
+    /// over it. The big bands and the small ones are two groups; a band never leaves its group (then nothing changes).
+    public static func moved(_ order: [String], dragged: String, onto target: String) -> [String] {
+        guard dragged != target, let from = order.firstIndex(of: dragged), let to = order.firstIndex(of: target),
+              let a = all.first(where: { $0.key == dragged }), let b = all.first(where: { $0.key == target }), a.small == b.small else { return order }
+        var out = order
+        out.remove(at: from)
+        out.insert(dragged, at: to)   // after the removal this index is "under the target" from above and "over it" from below
+        return out
+    }
     /// The one signal colour: red means "Försenad" (overdue) and nothing else.
     public static let overdueDayHex = "C5221F", overdueNightHex = "FF6961"
 }
@@ -46,6 +56,8 @@ public enum Mark: String, CaseIterable {
     case confirmed, unconfirmed, typed, device, due, overdue, done, original, locked, source
     case trendUp, trendDown, trendSteady, withinRange, outsideRange, research, planned, importing
     case waiting, reading, failed, duplicate, unmasked, keptUnread, selected
+    // 0.5 Läkemedel: what a person did with a moment that was due.
+    case later, skipped
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -73,6 +85,8 @@ public enum Mark: String, CaseIterable {
         case .unmasked: return "eye.trianglebadge.exclamationmark"
         case .keptUnread: return "nosign"
         case .selected: return "checkmark.square.fill"
+        case .later: return "clock"
+        case .skipped: return "minus.circle"
         }
     }
     /// The word shown beside the mark.
@@ -103,6 +117,8 @@ public enum Mark: String, CaseIterable {
         case .unmasked: return "Kunde inte maskeras"
         case .keptUnread: return "Läses inte"
         case .selected: return "Vald"
+        case .later: return "Senare"
+        case .skipped: return "Hoppade över"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -133,6 +149,8 @@ public enum Mark: String, CaseIterable {
         case .unmasked: return "Sidan gick inte att läsa på enheten, så personnumret kan inte döljas. Inget skickas förrän du väljer."
         case .keptUnread: return "Du valde att inte skicka papperet för läsning. Originalet är sparat."
         case .selected: return "En rad du har kryssat för. En tom ruta är inte vald."
+        case .later: return "Du sköt upp tillfället och har inte tagit läkemedlet än."
+        case .skipped: return "Du hoppade över tillfället. Varför kan stå bredvid."
         }
     }
 }

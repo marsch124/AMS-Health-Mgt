@@ -97,3 +97,39 @@ enum RunMode {
     /// "-open:vaccin" opens a part directly, for tests and pictures.
     static var openKey: String? { value("open") }
 }
+
+// MARK: - Links in the part's colour
+
+private struct PartInkKey: EnvironmentKey { static let defaultValue: Color? = nil }
+extension EnvironmentValues {
+    /// The colour of the part whose page is shown (set by `PartScreen`); nil outside a part.
+    var partInk: Color? {
+        get { self[PartInkKey.self] }
+        set { self[PartInkKey.self] = newValue }
+    }
+}
+
+/// A web, phone or map link on a part's page. On the Mac a plain `Link` is always the system's blue and on the iPhone
+/// the app's one accent colour; this one takes the PART's colour, like the headings and small buttons around it.
+struct PartLink<Content: View>: View {
+    let destination: URL
+    @ViewBuilder var label: () -> Content
+    @Environment(\.partInk) private var ink
+    var body: some View {
+        if let ink { Link(destination: destination, label: label).foregroundStyle(ink) } else { Link(destination: destination, label: label) }
+    }
+}
+
+/// A page opened deeper inside a part (a case folder, a medicine): pushed pages do not inherit what the part's first
+/// page was given, so each one is told its part again — links and small buttons then keep the part's colour.
+private struct PartColoured: ViewModifier {
+    let key: String
+    @Environment(\.colorScheme) private var scheme
+    func body(content: Content) -> some View {
+        let ink = Modules.module(key).ink(scheme)
+        content.tint(ink).environment(\.partInk, ink)
+    }
+}
+extension View {
+    func partColoured(_ key: String) -> some View { modifier(PartColoured(key: key)) }
+}

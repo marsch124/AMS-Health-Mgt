@@ -160,80 +160,22 @@ struct TidslinjeScreen: View {
     }
 }
 
-// MARK: - The three cards under the visits
+// MARK: - Where the three old lists went
 
-/// Conditions, medicines and own care, exactly as brought over — until their own parts are built.
+/// Until 0.5 the conditions, medicines and own care brought over from the old notes stood here as three lists.
+/// They live in their own parts now; one quiet line says where, so nobody thinks they are gone.
 struct TidslinjeExtraLists: View {
     @EnvironmentObject private var store: Store
     let module: Module
     var wide: Bool
-    @State private var open: Set<String> = []
-
-    private func shownRows<T>(_ list: [T], _ key: String) -> [T] { open.contains(key) ? list : Array(list.prefix(5)) }
-    @ViewBuilder private func more(_ count: Int, _ key: String) -> some View {
-        if count > 5 {
-            MoreButton(word: open.contains(key) ? "Visa färre" : "Visa alla \(count)", open: open.contains(key)) {
-                if open.contains(key) { open.remove(key) } else { open.insert(key) }
-            }
-        }
-    }
-    private func line<V: View>(@ViewBuilder _ content: () -> V) -> some View {
-        VStack(spacing: 0) { content().padding(.horizontal, 12).padding(.vertical, 6); Divider() }
-    }
 
     var body: some View {
-        let conditions = store.data.of(store.data.conditions, store.personFilter).sorted { $0.startDay > $1.startDay }
-        let medicines = store.data.of(store.data.medicines, store.personFilter).sorted { ($0.inUse ? 1 : 0, $0.startDay) > ($1.inUse ? 1 : 0, $1.startDay) }
-        let care = store.data.of(store.data.ownCare, store.personFilter).sorted { $0.day > $1.day }
-        if !conditions.isEmpty {
-            VaccinCard(module: module, symbol: "stethoscope", title: "Hälsoärenden · \(conditions.count)") {
-                VStack(spacing: 0) {
-                    ForEach(shownRows(conditions, "c")) { c in
-                        let period = Visa.period(c.startDay, c.endDay)
-                        line {
-                            DoseLine(wide: wide, day: "", dateText: period.isEmpty ? "Utan datum" : period,
-                                     main: Text(c.name), caption: c.status.isEmpty ? "" : "Status: \(c.status)", dw: 190, tw: 150, lw: 0,
-                                     third: { Text(c.statedByDoctor ? "Angivet av läkare" : "Egen anteckning").font(.footnote).foregroundStyle(.secondary) },
-                                     last: { EmptyView() })
-                        }
-                        .accessibilityElement(children: .combine).accessibilityIdentifier("tidslinje-condition-\(c.id)")
-                    }
-                    more(conditions.count, "c")
-                }
-            }
-        }
-        if !medicines.isEmpty {
-            VaccinCard(module: module, symbol: "pills", title: "Läkemedel och behandlingar · \(medicines.count)") {
-                VStack(spacing: 0) {
-                    ForEach(shownRows(medicines, "m")) { m in
-                        let period = Visa.period(m.startDay, m.endDay)
-                        line {
-                            DoseLine(wide: wide, day: "", dateText: m.inUse ? "Används nu" : (period.isEmpty ? "Används inte nu" : period),
-                                     main: Text(m.name), caption: m.substance.isEmpty ? "" : "Substans: \(m.substance)", dw: 190, tw: 150, lw: 0,
-                                     third: { Text(m.dosage.isEmpty ? (wide ? "—" : "") : "Dos: \(m.dosage)").font(.footnote).foregroundStyle(.secondary) },
-                                     last: { EmptyView() })
-                        }
-                        .accessibilityElement(children: .combine).accessibilityIdentifier("tidslinje-medicine-\(m.id)")
-                    }
-                    more(medicines.count, "m")
-                }
-            }
-        }
-        if !care.isEmpty {
-            VaccinCard(module: module, symbol: "heart", title: "Egenvård · \(care.count)") {
-                VStack(spacing: 0) {
-                    ForEach(shownRows(care, "o")) { c in
-                        let extra = (c.types + c.dosage).joined(separator: ", ")
-                        line {
-                            DoseLine(wide: wide, day: c.day, main: Text(c.title), dw: 92, tw: 190, lw: 0,
-                                     third: { Text(extra.isEmpty ? (wide ? "—" : "") : extra).font(.footnote).foregroundStyle(.secondary) },
-                                     last: { EmptyView() })
-                        }
-                        .accessibilityElement(children: .combine).accessibilityIdentifier("tidslinje-care-\(c.id)")
-                    }
-                    more(care.count, "o")
-                }
-            }
+        let d = store.data, p = store.personFilter
+        if !d.of(d.conditions, p).isEmpty || !d.of(d.medicines, p).isEmpty || !d.of(d.ownCare, p).isEmpty {
+            Label("Hälsoärenden och egenvård finns nu under Hälsoärenden, läkemedel under Läkemedel.", systemImage: "arrow.turn.down.right")
+                .font(.footnote).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
+                .accessibilityIdentifier("tidslinje-moved")
         }
     }
 }

@@ -111,6 +111,8 @@ public enum Sample {
             CheckupLetter(id: "letter_1", meta: meta(maria), programme: "Mammografi", receivedDay: "2026-09-14", bookedDay: "2026-10-20", doneDay: "2026-10-20"),
         ]
         addVaccin(to: &d)
+        addArenden(to: &d)
+        addLakemedel(to: &d)
         d.savedAt = t0
         return d
     }
