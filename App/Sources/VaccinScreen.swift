@@ -1,38 +1,44 @@
 import SwiftUI
+import QuickLook
 import HealthCore
 
-/// Vaccin: the card as on paper, what is coming (by whose rule), what protects against what, and the trip.
+/// Vaccin, read at a glance: three tiles, what is coming, what is left to fill in, then one card per disease laid out
+/// like the paper card (doses in columns), and the trip.
 /// 🚨 The app informs. A day appears only by a named, dated rule; otherwise it says "fråga vaccinationsmottagningen".
 struct VaccinScreen: View {
     @EnvironmentObject private var store: Store
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var editing: DoseEdit?
     @State private var cardOf: CardTarget?
+    @State private var width: CGFloat = 700
+    @State private var allFinishing = false
+    @State private var openOlder: Set<String> = []
+    @State private var openDetail: Set<String> = []
     private let m = Modules.module("vaccin")
     private let facts = VaccineFacts.shared
 
     private var people: [Person] { store.showsBoth ? store.data.livePeople : (store.activePerson.map { [$0] } ?? []) }
     private var today: String { Day.today }
+    /// Columns side by side when there is room; two lines per dose on an iPhone and at the largest text sizes.
+    private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
+    private var mine: [VaccineDose] { store.data.of(store.data.doses, store.personFilter) }
+    private var todo: [VaccineDose] { mine.filter { $0.given && VaccineRules.needsFinishing($0) }.sorted { $0.day > $1.day } }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Look.gap) {
-                Text(VaccineRules.headline(store.data, person: store.personFilter, facts: facts))
-                    .font(.headline).foregroundStyle(m.ink(scheme))
-                    .accessibilityIdentifier("vaccin-summary")
-                Button { editing = DoseEdit(dose: nil) } label: { Label("Lägg till dos", systemImage: "plus") }
-                    .buttonStyle(MainButtonStyle(module: m))
-                    .keyboardShortcut("n", modifiers: .command)
-                    .accessibilityIdentifier("vaccin-add")
-                upcomingSection
-                finishingSection
-                cardSection
-                protectionSection
-                travelSection
+            VStack(alignment: .leading, spacing: 12) {
+                topRow
+                upcomingCard
+                finishingCard
+                PartHeading(text: "Vaccinationskort", module: m).accessibilityIdentifier("vaccin-card")
+                diseaseCards
+                travelCard
                 showCardButtons
-                Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary).padding(.top, 8)
+                Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary).padding(.top, 4)
             }
             .padding(.horizontal, Look.side).padding(.bottom, 24)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         }
         .pictureScroll()
         .navigationTitle("Vaccin")
@@ -40,84 +46,213 @@ struct VaccinScreen: View {
         .sheet(item: $cardOf) { VaccinCardView(personID: $0.id) }
     }
 
+    // MARK: Tiles and the main button
+
+    @ViewBuilder private var topRow: some View {
+        let given = mine.filter(\.given).count
+        let planned = mine.filter { !$0.given }.count
+        let firstPlanned = mine.filter { !$0.given }.min { $0.day < $1.day }
+        let nextLine = firstPlanned.map { "\(diseaseNames($0)) \(Day.shown($0.day))" } ?? ""
+        let tiles = HStack(spacing: 8) {
+            VaccinTile(number: given, word: given == 1 ? "dos tagen" : "doser tagna", tint: .primary, id: "vaccin-summary")
+            VaccinTile(number: planned, word: planned == 0 ? "planerade" : (planned == 1 ? "planerad" : "planerade") + (nextLine.isEmpty ? "" : " · \(nextLine)"), tint: .primary, id: "vaccin-tile-planned")
+            VaccinTile(number: todo.count, word: "att göra klart", tint: todo.isEmpty ? .primary : Look.missing(scheme), id: "vaccin-tile-todo")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        let add = Button { editing = DoseEdit(dose: nil) } label: { Label("Lägg till dos", systemImage: "plus").padding(.horizontal, 14) }
+            .buttonStyle(MainButtonStyle(module: m))
+            .keyboardShortcut("n", modifiers: .command)
+            .accessibilityIdentifier("vaccin-add")
+        if wide {
+            HStack(alignment: .center, spacing: 8) { tiles; add.frame(width: 190) }
+        } else {
+            VStack(spacing: 8) { tiles; add }
+        }
+    }
+
     // MARK: Kommande
 
-    @ViewBuilder private var upcomingSection: some View {
+    @ViewBuilder private var upcomingCard: some View {
         let up = VaccineRules.upcoming(store.data, person: store.personFilter, facts: facts)
-        PartHeading(text: "Kommande", module: m)
-        if up.isEmpty {
-            Text("Inget planerat. Lägg till en dos du planerar, så visas den här.").font(.subheadline).foregroundStyle(.secondary)
-                .accessibilityIdentifier("vaccin-upcoming-empty")
-        } else {
-            VStack(alignment: .leading, spacing: 10) {
-                ForEach(up) { u in upcomingRow(u) }
-            }
-            .accessibilityIdentifier("vaccin-upcoming")
-        }
-    }
-
-    private func upcomingRow(_ u: Upcoming) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(rowTitle(u.personID, u.disease)).font(.subheadline.weight(.semibold))
-            ForEach(u.planned) { p in
-                AdaptiveRow(spacing: 6) {
-                    MarkLabel(mark: .planned)
-                    Text("\(p.doseLabel.isEmpty ? "Dos" : p.doseLabel) \(Day.shown(p.day))").font(.subheadline)
-                }
-                .accessibilityElement(children: .combine)
-            }
-            ForEach(u.suggestions) { s in
-                VStack(alignment: .leading, spacing: 0) {
-                    AdaptiveRow(spacing: 6) {
-                        if s.lastDay < today { MarkLabel(mark: .overdue) }
-                        Text("\(s.label) \(windowText(s))").font(.subheadline)
-                    }
-                    Text("enligt \(s.ruleName) · uppdaterad \(s.source.pageDate)").font(.footnote).foregroundStyle(.secondary)
-                }
-                .accessibilityElement(children: .combine)
-            }
-            if u.plannedDiffers {
-                Text("Din planerade dag och regelns dag skiljer sig. Båda visas.").font(.footnote).foregroundStyle(.secondary)
-            }
-        }
-    }
-
-    private func windowText(_ s: RuleSuggestion) -> String {
-        s.to.map { "\(Day.shown(s.from)) till \(Day.shown($0))" } ?? Day.shown(s.from)
-    }
-
-    // MARK: Att göra klart
-
-    @ViewBuilder private var finishingSection: some View {
-        let todo = store.data.of(store.data.doses, store.personFilter).filter(VaccineRules.needsFinishing).sorted { $0.day > $1.day }
-        if !todo.isEmpty {
-            PartHeading(text: "Att göra klart", module: m)
-            Text("Dessa doser saknar produkt eller dosnummer. Tryck för att fylla i.").font(.footnote).foregroundStyle(.secondary)
-            ForEach(todo) { d in DoseRow(dose: d, showName: store.showsBoth) { editing = DoseEdit(dose: d) } }
-                .accessibilityIdentifier("vaccin-finishing")
-        }
-    }
-
-    // MARK: Vaccinationskort
-
-    @ViewBuilder private var cardSection: some View {
-        let all = store.data.of(store.data.doses, store.personFilter).filter { !VaccineRules.needsFinishing($0) }
-        PartHeading(text: "Vaccinationskort", module: m)
-        if store.data.of(store.data.doses, store.personFilter).isEmpty {
-            Text("Lägg till din första dos. Det tar ungefär 15 sekunder.").font(.subheadline).foregroundStyle(.secondary)
-        } else {
-            VStack(alignment: .leading, spacing: 10) {
-                ForEach(groupKeys(all), id: \.self) { key in
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(facts.diseaseName(key)).font(.subheadline.weight(.semibold)).foregroundStyle(m.ink(scheme))
-                        ForEach(all.filter { $0.diseases.contains(key) }.sorted { $0.day < $1.day }) { d in
-                            DoseRow(dose: d, showName: store.showsBoth) { editing = DoseEdit(dose: d) }
+        VaccinCard(module: m, symbol: "calendar", title: "Kommande") {
+            if up.isEmpty {
+                Text("Inget planerat. Lägg till en dos du planerar, så visas den här.").font(.subheadline).foregroundStyle(.secondary)
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .accessibilityIdentifier("vaccin-upcoming-empty")
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(up) { u in
+                        ForEach(u.planned) { p in
+                            line {
+                                DoseLine(wide: wide, day: p.day,
+                                         main: Text(rowTitle(u.personID, u.disease)).fontWeight(.semibold) + Text(" · \(p.doseLabel.isEmpty ? "Dos" : p.doseLabel)"),
+                                         caption: "", third: { MarkLabel(mark: .planned) },
+                                         last: { SmallButton(word: "Ändra", module: m) { editing = DoseEdit(dose: p) } })
+                            }
+                        }
+                        ForEach(u.suggestions) { s in
+                            line {
+                                DoseLine(wide: wide, day: s.from,
+                                         main: Text(rowTitle(u.personID, u.disease)).fontWeight(.semibold) + Text(" · \(s.label)\(s.to.map { " (till \(Day.shown($0)))" } ?? "")"),
+                                         caption: "enligt \(s.ruleName) · uppdaterad \(s.source.pageDate)",
+                                         third: { if s.lastDay < today { MarkLabel(mark: .overdue) } },
+                                         last: { EmptyView() })
+                            }
+                        }
+                        if u.plannedDiffers {
+                            Text("Din planerade dag och regelns dag skiljer sig. Båda visas.").font(.footnote).foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.bottom, 6)
                         }
                     }
                 }
             }
-            .accessibilityIdentifier("vaccin-card")
         }
+    }
+
+    // MARK: Att göra klart
+
+    @ViewBuilder private var finishingCard: some View {
+        let list = todo
+        if !list.isEmpty {
+            VaccinCard(module: m, symbol: "pencil", title: "Att göra klart · \(list.count)", trailing: "saknar produkt eller dosnummer") {
+                VStack(spacing: 0) {
+                    ForEach(allFinishing ? list : Array(list.prefix(3))) { d in
+                        line {
+                            DoseLine(wide: wide, day: d.day,
+                                     main: Text(personPrefix(d) + diseaseNames(d)).fontWeight(.semibold) + Text(" · \(seriesText(d))"),
+                                     caption: "",
+                                     third: { MissingChip(dose: d) },
+                                     last: { SmallButton(word: "Fyll i", module: m) { editing = DoseEdit(dose: d) }.accessibilityIdentifier("dose-fill-\(d.id)") })
+                        }
+                        .accessibilityIdentifier("dose-row-\(d.id)")
+                    }
+                    if list.count > 3 {
+                        MoreButton(word: allFinishing ? "Visa färre" : "Visa alla \(list.count)", open: allFinishing) { allFinishing.toggle() }
+                            .accessibilityIdentifier("vaccin-finishing-more")
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: Vaccinationskort — one card per disease
+
+    @ViewBuilder private var diseaseCards: some View {
+        let given = mine.filter(\.given)
+        if given.isEmpty {
+            Text("Lägg till din första dos. Det tar ungefär 15 sekunder.").font(.subheadline).foregroundStyle(.secondary)
+        } else {
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(people) { p in
+                    let own = given.filter { $0.meta.personID == p.id }
+                    ForEach(groupKeys(own), id: \.self) { key in diseaseCard(person: p, key: key, doses: own.filter { $0.diseases.contains(key) }) }
+                    let unknown = own.filter(\.diseases.isEmpty)
+                    if !unknown.isEmpty { diseaseCard(person: p, key: "", doses: unknown) }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func diseaseCard(person p: Person, key: String, doses: [VaccineDose]) -> some View {
+        let id = p.id + "|" + key
+        let sorted = doses.sorted { $0.day > $1.day }
+        let series = VaccineRules.series(store.data, person: p.id, disease: key)
+        let chip = key.isEmpty ? "\(doses.count) dos\(doses.count == 1 ? "" : "er")" : (series.total > 0 ? "\(series.given) av \(series.total) doser" : "\(series.given) dos\(series.given == 1 ? "" : "er")")
+        let name = (store.showsBoth ? "\(first(p.name)) · " : "") + (key.isEmpty ? "Okänt vaccin" : short(key))
+        VStack(alignment: .leading, spacing: 0) {
+            // Heading: name, how far the series is, and the one line about protection and the next dose (opens the details).
+            AdaptiveStack(wide: wide) {
+                HStack(spacing: 8) {
+                    Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(m.ink(scheme))
+                    Text(chip).font(.footnote).padding(.horizontal, 8).padding(.vertical, 1)
+                        .background(m.ink(scheme).opacity(0.14), in: Capsule()).foregroundStyle(m.ink(scheme))
+                }
+                if wide { Spacer(minLength: 8) }
+                if !key.isEmpty {
+                    Button { toggle(&openDetail, id) } label: {
+                        HStack(spacing: 4) {
+                            Text(statusLine(person: p.id, key: key)).font(.footnote).multilineTextAlignment(wide ? .trailing : .leading)
+                            Image(systemName: openDetail.contains(id) ? "chevron.down" : "chevron.right").font(.caption2)
+                        }
+                        .foregroundStyle(.secondary).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Visar skydd, nästa dos och källor")
+                    .accessibilityIdentifier("vaccin-protection")
+                }
+            }
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            if openDetail.contains(id) {
+                ProtectionRow(personID: p.id, disease: key, showName: false)
+                    .padding(.horizontal, 12).padding(.bottom, 8)
+            }
+            Divider()
+            if wide {
+                HStack(spacing: 10) {
+                    Text("Datum").frame(width: DoseLine<EmptyView, EmptyView>.dayWidth, alignment: .leading)
+                    Text("Dos · produkt").frame(maxWidth: .infinity, alignment: .leading)
+                    Text("Plats").frame(width: DoseLine<EmptyView, EmptyView>.thirdWidth, alignment: .leading)
+                    Text("Papper").frame(width: DoseLine<EmptyView, EmptyView>.lastWidth, alignment: .leading)
+                }
+                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4)
+                .accessibilityHidden(true)
+                Divider()
+            }
+            ForEach(openOlder.contains(id) ? sorted : Array(sorted.prefix(3))) { d in
+                line { cardRow(d) }
+                    .accessibilityIdentifier("dose-row-\(d.id)")
+                    .contextMenu {
+                        Button("Ändra") { editing = DoseEdit(dose: d) }
+                        Button("Ta bort", role: .destructive) { store.remove(d.id, in: \.doses, undoWord: "Dosen") }
+                    }
+            }
+            if sorted.count > 3 {
+                let rest = sorted.count - 3
+                MoreButton(word: openOlder.contains(id) ? "Visa färre" : "\(rest) äldre dos\(rest == 1 ? "" : "er")", open: openOlder.contains(id)) { toggle(&openOlder, id) }
+            }
+        }
+        .vaccinCardLook()
+    }
+
+    private func cardRow(_ d: VaccineDose) -> some View {
+        let missing = VaccineRules.needsFinishing(d)
+        let extra = [d.batch.isEmpty ? "" : "batchnummer \(d.batch)", d.vaccinator.isEmpty ? "" : "vaccinatör \(d.vaccinator)",
+                     d.meta.provenance == .typed ? "" : d.meta.provenance.mark.word].filter { !$0.isEmpty }.joined(separator: " · ")
+        return DoseLine(wide: wide, day: d.day,
+                        main: Text(seriesText(d)) + Text(d.product.isEmpty ? "" : " · \(d.product)"),
+                        caption: extra,
+                        chip: missing ? AnyView(MissingChip(dose: d)) : nil,
+                        third: { Text(d.place.isEmpty ? "—" : d.place).font(.footnote).foregroundStyle(.secondary).lineLimit(2) },
+                        last: {
+                            HStack(spacing: 6) {
+                                if d.paperIDs.isEmpty { if wide { Text("—").font(.footnote).foregroundStyle(.secondary) } } else { PaperCount(paperIDs: d.paperIDs) }
+                                if d.meta.provenance == .documentUnconfirmed {
+                                    Button("Bekräfta") { store.confirm(d.id, in: \.doses) }
+                                        .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
+                                        .accessibilityIdentifier("dose-confirm-\(d.id)")
+                                }
+                            }
+                        })
+            .contentShape(Rectangle())
+            .onTapGesture { editing = DoseEdit(dose: d) }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint("Öppnar dosen")
+    }
+
+    /// "skyddad till 2031-05-07 · nästa: påfyllnadsdos 2031-05-07" — one line; the details open under it.
+    private func statusLine(person: String, key: String) -> String {
+        let protection = VaccineRules.protection(store.data, person: person, disease: key, facts: facts).text
+        let next: String
+        switch VaccineRules.next(store.data, person: person, disease: key, facts: facts) {
+        case .none: next = ""
+        case let .suggestions(list): next = list.first.map { "nästa: \($0.label.lowercased()) \(Day.shown($0.from))" } ?? ""
+        case .ask: next = "nästa dos: \(vaccinAskWord)"
+        case .complete: next = "serien är klar"
+        case .noReminder: next = ""
+        case .info: next = "säsongsdos: se detaljer"
+        }
+        let s = [protection, next].filter { !$0.isEmpty }.joined(separator: " · ")
+        return s.isEmpty ? "Skydd och källor" : s.prefix(1).uppercased() + s.dropFirst()
     }
 
     private func groupKeys(_ doses: [VaccineDose]) -> [String] {
@@ -125,44 +260,31 @@ struct VaccinScreen: View {
         return facts.diseases.map(\.key).filter { keys.contains($0) } + keys.subtracting(facts.diseases.map(\.key)).sorted()
     }
 
-    // MARK: Skydd
-
-    @ViewBuilder private var protectionSection: some View {
-        PartHeading(text: "Skydd", module: m)
-        VStack(alignment: .leading, spacing: 12) {
-            ForEach(people) { p in
-                ForEach(VaccineRules.diseasesWithDoses(store.data, person: p.id, facts: facts), id: \.self) { key in
-                    ProtectionRow(personID: p.id, disease: key, showName: store.showsBoth)
-                }
-            }
-        }
-        .accessibilityIdentifier("vaccin-protection")
-    }
-
     // MARK: Inför resa
 
-    @ViewBuilder private var travelSection: some View {
-        PartHeading(text: "Inför resa", module: m)
-        VStack(alignment: .leading, spacing: 6) {
-            ForEach(people) { p in
-                let keys = VaccineRules.diseasesWithDoses(store.data, person: p.id, facts: facts)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(p.name.components(separatedBy: " ").first ?? p.name).font(.subheadline.weight(.semibold))
-                    if keys.isEmpty { Text("Inga doser inlagda.").font(.footnote).foregroundStyle(.secondary) }
-                    ForEach(keys, id: \.self) { k in
-                        Text("\(short(k)): \(VaccineRules.protection(store.data, person: p.id, disease: k, facts: facts).text)").font(.footnote)
+    @ViewBuilder private var travelCard: some View {
+        VaccinCard(module: m, symbol: "airplane", title: "Inför resa") {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(people) { p in
+                    let keys = VaccineRules.diseasesWithDoses(store.data, person: p.id, facts: facts)
+                    VStack(alignment: .leading, spacing: 1) {
+                        if store.showsBoth { Text(first(p.name)).font(.subheadline.weight(.semibold)) }
+                        if keys.isEmpty { Text("Inga doser inlagda.").font(.footnote).foregroundStyle(.secondary) }
+                        ForEach(keys, id: \.self) { k in
+                            (Text(short(k)).fontWeight(.semibold) + Text("  \(VaccineRules.protection(store.data, person: p.id, disease: k, facts: facts).text)")).font(.footnote)
+                        }
                     }
+                    .accessibilityElement(children: .combine)
                 }
-                .accessibilityElement(children: .combine)
+                Text(facts.travel.line).font(.footnote).accessibilityIdentifier("vaccin-travel")
+                if let url = URL(string: facts.travel.source.url) {
+                    Link(destination: url) { Label("1177: Checklista inför resan", systemImage: "arrow.up.right.square") }
+                        .font(.subheadline)
+                    Text("\(facts.travel.source.name) · uppdaterad \(facts.travel.source.pageDate)").font(.footnote).foregroundStyle(.secondary)
+                }
             }
-            Text(facts.travel.line).font(.subheadline)
-            if let url = URL(string: facts.travel.source.url) {
-                Link(destination: url) { Label("1177: Checklista inför resan", systemImage: "arrow.up.right.square") }
-                    .font(.subheadline).frame(minHeight: 44, alignment: .leading)
-                Text("\(facts.travel.source.name) · uppdaterad \(facts.travel.source.pageDate)").font(.footnote).foregroundStyle(.secondary)
-            }
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
         }
-        .accessibilityIdentifier("vaccin-travel")
     }
 
     // MARK: Visa kort
@@ -179,9 +301,22 @@ struct VaccinScreen: View {
         }
     }
 
+    // MARK: Small helpers
+
+    private func line<V: View>(@ViewBuilder _ content: () -> V) -> some View {
+        VStack(spacing: 0) { content().padding(.horizontal, 12).padding(.vertical, 6); Divider() }
+    }
+    private func toggle(_ set: inout Set<String>, _ id: String) { if set.contains(id) { set.remove(id) } else { set.insert(id) } }
+    private func first(_ name: String) -> String { name.components(separatedBy: " ").first ?? name }
     private func short(_ key: String) -> String { facts.diseaseName(key).components(separatedBy: " (").first ?? key }
     private func rowTitle(_ personID: String, _ key: String) -> String {
         store.showsBoth ? "\(store.name(of: personID)) · \(short(key))" : short(key)
+    }
+    private func personPrefix(_ d: VaccineDose) -> String { store.showsBoth ? "\(first(store.name(of: d.meta.personID))) · " : "" }
+    private func diseaseNames(_ d: VaccineDose) -> String { d.diseases.isEmpty ? "Okänt vaccin" : d.diseases.map(short).joined(separator: " + ") }
+    private func seriesText(_ d: VaccineDose) -> String {
+        let label = d.doseLabel.isEmpty ? (d.doseNumber > 0 ? "Dos \(d.doseNumber)" : "Dos") : d.doseLabel
+        return d.seriesTotal > 0 && d.doseNumber > 0 ? "\(label) av \(d.seriesTotal)" : label
     }
 }
 
@@ -191,50 +326,187 @@ struct DoseEdit: Identifiable {
 }
 struct CardTarget: Identifiable { let id: String }
 
-// MARK: - One dose, as on the paper card
+// MARK: - The pieces of the page
 
-struct DoseRow: View {
-    let dose: VaccineDose
-    var showName: Bool
-    var open: () -> Void
-    @EnvironmentObject private var store: Store
-    private var series: String {
-        let label = dose.doseLabel.isEmpty ? (dose.doseNumber > 0 ? "Dos \(dose.doseNumber)" : "Dos saknar nummer") : dose.doseLabel
-        return dose.seriesTotal > 0 && dose.doseNumber > 0 ? "\(label) av \(dose.seriesTotal)" : label
+extension Look {
+    /// Amber: "something is missing here — fill it in". Its only meaning in the app.
+    static func missing(_ scheme: ColorScheme) -> Color { Color(hex: scheme == .dark ? Guide.missingNightHex : Guide.missingDayHex) }
+}
+
+extension View {
+    func vaccinCardLook() -> some View {
+        self.background(.background.secondary, in: RoundedRectangle(cornerRadius: Look.corner))
+            .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(Color.primary.opacity(0.10)))
+            .clipShape(RoundedRectangle(cornerRadius: Look.corner))
+    }
+}
+
+/// A card with a heading in the part's colour.
+struct VaccinCard<Content: View>: View {
+    let module: Module
+    let symbol: String
+    let title: String
+    var trailing: String = ""
+    @ViewBuilder var content: () -> Content
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 6) {
+                Label(title, systemImage: symbol).font(.subheadline.weight(.semibold)).foregroundStyle(module.ink(scheme))
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                if !trailing.isEmpty { Text(trailing).font(.footnote).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8) }
+            }
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            Divider()
+            content()
+        }
+        .vaccinCardLook()
+    }
+}
+
+/// A big number with its words right beside it.
+struct VaccinTile: View {
+    let number: Int
+    let word: String
+    let tint: Color
+    let id: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("\(number)").font(.title2.weight(.semibold)).foregroundStyle(tint).accessibilityIdentifier(id)
+            Text(word).font(.footnote).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 6)
+        .frame(maxWidth: .infinity, minHeight: 56, maxHeight: .infinity, alignment: .topLeading)
+        .vaccinCardLook()
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Side by side when wide, stacked when narrow.
+struct AdaptiveStack<Content: View>: View {
+    let wide: Bool
+    @ViewBuilder var content: () -> Content
+    var body: some View {
+        if wide { HStack(alignment: .firstTextBaseline, spacing: 8, content: content) } else { VStack(alignment: .leading, spacing: 2, content: content) }
+    }
+}
+
+/// One dose line: date · what · a third column · a last column. Wide: four columns. Narrow: two lines.
+struct DoseLine<Third: View, Last: View>: View {
+    static var dayWidth: CGFloat { 92 }
+    static var thirdWidth: CGFloat { 170 }
+    static var lastWidth: CGFloat { 96 }
+    let wide: Bool
+    let day: String
+    let main: Text
+    var caption: String = ""
+    var chip: AnyView? = nil
+    @ViewBuilder var third: () -> Third
+    @ViewBuilder var last: () -> Last
+    private var date: some View { Text(Day.shown(day)).font(.subheadline.weight(.semibold)).monospacedDigit() }
+    private var what: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            HStack(spacing: 6) { main.font(.subheadline); if let chip { chip } }
+            if !caption.isEmpty { Text(caption).font(.footnote).foregroundStyle(.secondary) }
+        }
     }
     var body: some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Button(action: open) {
-                VStack(alignment: .leading, spacing: 1) {
-                    HStack(spacing: 6) {
-                        if showName { Text(store.name(of: dose.meta.personID)).font(.footnote.weight(.semibold)).foregroundStyle(.secondary) }
-                        Text("\(series) · \(dose.product.isEmpty ? "produkt saknas" : dose.product)").font(.subheadline)
+        if wide {
+            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                date.frame(width: Self.dayWidth, alignment: .leading)
+                what.frame(maxWidth: .infinity, alignment: .leading)
+                third().frame(width: Self.thirdWidth, alignment: .leading)
+                last().frame(width: Self.lastWidth, alignment: .leading)
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) { date; Spacer(minLength: 4); last() }
+                what
+                third()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+/// Amber chip: what is missing on a dose.
+struct MissingChip: View {
+    let dose: VaccineDose
+    @Environment(\.colorScheme) private var scheme
+    private var word: String {
+        let noProduct = dose.product.trimmingCharacters(in: .whitespaces).isEmpty
+        let noNumber = dose.doseNumber == 0 && dose.doseLabel.trimmingCharacters(in: .whitespaces).isEmpty
+        return noProduct && noNumber ? "Produkt och dosnummer saknas" : noProduct ? "Produkt saknas" : "Dosnummer saknas"
+    }
+    var body: some View {
+        Text(word).font(.footnote).lineLimit(1)
+            .padding(.horizontal, 8).padding(.vertical, 1)
+            .foregroundStyle(Look.missing(scheme))
+            .background(Look.missing(scheme).opacity(0.15), in: Capsule())
+            .accessibilityIdentifier("chip-missing")
+    }
+}
+
+/// A small outlined button in the part's colour ("Fyll i", "Ändra").
+struct SmallButton: View {
+    let word: String
+    let module: Module
+    let action: () -> Void
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        Button(action: action) {
+            Text(word).font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
+                .padding(.horizontal, 10).padding(.vertical, 3)
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// "Visa alla 12" / "2 äldre doser" — opens the rest of a list in place.
+struct MoreButton: View {
+    let word: String
+    let open: Bool
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 4) { Text(word); Image(systemName: open ? "chevron.up" : "chevron.down").font(.caption2) }
+                .font(.footnote).foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 7).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// The paperclip with the number of papers; one tap opens the original (a menu when there are several).
+struct PaperCount: View {
+    let paperIDs: [String]
+    @EnvironmentObject private var store: Store
+    @State private var url: URL?
+    private func show(_ id: String) {
+        guard let paper = store.data.paper(id) else { return }
+        _ = store.papers.read(paper)
+        url = store.papers.url(of: paper)
+    }
+    private var label: some View { Label("\(paperIDs.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) }
+    var body: some View {
+        Group {
+            if paperIDs.count == 1 {
+                Button { show(paperIDs[0]) } label: { label }.buttonStyle(.borderless)
+            } else {
+                Menu {
+                    ForEach(Array(paperIDs.enumerated()), id: \.offset) { i, id in
+                        Button(store.data.paper(id)?.title.isEmpty == false ? store.data.paper(id)!.title : "Original \(i + 1)") { show(id) }
                     }
-                    Text(Day.shown(dose.day)).font(.subheadline.weight(.semibold))
-                    if !dose.batch.isEmpty { Text("batchnummer \(dose.batch)").font(.footnote).foregroundStyle(.secondary) }
-                    let where_ = [dose.place, dose.vaccinator.isEmpty ? "" : "vaccinatör \(dose.vaccinator)"].filter { !$0.isEmpty }.joined(separator: " · ")
-                    if !where_.isEmpty { Text(where_).font(.footnote).foregroundStyle(.secondary) }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            AdaptiveRow(spacing: 10) {
-                if !dose.given { MarkLabel(mark: .planned) } else { MarkLabel(mark: dose.meta.provenance.mark) }
-                ForEach(dose.paperIDs, id: \.self) { PaperLink(paperID: $0) }
-                if dose.meta.provenance == .documentUnconfirmed {
-                    Button("Bekräfta") { store.confirm(dose.id, in: \.doses) }
-                        .font(.footnote.weight(.semibold)).frame(minHeight: 44)
-                        .accessibilityIdentifier("dose-confirm-\(dose.id)")
-                }
+                } label: { label }
+                .menuStyle(.borderlessButton).fixedSize()
             }
         }
-        .padding(.vertical, 2)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("dose-row-\(dose.id)")
-        .contextMenu {
-            Button("Ändra", action: open)
-            Button("Ta bort", role: .destructive) { store.remove(dose.id, in: \.doses, undoWord: "Dosen") }
-        }
+        .quickLookPreview($url)
+        .accessibilityLabel("Öppna originalet, \(paperIDs.count) papper")
+        .accessibilityIdentifier("paper-link")
     }
 }
 

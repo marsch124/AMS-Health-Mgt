@@ -113,6 +113,12 @@ final class Store: ObservableObject {
         load()
         // Tests and guide pictures: invented people and values (HealthCore's Sample).
         if isTestRun && args.contains("-sample") { data = AppData.sample }
+        // Pictures: "-vaccinTodo" blanks the product of the four newest sample doses, so "Att göra klart" has rows.
+        if isTestRun && args.contains("-vaccinTodo") {
+            for id in data.doses.filter(\.given).sorted(by: { $0.day > $1.day }).prefix(4).map(\.id) {
+                if let i = data.doses.firstIndex(where: { $0.id == id }) { data.doses[i].product = "" }
+            }
+        }
         if isTestRun && args.contains("-needsUpdate") { data.format = AppData.currentFormat + 1 }
         if isTestRun && args.contains("-saveProblem") { saveProblem = "Filen kunde inte skrivas." }
         if isTestRun && args.contains("-waitingForCloud") { fileState = .waiting; sharedLoaded = false }

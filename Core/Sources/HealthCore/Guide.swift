@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.1"
+    public static let appVersion = "0.2"
     public static let date = "30 november 2026"
 
     // MARK: - How it works
@@ -77,12 +77,12 @@ public enum Guide {
             "Gemet ”Original” öppnar papperet; sökrutan söker i titel, utfärdare och text.",
         ]),
         part("vaccin", "Vaccin", "syringe.fill", "vaccin", [
-            "Överst står en mening om antal doser och nästa dos.",
-            "”Lägg till dos” skriver in en dos; ”Planerad av mig” gör den till en kommande dos.",
-            "”Vaccinationskort” grupperar doserna per sjukdom; en dos utan produkt eller dosnummer väntar under ”Att göra klart”.",
-            "”Skydd” och ”Nästa” säger bara vad en namngiven regel säger, med källa och datum under ”Källa”.",
-            "Ger reglerna olika dagar visas båda; finns ingen regel står ”fråga vaccinationsmottagningen”.",
-            "”Visa kort” ger en stor ren sida, och ”Inför resa” länkar till 1177.",
+            "Tre rutor överst: ”doser tagna”, ”planerad” med nästa sjukdom och dag, och ”att göra klart” i bärnsten.",
+            "”Kommande” visar dag först, sedan sjukdom med fet stil, dosen och ”Planerad av mig”; en regel står med källa och datum.",
+            "”Att göra klart” nämner sjukdomen på varje rad; en bärnstensfärgad bricka säger vad som saknas och ”Fyll i” öppnar dosen.",
+            "”Vaccinationskort” är ett kort per sjukdom med doserna i kolumner, de nyaste först; ”N äldre doser” öppnar resten.",
+            "Skyddet och nästa dos står till höger på kortet; tryck där för skyddets detaljer och källor, alltid enligt en namngiven regel.",
+            "Längst ner ligger ”Inför resa” med länken till 1177; ”Lägg till dos” skriver in en ny dos.",
         ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
@@ -143,7 +143,7 @@ public enum Guide {
         part("tecken", "Tecken i appen", "info.circle.fill", "", picture: false, kind: .signs, [
             "Varje tecken betyder en sak i hela appen, och står alltid bredvid sitt ord.",
             "Varje del har sin egen färg på bandet, rubrikerna och knapparna.",
-            "Rött betyder bara ”Försenad”; ett värde utanför labbets intervall är aldrig rött.",
+            "Rött betyder bara ”Försenad”; bärnsten betyder bara ”något saknas”; ett värde utanför labbets intervall är aldrig rött.",
             "Listan nedan är hela uppsättningen.",
         ]),
         part("inte", "Vad appen inte gör", "hand.raised.fill", "", picture: false, [
@@ -192,6 +192,10 @@ public enum Guide {
         "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun",
     ]
 
+    /// The amber of the chip that says something is missing (Vaccin "Att göra klart"): the one meaning of this colour.
+    public static let missingDayHex = "B25E00"
+    public static let missingNightHex = "F0A030"
+
     /// Every mark (once, in the order of `Mark.allCases`), then every part's colour, then the one signal colour.
     public static let signs: [Sign] = {
         var out: [Sign] = Mark.allCases.map {
@@ -201,6 +205,7 @@ public enum Guide {
             let built = m.built ? "Bandet, rubrikerna och knapparna i \(m.name)." : "Bandet för \(m.name), som kommer i en senare version."
             out.append(Sign(kind: .colour, symbol: m.symbol, dayHex: m.dayHex, nightHex: m.nightHex, name: "\(m.name) · \(colourWords[m.key] ?? "")", meaning: built, mark: nil))
         }
+        out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas här; tryck för att fylla i det.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
         return out
     }()
@@ -226,7 +231,45 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
-        Release(version: "0.1", date: date, intro: "Första versionen. Allt här är nytt.", groups: [
+        Release(version: "0.2", date: date, intro: "Vaccin-sidan är ombyggd så att den går att läsa med en blick. Resten är som i 0.1.", groups: [
+            ReleaseGroup("Vaccin: överblick", [
+                "Före: en lång lista under varandra. Nu: tre rutor överst som ger svaret direkt.",
+                "”doser tagna” visar antalet givna doser.",
+                "”planerad” visar antalet planerade doser och nästa sjukdom med dag, till exempel ”TBE · 2 juni”.",
+                "”att göra klart” visar antalet doser som saknar något, i bärnsten.",
+            ]),
+            ReleaseGroup("Vaccin: Kommande", [
+                "”Kommande” är nu ett kort: dagen först, sedan sjukdomen med fet stil, dosens namn och märket ”Planerad av mig”.",
+                "Förslag enligt en regel behåller raden ”enligt <regel> · uppdaterad <dag>”.",
+            ]),
+            ReleaseGroup("Vaccin: Att göra klart", [
+                "Varje rad nämner nu sjukdomen; förut stod bara ”Dos 2 av 3 · produkt saknas”.",
+                "En bärnstensfärgad bricka säger vad som saknas: ”Produkt saknas” eller ”Dosnummer saknas”.",
+                "Knappen ”Fyll i” öppnar dosen direkt.",
+                "Kortet visar tre rader; ”Visa alla N” öppnar resten.",
+                "En planerad dos som inte är given än ligger inte längre här, utan under ”Kommande”.",
+            ]),
+            ReleaseGroup("Vaccin: Vaccinationskort", [
+                "Ett kort per sjukdom, som det på papper: sjukdomens namn som rubrik och brickan ”N av M doser”.",
+                "Till höger står skyddet och raden om nästa dos; tryck där för skyddets detaljer och källor.",
+                "Den separata listan ”Skydd” är borta, eftersom skyddet nu står på kortet.",
+                "Doserna står i kolumner: Datum, Dos · produkt, Plats och Papper (gem och antal).",
+                "De nyaste doserna står överst; tre visas, och ”N äldre doser” öppnar resten.",
+                "På iPhone staplas kolumnerna i två rader per dos.",
+            ]),
+            ReleaseGroup("Vaccin: Inför resa", [
+                "”Inför resa” är nu ett litet kort längst ner med länken till 1177.",
+            ]),
+            ReleaseGroup("Inställningar", [
+                "”Importera från Notion” ligger nu direkt under personerna; förut låg den allra sist och var svår att hitta.",
+            ]),
+            ReleaseGroup("Tecken och guide", [
+                "Bärnsten har en enda betydelse: något saknas här, tryck för att fylla i det; det står i ”Tecken i appen”.",
+                "Guidens del ”Vaccin” beskriver den nya sidan i sex korta rader.",
+                "Bilden till ”Vaccin” och dess numrerade cirklar görs om för den nya sidan.",
+            ]),
+        ]),
+        Release(version: "0.1", date: "30 november 2026", intro: "Första versionen. Allt här är nytt.", groups: [
             ReleaseGroup("Första skärmen", [
                 "Ett färgat band för varje del, med en siffra bredvid namnet, till exempel ”9 doser”.",
                 "Ni väljer person överst: förnamnet på någon av er, eller ”Vi två” som visar båda.",

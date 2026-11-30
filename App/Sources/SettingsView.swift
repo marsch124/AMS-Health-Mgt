@@ -10,6 +10,8 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 SettingsPeopleSection()
+                // The Notion page brings its own Avbryt / Klar, so it opens as a sheet. Directly under the people: it was hard to find at the bottom.
+                Section { Button("Importera från Notion") { showNotion = true }.accessibilityIdentifier("settings-notion") } header: { SettingsHeader(text: "Importera", part: "tidslinje") }
                 SettingsDeviceSection()
                 SettingsLockSection()
                 SettingsPapersSection()
@@ -21,8 +23,6 @@ struct SettingsView: View {
                 // These two bring their own sections (a section inside a section draws wrongly).
                 ReadingSettingsSection()
                 DevicesSettingsSection()
-                // The Notion page brings its own Avbryt / Klar, so it opens as a sheet.
-                Section { Button("Importera från Notion") { showNotion = true }.accessibilityIdentifier("settings-notion") } header: { SettingsHeader(text: "Importera", part: "tidslinje") }
                 SettingsAboutSection()
             }
             .formStyle(.grouped)

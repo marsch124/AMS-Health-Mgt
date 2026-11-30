@@ -35,6 +35,6 @@ final class GuideUITests: XCTestCase {
         XCTAssertTrue(whatsNew.waitForExistence(timeout: 3))
         whatsNew.tap()
         XCTAssertTrue(app.descendants(matching: .any)["whatsnew-view"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.descendants(matching: .any)["whatsnew-0.1"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["whatsnew-0.2"].exists)
     }
 }

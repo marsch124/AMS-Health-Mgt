@@ -26,3 +26,4 @@ More test-only arguments (added by the iPhone walk):
 
 A sheet is a second window on the Mac: `screencapture -l` of the largest window (file without `-2`) shows the sheet over the dimmed app.
 Pictures are taken from the window of the process (`CGWindowListCopyWindowInfo`), never by bringing it to the front.
+| `-vaccinTodo` | blanks the product of the four newest sample doses, so the Vaccin page shows "Att göra klart" with amber chips |
