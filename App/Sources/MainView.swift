@@ -306,6 +306,7 @@ enum Figures {
             return waiting > 0 ? "\(p.count) st · \(waiting) att göra klart" : "\(p.count) st"
         case "arenden": return ArendenRules.figure(data, person: person)
         case "lakemedel": return LakemedelRules.figure(data, person: person)
+        case "tandvard": return TandvardRules.figure(data, person: person)
         case "tidslinje": return "\(data.of(data.timeline, person).count) besök"
         case "kontakter": return "\(data.contacts.filter { !$0.isRemoved }.count) st"
         default: return ""
@@ -324,6 +325,7 @@ struct PartScreen: View {
         switch key {
         case "arenden": ArendenScreen()
         case "lakemedel": LakemedelScreen()
+        case "tandvard": TandvardScreen()
         case "vaccin": VaccinScreen()
         case "livslangd": LivslangdScreen()
         case "dokument": DokumentScreen()

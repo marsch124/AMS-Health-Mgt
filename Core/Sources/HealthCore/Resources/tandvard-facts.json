@@ -1,0 +1,88 @@
+{
+ "checked": "2026-11-30",
+ "allowance": {
+  "bands": [
+   {"fromAge": 20, "toAge": 23, "amount": 600, "onlyYear": 0},
+   {"fromAge": 24, "toAge": 65, "amount": 300, "onlyYear": 0},
+   {"fromAge": 66, "toAge": 66, "amount": 600, "onlyYear": 2026},
+   {"fromAge": 67, "toAge": 200, "amount": 600, "onlyYear": 0}
+  ],
+  "freeThroughAge": 19
+ },
+ "highCost": {"ownUpTo": 3000, "halfUpTo": 15000, "paidShareMid": 50, "paidShareTop": 85, "periodMonths": 12},
+ "senior": {"fromAge": 67, "ownShare": 10},
+ "facts": [
+  {
+   "key": "bidrag",
+   "title": "Allmänt tandvårdsbidrag",
+   "text": "600 kr per år från det år du fyller 20 till och med det år du fyller 23, 300 kr per år från 24 till och med 65, och 600 kr per år från det år du fyller 67. Den som fyller 66 under 2026 får 600 kr (tillfällig regel för 2026). Ett nytt bidrag kommer den 1 juli varje år, och du kan spara det till nästa år och använda två då.",
+   "url": "https://www.forsakringskassan.se/privatperson/tandvard/tandvardsstod",
+   "sourceName": "Försäkringskassan: Tandvårdsstöd",
+   "pageDate": "2026-11-09",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "hogkostnad",
+   "title": "Högkostnadsskydd",
+   "text": "Du betalar själv de första 3 000 kr, räknat på referenspriser, under en period på tolv månader. Av kostnader mellan 3 000 och 15 000 kr ersätts 50 procent, och av kostnader över 15 000 kr ersätts 85 procent. Använder du tandvårdsbidraget dras det av innan högkostnadsskyddet räknas.",
+   "url": "https://www.forsakringskassan.se/privatperson/tandvard/tandvardsstod",
+   "sourceName": "Försäkringskassan: Tandvårdsstöd",
+   "pageDate": "2026-11-09",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "referenspris",
+   "title": "Referenspris",
+   "text": "Stödet räknas på statens referenspris, eller på mottagningens pris när det är lägre. Tar mottagningen mer än referenspriset är det bara referenspriset som räknas in i högkostnadsskyddet.",
+   "url": "https://www.1177.se/Ostergotland/sa-fungerar-varden/kostnader-och-ersattningar/kostnader-och-ersattningar-inom-tandvard/tandvard-nar-du-ar-over-19-ar---statligt-tandvardsstod/",
+   "sourceName": "1177: Tandvård när du är över 19 år",
+   "pageDate": "2026-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "period",
+   "title": "Perioden på tolv månader",
+   "text": "Kostnaderna läggs ihop under tolv månader i följd, sedan börjar en ny period. Du kan välja att börja en ny period tidigare, men startdagen går inte att ändra i efterhand.",
+   "url": "https://www.1177.se/Ostergotland/sa-fungerar-varden/kostnader-och-ersattningar/kostnader-och-ersattningar-inom-tandvard/tandvard-nar-du-ar-over-19-ar---statligt-tandvardsstod/",
+   "sourceName": "1177: Tandvård när du är över 19 år",
+   "pageDate": "2026-11-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "senior",
+   "title": "Från det år du fyller 67",
+   "text": "För vissa behandlingar betalar du 10 procent av referenspriset, eller av mottagningens pris när det är lägre. Undersökningar, röntgen och förebyggande tandvård ingår inte.",
+   "url": "https://www.1177.se/Ostergotland/sa-fungerar-varden/kostnader-och-ersattningar/kostnader-och-ersattningar-inom-tandvard/hogkostnadsskydd-for-tandvard-nar-du-ar-67-ar-eller-aldre--tiotandvard/",
+   "sourceName": "1177: Högkostnadsskydd för tandvård när du är 67 år eller äldre",
+   "pageDate": "2025-12-30",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "abonnemang",
+   "title": "Tandvård till fast pris",
+   "text": "Abonnemangstandvård, som också kallas Frisktandvård, är ett avtal om tandvård till fast pris under tre år. Högkostnadsskyddet gäller inte för den tandvård som ingår i avtalet, men tandvårdsbidraget kan användas som delbetalning.",
+   "url": "https://www.forsakringskassan.se/privatperson/tandvard/tandvardsstod",
+   "sourceName": "Försäkringskassan: Tandvårdsstöd",
+   "pageDate": "2026-11-09",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "tlv",
+   "title": "Vem bestämmer referenspriserna",
+   "text": "Tandvårds- och läkemedelsförmånsverket (TLV) bestämmer referenspriserna. Den nuvarande listan gäller från 1 januari 2026, och nästa gäller från 15 januari 2027.",
+   "url": "https://www.tlv.se/tandvard/referenspriser.html",
+   "sourceName": "TLV: Referenspriser",
+   "pageDate": "2026-07-07",
+   "checked": "2026-11-30"
+  },
+  {
+   "key": "tandpriskollen",
+   "title": "Jämför priser på Tandpriskollen",
+   "text": "TLV:s tjänst Tandpriskollen visar mottagningars priser bredvid referenspriset.",
+   "url": "https://tandpriskollen.se",
+   "sourceName": "TLV: Tandvård",
+   "pageDate": "",
+   "checked": "2026-11-30"
+  }
+ ]
+}

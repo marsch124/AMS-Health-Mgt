@@ -121,14 +121,20 @@ public struct Person: Record {
     public var doctorTargets: [String: String]
     /// The day the person last compared the app's medicine list with the one at the pharmacy or on 1177 (0.5). "" = never.
     public var medicineListCheckedDay: String
+    /// Tandvård (0.6): the day the dentist started the person's current 12-month period of the state dental support, as the receipt prints it. "" = not said.
+    public var dentalPeriodStart: String
+    /// Tandvård (0.6): the person has dental care at a fixed price (abonnemangstandvård, "Frisktandvård").
+    public var dentalSubscription: Bool
     public init(id: String = newID("person"), meta: Meta = Meta(), name: String = "", born: String = "", sex: String = "", personnummer: String = "",
                 hypersensitivity: String = "", medicinesNow: String = "", listedAtID: String = "", order: Int = 0, doctorTargets: [String: String] = [:],
-                hypersensitivityAt: Date? = nil, hypersensitivityBy: String = "", medicinesNowAt: Date? = nil, medicinesNowBy: String = "", medicineListCheckedDay: String = "") {
+                hypersensitivityAt: Date? = nil, hypersensitivityBy: String = "", medicinesNowAt: Date? = nil, medicinesNowBy: String = "", medicineListCheckedDay: String = "",
+                dentalPeriodStart: String = "", dentalSubscription: Bool = false) {
+        self.dentalPeriodStart = dentalPeriodStart; self.dentalSubscription = dentalSubscription
         self.id = id; self.meta = meta; self.name = name; self.born = born; self.sex = sex; self.personnummer = personnummer; self.medicineListCheckedDay = medicineListCheckedDay
         self.hypersensitivity = hypersensitivity; self.medicinesNow = medicinesNow; self.listedAtID = listedAtID; self.order = order; self.doctorTargets = doctorTargets
         self.hypersensitivityAt = hypersensitivityAt; self.hypersensitivityBy = hypersensitivityBy; self.medicinesNowAt = medicinesNowAt; self.medicinesNowBy = medicinesNowBy
     }
-    enum CodingKeys: String, CodingKey { case id, meta, name, born, sex, personnummer, hypersensitivity, medicinesNow, listedAtID, order, doctorTargets, hypersensitivityAt, hypersensitivityBy, medicinesNowAt, medicinesNowBy, medicineListCheckedDay }
+    enum CodingKeys: String, CodingKey { case id, meta, name, born, sex, personnummer, hypersensitivity, medicinesNow, listedAtID, order, doctorTargets, hypersensitivityAt, hypersensitivityBy, medicinesNowAt, medicinesNowBy, medicineListCheckedDay, dentalPeriodStart, dentalSubscription }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); name = try c.get(.name, ""); born = try c.get(.born, ""); sex = try c.get(.sex, "")
@@ -137,6 +143,7 @@ public struct Person: Record {
         hypersensitivityAt = try c.opt(.hypersensitivityAt); hypersensitivityBy = try c.get(.hypersensitivityBy, "")
         medicinesNowAt = try c.opt(.medicinesNowAt); medicinesNowBy = try c.get(.medicinesNowBy, "")
         medicineListCheckedDay = try c.get(.medicineListCheckedDay, "")
+        dentalPeriodStart = try c.get(.dentalPeriodStart, ""); dentalSubscription = try c.get(.dentalSubscription, false)
     }
 }
 
@@ -571,6 +578,74 @@ public struct CaseNote: Record {
     }
 }
 
+/// One tooth of one person (0.6 Tandvård). Only a tooth the person has said something about is stored; a tooth
+/// without a record is simply there. Teeth are numbered the way dentists do it (FDI: 11–18, 21–28, 31–38, 41–48).
+public struct Tooth: Record {
+    public static let kindName = "Tand"
+    public var id: String
+    public var meta: Meta
+    public var fdi: Int
+    /// "" (finns), "saknas", "utdragen", "ej_frambruten", "implantat".
+    public var state: String
+    public var note: String
+    /// The same tooth on two devices is ONE record.
+    public static func id(person: String, fdi: Int) -> String { "tooth_\(person)_\(fdi)" }
+    public init(id: String = newID("tooth"), meta: Meta = Meta(), fdi: Int = 0, state: String = "", note: String = "") {
+        self.id = id; self.meta = meta; self.fdi = fdi; self.state = state; self.note = note
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, fdi, state, note }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); fdi = try c.get(.fdi, 0); state = try c.get(.state, ""); note = try c.get(.note, "")
+    }
+}
+
+/// One thing done at the dentist's or the hygienist's (0.6 Tandvård): a filling, a crown, a cleaning, an X-ray …
+/// It can belong to several teeth (a bridge) or to none (the whole mouth). Codes and the three amounts are written
+/// off the receipt exactly as printed — the app never works them out.
+public struct DentalWork: Record {
+    public static let kindName = "Tandåtgärd"
+    public var id: String
+    public var meta: Meta
+    public var day: String
+    /// A key of `DentalKind.all` ("fyllning", "krona", "rotfyllning", "rengoring", "rontgen" …).
+    public var kind: String
+    /// FDI numbers; empty = the whole mouth.
+    public var teeth: [Int]
+    /// Tooth surfaces as the dentist writes them: "M", "D", "O", "B", "L".
+    public var surfaces: [String]
+    public var material: String
+    /// TLV's "åtgärdskod" and the "tillståndskod", only as printed on the receipt.
+    public var code: String
+    public var conditionCode: String
+    /// The clinic's price, the state's reference price and "ersättning från Försäkringskassan" — the three numbers a receipt lists per line.
+    public var price: Double?
+    public var referencePrice: Double?
+    public var support: Double?
+    /// The visit (a `TimelineEntry` of kind "tandlakare") it was done at, "" = none.
+    public var visitID: String
+    /// Gum measurement, only when the hygienist's paper states it: number of pockets of 4 mm or more, and bleeding in per cent — as written.
+    public var pockets: String
+    public var bleeding: String
+    public var note: String
+    public var paperIDs: [String]
+    public init(id: String = newID("dental"), meta: Meta = Meta(), day: String = "", kind: String = "annat", teeth: [Int] = [], surfaces: [String] = [], material: String = "",
+                code: String = "", conditionCode: String = "", price: Double? = nil, referencePrice: Double? = nil, support: Double? = nil, visitID: String = "",
+                pockets: String = "", bleeding: String = "", note: String = "", paperIDs: [String] = []) {
+        self.id = id; self.meta = meta; self.day = day; self.kind = kind; self.teeth = teeth; self.surfaces = surfaces; self.material = material
+        self.code = code; self.conditionCode = conditionCode; self.price = price; self.referencePrice = referencePrice; self.support = support; self.visitID = visitID
+        self.pockets = pockets; self.bleeding = bleeding; self.note = note; self.paperIDs = paperIDs
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, day, kind, teeth, surfaces, material, code, conditionCode, price, referencePrice, support, visitID, pockets, bleeding, note, paperIDs }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); day = try c.get(.day, ""); kind = try c.get(.kind, "annat")
+        teeth = try c.get(.teeth, []); surfaces = try c.get(.surfaces, []); material = try c.get(.material, ""); code = try c.get(.code, ""); conditionCode = try c.get(.conditionCode, "")
+        price = try c.opt(.price); referencePrice = try c.opt(.referencePrice); support = try c.opt(.support); visitID = try c.get(.visitID, "")
+        pockets = try c.get(.pockets, ""); bleeding = try c.get(.bleeding, ""); note = try c.get(.note, ""); paperIDs = try c.get(.paperIDs, [])
+    }
+}
+
 /// Something I did myself for an ailment (rest, a tablet, a plaster) — from the old Notion "Own care".
 public struct OwnCare: Record {
     public static let kindName = "Egenvård"
@@ -710,6 +785,9 @@ public struct AppData: Codable, Equatable {
     /// 0.5: what happened each time a medicine was due, and the lines inside the case folders.
     public var intakes: [Intake] = []
     public var caseNotes: [CaseNote] = []
+    /// 0.6 Tandvård: what is known about single teeth, and everything done at the dentist's.
+    public var teeth: [Tooth] = []
+    public var dentalWorks: [DentalWork] = []
     public var settings = AppSettings()
     /// People whose data was erased on purpose ("Radera en persons uppgifter"). Every device checks this list:
     /// a record for one of these ids is never accepted again, so an old device cannot bring the data back.
@@ -719,13 +797,13 @@ public struct AppData: Codable, Equatable {
     /// field to anything in here: a device still on an older version then says "Uppdatera den här enheten först"
     /// and does not write the file — it would save it without the fields it does not know.
     public var format = AppData.currentFormat
-    public static let currentFormat = 2   // 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay)
+    public static let currentFormat = 3   // 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
     public init() {}
     /// Entries of the file this version could not read, per list — kept exactly and written back exactly.
     /// (A hand edit, a repair tool, a newer version's change: whatever it was, it is never thrown away.)
     public var unreadable: [String: [JSONValue]] = [:]
     public var unreadableCount: Int { unreadable.values.reduce(0) { $0 + $1.count } }
-    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, settings, erasedPersonIDs, savedAt, format }
+    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, settings, erasedPersonIDs, savedAt, format }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         func list<T: Decodable>(_ key: CodingKeys) throws -> [T] {
@@ -737,6 +815,7 @@ public struct AppData: Codable, Equatable {
         timeline = try list(.timeline); conditions = try list(.conditions); medicines = try list(.medicines); ownCare = try list(.ownCare)
         contacts = try list(.contacts); letters = try list(.letters); forms = try list(.forms)
         intakes = try list(.intakes); caseNotes = try list(.caseNotes)
+        teeth = try list(.teeth); dentalWorks = try list(.dentalWorks)
         // Only the format number can make the whole file unreadable (without it nobody knows which version wrote it).
         settings = (try? c.get(.settings, AppSettings())) ?? AppSettings()
         savedAt = (try? c.get(.savedAt, .distantPast)) ?? .distantPast
@@ -754,6 +833,7 @@ public struct AppData: Codable, Equatable {
         try list(timeline, .timeline); try list(conditions, .conditions); try list(medicines, .medicines); try list(ownCare, .ownCare)
         try list(contacts, .contacts); try list(letters, .letters); try list(forms, .forms)
         try list(intakes, .intakes); try list(caseNotes, .caseNotes)
+        try list(teeth, .teeth); try list(dentalWorks, .dentalWorks)
         try c.encode(settings, forKey: .settings); try c.encode(erasedPersonIDs, forKey: .erasedPersonIDs)
         try c.encode(savedAt, forKey: .savedAt); try c.encode(format, forKey: .format)
     }
@@ -775,6 +855,8 @@ public struct AppData: Codable, Equatable {
         out.forms = mergeRecords(a.forms, b.forms)
         out.intakes = mergeRecords(a.intakes, b.intakes)
         out.caseNotes = mergeRecords(a.caseNotes, b.caseNotes)
+        out.teeth = mergeRecords(a.teeth, b.teeth)
+        out.dentalWorks = mergeRecords(a.dentalWorks, b.dentalWorks)
         out.settings = b.settings.modifiedAt > a.settings.modifiedAt ? b.settings : a.settings
         out.erasedPersonIDs = Array(Set(a.erasedPersonIDs).union(b.erasedPersonIDs)).sorted()
         for key in Set(a.unreadable.keys).union(b.unreadable.keys) {
@@ -792,13 +874,14 @@ public struct AppData: Codable, Equatable {
         func live<T: Record>(_ r: [T]) -> Int { r.filter { !$0.isRemoved }.count }
         return ["people": live(people), "papers": live(papers), "doses": live(doses), "labs": live(labs), "measurements": live(measurements),
                 "timeline": live(timeline), "conditions": live(conditions), "medicines": live(medicines), "ownCare": live(ownCare),
-                "contacts": live(contacts), "letters": live(letters), "forms": live(forms), "intakes": live(intakes), "caseNotes": live(caseNotes)]
+                "contacts": live(contacts), "letters": live(letters), "forms": live(forms), "intakes": live(intakes), "caseNotes": live(caseNotes),
+                "teeth": live(teeth), "dentalWorks": live(dentalWorks)]
     }
     public var isEmpty: Bool { counts.values.allSatisfy { $0 == 0 } }
     /// Truly nothing: no record of any kind (not even a removed one), nothing unreadable, nobody erased.
     public var holdsNothing: Bool {
         people.isEmpty && papers.isEmpty && doses.isEmpty && labs.isEmpty && measurements.isEmpty && timeline.isEmpty && conditions.isEmpty
-            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
+            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
     }
 }
 

@@ -23,7 +23,7 @@ public enum Modules {
         Module(key: "kroppsvard", name: "Kroppsvård", symbol: "figure.arms.open", dayHex: "C25707", nightHex: "F59A25", built: false, small: false),
         Module(key: "lakemedel", name: "Läkemedel", symbol: "pills.fill", dayHex: "8527F5", nightHex: "A77EC5", built: true, small: false),
         Module(key: "sinne", name: "Sinne", symbol: "brain.head.profile", dayHex: "2C3E9F", nightHex: "A39DFF", built: false, small: false),
-        Module(key: "tandvard", name: "Tandvård", symbol: "mouth.fill", dayHex: "BB2773", nightHex: "DD86A2", built: false, small: false),
+        Module(key: "tandvard", name: "Tandvård", symbol: "mouth.fill", dayHex: "BB2773", nightHex: "DD86A2", built: true, small: false),
         Module(key: "allergier", name: "Allergier", symbol: "allergens.fill", dayHex: "7B5600", nightHex: "F8DE68", built: false, small: false),
         Module(key: "livslangd", name: "Livslängd", symbol: "tree.fill", dayHex: "74296E", nightHex: "DBA0CC", built: true, small: false),
         Module(key: "dokument", name: "Dokument", symbol: "doc.text.fill", dayHex: "596D80", nightHex: "D6DFEC", built: true, small: true),
@@ -58,6 +58,8 @@ public enum Mark: String, CaseIterable {
     case waiting, reading, failed, duplicate, unmasked, keptUnread, selected
     // 0.5 Läkemedel: what a person did with a moment that was due.
     case later, skipped
+    // 0.6 Tandvård: what a tooth on the chart shows.
+    case toothHistory, toothGone
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -87,6 +89,8 @@ public enum Mark: String, CaseIterable {
         case .selected: return "checkmark.square.fill"
         case .later: return "clock"
         case .skipped: return "minus.circle"
+        case .toothHistory: return "app.fill"
+        case .toothGone: return "app.dashed"
         }
     }
     /// The word shown beside the mark.
@@ -119,6 +123,8 @@ public enum Mark: String, CaseIterable {
         case .selected: return "Vald"
         case .later: return "Senare"
         case .skipped: return "Hoppade över"
+        case .toothHistory: return "Har historik"
+        case .toothGone: return "Finns inte"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -151,6 +157,8 @@ public enum Mark: String, CaseIterable {
         case .selected: return "En rad du har kryssat för. En tom ruta är inte vald."
         case .later: return "Du sköt upp tillfället och har inte tagit läkemedlet än."
         case .skipped: return "Du hoppade över tillfället. Varför kan stå bredvid."
+        case .toothHistory: return "Tanden på tandkartan har minst en åtgärd inskriven."
+        case .toothGone: return "Tanden saknas, är utdragen eller har inte kommit fram."
         }
     }
 }

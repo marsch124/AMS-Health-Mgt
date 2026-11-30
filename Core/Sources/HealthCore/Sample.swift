@@ -113,6 +113,7 @@ public enum Sample {
         addVaccin(to: &d)
         addArenden(to: &d)
         addLakemedel(to: &d)
+        addTandvard(to: &d)
         d.savedAt = t0
         return d
     }
