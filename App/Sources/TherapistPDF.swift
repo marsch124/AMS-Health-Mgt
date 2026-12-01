@@ -106,7 +106,7 @@ enum TherapistPDF {
         let facts = [v.bodyZones.isEmpty ? "" : BodyZone.words(v.bodyZones), KroppsvardRules.painText(v).isEmpty ? "" : "Smärta " + KroppsvardRules.painText(v)]
             .filter { !$0.isEmpty }.joined(separator: " · ")
         if !facts.isEmpty { out.append((facts, false)) }
-        let done = [v.title, v.text].filter { !$0.isEmpty }.joined(separator: ": ")
+        let done = [v.title, RichNote.plain(v.text)].filter { !$0.isEmpty }.joined(separator: ": ")
         if !done.isEmpty { out.append((done, false)) }
         return out
     }

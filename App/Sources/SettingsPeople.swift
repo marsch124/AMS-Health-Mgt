@@ -49,10 +49,10 @@ struct PersonEditor: View {
                 Text("Visas bara på den utskrivna sammanställningen. Skickas aldrig någonstans.").font(.footnote).foregroundStyle(.secondary)
             }
             Section("Överkänslighet") {
-                TextField("Överkänslighet", text: $person.hypersensitivity, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...6).accessibilityIdentifier("person-hypersensitivity").macTypingRow("Överkänslighet")
+                RichNoteRow("Överkänslighet", text: $person.hypersensitivity, module: Modules.module("kontakter"), minLines: 2, id: "person-hypersensitivity")
             }
             Section("Läkemedel just nu") {
-                TextField("Läkemedel just nu", text: $person.medicinesNow, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...6).accessibilityIdentifier("person-medicines").macTypingRow("Läkemedel just nu")
+                RichNoteRow("Läkemedel just nu", text: $person.medicinesNow, module: Modules.module("kontakter"), minLines: 2, id: "person-medicines")
             }
             if !isNew {
                 Section {
@@ -66,7 +66,7 @@ struct PersonEditor: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("person-cancel") }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Spara") { store.put(person, in: \.people); dismiss() }.disabled(!canSave).accessibilityIdentifier("person-save")
+                Button("Spara") { store.put(person, in: \.people); dismiss() }.saveKey().disabled(!canSave).accessibilityIdentifier("person-save")
             }
         }
         .sheet(isPresented: $erasing) { EraseConfirmView(person: person) { dismiss() } }

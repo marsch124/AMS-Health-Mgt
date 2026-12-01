@@ -184,7 +184,7 @@ public enum ArendenRules {
         v.afterAskedAt = now
         var step: CaseNote?
         if makeStep, !v.next.isEmpty, let cid = v.conditionIDs.first(where: { condition($0, in: data) != nil }) {
-            step = CaseNote(meta: Meta(personID: v.meta.personID, provenance: .typed), conditionID: cid, kind: "steg", day: v.day, text: v.next, visitID: v.id)
+            step = CaseNote(meta: Meta(personID: v.meta.personID, provenance: .typed), conditionID: cid, kind: "steg", day: v.day, text: RichNote.plain(v.next), visitID: v.id)
         }
         return (v, step)
     }

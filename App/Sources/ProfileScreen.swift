@@ -50,7 +50,7 @@ struct ProfileScreen: View {
                                 .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
                                 Divider()
                             }
-                            line("Överkänslighet", p.hypersensitivity, at: hyperAt, by: p.hypersensitivityBy.isEmpty ? p.meta.changedBy : p.hypersensitivityBy, id: "profil-hyper", person: p)
+                            line("Överkänslighet", RichNote.plain(p.hypersensitivity), at: hyperAt, by: p.hypersensitivityBy.isEmpty ? p.meta.changedBy : p.hypersensitivityBy, id: "profil-hyper", person: p)
                             medicinesLine(p, typedAt: medsAt)
                         }
                     }
@@ -119,7 +119,7 @@ struct ProfileScreen: View {
     @ViewBuilder private func medicinesLine(_ p: Person, typedAt: Date) -> some View {
         let meds = LakemedelRules.inUse(store.data, person: p.id)
         let listed = meds.map { LakemedelRules.title($0) + ($0.dosage.trimmingCharacters(in: .whitespaces).isEmpty ? "" : " — " + $0.dosage.trimmingCharacters(in: .whitespaces)) }
-        let old = p.medicinesNow.trimmingCharacters(in: .whitespacesAndNewlines)
+        let old = RichNote.plain(p.medicinesNow).trimmingCharacters(in: .whitespacesAndNewlines)
         let text = (listed + (old.isEmpty ? [] : ["\(Summary.oldLineLabel): " + old])).joined(separator: "\n")
         let newest = meds.max { $0.meta.modifiedAt < $1.meta.modifiedAt }
         let useList = (newest?.meta.modifiedAt ?? .distantPast) > typedAt
@@ -153,12 +153,10 @@ struct ProfilEditView: View {
         NavigationStack {
             Form {
                 Section("Överkänslighet") {
-                    TextField("Till exempel: penicillin (utslag 1994, angivet av läkare)", text: $person.hypersensitivity, axis: .vertical).multilineTextAlignment(.leading).macBoxed().lineLimit(2...8)
-                        .accessibilityIdentifier("profil-edit-hyper")
+                    RichNoteRow("Till exempel: penicillin (utslag 1994, angivet av läkare)", text: $person.hypersensitivity, module: module, minLines: 2, id: "profil-edit-hyper")
                 }
                 Section("Egen rad från förr (läkemedel)") {
-                    TextField("Namn, styrka och hur ofta", text: $person.medicinesNow, axis: .vertical).multilineTextAlignment(.leading).macBoxed().lineLimit(2...8)
-                        .accessibilityIdentifier("profil-edit-meds")
+                    RichNoteRow("Namn, styrka och hur ofta", text: $person.medicinesNow, module: module, minLines: 2, id: "profil-edit-meds")
                 }
                 Section {
                     Picker("Listad på", selection: $person.listedAtID) {

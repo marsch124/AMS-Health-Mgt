@@ -86,7 +86,7 @@ struct DoseForm: View {
             .formStyle(.grouped).navigationTitle(existing == nil ? "Lägg till dos" : "Ändra dos")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("dose-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(!canSave).accessibilityIdentifier("dose-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("dose-save") }
             }
             .onAppear(perform: load)
             .onChange(of: product) { _, new in

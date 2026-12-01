@@ -110,7 +110,7 @@ public enum Visa {
         return entries.filter { e in
             if !kinds.isEmpty && !kinds.contains(e.kind) { return false }
             if q.isEmpty { return true }
-            return [e.title, e.text, e.contact, VisitKind.of(e.kind).word, e.day].contains { $0.lowercased().contains(q) }
+            return [e.title, RichNote.plain(e.text), e.contact, VisitKind.of(e.kind).word, e.day].contains { $0.lowercased().contains(q) }
         }
     }
 

@@ -226,7 +226,7 @@ struct ImportEditLine: View {
             .navigationTitle("Ändra värde")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.accessibilityIdentifier("edit-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.saveKey().accessibilityIdentifier("edit-save") }
             }
             .onAppear(perform: fill)
         }

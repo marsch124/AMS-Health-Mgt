@@ -74,7 +74,7 @@ struct LifestyleFormView: View {
             .navigationTitle("Kvartalsformulär")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.tint(m.fill).accessibilityIdentifier("form-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.saveKey().tint(m.fill).accessibilityIdentifier("form-save") }
             }
         }
         .macSheetFrame(minWidth: 460, minHeight: 600)

@@ -102,7 +102,7 @@ struct EnheterMeasureForm: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("measure-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.disabled(!valid).accessibilityIdentifier("measure-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.saveKey().disabled(!valid).accessibilityIdentifier("measure-save") }
             }
             .onAppear(perform: load)
         }
