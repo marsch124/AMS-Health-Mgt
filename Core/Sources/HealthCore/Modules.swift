@@ -62,6 +62,8 @@ public enum Mark: String, CaseIterable {
     case toothHistory, toothGone
     // 0.7 Kroppsvård: what a place on the body map shows, and how the day after a treatment felt.
     case zoneLow, zoneMid, zoneHigh, zoneHistory, zoneSelected, nextBetter, nextSame, nextWorse
+    // 0.8.1 Rich notes: an action line in a note — not sent yet, or put in PARAGON.
+    case noteAction, noteActionSent
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -101,6 +103,8 @@ public enum Mark: String, CaseIterable {
         case .nextBetter: return "arrow.up.circle"
         case .nextSame: return "equal.circle"
         case .nextWorse: return "arrow.down.circle"
+        case .noteAction: return "paperplane"
+        case .noteActionSent: return "paperplane.fill"
         }
     }
     /// The word shown beside the mark.
@@ -143,6 +147,8 @@ public enum Mark: String, CaseIterable {
         case .nextBetter: return "Bättre"
         case .nextSame: return "Som innan"
         case .nextWorse: return "Sämre"
+        case .noteAction: return "Åtgärd"
+        case .noteActionSent: return "Lagd i PARAGON"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -185,6 +191,8 @@ public enum Mark: String, CaseIterable {
         case .nextBetter: return "Du sa att dagen efter behandlingen kändes bättre. Gäller bara den dagen, och säger inget om behandlingen."
         case .nextSame: return "Du sa att dagen efter behandlingen kändes som innan."
         case .nextWorse: return "Du sa att dagen efter behandlingen kändes sämre."
+        case .noteAction: return "En rad i en anteckning som du kan lägga i PARAGON. Den är inte lagd där än."
+        case .noteActionSent: return "Raden är lagd i PARAGON:s inkorg. Appen ändrar den inte där."
         }
     }
 }

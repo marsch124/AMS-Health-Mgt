@@ -8,6 +8,7 @@ struct HealthApp: App {
     init() {
         #if DEBUG
         StoreDrill.runIfAsked()     // "-storeDrill:<result file>": runs the saving code against real files, then quits
+        RichNoteCheck.runIfAsked()  // "-richNoteCheck:<result file>": runs the note editor's conversion and typing, then quits
         #endif
     }
 

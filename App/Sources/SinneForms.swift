@@ -38,7 +38,8 @@ private struct SinneCancelSave: ViewModifier {
                 Button { dismiss() } label: { Label("Avbryt", systemImage: "xmark") }.keyboardShortcut(.cancelAction).accessibilityIdentifier(prefix + "-cancel")
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button(action: save) { Label("Spara", systemImage: "checkmark") }.disabled(!canSave).accessibilityIdentifier(prefix + "-save")
+                // ⌘Return saves; plain Return is a new line in a note box (see RichNotes.swift).
+                Button(action: save) { Label("Spara", systemImage: "checkmark") }.saveKey().disabled(!canSave).accessibilityIdentifier(prefix + "-save")
             }
         }
     }
@@ -91,8 +92,8 @@ struct SinneNoteForm: View {
     private var sheetHeight: CGFloat {
         let base: CGFloat
         switch k {
-        case "kansla": base = 470
-        case "dagbok": base = 300
+        case "kansla": base = 560
+        case "dagbok": base = 420
         default: base = 200
         }
         return base + (existing != nil ? 50 : 0) + (isNew && store.data.livePeople.count > 1 ? 50 : 0)
@@ -106,7 +107,7 @@ struct SinneNoteForm: View {
                 case "dagbok":
                     Section {
                         KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day", m: Modules.module("sinne"))
-                        SinneTextRow("Vad vill du skriva?", text: $text, lines: 4...12, id: "sinne-note-text")
+                        RichNoteRow("Vad vill du skriva?", text: $text, module: m, minLines: 4, id: "sinne-note-text")
                     }
                 case "kansla":
                     Section {
@@ -119,7 +120,7 @@ struct SinneNoteForm: View {
                         KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day", m: Modules.module("sinne"))
                         TypingRow("Klockan") { TextField("", text: $time, prompt: Text("tt:mm")).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("sinne-note-time") }
                         if !validTime(time) { Text("Skriv klockan som tt:mm, t.ex. 08:10.").font(.footnote).foregroundStyle(.secondary) }
-                        SinneTextRow("Några ord", text: $text, lines: 2...6, id: "sinne-note-text")
+                        RichNoteRow("Några ord", text: $text, module: m, minLines: 2, id: "sinne-note-text")
                     }
                 default:
                     Section {
@@ -240,7 +241,7 @@ struct SinneFormScoreForm: View {
                     }
                     KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-score-day", m: Modules.module("sinne"))
                     TypingRow("Var") { TextField("", text: $place).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-score-place") }
-                    SinneTextRow("Anteckning", text: $note, lines: 2...5, id: "sinne-score-note")
+                    RichNoteRow("Anteckning", text: $note, module: m, minLines: 2, id: "sinne-score-note")
                 } footer: { Text("Skriv summan som den står på pappret. Appen ställer inte frågorna och bedömer inte siffran.") }
                 if let e = existing {
                     Section {
@@ -259,7 +260,7 @@ struct SinneFormScoreForm: View {
             .onAppear(perform: load)
         }
         .tint(m.ink(scheme))
-        .macSheetFrame(minWidth: 500, minHeight: (isNew ? 470 : 520) + (isNew && store.data.livePeople.count > 1 ? 50 : 0))
+        .macSheetFrame(minWidth: 520, minHeight: (isNew ? 570 : 620) + (isNew && store.data.livePeople.count > 1 ? 50 : 0))
         .accessibilityIdentifier("sinne-score")
     }
 
@@ -341,7 +342,7 @@ struct SinneTalkForm: View {
                     TypingRow("Rubrik") { TextField("", text: $title, prompt: Text("Samtal")).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-talk-title") }
                 }
                 Section {
-                    SinneTextRow("Vad pratade vi om", text: $text, lines: 3...8, id: "sinne-talk-text")
+                    RichNoteRow("Vad pratade vi om", text: $text, module: m, minLines: 3, id: "sinne-talk-text")
                     VStack(alignment: .leading, spacing: 2) {
                         TypingRow("Kostnad (kr)") {
                             TextField("", text: $cost).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("sinne-talk-cost")
@@ -369,7 +370,7 @@ struct SinneTalkForm: View {
             .onAppear(perform: load)
         }
         .tint(m.ink(scheme))
-        .macSheetFrame(minWidth: 520, minHeight: 500)
+        .macSheetFrame(minWidth: 540, minHeight: 600)
         .accessibilityIdentifier("sinne-talk")
     }
 
@@ -434,7 +435,7 @@ struct SinnePrepView: View {
                                     Text(verbatim: n.day + (n.time.isEmpty ? "" : " " + n.time)).font(.footnote).foregroundStyle(.secondary).monospacedDigit()
                                     Label(Feeling.word(n.feeling), systemImage: Feeling.of(n.feeling)?.symbol ?? "circle").font(.subheadline.weight(.semibold))
                                 }
-                                if !n.text.isEmpty { Text(verbatim: n.text).font(.subheadline) }
+                                if !n.text.isEmpty { Text(verbatim: RichNote.plain(n.text)).font(.subheadline) }
                             }.accessibilityElement(children: .combine)
                         }
                     } header: { sinneHeader("Känslor", "cloud.sun", m.ink(scheme)) }
@@ -444,8 +445,11 @@ struct SinnePrepView: View {
                         ForEach(since.diary) { n in
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(verbatim: n.day).font(.footnote).foregroundStyle(.secondary).monospacedDigit()
-                                Text(verbatim: n.text).font(.subheadline)
-                            }.accessibilityElement(children: .combine)
+                                RichNoteView(text: n.text, module: m, context: "Sinne · dagbok \(n.day)") { new in
+                                    var x = n; x.text = new; store.put(x, in: \.mindNotes)
+                                }
+                                .font(.subheadline)
+                            }.accessibilityElement(children: .contain)
                         }
                     } header: { sinneHeader("Dagbok", "book.closed", m.ink(scheme)) }
                 }
@@ -549,20 +553,3 @@ enum SinnePageSheet: Identifiable {
     }
 }
 
-
-/// A many-line typed row. On the Mac it is the usual label + box; on the iPhone the label is the field's own prompt, because a
-/// many-line field inside a label row collapses and clips its label there.
-struct SinneTextRow: View {
-    let label: String
-    @Binding var text: String
-    let lines: ClosedRange<Int>
-    let id: String
-    init(_ label: String, text: Binding<String>, lines: ClosedRange<Int>, id: String) { self.label = label; self._text = text; self.lines = lines; self.id = id }
-    var body: some View {
-        #if os(macOS)
-        TypingRow(label) { TextField("", text: $text, axis: .vertical).lineLimit(lines).multilineTextAlignment(.leading).accessibilityIdentifier(id) }
-        #else
-        TextField(label, text: $text, axis: .vertical).lineLimit(lines).multilineTextAlignment(.leading).accessibilityIdentifier(id)
-        #endif
-    }
-}

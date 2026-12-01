@@ -138,7 +138,7 @@ struct SinneScreen: View {
                                     DayText(day: n.day)
                                     Text(verbatim: n.time).font(.subheadline).foregroundStyle(.secondary).frame(minWidth: 40, alignment: .leading)
                                     Label(Feeling.word(n.feeling), systemImage: Feeling.of(n.feeling)?.symbol ?? "circle").font(.subheadline)
-                                    if !n.text.isEmpty { Text(verbatim: n.text).font(.footnote).foregroundStyle(.secondary).lineLimit(1) }
+                                    if !n.text.isEmpty { Text(verbatim: RichNote.plain(n.text).replacingOccurrences(of: "\n", with: " ")).font(.footnote).foregroundStyle(.secondary).lineLimit(1) }
                                     Spacer(minLength: 0)
                                 }
                                 .contentShape(Rectangle())
@@ -174,18 +174,27 @@ struct SinneScreen: View {
                 }
                 ForEach(showAllDiary ? list : Array(list.prefix(diaryAtFirst))) { n in
                     CardLine {
-                        Button { sheet = .note(existing: n, person: n.meta.personID, kind: "dagbok") } label: {
-                            VStack(alignment: .leading, spacing: 2) {
+                        // The day line is the button that opens the note; the note under it opens it too, while its own
+                        // "Lägg i PARAGON" button (an action line) stays its own tap.
+                        VStack(alignment: .leading, spacing: 2) {
+                            Button { sheet = .note(existing: n, person: n.meta.personID, kind: "dagbok") } label: {
                                 HStack(spacing: 8) {
                                     DayText(day: n.day)
                                     Text(verbatim: [n.time, who(n.meta.personID)].filter { !$0.isEmpty }.joined(separator: " · "))
                                         .font(.footnote).foregroundStyle(.secondary)
+                                    Spacer(minLength: 0)
                                 }
-                                Text(verbatim: n.text).font(.subheadline).multilineTextAlignment(.leading).lineLimit(wide ? 3 : 4)
+                                .contentShape(Rectangle())
                             }
-                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                            .buttonStyle(.plain).accessibilityIdentifier("sinne-diary-\(n.id)")
+                            RichNoteView(text: n.text, module: m, context: "Sinne · dagbok \(n.day)", maxLines: wide ? 4 : 6) { new in
+                                var x = n; x.text = new; store.put(x, in: \.mindNotes)
+                            }
+                            .font(.subheadline).multilineTextAlignment(.leading)
+                            .contentShape(Rectangle())
+                            .onTapGesture { sheet = .note(existing: n, person: n.meta.personID, kind: "dagbok") }
                         }
-                        .buttonStyle(.plain).accessibilityIdentifier("sinne-diary-\(n.id)")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
                 if list.count > diaryAtFirst {
