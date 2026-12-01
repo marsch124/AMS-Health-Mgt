@@ -79,3 +79,15 @@ Open the page with `-open:kroppsvard`; `-zone:landrygg` starts with the zone Lä
 | `-show:kroppExercise` (sheet) | "Ändra övning" for Erik's "Katten och kon" (`ex_cat`) |
 | `-show:kroppReminder` (sheet) | "Påminnelse för övningar" (Erik) |
 | `-show:kroppTherapist` (sheet) | "Visa för behandlaren" for Erik: pain line + last five treatments |
+
+## Sinne (0.8, sinneforms lane)
+
+Open the page with `-open:sinne`.
+
+| Key | What it shows |
+|---|---|
+| `-show:sinneNote` (sheet) | "Ny rad i dagboken" for Erik |
+| `-show:sinneScore` (sheet) | "Ändra formulärsvar" for Erik's PHQ-9 (`form2`) |
+| `-show:sinneTalk` (sheet) | "Nytt samtal" for Erik |
+| `-show:sinnePrep` (sheet) | "Inför samtalet" for Erik |
+| `-show:sinneForCare` (sheet) | "För vården" for Erik |
