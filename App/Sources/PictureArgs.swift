@@ -21,6 +21,7 @@ enum PictureArgs {
         "arendeForm", "arendeStep", "arendeQuestion", "arendeAnswer", "arendeDiary", "arendeAfter", "arendeLink", "arendeVisitNew",
         "tandWork", "tandWorkEdit", "tandTooth", "tandSupport",
         "kroppTreatment", "kroppTreatmentEdit", "kroppPain", "kroppExercise", "kroppReminder", "kroppTherapist",
+        "sinneNote", "sinneScore", "sinneTalk", "sinnePrep", "sinneForCare",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -95,6 +96,11 @@ struct PictureSheet: View {
         case "kroppExercise": if let e = store.data.exercises.first(where: { $0.id == "ex_cat" && !$0.isRemoved }) { KroppsvardExerciseForm(existing: e) }
         case "kroppReminder": KroppsvardReminderSheet(personID: erik)
         case "kroppTherapist": KroppsvardTherapistView(personID: erik)
+        case "sinneNote": SinneNoteForm(personID: erik, kind: "dagbok")
+        case "sinneScore": if let f = store.data.formScores.first(where: { $0.id == "form2" && !$0.isRemoved }) { SinneFormScoreForm(existing: f, personID: erik) }
+        case "sinneTalk": SinneTalkForm(personID: erik)
+        case "sinnePrep": SinnePrepView(personID: erik)
+        case "sinneForCare": SinneForCareView(personID: erik)
         case "erase": if let p = store.data.livePeople.first { EraseConfirmView(person: p) { } }
         case let k where k.hasPrefix("arende"): ArendenPictureSheet(key: k)
         default: Text("Okänd bild: \(key)")
