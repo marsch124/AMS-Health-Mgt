@@ -100,7 +100,7 @@ struct TidslinjeScreen: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Sök i besök", text: $query).textFieldStyle(.plain).accessibilityIdentifier("tidslinje-search").autocorrectionDisabled()
+                TextField("Sök i besök", text: $query).multilineTextAlignment(.leading).textFieldStyle(.plain).accessibilityIdentifier("tidslinje-search").autocorrectionDisabled()
                 if !query.isEmpty { Button { query = "" } label: { Label("Rensa sökning", systemImage: "xmark.circle.fill").labelStyle(.iconOnly) }.buttonStyle(.plain) }
             }
             .padding(8).background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 8))

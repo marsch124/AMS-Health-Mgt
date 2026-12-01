@@ -39,20 +39,20 @@ struct PersonEditor: View {
     var body: some View {
         Form {
             Section {
-                TextField("Namn", text: $person.name).accessibilityIdentifier("person-name")
-                TextField("Född (ÅÅÅÅ-MM-DD)", text: $person.born).accessibilityIdentifier("person-born")
+                TextField("Namn", text: $person.name).multilineTextAlignment(.leading).accessibilityIdentifier("person-name").macTypingRow("Namn")
+                TextField("Född (ÅÅÅÅ-MM-DD)", text: $person.born).multilineTextAlignment(.leading).accessibilityIdentifier("person-born").macTypingRow("Född (ÅÅÅÅ-MM-DD)")
                 if let bornProblem { Text(bornProblem).font(.footnote) }
                 Picker("Kön, för formlerna", selection: $person.sex) {
                     Text("Anges inte").tag(""); Text("Man").tag("man"); Text("Kvinna").tag("kvinna")
                 }.accessibilityIdentifier("person-sex")
-                TextField("Personnummer", text: $person.personnummer).accessibilityIdentifier("person-pnr")
+                TextField("Personnummer", text: $person.personnummer).multilineTextAlignment(.leading).accessibilityIdentifier("person-pnr").macTypingRow("Personnummer")
                 Text("Visas bara på den utskrivna sammanställningen. Skickas aldrig någonstans.").font(.footnote).foregroundStyle(.secondary)
             }
             Section("Överkänslighet") {
-                TextField("Överkänslighet", text: $person.hypersensitivity, axis: .vertical).lineLimit(2...6).accessibilityIdentifier("person-hypersensitivity")
+                TextField("Överkänslighet", text: $person.hypersensitivity, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...6).accessibilityIdentifier("person-hypersensitivity").macTypingRow("Överkänslighet")
             }
             Section("Läkemedel just nu") {
-                TextField("Läkemedel just nu", text: $person.medicinesNow, axis: .vertical).lineLimit(2...6).accessibilityIdentifier("person-medicines")
+                TextField("Läkemedel just nu", text: $person.medicinesNow, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...6).accessibilityIdentifier("person-medicines").macTypingRow("Läkemedel just nu")
             }
             if !isNew {
                 Section {
@@ -111,7 +111,7 @@ struct EraseConfirmView: View {
                         Text("Raderingen kan inte ångras. En kopia med namnet ”Före radering” sparas inte — den skulle behålla uppgifterna.").font(.footnote)
                     }
                     Section("Skriv namnet för att bekräfta") {
-                        TextField(person.name, text: $typed).accessibilityIdentifier("erase-name")
+                        TextField(person.name, text: $typed).multilineTextAlignment(.leading).macBoxed().accessibilityIdentifier("erase-name")
                         Button { run() } label: { Text(working ? "Raderar…" : "Radera \(person.name)s uppgifter") }
                             .buttonStyle(MainButtonStyle(module: Modules.module("kontakter")))
                             .disabled(!nameMatches || working || counts == nil).accessibilityIdentifier("erase-go")

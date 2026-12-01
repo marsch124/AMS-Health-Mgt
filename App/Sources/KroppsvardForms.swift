@@ -69,7 +69,7 @@ struct KroppsvardTreatmentForm: View {
                     if futureButDone { Text("Dagen ligger framåt i tiden, men statusen är Klar.").font(.footnote).foregroundStyle(.secondary) }
                     LabeledContent("Vem behandlade") {
                         HStack(spacing: 6) {
-                            TextField("", text: $contact).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-form-contact")
+                            TextField("", text: $contact).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-form-contact").macTypingRow("")
                             if !contacts.isEmpty {
                                 Menu {
                                     ForEach(contacts, id: \.self) { c in Button(c) { contact = c } }
@@ -79,14 +79,14 @@ struct KroppsvardTreatmentForm: View {
                         }
                     }
                     LabeledContent("Rubrik") {
-                        TextField("", text: $title, prompt: Text(verbatim: defaultTitle)).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-form-title")
+                        TextField("", text: $title, prompt: Text(verbatim: defaultTitle)).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-form-title").macTypingRow("")
                     }
                 }
                 Section {
                     KroppsvardZonePicker(personID: who, zones: $zones, fieldID: "kroppsvard-form-zones")
                 } header: { Text("Ställen") } footer: { Text("Tryck på kroppen där behandlingen gavs; tryck igen för att ta bort ett ställe.") }
                 Section {
-                    LabeledContent("Vad gjordes") { TextField("", text: $text, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-form-text") }
+                    TypingRow("Vad gjordes") { TextField("", text: $text, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-form-text") }
                 }
                 Section {
                     KroppsvardOptionalPainRow(label: "Före behandlingen", on: $beforeOn, value: $before, fieldID: "kroppsvard-form-before")
@@ -98,7 +98,7 @@ struct KroppsvardTreatmentForm: View {
                         ForEach(NextDay.all) { Label($0.word, systemImage: $0.symbol).tag($0.key) }
                     }.accessibilityIdentifier("kroppsvard-form-nextday")
                     VStack(alignment: .leading, spacing: 2) {
-                        LabeledContent("Kostnad (kr)") { TextField("", text: $cost).multilineTextAlignment(.trailing).autocorrectionDisabled().accessibilityIdentifier("kroppsvard-form-cost")
+                        TypingRow("Kostnad (kr)") { TextField("", text: $cost).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("kroppsvard-form-cost")
                             #if os(iOS)
                             .keyboardType(.decimalPad)
                             #endif
@@ -202,7 +202,7 @@ struct KroppsvardPainSheet: View {
                     }.accessibilityIdentifier("kroppsvard-pain-zone")
                     KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "kroppsvard-pain-day")
                     KroppsvardPainRow(label: "Hur ont, 0–10", value: $pain, fieldID: "kroppsvard-pain-value")
-                    LabeledContent("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-pain-note") }
+                    TypingRow("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-pain-note") }
                 } footer: { Text("Så som du själv känner det: 0 är ingen smärta, 10 är den värsta du kan tänka dig.") }
                 if let e = existing {
                     Section {

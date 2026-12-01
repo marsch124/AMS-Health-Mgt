@@ -47,8 +47,8 @@ struct KroppsvardDayRow: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 2) {
-                LabeledContent(label) {
-                    TextField("", text: $partial, prompt: Text("ÅÅÅÅ-MM-DD")).multilineTextAlignment(.trailing).autocorrectionDisabled()
+                TypingRow(label) {
+                    TextField("", text: $partial, prompt: Text("ÅÅÅÅ-MM-DD")).multilineTextAlignment(.leading).autocorrectionDisabled()
                         .accessibilityIdentifier(fieldID)
                 }
                 if !Day.isValid(kfTrim(partial)) { Text("Skriv ÅÅÅÅ-MM-DD.").font(.footnote).foregroundStyle(.secondary) }

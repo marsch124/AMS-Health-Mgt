@@ -55,9 +55,9 @@ struct KroppsvardExerciseForm: View {
                     Picker("Person", selection: $who) { ForEach(store.data.livePeople) { Text($0.name).tag($0.id) } }.accessibilityIdentifier("kroppsvard-ex-form-person")
                 }
                 Section {
-                    LabeledContent("Namn") { TextField("", text: $name).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-ex-form-name") }
-                    TextField("Så gör du", text: $howTo, prompt: Text("Så gör du"), axis: .vertical).lineLimit(3...8).accessibilityIdentifier("kroppsvard-ex-form-howto")
-                    LabeledContent("Mängd") { TextField("", text: $amount, prompt: Text(verbatim: "3 × 12")).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-ex-form-amount") }
+                    TypingRow("Namn") { TextField("", text: $name).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-ex-form-name") }
+                    TextField("Så gör du", text: $howTo, prompt: Text("Så gör du"), axis: .vertical).multilineTextAlignment(.leading).lineLimit(3...8).accessibilityIdentifier("kroppsvard-ex-form-howto").macTypingRow("Så gör du")
+                    TypingRow("Mängd") { TextField("", text: $amount, prompt: Text(verbatim: "3 × 12")).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-ex-form-amount") }
                     LabeledContent("Gånger om dagen") {
                         Stepper(value: $perDay, in: 1...6) { Text(verbatim: String(perDay)).monospacedDigit() }.accessibilityIdentifier("kroppsvard-ex-form-perday")
                     }
@@ -71,7 +71,7 @@ struct KroppsvardExerciseForm: View {
                         ForEach(visits) { v in Text(verbatim: v.day + " · " + (v.title.isEmpty ? VisitKind.of(v.kind).word : v.title)).tag(v.id) }
                         if !visitID.isEmpty, !visits.contains(where: { $0.id == visitID }) { Text("Besöket finns inte längre").tag(visitID) }
                     }.accessibilityIdentifier("kroppsvard-ex-form-visit")
-                    LabeledContent("Gavs av") { TextField("", text: $givenBy).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-ex-form-givenby") }
+                    TypingRow("Gavs av") { TextField("", text: $givenBy).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-ex-form-givenby") }
                     KroppsvardDayRow(label: "Startade", date: $startDate, partial: $startPartial, fieldID: "kroppsvard-ex-form-start")
                     Toggle("Pågår", isOn: $going.animation()).accessibilityIdentifier("kroppsvard-ex-form-going")
                     if !going { KroppsvardDayRow(label: "Slutade", date: $endDate, partial: $endPartial, fieldID: "kroppsvard-ex-form-end") }

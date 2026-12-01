@@ -44,9 +44,9 @@ struct TidslinjeEditView: View {
                     Picker("Sort", selection: $entry.kind) {
                         ForEach(VisitKind.all) { k in Label(k.word, systemImage: k.symbol).tag(k.key) }
                     }.accessibilityIdentifier("tidslinje-edit-kind")
-                    TextField("Rubrik", text: $entry.title).accessibilityIdentifier("tidslinje-edit-title")
+                    TextField("Rubrik", text: $entry.title).multilineTextAlignment(.leading).accessibilityIdentifier("tidslinje-edit-title").macTypingRow("Rubrik")
                     HStack {
-                        TextField("Dag (ÅÅÅÅ-MM-DD)", text: $entry.day).accessibilityIdentifier("tidslinje-edit-day").autocorrectionDisabled()
+                        TextField("Dag (ÅÅÅÅ-MM-DD)", text: $entry.day).multilineTextAlignment(.leading).accessibilityIdentifier("tidslinje-edit-day").autocorrectionDisabled().macTypingRow("Dag (ÅÅÅÅ-MM-DD)")
                         Button("Idag") { entry.day = Day.today }.buttonStyle(.borderless)
                     }
                     if !dayOK { Text("Skriv dagen som 2026-11-30, eller bara månad eller år.").font(.footnote).foregroundStyle(.secondary) }
@@ -75,7 +75,7 @@ struct TidslinjeEditView: View {
                     }
                 }
                 Section("Vem") {
-                    TextField("Läkare eller mottagning", text: Binding(get: { entry.contact }, set: { entry.contact = $0; entry.directoryID = "" }))
+                    TextField("Läkare eller mottagning", text: Binding(get: { entry.contact }, set: { entry.contact = $0; entry.directoryID = "" })).multilineTextAlignment(.leading).macBoxed()
                         .accessibilityIdentifier("tidslinje-edit-contact")
                     ForEach(suggestions) { c in
                         Button { entry.contact = c.name; entry.directoryID = c.id } label: {
@@ -85,11 +85,11 @@ struct TidslinjeEditView: View {
                     }
                 }
                 Section("Kostnad") {
-                    HStack { TextField("Belopp", text: $costText).accessibilityIdentifier("tidslinje-edit-cost").autocorrectionDisabled(); Text("kr").foregroundStyle(.secondary) }
+                    HStack { TextField("Belopp", text: $costText).multilineTextAlignment(.leading).accessibilityIdentifier("tidslinje-edit-cost").autocorrectionDisabled().macTypingRow("Belopp"); Text("kr").foregroundStyle(.secondary) }
                     if !costOK { Text("Skriv beloppet som 650 eller 1 150,50.").font(.footnote).foregroundStyle(.secondary) }
                 }
                 Section("Anteckning") {
-                    TextField("Vad hände?", text: $entry.text, axis: .vertical).lineLimit(3...10).accessibilityIdentifier("tidslinje-edit-text")
+                    TextField("Vad hände?", text: $entry.text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(3...10).accessibilityIdentifier("tidslinje-edit-text").macTypingRow("Vad hände?")
                 }
             }
             .formStyle(.grouped).navigationTitle(isNew ? "Nytt besök" : "Ändra besök")

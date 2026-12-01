@@ -1,0 +1,2 @@
+AMS Health Mgt 0.7.1 for iPhone - what to test
+Nothing changed on iPhone in 0.7.1 (the fix is for the Mac). Please check that typing a note in Kroppsvård > Skriv in smärta still works as before.

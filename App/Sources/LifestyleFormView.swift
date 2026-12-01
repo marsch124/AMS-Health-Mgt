@@ -94,7 +94,7 @@ struct LifestyleFormView: View {
     }
     private func number(_ title: String, text: Binding<String>, id: String) -> some View {
         LabeledContent(title) {
-            TextField("", text: text).multilineTextAlignment(.trailing).frame(maxWidth: 90)
+            TextField("", text: text).multilineTextAlignment(.leading).frame(maxWidth: 90).macTypingRow("")
                 #if os(iOS)
                 .keyboardType(.decimalPad)
                 #endif

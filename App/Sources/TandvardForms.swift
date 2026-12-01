@@ -26,7 +26,7 @@ private struct TandvardDayField: View {
             // The name stays in sight when the field is filled in (a placeholder alone disappears).
             LabeledContent(label) {
                 HStack(spacing: 10) {
-                    TextField("", text: $text, prompt: Text("ÅÅÅÅ-MM-DD")).labelsHidden().multilineTextAlignment(.trailing).accessibilityIdentifier(fieldID).autocorrectionDisabled()
+                    TextField("", text: $text, prompt: Text("ÅÅÅÅ-MM-DD")).labelsHidden().multilineTextAlignment(.leading).accessibilityIdentifier(fieldID).autocorrectionDisabled().macTypingRow("")
                         #if os(iOS)
                         .keyboardType(.numbersAndPunctuation)
                         #endif
@@ -47,7 +47,7 @@ private struct TandvardKronorField: View {
         VStack(alignment: .leading, spacing: 2) {
             LabeledContent(label) {
                 HStack(spacing: 6) {
-                    TextField("", text: $text).multilineTextAlignment(.trailing).accessibilityIdentifier(fieldID).autocorrectionDisabled()
+                    TextField("", text: $text).multilineTextAlignment(.leading).accessibilityIdentifier(fieldID).autocorrectionDisabled().macTypingRow("")
                         #if os(iOS)
                         .keyboardType(.decimalPad)
                         #endif
@@ -178,11 +178,11 @@ struct TandvardWorkForm: View {
                     }
                 }
                 Section {
-                    LabeledContent("Material") { TextField("", text: $material).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-form-material") }
+                    TypingRow("Material") { TextField("", text: $material).multilineTextAlignment(.leading).accessibilityIdentifier("tandvard-form-material") }
                 }
                 Section {
-                    LabeledContent("Åtgärdskod") { TextField("", text: $code).multilineTextAlignment(.trailing).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-code") }
-                    LabeledContent("Tillståndskod") { TextField("", text: $conditionCode).multilineTextAlignment(.trailing).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-condition") }
+                    TypingRow("Åtgärdskod") { TextField("", text: $code).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-code") }
+                    TypingRow("Tillståndskod") { TextField("", text: $conditionCode).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-condition") }
                     TandvardKronorField(label: "Pris", text: $price, fieldID: "tandvard-form-price")
                     TandvardKronorField(label: "Referenspris", text: $reference, fieldID: "tandvard-form-reference")
                     TandvardKronorField(label: "Ersättning", text: $support, fieldID: "tandvard-form-support")
@@ -193,14 +193,14 @@ struct TandvardWorkForm: View {
                 }
                 if kind == "tandkott" {
                     Section {
-                        LabeledContent("Fickor på 4 mm eller mer (antal, som det står)") { TextField("", text: $pockets).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-form-pockets") }
-                        LabeledContent("Blödning (som det står, t.ex. 8 %)") { TextField("", text: $bleeding).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-form-bleeding") }
+                        TypingRow("Fickor på 4 mm eller mer (antal, som det står)") { TextField("", text: $pockets).multilineTextAlignment(.leading).accessibilityIdentifier("tandvard-form-pockets") }
+                        TypingRow("Blödning (som det står, t.ex. 8 %)") { TextField("", text: $bleeding).multilineTextAlignment(.leading).accessibilityIdentifier("tandvard-form-bleeding") }
                     } footer: {
                         Text("Bara det som står på papperet från tandhygienisten.")
                     }
                 }
                 Section {
-                    LabeledContent("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-form-note") }
+                    TypingRow("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("tandvard-form-note") }
                 }
                 if let e = existing {
                     Section {
@@ -292,7 +292,7 @@ struct TandvardToothSheet: View {
                     Text(verbatim: TandvardRules.place(fdi) + " · " + TandvardRules.sort(fdi)).font(.subheadline).foregroundStyle(.secondary)
                         .accessibilityIdentifier("tandvard-tooth-place")
                     Picker("Läge", selection: $state) { ForEach(ToothState.all) { Text($0.word).tag($0.key) } }.accessibilityIdentifier("tandvard-tooth-state")
-                    LabeledContent("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-tooth-note") }
+                    TypingRow("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("tandvard-tooth-note") }
                 } footer: {
                     Text("Utan val räknas tanden som ”Finns”. En tandutdragning eller ett implantat du lagt in som åtgärd visas av sig själv.")
                 }

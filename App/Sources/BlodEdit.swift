@@ -43,7 +43,7 @@ struct BlodEditView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Test, som det står på svaret (P-LDL-kolesterol)", text: $analysis).focused($analysisFocus).frame(minHeight: 44)
+                    TextField("Test, som det står på svaret (P-LDL-kolesterol)", text: $analysis).multilineTextAlignment(.leading).macBoxed().focused($analysisFocus).frame(minHeight: 44)
                         .accessibilityIdentifier("blod-field-analysis")
                     ForEach(suggestions, id: \.self) { s in
                         Button { analysis = s } label: { Label(s, systemImage: "text.badge.plus") }.frame(minHeight: 44).accessibilityIdentifier("blod-suggest-\(s)")
@@ -53,15 +53,15 @@ struct BlodEditView: View {
                     }
                 } header: { PartHeading(text: "Test", module: module) }
                 Section {
-                    TextField("Värde som det står (3,6 eller <5)", text: $printed).frame(minHeight: 44).accessibilityIdentifier("blod-field-value")
-                    TextField("Enhet (mmol/L)", text: $unit).frame(minHeight: 44).accessibilityIdentifier("blod-field-unit")
-                    TextField("Labbets intervall som det står (2,0–5,3)", text: $range).frame(minHeight: 44).accessibilityIdentifier("blod-field-range")
+                    TextField("Värde som det står (3,6 eller <5)", text: $printed).multilineTextAlignment(.leading).frame(minHeight: 44).accessibilityIdentifier("blod-field-value").macTypingRow("Värde som det står (3,6 eller <5)")
+                    TextField("Enhet (mmol/L)", text: $unit).multilineTextAlignment(.leading).frame(minHeight: 44).accessibilityIdentifier("blod-field-unit").macTypingRow("Enhet (mmol/L)")
+                    TextField("Labbets intervall som det står (2,0–5,3)", text: $range).multilineTextAlignment(.leading).frame(minHeight: 44).accessibilityIdentifier("blod-field-range").macTypingRow("Labbets intervall som det står (2,0–5,3)")
                 } header: { PartHeading(text: "Värde", module: module) }
                 Section {
                     DatePicker("Provtagningsdag", selection: $day, displayedComponents: .date).frame(minHeight: 44).accessibilityIdentifier("blod-field-day")
                     Toggle("Ange klockslag", isOn: $hasTime).frame(minHeight: 44)
                     if hasTime { DatePicker("Klockslag", selection: $time, displayedComponents: .hourAndMinute).frame(minHeight: 44) }
-                    TextField("Labb", text: $lab).frame(minHeight: 44).accessibilityIdentifier("blod-field-lab")
+                    TextField("Labb", text: $lab).multilineTextAlignment(.leading).frame(minHeight: 44).accessibilityIdentifier("blod-field-lab").macTypingRow("Labb")
                     ForEach(labSuggestions, id: \.self) { s in Button { lab = s } label: { Label(s, systemImage: "text.badge.plus") }.frame(minHeight: 44) }
                 } header: { PartHeading(text: "Provet", module: module) }
                 if existing != nil {

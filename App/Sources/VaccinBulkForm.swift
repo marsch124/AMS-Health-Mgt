@@ -62,7 +62,7 @@ struct DoseBulkForm: View {
                 }
                 Section {
                     HStack {
-                        TextField("Produkt, till exempel FSME-Immun", text: $product).accessibilityIdentifier("bulk-product")
+                        TextField("Produkt, till exempel FSME-Immun", text: $product).multilineTextAlignment(.leading).accessibilityIdentifier("bulk-product").macTypingRow("Produkt, till exempel FSME-Immun")
                         Menu("Förslag") {
                             ForEach(facts.products, id: \.name) { p in Button(p.name) { product = p.name } }
                         }

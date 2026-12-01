@@ -38,17 +38,17 @@ struct LakemedelForm: View {
                     Picker("Person", selection: $personID) { ForEach(store.data.livePeople) { Text($0.name).tag($0.id) } }.accessibilityIdentifier("lakemedel-form-person")
                 }
                 Section {
-                    LabeledContent("Namn") { TextField("", text: $med.name).accessibilityIdentifier("lakemedel-form-name").multilineTextAlignment(.trailing) }
+                    TypingRow("Namn") { TextField("", text: $med.name).accessibilityIdentifier("lakemedel-form-name").multilineTextAlignment(.leading) }
                     Picker("Sort", selection: $med.kind) {
                         ForEach(MedicineKind.all) { Text($0.word).tag($0.key) }
                         Text("Inte angivet").tag("")
                     }.accessibilityIdentifier("lakemedel-form-kind")
-                    LabeledContent("Styrka") { TextField("", text: $med.strength).accessibilityIdentifier("lakemedel-form-strength").multilineTextAlignment(.trailing) }
-                    LabeledContent("Substans") { TextField("", text: $med.substance).multilineTextAlignment(.trailing) }
-                    LabeledContent("Form") { TextField("", text: $med.form).multilineTextAlignment(.trailing) }
-                    LabeledContent("Dos, som det står") { TextField("", text: $med.dosage).multilineTextAlignment(.trailing) }
-                    LabeledContent("Varför") { TextField("", text: $med.reason).multilineTextAlignment(.trailing) }
-                    LabeledContent("Skrev ut eller rekommenderade") { TextField("", text: $med.prescriber).multilineTextAlignment(.trailing) }
+                    TypingRow("Styrka") { TextField("", text: $med.strength).accessibilityIdentifier("lakemedel-form-strength").multilineTextAlignment(.leading) }
+                    TypingRow("Substans") { TextField("", text: $med.substance).multilineTextAlignment(.leading) }
+                    TypingRow("Form") { TextField("", text: $med.form).multilineTextAlignment(.leading) }
+                    TypingRow("Dos, som det står") { TextField("", text: $med.dosage).multilineTextAlignment(.leading) }
+                    TypingRow("Varför") { TextField("", text: $med.reason).multilineTextAlignment(.leading) }
+                    TypingRow("Skrev ut eller rekommenderade") { TextField("", text: $med.prescriber).multilineTextAlignment(.leading) }
                 }
                 Section {
                     Toggle("Vid behov", isOn: $med.asNeeded).accessibilityIdentifier("lakemedel-form-asneeded")
@@ -77,7 +77,7 @@ struct LakemedelForm: View {
                         }
                         if addingRoutine {
                             HStack {
-                                TextField("Till exempel Efter frukost", text: $routine).accessibilityIdentifier("lakemedel-form-routine")
+                                TextField("Till exempel Efter frukost", text: $routine).multilineTextAlignment(.leading).accessibilityIdentifier("lakemedel-form-routine").macTypingRow("Till exempel Efter frukost")
                                 Button("Lägg till") { add(routine.trimmingCharacters(in: .whitespaces)); routine = ""; addingRoutine = false }
                                     .buttonStyle(.borderless).disabled(routine.trimmingCharacters(in: .whitespaces).isEmpty)
                             }
@@ -94,12 +94,12 @@ struct LakemedelForm: View {
                     dayField("Slutdag: 2026-11-30, 2019-06 eller 2019", $med.endDay, id: "lakemedel-form-end")
                 } header: { Text("Period") }
                 Section {
-                    LabeledContent("Uttag kvar") { TextField("", text: $withdrawals).accessibilityIdentifier("lakemedel-form-withdrawals").multilineTextAlignment(.trailing) }
+                    TypingRow("Uttag kvar") { TextField("", text: $withdrawals).accessibilityIdentifier("lakemedel-form-withdrawals").multilineTextAlignment(.leading) }
                         #if os(iOS)
                         .keyboardType(.numberPad)
                         #endif
                     HStack {
-                        LabeledContent("Giltig till") { TextField("2027-03-14", text: $med.validUntil).accessibilityIdentifier("lakemedel-form-valid").multilineTextAlignment(.trailing) }
+                        TypingRow("Giltig till") { TextField("2027-03-14", text: $med.validUntil).accessibilityIdentifier("lakemedel-form-valid").multilineTextAlignment(.leading) }
                             #if os(iOS)
                             .keyboardType(.numbersAndPunctuation)
                             #endif
@@ -109,8 +109,8 @@ struct LakemedelForm: View {
                     if !withdrawalsOK { Text("Skriv ett heltal.").font(.footnote).foregroundStyle(.secondary) }
                 } header: { Text("Recept") }
                 Section {
-                    LabeledContent("ATC-kod") { TextField("", text: $med.atc).autocorrectionDisabled().multilineTextAlignment(.trailing) }
-                    LabeledContent("Varunummer") { TextField("", text: $med.productNumber).autocorrectionDisabled().multilineTextAlignment(.trailing) }
+                    TypingRow("ATC-kod") { TextField("", text: $med.atc).autocorrectionDisabled().multilineTextAlignment(.leading) }
+                    TypingRow("Varunummer") { TextField("", text: $med.productNumber).autocorrectionDisabled().multilineTextAlignment(.leading) }
                 } footer: { Text("Skriv bara av det som står på förpackningen eller receptet.").font(.footnote) }
                 if !personConditions.isEmpty {
                     Section {
@@ -126,7 +126,7 @@ struct LakemedelForm: View {
                         .accessibilityIdentifier("lakemedel-form-cases")
                     }
                 }
-                Section { LabeledContent("Anteckning") { TextField("", text: $med.note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.trailing) } }
+                Section { TypingRow("Anteckning") { TextField("", text: $med.note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading) } }
                 if let e = existing {
                     Section {
                         Button("Ta bort läkemedlet", role: .destructive) {
@@ -156,7 +156,7 @@ struct LakemedelForm: View {
     private func dayField(_ prompt: String, _ text: Binding<String>, id: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack {
-                LabeledContent(String(prompt.prefix(while: { $0 != ":" }))) { TextField(String(prompt.drop(while: { $0 != ":" }).dropFirst()).trimmingCharacters(in: .whitespaces), text: text).accessibilityIdentifier(id).multilineTextAlignment(.trailing) }
+                TypingRow(String(prompt.prefix(while: { $0 != ":" }))) { TextField(String(prompt.drop(while: { $0 != ":" }).dropFirst()).trimmingCharacters(in: .whitespaces), text: text).accessibilityIdentifier(id).multilineTextAlignment(.leading) }
                     #if os(iOS)
                     .keyboardType(.numbersAndPunctuation)
                     #endif

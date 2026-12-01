@@ -55,7 +55,7 @@ struct ReadingSettingsSection: View {
                 Text("Den här månaden: \(pages) sidor, \(kr(month))").accessibilityIdentifier("reading-month")
                 HStack {
                     Text("Tak per månad")
-                    TextField("inget", text: $ceiling)
+                    TextField("inget", text: $ceiling).multilineTextAlignment(.leading).macTypingRow("inget")
                         #if os(iOS)
                         .keyboardType(.numberPad)
                         #endif

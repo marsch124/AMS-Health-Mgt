@@ -153,11 +153,11 @@ struct ProfilEditView: View {
         NavigationStack {
             Form {
                 Section("Överkänslighet") {
-                    TextField("Till exempel: penicillin (utslag 1994, angivet av läkare)", text: $person.hypersensitivity, axis: .vertical).lineLimit(2...8)
+                    TextField("Till exempel: penicillin (utslag 1994, angivet av läkare)", text: $person.hypersensitivity, axis: .vertical).multilineTextAlignment(.leading).macBoxed().lineLimit(2...8)
                         .accessibilityIdentifier("profil-edit-hyper")
                 }
                 Section("Egen rad från förr (läkemedel)") {
-                    TextField("Namn, styrka och hur ofta", text: $person.medicinesNow, axis: .vertical).lineLimit(2...8)
+                    TextField("Namn, styrka och hur ofta", text: $person.medicinesNow, axis: .vertical).multilineTextAlignment(.leading).macBoxed().lineLimit(2...8)
                         .accessibilityIdentifier("profil-edit-meds")
                 }
                 Section {
@@ -165,7 +165,7 @@ struct ProfilEditView: View {
                         Text("Inte angivet").tag("")
                         ForEach(store.data.contacts.filter { !$0.isRemoved }.sorted { $0.name < $1.name }) { Text($0.name).tag($0.id) }
                     }
-                    TextField("Personnummer (ÅÅÅÅMMDD-XXXX)", text: $person.personnummer).autocorrectionDisabled().accessibilityIdentifier("profil-edit-pnr")
+                    TextField("Personnummer (ÅÅÅÅMMDD-XXXX)", text: $person.personnummer).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("profil-edit-pnr").macTypingRow("Personnummer (ÅÅÅÅMMDD-XXXX)")
                     #if os(iOS)
                         .keyboardType(.numbersAndPunctuation)
                     #endif

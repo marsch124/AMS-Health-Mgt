@@ -56,7 +56,7 @@ struct EnheterMeasureForm: View {
                 if kind == .weight {
                     LabeledContent("Vikt") {
                         HStack(spacing: 4) {
-                            TextField("78,4", text: $weightText).multilineTextAlignment(.trailing).accessibilityIdentifier("measure-weight")
+                            TextField("78,4", text: $weightText).multilineTextAlignment(.leading).accessibilityIdentifier("measure-weight").macTypingRow("78,4")
                                 #if os(iOS)
                                 .keyboardType(.decimalPad)
                                 #endif
@@ -66,7 +66,7 @@ struct EnheterMeasureForm: View {
                 } else {
                     LabeledContent("Övre") {
                         HStack(spacing: 4) {
-                            TextField("124", text: $upperText).multilineTextAlignment(.trailing).accessibilityIdentifier("measure-upper")
+                            TextField("124", text: $upperText).multilineTextAlignment(.leading).accessibilityIdentifier("measure-upper").macTypingRow("124")
                                 #if os(iOS)
                                 .keyboardType(.numberPad)
                                 #endif
@@ -75,7 +75,7 @@ struct EnheterMeasureForm: View {
                     }
                     LabeledContent("Undre") {
                         HStack(spacing: 4) {
-                            TextField("78", text: $lowerText).multilineTextAlignment(.trailing).accessibilityIdentifier("measure-lower")
+                            TextField("78", text: $lowerText).multilineTextAlignment(.leading).accessibilityIdentifier("measure-lower").macTypingRow("78")
                                 #if os(iOS)
                                 .keyboardType(.numberPad)
                                 #endif

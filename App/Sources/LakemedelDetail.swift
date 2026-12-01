@@ -186,14 +186,14 @@ struct LakemedelStopSheet: View {
             Form {
                 Section {
                     HStack {
-                        TextField("Slutdag: 2026-11-30", text: $day).accessibilityIdentifier("lakemedel-stop-day")
+                        TextField("Slutdag: 2026-11-30", text: $day).multilineTextAlignment(.leading).accessibilityIdentifier("lakemedel-stop-day").macTypingRow("Slutdag: 2026-11-30")
                             #if os(iOS)
                             .keyboardType(.numbersAndPunctuation)
                             #endif
                         Button("Idag") { day = Day.today }
                     }
                     if !day.isEmpty && normalized == nil { Text("Skriv ÅÅÅÅ-MM-DD, ÅÅÅÅ-MM eller bara ÅÅÅÅ.").font(.footnote).foregroundStyle(.secondary) }
-                    TextField("Varför? (valfritt)", text: $why, axis: .vertical).lineLimit(1...4).accessibilityIdentifier("lakemedel-stop-why")
+                    TextField("Varför? (valfritt)", text: $why, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...4).accessibilityIdentifier("lakemedel-stop-why").macTypingRow("Varför? (valfritt)")
                 } footer: { Text(verbatim: LakemedelRules.title(medicine)).font(.footnote) }
             }
             .formStyle(.grouped).navigationTitle("Sluta använda")
@@ -234,7 +234,7 @@ struct LakemedelSkipSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Varför? (valfritt)", text: $why, axis: .vertical).lineLimit(1...4).accessibilityIdentifier("lakemedel-skip-why")
+                    TextField("Varför? (valfritt)", text: $why, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...4).accessibilityIdentifier("lakemedel-skip-why").macTypingRow("Varför? (valfritt)")
                 } header: { Text(verbatim: "\(LakemedelRules.title(medicine)) · \(slot)") } footer: { Text("Det du skriver står bredvid raden och i listan över intag.").font(.footnote) }
             }
             .formStyle(.grouped).navigationTitle("Varför?")

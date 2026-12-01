@@ -37,7 +37,7 @@ struct DoseForm: View {
                 }
                 Section {
                     HStack {
-                        TextField("Produkt, till exempel FSME-Immun", text: $product).accessibilityIdentifier("dose-product")
+                        TextField("Produkt, till exempel FSME-Immun", text: $product).multilineTextAlignment(.leading).accessibilityIdentifier("dose-product").macTypingRow("Produkt, till exempel FSME-Immun")
                         Menu("Förslag") {
                             ForEach(facts.products, id: \.name) { p in Button(p.name) { pick(p) } }
                         }
@@ -54,7 +54,7 @@ struct DoseForm: View {
                 }
                 Section {
                     HStack {
-                        TextField("Dag: 2026-11-30, 2019-06 eller 2019", text: $day)
+                        TextField("Dag: 2026-11-30, 2019-06 eller 2019", text: $day).multilineTextAlignment(.leading).macBoxed()
                             .accessibilityIdentifier("dose-day")
                             #if os(iOS)
                             .keyboardType(.numbersAndPunctuation)
@@ -69,10 +69,10 @@ struct DoseForm: View {
                 Section {
                     Stepper(number == 0 ? "Dosnummer: inte angivet" : "Dosnummer: \(number)", value: $number, in: 0...20).accessibilityIdentifier("dose-number")
                     Stepper(total == 0 ? "Antal doser i serien: inte angivet" : "Antal doser i serien: \(total)", value: $total, in: 0...20)
-                    TextField("Beteckning på kortet, till exempel Påfyllnadsdos", text: $label)
-                    TextField("Batchnummer", text: $batch).accessibilityIdentifier("dose-batch")
-                    TextField("Plats", text: $place)
-                    TextField("Vaccinatör", text: $vaccinator)
+                    TextField("Beteckning på kortet, till exempel Påfyllnadsdos", text: $label).multilineTextAlignment(.leading).macTypingRow("Beteckning på kortet, till exempel Påfyllnadsdos")
+                    TextField("Batchnummer", text: $batch).multilineTextAlignment(.leading).accessibilityIdentifier("dose-batch").macTypingRow("Batchnummer")
+                    TextField("Plats", text: $place).multilineTextAlignment(.leading).macTypingRow("Plats")
+                    TextField("Vaccinatör", text: $vaccinator).multilineTextAlignment(.leading).macTypingRow("Vaccinatör")
                 }
                 if let e = existing {
                     Section {

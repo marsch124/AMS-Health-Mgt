@@ -216,7 +216,7 @@ struct BlodResearchSheet: View {
                     if canHaveTarget {
                         PartHeading(text: LabNames.doctorTargetWord.capitalFirst, module: module)
                         Text("Målet beror på en riskklass som en läkare bestämmer. Skriv in det din läkare har sagt, om du vill ha det här.").font(.footnote).foregroundStyle(.secondary)
-                        TextField("till exempel under 2,6 mmol/L", text: $target).textFieldStyle(.roundedBorder).frame(minHeight: 44).accessibilityIdentifier("blod-doctor-target")
+                        TextField("till exempel under 2,6 mmol/L", text: $target).multilineTextAlignment(.leading).textFieldStyle(.roundedBorder).frame(minHeight: 44).accessibilityIdentifier("blod-doctor-target").macTypingRow("till exempel under 2,6 mmol/L")
                     }
                     Text("Forskningsförslag är inte råd. Ett värde utanför labbets intervall säger inte vad du ska göra. Ta det med din läkare.").font(.footnote).foregroundStyle(.secondary)
                 }

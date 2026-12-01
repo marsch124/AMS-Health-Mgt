@@ -102,7 +102,7 @@ struct LivslangdLetterEditor: View {
                     day("Bokad", on: $booked, date: $bookedDate)
                     day("Klar", on: $done, date: $doneDate)
                 }
-                Section { TextField("Anteckning", text: $letter.note, axis: .vertical) }
+                Section { TextField("Anteckning", text: $letter.note, axis: .vertical).multilineTextAlignment(.leading).macTypingRow("Anteckning") }
                 if !isNew {
                     Section {
                         Button("Ta bort kallelsen", role: .destructive) {

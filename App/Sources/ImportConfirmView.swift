@@ -201,24 +201,24 @@ struct ImportEditLine: View {
                 switch line {
                 case .lab:
                     Section("Värdet som det står tryckt") {
-                        TextField("Analys (med prefix, t.ex. fP-Glukos)", text: $a)
-                        TextField("Värde (t.ex. 0,5 eller <5)", text: $b)
-                        TextField("Enhet", text: $c)
-                        TextField("Labbets intervall", text: $d)
-                        TextField("Provtagningsdatum (ÅÅÅÅ-MM-DD)", text: $e)
+                        TextField("Analys (med prefix, t.ex. fP-Glukos)", text: $a).multilineTextAlignment(.leading).macTypingRow("Analys (med prefix, t.ex. fP-Glukos)")
+                        TextField("Värde (t.ex. 0,5 eller <5)", text: $b).multilineTextAlignment(.leading).macTypingRow("Värde (t.ex. 0,5 eller <5)")
+                        TextField("Enhet", text: $c).multilineTextAlignment(.leading).macTypingRow("Enhet")
+                        TextField("Labbets intervall", text: $d).multilineTextAlignment(.leading).macTypingRow("Labbets intervall")
+                        TextField("Provtagningsdatum (ÅÅÅÅ-MM-DD)", text: $e).multilineTextAlignment(.leading).macTypingRow("Provtagningsdatum (ÅÅÅÅ-MM-DD)")
                     }
                 case .dose:
                     Section("Dosen som den står på kortet") {
-                        TextField("Vaccin", text: $a)
-                        TextField("Datum (ÅÅÅÅ-MM-DD)", text: $b)
-                        TextField("Dos (t.ex. Dos 2, Påfyllnadsdos)", text: $c)
-                        TextField("Batchnummer", text: $d)
+                        TextField("Vaccin", text: $a).multilineTextAlignment(.leading).macTypingRow("Vaccin")
+                        TextField("Datum (ÅÅÅÅ-MM-DD)", text: $b).multilineTextAlignment(.leading).macTypingRow("Datum (ÅÅÅÅ-MM-DD)")
+                        TextField("Dos (t.ex. Dos 2, Påfyllnadsdos)", text: $c).multilineTextAlignment(.leading).macTypingRow("Dos (t.ex. Dos 2, Påfyllnadsdos)")
+                        TextField("Batchnummer", text: $d).multilineTextAlignment(.leading).macTypingRow("Batchnummer")
                     }
                 case .visit:
                     Section("Besöket som det står på papperet") {
-                        TextField("Vad", text: $a)
-                        TextField("Datum (ÅÅÅÅ-MM-DD)", text: $b)
-                        TextField("Betalt (kr)", text: $c)
+                        TextField("Vad", text: $a).multilineTextAlignment(.leading).macTypingRow("Vad")
+                        TextField("Datum (ÅÅÅÅ-MM-DD)", text: $b).multilineTextAlignment(.leading).macTypingRow("Datum (ÅÅÅÅ-MM-DD)")
+                        TextField("Betalt (kr)", text: $c).multilineTextAlignment(.leading).macTypingRow("Betalt (kr)")
                     }
                 }
             }

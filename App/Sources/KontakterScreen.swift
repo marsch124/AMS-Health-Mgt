@@ -201,20 +201,20 @@ struct KontaktEditView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Namn", text: $contact.name).accessibilityIdentifier("kontakter-edit-name")
+                    TextField("Namn", text: $contact.name).multilineTextAlignment(.leading).accessibilityIdentifier("kontakter-edit-name").macTypingRow("Namn")
                     Picker("Sort", selection: $contact.kind) { ForEach(ContactKind.all) { Label($0.word, systemImage: $0.symbol).tag($0.key) } }
                 }
                 Section {
-                    TextField("Telefon", text: $contact.phone).accessibilityIdentifier("kontakter-edit-phone").autocorrectionDisabled()
+                    TextField("Telefon", text: $contact.phone).multilineTextAlignment(.leading).accessibilityIdentifier("kontakter-edit-phone").autocorrectionDisabled().macTypingRow("Telefon")
                     #if os(iOS)
                         .keyboardType(.phonePad)
                     #endif
-                    TextField("Adress", text: $contact.address, axis: .vertical).lineLimit(1...3)
-                    TextField("Webbadress", text: $contact.web).autocorrectionDisabled()
+                    TextField("Adress", text: $contact.address, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...3).macTypingRow("Adress")
+                    TextField("Webbadress", text: $contact.web).multilineTextAlignment(.leading).autocorrectionDisabled().macTypingRow("Webbadress")
                     #if os(iOS)
                         .keyboardType(.URL).textInputAutocapitalization(.never)
                     #endif
-                    TextField("Anteckning", text: $contact.note, axis: .vertical).lineLimit(2...6)
+                    TextField("Anteckning", text: $contact.note, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...6).macTypingRow("Anteckning")
                 }
                 if !isNew {
                     Section { Button("Ta bort kontakten", role: .destructive) { store.remove(contact.id, in: \.contacts, undoWord: "Kontakten"); dismiss() } }

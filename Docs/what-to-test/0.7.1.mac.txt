@@ -1,0 +1,5 @@
+AMS Health Mgt 0.7.1 for Mac - what to test (typing from the left)
+1. Kroppsvård > Skriv in smärta: type a note in "Anteckning". Does the text start at the left edge of its box?
+2. Open Lägg till behandling, Ändra besök (Tidslinje), Ändra läkemedel and Ändra dos: is every field a box, with the typing starting on the left?
+3. Does Escape still close each form the way Avbryt does?
+4. Read Settings > Nyheter 0.7.1: is every sentence true to what you see?

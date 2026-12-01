@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.7"
+    public static let appVersion = "0.7.1"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -265,6 +265,15 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.7.1", date: date, intro: "Rättning på Mac: text skrivs nu från vänster i alla formulär. Inget nytt sparas, dataformatet är fortfarande 4.", groups: [
+            ReleaseGroup("Skriva i formulär på Mac", [
+                "Före: i formulären på Mac började texten vid högra kanten och växte åt vänster, till exempel i ”Anteckning” under Smärta.",
+                "Nu: varje skrivfält står i en egen ruta efter sin rubrik, och texten börjar vid rutans vänstra kant, som i Apples egna program.",
+                "Det gäller alla skrivfält i formulären: Kroppsvård, Tandvård, Läkemedel, Vaccin, Tidslinje, Hälsoärenden, Blodvärden, Kontakter, Profil och Inställningar.",
+                "Fält som står ensamma under en rubrik, till exempel Överkänslighet i Profil, får rutan utan rubrik framför.",
+                "På iPhone är inget ändrat.",
+            ]),
+        ]),
         Release(version: "0.7", date: date, intro: "En ny del: Kroppsvård, med kroppskarta, behandlingar, smärta över tid och hemövningar. Alla enheter måste uppdateras, och dataformatet är nu 4.", groups: [
             ReleaseGroup("Kroppsvård: ny del", [
                 "Ny del i orange: kiropraktor, massage, fysioterapi och naprapat på en sida, med kroppskarta, behandlingar, smärta och hemövningar.",

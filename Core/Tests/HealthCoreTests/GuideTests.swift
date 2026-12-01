@@ -43,7 +43,7 @@ final class GuideTests: XCTestCase {
     }
 
     func testVersionMatchesTheNewestRelease() {
-        XCTAssertEqual(Guide.appVersion, "0.7")
+        XCTAssertEqual(Guide.appVersion, "0.7.1")
         XCTAssertEqual(Guide.releases.first?.version, Guide.appVersion)
         XCTAssertEqual(Set(Guide.releases.map(\.version)).count, Guide.releases.count)
         for r in Guide.releases { for g in r.groups where g.ready { XCTAssertFalse(g.lines.isEmpty, g.title) } }

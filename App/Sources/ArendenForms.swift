@@ -42,7 +42,7 @@ struct ArendeDayField: View {
     var body: some View {
         HStack(spacing: 12) {
             LabeledContent(title.components(separatedBy: [",", "("]).first?.trimmingCharacters(in: .whitespaces) ?? title) {
-                TextField("ÅÅÅÅ-MM-DD", text: $day).autocorrectionDisabled().multilineTextAlignment(.trailing).accessibilityIdentifier(id)
+                TextField("ÅÅÅÅ-MM-DD", text: $day).autocorrectionDisabled().multilineTextAlignment(.leading).accessibilityIdentifier(id).macTypingRow("ÅÅÅÅ-MM-DD")
             }
             Button("Idag") { day = Day.today }.buttonStyle(.borderless).frame(minHeight: 44)
         }
@@ -92,19 +92,19 @@ struct ArendeForm: View {
     var body: some View {
         SheetShell(title: isNew ? "Nytt ärende" : "Ändra ärendet", canSave: canSave, cancel: { dismiss() }, save: save) {
             Section {
-                LabeledContent("Namn") { TextField("", text: $c.name).multilineTextAlignment(.trailing).accessibilityIdentifier("arenden-form-name") }
-                LabeledContent("Typ") { TextField("flera med komma", text: $typesText).multilineTextAlignment(.trailing).accessibilityIdentifier("arenden-form-types") }
+                TypingRow("Namn") { TextField("", text: $c.name).multilineTextAlignment(.leading).accessibilityIdentifier("arenden-form-name") }
+                TypingRow("Typ") { TextField("flera med komma", text: $typesText).multilineTextAlignment(.leading).accessibilityIdentifier("arenden-form-types") }
                 ArendeDayField(title: "Startdag (ÅÅÅÅ-MM-DD)", day: $c.startDay, optional: true, id: "arenden-form-start")
                 ArendeDayField(title: "Slutdag, tom = pågår", day: $c.endDay, optional: true, id: "arenden-form-end")
-                LabeledContent("Status") { TextField("som du skriver den", text: $c.status).multilineTextAlignment(.trailing).accessibilityIdentifier("arenden-form-status") }
+                TypingRow("Status") { TextField("som du skriver den", text: $c.status).multilineTextAlignment(.leading).accessibilityIdentifier("arenden-form-status") }
             }
             Section("Beskrivning") {
-                TextField("Beskrivning", text: $c.text, axis: .vertical).lineLimit(2...8).accessibilityIdentifier("arenden-form-text")
-                ArendeLabeled(label: "Följder") { TextField("", text: $c.consequences, axis: .vertical).lineLimit(1...6).accessibilityIdentifier("arenden-form-consequences") }
+                TextField("Beskrivning", text: $c.text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-form-text").macTypingRow("Beskrivning")
+                ArendeLabeled(label: "Följder") { TextField("", text: $c.consequences, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...6).accessibilityIdentifier("arenden-form-consequences").macTypingRow("") }
             }
             Section {
                 Toggle("Angivet av läkare", isOn: $c.statedByDoctor).accessibilityIdentifier("arenden-form-doctor")
-                LabeledContent("ICD-10") { TextField("", text: $c.icd10).autocorrectionDisabled().multilineTextAlignment(.trailing).accessibilityIdentifier("arenden-form-icd") }
+                TypingRow("ICD-10") { TextField("", text: $c.icd10).autocorrectionDisabled().multilineTextAlignment(.leading).accessibilityIdentifier("arenden-form-icd") }
             } footer: {
                 Text("Skriv bara av en kod som står på ett papper.")
             }
@@ -141,7 +141,7 @@ struct ArendeStepForm: View {
     var body: some View {
         SheetShell(title: "Nytt steg", canSave: canSave, cancel: { dismiss() }, save: save) {
             Section {
-                TextField("Vad ska göras?", text: $text, axis: .vertical).lineLimit(1...5).accessibilityIdentifier("arenden-step-text")
+                TextField("Vad ska göras?", text: $text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...5).accessibilityIdentifier("arenden-step-text").macTypingRow("Vad ska göras?")
                 ArendeDayField(title: "Senast (ÅÅÅÅ-MM-DD), kan lämnas tom", day: $due, optional: true, id: "arenden-step-day")
             }
             Section {
@@ -172,7 +172,7 @@ struct ArendeQuestionForm: View {
     var body: some View {
         SheetShell(title: "Ny fråga", canSave: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && target != nil, cancel: { dismiss() }, save: save) {
             Section {
-                TextField("Fråga till nästa besök", text: $text, axis: .vertical).lineLimit(1...6).accessibilityIdentifier("arenden-question-text")
+                TextField("Fråga till nästa besök", text: $text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...6).accessibilityIdentifier("arenden-question-text").macTypingRow("Fråga till nästa besök")
                 if conditions.count > 1 {
                     Picker("Ärende", selection: Binding(get: { target?.id ?? "" }, set: { pickedID = $0 })) { ForEach(conditions) { Text($0.name).tag($0.id) } }
                 }
@@ -199,7 +199,7 @@ struct ArendeAnswerForm: View {
         SheetShell(title: "Vad svarade läkaren?", canSave: true, cancel: { dismiss() }, save: save) {
             Section { Text(note.text).font(.body) }
             Section {
-                ArendeLabeled(label: "Svar, kan lämnas tomt") { TextField("", text: $answer, axis: .vertical).lineLimit(2...8).accessibilityIdentifier("arenden-answer-text") }
+                ArendeLabeled(label: "Svar, kan lämnas tomt") { TextField("", text: $answer, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-answer-text").macTypingRow("") }
                 if !visits.isEmpty {
                     Picker("Ställd vid besök", selection: $visitID) {
                         Text("Inget besök").tag("")
@@ -231,7 +231,7 @@ struct ArendeDiaryForm: View {
         SheetShell(title: "Skriv i dagboken", canSave: canSave, cancel: { dismiss() }, save: save) {
             Section {
                 ArendeDayField(title: "Dag (ÅÅÅÅ-MM-DD)", day: $day, id: "arenden-diary-day")
-                TextField("Hur har det varit?", text: $text, axis: .vertical).lineLimit(2...8).accessibilityIdentifier("arenden-diary-text")
+                TextField("Hur har det varit?", text: $text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-diary-text").macTypingRow("Hur har det varit?")
             }
             Section {
                 Picker("Hur kändes det?", selection: $level) {
@@ -311,8 +311,8 @@ struct ArendeAfterForm: View {
                 Text(Day.shown(visit.day)).font(.footnote).foregroundStyle(.secondary)
             }
             Section {
-                ArendeLabeled(label: "Vad sa läkaren?") { TextField("", text: $said, axis: .vertical).lineLimit(2...8).accessibilityIdentifier("arenden-after-said") }
-                ArendeLabeled(label: "Vad händer sen?") { TextField("", text: $next, axis: .vertical).lineLimit(2...8).accessibilityIdentifier("arenden-after-next") }
+                ArendeLabeled(label: "Vad sa läkaren?") { TextField("", text: $said, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-after-said").macTypingRow("") }
+                ArendeLabeled(label: "Vad händer sen?") { TextField("", text: $next, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-after-next").macTypingRow("") }
                 if hasCase { Toggle("Gör ett nästa steg av det", isOn: $makeStep).accessibilityIdentifier("arenden-after-step") }
             }
             Section {

@@ -20,8 +20,8 @@ struct FirstStartView: View {
                 }
                 ForEach(people.indices, id: \.self) { i in
                     Section(i == 0 ? "Person 1 (du som använder den här enheten)" : "Person 2 (kan fyllas i senare)") {
-                        TextField("Namn", text: $people[i].name).accessibilityIdentifier("first-name-\(i)")
-                        TextField("Född, ÅÅÅÅ-MM-DD", text: $people[i].born).accessibilityIdentifier("first-born-\(i)")
+                        TextField("Namn", text: $people[i].name).multilineTextAlignment(.leading).accessibilityIdentifier("first-name-\(i)").macTypingRow("Namn")
+                        TextField("Född, ÅÅÅÅ-MM-DD", text: $people[i].born).multilineTextAlignment(.leading).accessibilityIdentifier("first-born-\(i)").macTypingRow("Född, ÅÅÅÅ-MM-DD")
                         #if os(iOS)
                             .keyboardType(.numbersAndPunctuation)
                         #endif
