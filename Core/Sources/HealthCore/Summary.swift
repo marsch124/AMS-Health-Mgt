@@ -63,7 +63,7 @@ public struct Summary: Equatable {
     }
 
     static func personLine(_ text: String, at: Date?, by: String, fallback: Meta) -> [SummaryLine] {
-        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let t = RichNote.plain(text).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return [] }
         let when = at ?? fallback.modifiedAt
         let who = by.isEmpty ? fallback.changedBy : by

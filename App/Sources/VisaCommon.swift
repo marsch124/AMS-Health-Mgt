@@ -67,7 +67,7 @@ struct VisaEditToolbar: ToolbarContent {
             Button("Avbryt", action: cancel).keyboardShortcut(.cancelAction).accessibilityIdentifier("visa-cancel")
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button("Spara", action: save).disabled(!canSave).keyboardShortcut(.defaultAction).accessibilityIdentifier("visa-save")
+            Button("Spara", action: save).disabled(!canSave).saveKey().accessibilityIdentifier("visa-save")
         }
     }
 }

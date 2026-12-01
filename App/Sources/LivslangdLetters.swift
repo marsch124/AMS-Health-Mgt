@@ -34,7 +34,7 @@ struct LivslangdLetters: View {
                         DoseLine(wide: wide, day: l.receivedDay,
                                  main: Text(verbatim: l.programme.isEmpty ? "Kallelse" : l.programme).fontWeight(.semibold)
                                     + Text(verbatim: store.showsBoth ? " · \(store.name(of: l.meta.personID))" : ""),
-                                 caption: l.note, tw: 200, lw: 70,
+                                 caption: RichNote.plain(l.note), tw: 200, lw: 70,
                                  third: { MarkLabel(mark: l.doneDay.isEmpty ? .due : .done, word: Poang.letterStatus(l)) },
                                  last: {
                                      SmallButton(word: "Ändra", module: m, symbol: "pencil") { editing = l }
@@ -102,7 +102,7 @@ struct LivslangdLetterEditor: View {
                     day("Bokad", on: $booked, date: $bookedDate)
                     day("Klar", on: $done, date: $doneDate)
                 }
-                Section { TextField("Anteckning", text: $letter.note, axis: .vertical).multilineTextAlignment(.leading).macTypingRow("Anteckning") }
+                Section { RichNoteRow("Anteckning", text: $letter.note, module: m, minLines: 2, id: "letter-note") }
                 if !isNew {
                     Section {
                         Button("Ta bort kallelsen", role: .destructive) {
@@ -116,7 +116,7 @@ struct LivslangdLetterEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("letter-cancel") }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Spara") { save() }.tint(m.fill).disabled(letter.programme.isEmpty).accessibilityIdentifier("letter-save")
+                    Button("Spara") { save() }.saveKey().tint(m.fill).disabled(letter.programme.isEmpty).accessibilityIdentifier("letter-save")
                 }
             }
         }

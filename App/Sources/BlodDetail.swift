@@ -228,7 +228,7 @@ struct BlodResearchSheet: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.disabled(!canHaveTarget) }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara") { save() }.saveKey().disabled(!canHaveTarget) }
             }
         }
         .onAppear { target = person?.doctorTargets[value.key] ?? "" }

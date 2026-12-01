@@ -164,7 +164,7 @@ struct KontakterScreen: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(c.name).font(.subheadline.weight(.semibold)).foregroundStyle(.primary).multilineTextAlignment(.leading)
                     Text(verbatim: "\(kind.word) · \(n) besök").font(.footnote).foregroundStyle(.secondary)
-                    if !c.note.isEmpty { Text(c.note).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading) }
+                    if !c.note.isEmpty { Text(verbatim: RichNote.plain(c.note)).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading) }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
@@ -224,7 +224,7 @@ struct KontaktEditView: View {
                     #if os(iOS)
                         .keyboardType(.URL).textInputAutocapitalization(.never)
                     #endif
-                    TextField("Anteckning", text: $contact.note, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...6).macTypingRow("Anteckning")
+                    RichNoteRow("Anteckning", text: $contact.note, module: module, minLines: 2, id: "kontakter-edit-note")
                 }
                 if !isNew {
                     Section { Button("Ta bort kontakten", role: .destructive) { store.remove(contact.id, in: \.contacts, undoWord: "Kontakten"); dismiss() } }

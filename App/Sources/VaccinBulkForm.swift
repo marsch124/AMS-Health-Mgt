@@ -89,7 +89,7 @@ struct DoseBulkForm: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("bulk-cancel") }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(picked.isEmpty ? "Spara" : "Spara \(picked.count) \(picked.count == 1 ? "dos" : "doser")", action: save)
-                        .disabled(!canSave).accessibilityIdentifier("bulk-save")
+                        .saveKey().disabled(!canSave).accessibilityIdentifier("bulk-save")
                 }
             }
         }
