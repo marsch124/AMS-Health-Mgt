@@ -1,0 +1,6 @@
+AMS Health Mgt 0.7.2 for iPhone - what to test (symbols on buttons, Visa för behandlaren)
+1. Look at the small buttons, for example Ändra, Fyll i, Ångra and Lägg till åtgärd. Does each have a small symbol before its word?
+2. Kroppsvård: tap "Visa för behandlaren". Does one calm screen show the pain line of the last 12 months and the last five treatments?
+3. Does each treatment show the day, the kind, the places, pain before and after, and how the day after felt?
+4. Does "Klar" close the screen, and can nothing be changed on it?
+5. Read Settings > Nyheter 0.7.2: is every sentence true to what you see?

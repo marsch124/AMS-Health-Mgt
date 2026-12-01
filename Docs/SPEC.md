@@ -408,3 +408,22 @@ Kroppsvård: a pain value per treatment zone (only per treatment, shown for ever
 ## 0.7 (2026-12-01)
 - New part Kroppsvård (section 4.22) and eight new marks (5a). Data format 4 (`PainNote`, `Exercise`, `TimelineEntry.bodyZones/painBefore/painAfter/nextDay`, `Person.exerciseReminder`). Visit kinds Fysioterapi and Naprapat. The first-screen band reads "N behandlingar · N övningar".
 - `Mark.done` meaning extended to the exercise tick; `toothHistory` and `toothGone` meanings now start "På tandkartan:".
+
+## 0.7.2 (2026-12-01)
+Mac first, symbols on small buttons, and the therapist screen. No new stored field; data format stays 4.
+
+**Layout on a wide Mac window (iPhone unchanged)**
+- Läkemedel, Blodvärden, Hälsoärenden (Ärenden): master-detail. The list stands on the left, the chosen item opens on the right in the same window; there is no push to a new page and back.
+- Vaccin, Tandvård, Tidslinje, Dokument, Kontakter, Livslängd, Profil: the cards stand in two columns when the window is wide (main list left, the other cards right). A narrow window keeps one column, as before.
+- Kroppsvård keeps its map-left / history-right layout from 0.7.
+
+**Symbols on small buttons (iPhone and Mac)**
+Every small text button has an SF Symbol before its word: Ändra, Fyll i, Fyll i flera, Ångra, Slå ihop, Lägg till fråga, Vad sa läkaren?, Ställd, Sluta använda, Börja använda igen, Jämfört idag, Lägg till kallelse, Kryssa alla, Kryssa ur, Lägg till åtgärd. The word is unchanged; the symbol only helps. No new `Mark` case.
+
+**Kroppsvård: "Visa för behandlaren"**
+- Button `kroppsvard-therapist-open` on Kroppsvård, next to the existing buttons. It opens one calm, read-only screen `kroppsvard-therapist`.
+- Content: (1) the pain line of the last 12 months, 0-10 as the person feels it (`kroppsvard-therapist-chart`); (2) the last five treatments, one row each (`kroppsvard-therapist-row-<id>`): day, kind, places, pain before -> after, and how the day after felt (Bättre / Som innan / Sämre, from `nextDay`).
+- Nothing is editable, nothing is advice or a rating. Only "Klar" (`kroppsvard-therapist-done`) closes it; on the Mac Escape also closes it.
+- Reads existing data only (`PainNote`, `TimelineEntry`); nothing is written.
+
+**Guide / Nyheter**: Release 0.7.2 added; the Kroppsvård guide part has three new lines. No new mark, so "Tecken i appen" is unchanged.
