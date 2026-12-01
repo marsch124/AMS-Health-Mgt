@@ -117,7 +117,7 @@ struct ProfileScreen: View {
 
     /// "Läkemedel just nu" comes from the real list (the medicines in use); the person's old typed line stays right under it.
     /// The list from Allergier (0.9) first; the person's old typed line stays under it, labelled.
-    @ViewBuilder private func hypersensitivityLine(_ p: Person, typedAt: Date) -> some View {
+    private func hypersensitivityLine(_ p: Person, typedAt: Date) -> some View {
         let list = AllergiRules.active(store.data, person: p.id)
         var listed = AllergiRules.summaryLines(store.data, person: p.id).map(\.text)
         if p.noKnownDrugAllergies && !list.contains(where: { $0.category == "lakemedel" }) { listed.append(EmergencyCard.noDrugAllergies) }
@@ -125,7 +125,7 @@ struct ProfileScreen: View {
         let text = (listed + (old.isEmpty ? [] : [listed.isEmpty ? old : "\(Summary.oldLineLabel): " + old])).joined(separator: "\n")
         let newest = list.max { $0.meta.modifiedAt < $1.meta.modifiedAt }
         let useList = (newest?.meta.modifiedAt ?? .distantPast) > typedAt
-        line("Överkänslighet", text, at: useList ? newest!.meta.modifiedAt : typedAt,
+        return line("Överkänslighet", text, at: useList ? newest!.meta.modifiedAt : typedAt,
              by: useList ? newest!.meta.changedBy : (p.hypersensitivityBy.isEmpty ? p.meta.changedBy : p.hypersensitivityBy), id: "profil-hyper", person: p)
     }
 
