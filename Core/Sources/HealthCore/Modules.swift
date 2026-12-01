@@ -22,7 +22,7 @@ public enum Modules {
         Module(key: "vaccin", name: "Vaccin", symbol: "syringe.fill", dayHex: "3C8048", nightHex: "72B280", built: true, small: false),
         Module(key: "kroppsvard", name: "Kroppsvård", symbol: "figure.arms.open", dayHex: "C25707", nightHex: "F59A25", built: true, small: false),
         Module(key: "lakemedel", name: "Läkemedel", symbol: "pills.fill", dayHex: "8527F5", nightHex: "A77EC5", built: true, small: false),
-        Module(key: "sinne", name: "Sinne", symbol: "brain.head.profile", dayHex: "2C3E9F", nightHex: "A39DFF", built: false, small: false),
+        Module(key: "sinne", name: "Sinne", symbol: "brain.head.profile", dayHex: "2C3E9F", nightHex: "A39DFF", built: true, small: false),
         Module(key: "tandvard", name: "Tandvård", symbol: "mouth.fill", dayHex: "BB2773", nightHex: "DD86A2", built: true, small: false),
         Module(key: "allergier", name: "Allergier", symbol: "allergens.fill", dayHex: "7B5600", nightHex: "F8DE68", built: false, small: false),
         Module(key: "livslangd", name: "Livslängd", symbol: "tree.fill", dayHex: "74296E", nightHex: "DBA0CC", built: true, small: false),

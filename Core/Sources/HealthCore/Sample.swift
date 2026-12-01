@@ -115,6 +115,7 @@ public enum Sample {
         addLakemedel(to: &d)
         addTandvard(to: &d)
         addKroppsvard(to: &d)
+        addSinne(to: &d)
         d.savedAt = t0
         return d
     }

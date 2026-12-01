@@ -836,6 +836,56 @@ public struct Exercise: Record {
     }
 }
 
+/// Sinne (0.8): one line in the Mind part. `kind`:
+/// "kansla" = a one-tap feeling (word key in `feeling`, optional `text`), "dagbok" = a diary line,
+/// "stress" = something that stresses, "lugn" = something that calms. No numbers anywhere: a feeling is a word.
+public struct MindNote: Record {
+    public static let kindName = "Sinne"
+    public var id: String
+    public var meta: Meta
+    public var day: String
+    /// "HH:MM" when it was written ("" for a stress or calm line).
+    public var time: String
+    public var kind: String
+    /// A `Feeling` key for kind "kansla" ("" otherwise).
+    public var feeling: String
+    public var text: String
+    public init(id: String = newID("mind"), meta: Meta = Meta(), day: String = "", time: String = "", kind: String = "dagbok", feeling: String = "", text: String = "") {
+        self.id = id; self.meta = meta; self.day = day; self.time = time; self.kind = kind; self.feeling = feeling; self.text = text
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, day, time, kind, feeling, text }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); day = try c.get(.day, ""); time = try c.get(.time, "")
+        kind = try c.get(.kind, "dagbok"); feeling = try c.get(.feeling, ""); text = try c.get(.text, "")
+    }
+}
+
+/// Sinne (0.8): the total of a questionnaire as the clinic (or the person) scored it — PHQ-9, GAD-7, MADRS-S …
+/// Typed off the paper; the app never asks the questions itself and never judges the number.
+public struct FormScore: Record {
+    public static let kindName = "Formulär"
+    public var id: String
+    public var meta: Meta
+    public var day: String
+    /// "PHQ-9", "GAD-7", "MADRS-S" or a name the person typed.
+    public var form: String
+    public var total: Int
+    /// Where or with whom it was filled in, as written.
+    public var place: String
+    public var note: String
+    public var paperIDs: [String]
+    public init(id: String = newID("form"), meta: Meta = Meta(), day: String = "", form: String = "", total: Int = 0, place: String = "", note: String = "", paperIDs: [String] = []) {
+        self.id = id; self.meta = meta; self.day = day; self.form = form; self.total = total; self.place = place; self.note = note; self.paperIDs = paperIDs
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, day, form, total, place, note, paperIDs }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); day = try c.get(.day, ""); form = try c.get(.form, "")
+        total = try c.get(.total, 0); place = try c.get(.place, ""); note = try c.get(.note, ""); paperIDs = try c.get(.paperIDs, [])
+    }
+}
+
 // MARK: - The whole file
 
 public struct AppData: Codable, Equatable {
@@ -860,6 +910,9 @@ public struct AppData: Codable, Equatable {
     /// 0.7 Kroppsvård: pain notes per body zone, and home exercises.
     public var painNotes: [PainNote] = []
     public var exercises: [Exercise] = []
+    /// 0.8 Sinne: feelings, diary, stress and calm lines; questionnaire totals.
+    public var mindNotes: [MindNote] = []
+    public var formScores: [FormScore] = []
     public var settings = AppSettings()
     /// People whose data was erased on purpose ("Radera en persons uppgifter"). Every device checks this list:
     /// a record for one of these ids is never accepted again, so an old device cannot bring the data back.
@@ -869,13 +922,13 @@ public struct AppData: Codable, Equatable {
     /// field to anything in here: a device still on an older version then says "Uppdatera den här enheten först"
     /// and does not write the file — it would save it without the fields it does not know.
     public var format = AppData.currentFormat
-    public static let currentFormat = 4   // 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
+    public static let currentFormat = 5   // 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
     public init() {}
     /// Entries of the file this version could not read, per list — kept exactly and written back exactly.
     /// (A hand edit, a repair tool, a newer version's change: whatever it was, it is never thrown away.)
     public var unreadable: [String: [JSONValue]] = [:]
     public var unreadableCount: Int { unreadable.values.reduce(0) { $0 + $1.count } }
-    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, painNotes, exercises, settings, erasedPersonIDs, savedAt, format }
+    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, painNotes, exercises, mindNotes, formScores, settings, erasedPersonIDs, savedAt, format }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         func list<T: Decodable>(_ key: CodingKeys) throws -> [T] {
@@ -889,6 +942,7 @@ public struct AppData: Codable, Equatable {
         intakes = try list(.intakes); caseNotes = try list(.caseNotes)
         teeth = try list(.teeth); dentalWorks = try list(.dentalWorks)
         painNotes = try list(.painNotes); exercises = try list(.exercises)
+        mindNotes = try list(.mindNotes); formScores = try list(.formScores)
         // Only the format number can make the whole file unreadable (without it nobody knows which version wrote it).
         settings = (try? c.get(.settings, AppSettings())) ?? AppSettings()
         savedAt = (try? c.get(.savedAt, .distantPast)) ?? .distantPast
@@ -907,6 +961,7 @@ public struct AppData: Codable, Equatable {
         try list(contacts, .contacts); try list(letters, .letters); try list(forms, .forms)
         try list(intakes, .intakes); try list(caseNotes, .caseNotes)
         try list(teeth, .teeth); try list(dentalWorks, .dentalWorks); try list(painNotes, .painNotes); try list(exercises, .exercises)
+        try list(mindNotes, .mindNotes); try list(formScores, .formScores)
         try c.encode(settings, forKey: .settings); try c.encode(erasedPersonIDs, forKey: .erasedPersonIDs)
         try c.encode(savedAt, forKey: .savedAt); try c.encode(format, forKey: .format)
     }
@@ -932,6 +987,8 @@ public struct AppData: Codable, Equatable {
         out.dentalWorks = mergeRecords(a.dentalWorks, b.dentalWorks)
         out.painNotes = mergeRecords(a.painNotes, b.painNotes)
         out.exercises = mergeRecords(a.exercises, b.exercises)
+        out.mindNotes = mergeRecords(a.mindNotes, b.mindNotes)
+        out.formScores = mergeRecords(a.formScores, b.formScores)
         out.settings = b.settings.modifiedAt > a.settings.modifiedAt ? b.settings : a.settings
         out.erasedPersonIDs = Array(Set(a.erasedPersonIDs).union(b.erasedPersonIDs)).sorted()
         for key in Set(a.unreadable.keys).union(b.unreadable.keys) {
@@ -951,13 +1008,13 @@ public struct AppData: Codable, Equatable {
                 "timeline": live(timeline), "conditions": live(conditions), "medicines": live(medicines), "ownCare": live(ownCare),
                 "contacts": live(contacts), "letters": live(letters), "forms": live(forms), "intakes": live(intakes), "caseNotes": live(caseNotes),
                 "teeth": live(teeth), "dentalWorks": live(dentalWorks),
-                "painNotes": live(painNotes), "exercises": live(exercises)]
+                "painNotes": live(painNotes), "exercises": live(exercises), "mindNotes": live(mindNotes), "formScores": live(formScores)]
     }
     public var isEmpty: Bool { counts.values.allSatisfy { $0 == 0 } }
     /// Truly nothing: no record of any kind (not even a removed one), nothing unreadable, nobody erased.
     public var holdsNothing: Bool {
         people.isEmpty && papers.isEmpty && doses.isEmpty && labs.isEmpty && measurements.isEmpty && timeline.isEmpty && conditions.isEmpty
-            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && painNotes.isEmpty && exercises.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
+            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && painNotes.isEmpty && exercises.isEmpty && mindNotes.isEmpty && formScores.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
     }
 }
 

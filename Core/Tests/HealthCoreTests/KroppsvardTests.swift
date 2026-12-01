@@ -55,7 +55,7 @@ final class KroppsvardTests: XCTestCase {
         let d = data
         XCTAssertEqual(KroppsvardRules.askNextDay(d, person: Sample.erik, today: today).map(\.id), ["v_kropp5"])
         XCTAssertEqual(KroppsvardRules.todayItems(d, person: Sample.erik, today: today).map(\.text), ["Hur kändes dagen efter? Kiropraktor, ländrygg"])
-        XCTAssertEqual(AppData.currentFormat, 4)
+        XCTAssertGreaterThanOrEqual(AppData.currentFormat, 4)
         let back = try JSONDecoder.app.decode(AppData.self, from: JSONEncoder.app.encode(d))
         XCTAssertEqual(back.painNotes, d.painNotes); XCTAssertEqual(back.exercises, d.exercises)
         XCTAssertEqual(back.timeline.first { $0.id == "v_kropp4" }?.bodyZones, ["landrygg", "sate-h"])
