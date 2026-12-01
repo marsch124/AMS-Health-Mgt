@@ -20,6 +20,7 @@ enum PictureArgs {
         "medForm", "medEdit", "medSkip", "medStop",
         "arendeForm", "arendeStep", "arendeQuestion", "arendeAnswer", "arendeDiary", "arendeAfter", "arendeLink", "arendeVisitNew",
         "tandWork", "tandWorkEdit", "tandTooth", "tandSupport",
+        "kroppTreatment", "kroppTreatmentEdit", "kroppPain", "kroppExercise", "kroppReminder",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -88,6 +89,11 @@ struct PictureSheet: View {
         case "tandWorkEdit": if let w = store.data.dentalWorks.first(where: { $0.id == "dw_crown36" && !$0.isRemoved }) { TandvardWorkForm(existing: w) }
         case "tandTooth": TandvardToothSheet(personID: erik, fdi: 36)
         case "tandSupport": TandvardSupportSheet(personID: erik)
+        case "kroppTreatment": KroppsvardTreatmentForm()
+        case "kroppTreatmentEdit": if let v = store.data.timeline.first(where: { $0.id == "v_kropp4" && !$0.isRemoved }) { KroppsvardTreatmentForm(existing: v) }
+        case "kroppPain": KroppsvardPainSheet(personID: erik, zone: "landrygg")
+        case "kroppExercise": if let e = store.data.exercises.first(where: { $0.id == "ex_cat" && !$0.isRemoved }) { KroppsvardExerciseForm(existing: e) }
+        case "kroppReminder": KroppsvardReminderSheet(personID: erik)
         case "erase": if let p = store.data.livePeople.first { EraseConfirmView(person: p) { } }
         case let k where k.hasPrefix("arende"): ArendenPictureSheet(key: k)
         default: Text("Okänd bild: \(key)")
