@@ -9,6 +9,9 @@ struct HealthApp: App {
         #if DEBUG
         StoreDrill.runIfAsked()     // "-storeDrill:<result file>": runs the saving code against real files, then quits
         RichNoteCheck.runIfAsked()  // "-richNoteCheck:<result file>": runs the note editor's conversion and typing, then quits
+        #if os(macOS)
+        KeyProbe.runIfAsked()       // "-keyProbe:return|cmdreturn|escape -keyProbeFile:<file>": sends the real key to the open sheet
+        #endif
         #endif
     }
 
