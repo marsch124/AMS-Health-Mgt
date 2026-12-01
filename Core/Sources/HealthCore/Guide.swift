@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.7.1"
+    public static let appVersion = "0.7.2"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -111,11 +111,11 @@ public enum Guide {
         ]),
         part("kroppsvard", "Kroppsvård", "figure.arms.open", "kroppsvard", [
             "Tre rutor överst: ”behandlingar”, ”övningar i gång” och ”kr senaste 12 månaderna”; ”Dagen efter” står överst när något väntar.",
-            "Två lika stora knappar: ”Lägg till behandling” för kiropraktor, massage, fysioterapi eller naprapat, och ”Skriv in smärta”.",
-            "”Kroppskarta” har 34 namngivna ställen, framsida och baksida; färgen är senaste smärtan 0–10, och grått är ”Har historik”.",
-            "Tryck på ett ställe för dess smärta över tid och historik, och för knapparna ”Skriv in smärta här” och ”Lägg till behandling här”.",
+            "”Visa för behandlaren” öppnar en lugn sida: smärtlinjen och de fem senaste behandlingarna; ”Klar” stänger.",
+            "”Kroppskarta” har 34 namngivna ställen; på Mac står kartan till vänster och det valda ställets historik till höger.",
+            "Färgen är senaste smärtan 0–10, och grått är ”Har historik”; tryck på ett ställe för dess smärta över tid.",
             "”Hemövningar” har ”Bocka av” eller ”Gjord idag”, ”4 av 7 dagar senaste veckan” och ”Påminnelse” en gång om dagen.",
-            "”Behandlingar” är samma besök som i Tidslinje, med ställen, smärta före och efter, dagen efter och kostnad; ”Kostnader” räknar per år.",
+            "”Behandlingar” är samma besök som i Tidslinje, med ställen, smärta före och efter, dagen efter och kostnad.",
         ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
@@ -265,6 +265,31 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.7.2", date: date, intro: "Mac först: alla delar använder nu det breda fönstret på Mac, de små knapparna har en liten bild före ordet, och Kroppsvård har den nya knappen ”Visa för behandlaren”. Inget nytt sparas, dataformatet är fortfarande 4.", groups: [
+            ReleaseGroup("Mac: alla delar sida vid sida", [
+                "Före: bara Kroppsvård använde det breda Mac-fönstret sida vid sida; i övriga delar gick du till en ny sida och tillbaka.",
+                "Nu, Läkemedel, Blodvärden och Hälsoärenden: listan står till vänster, och det du väljer öppnas till höger. Du går inte längre till en ny sida och tillbaka.",
+                "Nu, Vaccin, Tandvård, Tidslinje, Dokument, Kontakter, Livslängd och Profil: korten står i två kolumner när Mac-fönstret är brett, huvudlistan till vänster och resten till höger.",
+                "Är fönstret smalt står korten som förut, under varandra.",
+                "På iPhone är inget ändrat.",
+            ]),
+            ReleaseGroup("Små knappar med bild", [
+                "Före: de små knapparna bestod bara av ett ord. Nu: varje liten knapp har en liten bild från Apple före ordet.",
+                "Det gäller ”Ändra”, ”Fyll i”, ”Fyll i flera”, ”Ångra”, ”Slå ihop”, ”Lägg till fråga”, ”Vad sa läkaren?”, ”Ställd”, ”Sluta använda”, ”Börja använda igen”, ”Jämfört idag”, ”Lägg till kallelse”, ”Kryssa alla”, ”Kryssa ur” och ”Lägg till åtgärd”.",
+                "Orden är kvar och betyder samma som förut; bilden är bara en hjälp.",
+                "Gäller både iPhone och Mac.",
+            ]),
+            ReleaseGroup("Kroppsvård: Visa för behandlaren", [
+                "Ny knapp ”Visa för behandlaren” på Kroppsvård: en lugn sida att visa för kiropraktorn eller fysioterapeuten.",
+                "Överst står smärtlinjen för de senaste 12 månaderna, 0–10 som du själv känner det.",
+                "Under linjen står de fem senaste behandlingarna: dag, sort, ställen, smärta före och efter, och hur dagen efter kändes.",
+                "Sidan visar bara det du redan skrivit in. Inget går att ändra där, och appen ger inga råd.",
+                "Du stänger sidan med ”Klar”.",
+            ]),
+            ReleaseGroup("Oförändrat", [
+                "Inget nytt fält sparas, och dataformatet är fortfarande 4, så iPhone och Mac behöver inte uppdateras tillsammans.",
+            ]),
+        ]),
         Release(version: "0.7.1", date: date, intro: "Rättning på Mac: text skrivs nu från vänster i alla formulär. Inget nytt sparas, dataformatet är fortfarande 4.", groups: [
             ReleaseGroup("Skriva i formulär på Mac", [
                 "Före: i formulären på Mac började texten vid högra kanten och växte åt vänster, till exempel i ”Anteckning” under Smärta.",
