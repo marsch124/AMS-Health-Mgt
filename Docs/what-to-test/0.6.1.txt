@@ -1,9 +1,9 @@
 AMS Health Mgt 0.6.1 - what to test (Tandvård fixes)
 1. Update BOTH iPhone and Mac to 0.6.1. On the Mac, choose the macOS build in TestFlight, not the iPhone one.
-2. Mac, larger text: in the cards Besök and Alla åtgärder, does every date such as 2023-03-20 stand on one line, never broken in two?
+2. In the cards Besök and Alla åtgärder, does every date such as 2023-03-20 stand on one line? If the Mac shows a line "Det här är iPhone-versionen …" at the top of the first screen, install the macOS build instead.
 3. Top of Tandvård: are "Lägg till åtgärd" and "Lägg till besök" two full-colour buttons of the same size, side by side under the tiles? Is the small button in the card Besök gone? Does Cmd+N still open "Ny åtgärd" on the Mac?
 4. In the card Besök press "Lägg till åtgärd" on a visit row: does "Ny åtgärd" open with that visit chosen and "Dag" set to the visit's day?
 5. In "Ny åtgärd" tap teeth 14, 15 and 16 on the little chart, then tap 15 again: does the line say "Gäller: Tänder 14, 16"? Does "Rensa" empty it and say "Gäller: Hela munnen"?
-6. Is "Dag" now Apple's date picker? Open an old action whose day is only a month or a year: does it still show a typed field?
+6. Tap the day in "Dag" (it reads like 2026-12-01): does a calendar open right under it? Open an old action whose day is only a month or a year: does it still show a typed field?
 7. On iPhone, tap "Pris" under "Från kvittot": does the number keypad open?
 8. Read Settings > Så fungerar det (Tandvård) and Nyheter 0.6.1: is every sentence true to what you see?

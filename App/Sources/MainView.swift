@@ -150,7 +150,8 @@ struct Bands: View {
                     Text(m.built ? figure : "kommer").font(.subheadline)
                 }.padding(.vertical, 6)
             } else {
-                Text(m.name).font(.headline)
+                // The name is never broken in two ("Hälsoärende / n" on the iPad-wide sidebar); the figure gives way first.
+                Text(m.name).font(.headline).lineLimit(1).minimumScaleFactor(0.8).layoutPriority(1)
                 Text(m.built ? figure : "kommer").font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)

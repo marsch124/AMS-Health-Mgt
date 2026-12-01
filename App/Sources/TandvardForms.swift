@@ -92,6 +92,7 @@ struct TandvardWorkForm: View {
     @State private var who = ""
     @State private var kind = "undersokning"
     @State private var dayDate = Date()
+    @State private var showCalendar = false
     /// An old record whose day is only a month or a year keeps its day as text (a date picker would invent a day).
     @State private var partialDay = ""
     @State private var teeth: Set<Int> = []
@@ -128,9 +129,23 @@ struct TandvardWorkForm: View {
                         ForEach(DentalKind.all) { k in Label(k.word, systemImage: k.symbol).tag(k.key) }
                     }.accessibilityIdentifier("tandvard-form-kind")
                     if partialDay.isEmpty {
-                        DatePicker("Dag", selection: $dayDate, displayedComponents: .date)
-                            .environment(\.locale, Locale(identifier: "sv_SE")).environment(\.timeZone, Self.stockholm).environment(\.calendar, Self.calendar)
+                        // The day reads as everywhere in the app (2026-12-01, the day always with two figures); a tap opens
+                        // Apple's calendar right under the row, as in Apple's own Calendar and Reminders.
+                        LabeledContent("Dag") {
+                            Button { withAnimation { showCalendar.toggle() } } label: {
+                                Text(verbatim: Day.text(dayDate)).monospacedDigit()
+                                    .padding(.horizontal, 10).padding(.vertical, 4)
+                                    .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 7))
+                            }
+                            .buttonStyle(.plain).foregroundStyle(showCalendar ? m.ink(scheme) : Color.primary)
                             .accessibilityIdentifier("tandvard-form-day")
+                        }
+                        if showCalendar {
+                            DatePicker("Dag", selection: $dayDate, displayedComponents: .date)
+                                .datePickerStyle(.graphical).labelsHidden()
+                                .environment(\.locale, Locale(identifier: "sv_SE")).environment(\.timeZone, Self.stockholm).environment(\.calendar, Self.calendar)
+                                .accessibilityIdentifier("tandvard-form-calendar")
+                        }
                     } else {
                         TandvardDayField(label: "Dag", text: $partialDay, fieldID: "tandvard-form-day", todayID: "tandvard-form-today")
                     }

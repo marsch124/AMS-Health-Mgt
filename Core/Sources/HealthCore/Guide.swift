@@ -258,8 +258,12 @@ public enum Guide {
     public static let releases: [Release] = [
         Release(version: "0.6.1", date: date, intro: "Rättningar i Tandvård efter första provet på riktiga enheter. Ingen ny uppgift sparas, så dataformatet är detsamma som i 0.6.", groups: [
             ReleaseGroup("Datum", [
-                "Före: på en Mac med större text blev datumkolumnen för smal, så ”2023-03-20” stod som ”2023-03-2” med ”0” på nästa rad (i korten Besök och Alla åtgärder, och i samma kolumn på andra sidor).",
-                "Nu: ett datum står alltid på en rad, och kolumnen blir bredare när texten blir större. Det gäller i hela appen.",
+                "Före: i den breda vyn (iPad, och iPhone-versionen på en Mac) var datumkolumnen för smal, så ”2023-03-20” stod som ”2023-03-2” med ”0” på nästa rad.",
+                "Nu: ett datum står alltid på en rad, med dagen som två siffror, och kolumnen blir bredare när texten är större. Det gäller i hela appen.",
+            ]),
+            ReleaseGroup("iPhone-versionen på en Mac", [
+                "TestFlight på en Mac erbjuder både Mac-versionen och iPhone-versionen. Kör du iPhone-versionen på en Mac säger första skärmen nu det, och att du ska välja macOS-versionen i TestFlight.",
+                "Bandens namn på första skärmen bryts inte längre mitt i ordet (”Hälsoärende / n” i den breda vyn); siffran bredvid ger vika först.",
             ]),
             ReleaseGroup("Knapparna överst", [
                 "Före: ”Lägg till åtgärd” var en stor knapp i full färg och ”Lägg till besök” en liten knapp med ram inne i kortet Besök.",
@@ -268,8 +272,8 @@ public enum Guide {
             ]),
             ReleaseGroup("Bladet Ny åtgärd", [
                 "Bladet ”Ny åtgärd” och ”Ändra åtgärd” är ombyggt som Apples egna formulär. Ordningen uppifrån: Person (bara för en ny åtgärd med två personer), Vad gjordes?, Dag, Vid besök, Tänder, Ytor på tanden, Material, Från kvittot, Anteckning och ”Ta bort åtgärden”.",
-                "Dag. Före: dagen skrevs som ÅÅÅÅ-MM-DD med knappen ”Idag”. Nu: Apples datumväljare.",
-                "En gammal åtgärd vars dag bara är en månad eller ett år behåller ett skrivet dagfält i stället för datumväljaren.",
+                "Dag. Före: dagen skrevs som ÅÅÅÅ-MM-DD med knappen ”Idag”. Nu: dagen står som 2026-12-01, och ett tryck på den öppnar Apples kalender direkt under raden.",
+                "En gammal åtgärd vars dag bara är en månad eller ett år behåller ett skrivet dagfält i stället för kalendern.",
                 "Vid besök. Före: längre ner. Nu: högre upp. När du väljer ett besök sätts ”Dag” till besökets dag.",
                 "Tänder. Före: du skrev tandnummer med komma. Nu: en liten tandkarta i formuläret där du trycker på de tänder arbetet gäller och trycker igen för att ta bort en.",
                 "Under tandkartan står ”Gäller: Tand 36”, ”Gäller: Tänder 14, 15, 16” eller ”Gäller: Hela munnen”.",
