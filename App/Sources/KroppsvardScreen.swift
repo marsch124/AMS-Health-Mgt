@@ -86,6 +86,7 @@ struct KroppsvardScreen: View {
         case .pain(let person, let zone, let existing): KroppsvardPainSheet(personID: person, zone: zone, existing: existing)
         case .exercise(let existing, let person): KroppsvardExerciseForm(existing: existing, personID: person)
         case .reminder(let person): KroppsvardReminderSheet(personID: person)
+        case .therapist(let person): KroppsvardTherapistView(personID: person)
         case .visit(let id):
             TidslinjeDetailView(entryID: id, module: visitModule) { e in
                 sheet = nil
@@ -119,6 +120,13 @@ struct KroppsvardScreen: View {
             tiles
             if typeSize.isAccessibilitySize { VStack(spacing: 8) { add; pain } }
             else { HStack(spacing: 8) { add; pain }.fixedSize(horizontal: false, vertical: true) }
+            HStack(spacing: 8) {
+                ForEach(shownPeople) { p in
+                    SmallButton(word: store.showsBoth ? "Visa för behandlaren · " + store.name(of: p.id) : "Visa för behandlaren", module: m, symbol: "person.text.rectangle") { sheet = .therapist(person: p.id) }
+                        .accessibilityIdentifier(store.showsBoth ? "kroppsvard-therapist-open-\(p.id)" : "kroppsvard-therapist-open")
+                }
+                Spacer(minLength: 0)
+            }
         }
     }
 
@@ -236,6 +244,7 @@ enum KroppsvardPageSheet: Identifiable {
     case pain(person: String, zone: String?, existing: PainNote?)
     case exercise(existing: Exercise?, person: String)
     case reminder(person: String)
+    case therapist(person: String)
     case visit(String)
     case editVisit(TimelineEntry)
     var id: String {
@@ -244,6 +253,7 @@ enum KroppsvardPageSheet: Identifiable {
         case .pain(let p, let z, let e): return "pain-\(e?.id ?? "new")-\(p)-\(z ?? "")"
         case .exercise(let e, let p): return "exercise-\(e?.id ?? "new")-\(p)"
         case .reminder(let p): return "reminder-\(p)"
+        case .therapist(let p): return "therapist-\(p)"
         case .visit(let i): return "visit-\(i)"
         case .editVisit(let e): return "edit-\(e.id)"
         }

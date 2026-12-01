@@ -78,3 +78,4 @@ Open the page with `-open:kroppsvard`; `-zone:landrygg` starts with the zone Lä
 | `-show:kroppPain` (sheet) | "Smärta" for Erik, place Ländrygg preset |
 | `-show:kroppExercise` (sheet) | "Ändra övning" for Erik's "Katten och kon" (`ex_cat`) |
 | `-show:kroppReminder` (sheet) | "Påminnelse för övningar" (Erik) |
+| `-show:kroppTherapist` (sheet) | "Visa för behandlaren" for Erik: pain line + last five treatments |
