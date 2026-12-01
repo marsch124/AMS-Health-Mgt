@@ -94,13 +94,6 @@ struct SinneScreen: View {
             tiles
             if typeSize.isAccessibilitySize { VStack(spacing: 8) { add; talk } }
             else { HStack(spacing: 8) { add; talk }.fixedSize(horizontal: false, vertical: true) }
-            HStack(spacing: 8) {
-                ForEach(shownPeople) { p in
-                    SmallButton(word: titled("Inför samtalet", p), module: m, symbol: "list.bullet.clipboard") { sheet = .prep(person: p.id) }
-                        .accessibilityIdentifier(store.showsBoth ? "sinne-prep-open-\(p.id)" : "sinne-prep-open")
-                }
-                Spacer(minLength: 0)
-            }
         }
     }
 
@@ -118,11 +111,12 @@ struct SinneScreen: View {
                 HStack(spacing: 6) {
                     ForEach(Feeling.all) { f in
                         Button { tap(f, person: p.id) } label: {
-                            VStack(spacing: 3) {
-                                Image(systemName: f.symbol).font(.title3)
+                            VStack(spacing: 4) {
+                                Image(systemName: f.symbol).font(.title3).frame(height: 24)
                                 Text(f.word).font(.caption).lineLimit(1).minimumScaleFactor(0.7)
                             }
-                            .frame(maxWidth: .infinity, minHeight: 50)
+                            .padding(.vertical, 6)
+                            .frame(maxWidth: .infinity)
                             .foregroundStyle(m.ink(scheme))
                             .background(m.ink(scheme).opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
                             .contentShape(Rectangle())
@@ -212,22 +206,34 @@ struct SinneScreen: View {
                         Button { sheet = .visit(v.id) } label: {
                             DoseLine(wide: wide, day: v.day, main: Text(verbatim: v.title.isEmpty ? "Samtal" : v.title),
                                      caption: [who(v.meta.personID), v.contact].filter { !$0.isEmpty }.joined(separator: " · "),
-                                     dw: 92, tw: 0, lw: 120,
+                                     chip: AnyView(talkSide(v, coming: t.coming.contains(where: { $0.id == v.id }))),
+                                     dw: 92, tw: 0, lw: 0,
                                      third: { EmptyView() },
-                                     last: {
-                                         if t.coming.contains(where: { $0.id == v.id }) { MarkLabel(mark: .planned, word: v.status == "bokad" ? "Bokad" : "Planerad") }
-                                         else { Text(verbatim: v.cost.map { Sv.kronor($0) } ?? "").font(.subheadline).foregroundStyle(.secondary) }
-                                     })
+                                     last: { EmptyView() })
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain).accessibilityIdentifier("sinne-talk-\(v.id)")
                         .contextMenu { Button("Ändra samtal") { sheet = .talk(existing: v, person: v.meta.personID) } }
                     }
                 }
+                HStack(spacing: 8) {
+                    ForEach(shownPeople) { p in
+                        SmallButton(word: titled("Inför samtalet", p), module: m, symbol: "list.bullet.clipboard") { sheet = .prep(person: p.id) }
+                            .accessibilityIdentifier(store.showsBoth ? "sinne-prep-open-\(p.id)" : "sinne-prep-open")
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 12).padding(.top, 6)
                 Text("Samtalen är samma som i Tidslinje.").font(.footnote).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 6)
             }
         }
+    }
+
+    /// Booked mark or the cost, right beside the talk's name (a figure stands next to its name).
+    @ViewBuilder private func talkSide(_ v: TimelineEntry, coming: Bool) -> some View {
+        if coming { MarkLabel(mark: .planned, word: v.status == "bokad" ? "Bokad" : "Planerad") }
+        else if let c = v.cost { Text(verbatim: Sv.kronor(c)).font(.footnote).foregroundStyle(.secondary).monospacedDigit() }
     }
 
     // MARK: Det som stressar / lugnar
