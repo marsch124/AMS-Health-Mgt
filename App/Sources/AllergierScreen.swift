@@ -216,12 +216,10 @@ struct AllergierScreen: View {
 
     private func row(_ a: Allergy) -> some View {
         let cat = AllergyCategory.of(a.category)
-        let by = who(a.meta.personID)
         let titleBlock = VStack(alignment: .leading, spacing: 1) {
             Text(verbatim: AllergiRules.title(a)).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
             HStack(spacing: 6) {
-                Label(cat.word, systemImage: cat.symbol)
-                if !by.isEmpty { Text(verbatim: "· " + by) }
+                Label(cat.word, systemImage: cat.symbol).lineLimit(1).fixedSize()
             }
             .font(.footnote).foregroundStyle(.secondary).labelStyle(.titleAndIcon)
         }
