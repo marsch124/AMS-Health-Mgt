@@ -111,6 +111,12 @@ final class EnheterHub: ObservableObject {
     }
 
     /// The lines of a card for one person: the chosen device source, and what was typed — each its own line.
+    /// Sinne (0.8): sleep hours from the chosen device series and typed values.
+    func sleepLines(person: String, data: AppData) -> [TrendLine] {
+        let typed = data.measurements.filter { $0.meta.personID == person }
+        return Trend.lines(kind: .sleepHours, measurements: typed, series: chosenSeries(person: person, kinds: [.sleepHours]))
+    }
+
     func lines(_ card: Trend.Card, person: String, data: AppData) -> [TrendLine] {
         let typed = data.measurements.filter { $0.meta.personID == person }
         let chosen = chosenSeries(person: person, kinds: card.kinds)
