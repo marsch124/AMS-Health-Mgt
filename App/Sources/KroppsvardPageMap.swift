@@ -25,22 +25,48 @@ struct KroppsvardPageMapCard: View {
     var body: some View {
         let map = KroppsvardRules.map(store.data, person: person.id)
         VaccinCard(module: m, symbol: "figure.stand", title: title, trailing: KroppsvardRules.mapLine(map), titleID: "kroppsvard-map-title") {
-            VStack(alignment: .leading, spacing: 8) {
-                KroppskartaView(shades: map, selected: $selected)
-                Text("Tryck på ett ställe för att se dess historik.").font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("kroppsvard-map-hint")
-                if let key = selected, BodyZone.of(key) != nil { zoneBlock(key) }
+            Group {
+                #if os(macOS)
+                // The Mac (his "Mac first"): the map on the left, the picked place's history beside it — no scrolling to see both.
+                HStack(alignment: .top, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        KroppskartaView(shades: map, selected: $selected)
+                        hint
+                    }
+                    .frame(width: 360)
+                    VStack(alignment: .leading, spacing: 6) {
+                        if let key = selected, BodyZone.of(key) != nil { zoneBlock(key, divider: false) }
+                        else {
+                            Text("Inget ställe valt").font(.headline).foregroundStyle(.secondary)
+                            Text("Klicka på ett ställe på kroppen till vänster. Här visas då smärtan över tid, behandlingarna och anteckningarna för just det stället.")
+                                .font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .topLeading)
+                }
+                #else
+                VStack(alignment: .leading, spacing: 8) {
+                    KroppskartaView(shades: map, selected: $selected)
+                    hint
+                    if let key = selected, BodyZone.of(key) != nil { zoneBlock(key) }
+                }
+                #endif
             }
             .padding(12)
         }
     }
 
-    private func zoneBlock(_ key: String) -> some View {
+    private var hint: some View {
+        Text("Tryck på ett ställe för att se dess historik.").font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("kroppsvard-map-hint")
+    }
+
+    private func zoneBlock(_ key: String, divider: Bool = true) -> some View {
         let d = store.data, p = person.id
         let treatments = KroppsvardRules.treatments(zone: key, d, person: p)
         let notes = KroppsvardRules.painNotes(d, person: p).filter { $0.zone == key }
         let points = KroppsvardRules.points(zone: key, d, person: p)
         return VStack(alignment: .leading, spacing: 6) {
-            Divider()
+            if divider { Divider() }
             AdaptiveRow(spacing: 8) {
                 Text(verbatim: BodyZone.word(key)).font(.headline).foregroundStyle(m.ink(scheme)).accessibilityIdentifier("kroppsvard-zone-title")
                 Text(verbatim: KroppsvardRules.zoneLine(zone: key, d, person: p)).font(.footnote).foregroundStyle(.secondary)
@@ -92,9 +118,19 @@ struct KroppsvardPageMapCard: View {
             }
         }
         .chartYScale(domain: 0...10)
+        // At least two months wide, so one day never stretches into hours on the axis.
+        .chartXScale(domain: xDomain(dated.map(\.1)))
         .chartYAxis { AxisMarks(values: [0, 5, 10]) }
         .frame(height: 140)
         .accessibilityIdentifier("kroppsvard-zone-chart")
+    }
+
+    private func xDomain(_ dates: [Date]) -> ClosedRange<Date> {
+        let first = dates.min() ?? Date(), last = dates.max() ?? Date()
+        let month: TimeInterval = 30 * 86_400
+        guard last.timeIntervalSince(first) < 2 * month else { return first...last }
+        let mid = first.addingTimeInterval(last.timeIntervalSince(first) / 2)
+        return mid.addingTimeInterval(-month)...mid.addingTimeInterval(month)
     }
 
     /// Same width, same height: the stack is as tall as the taller button and each button fills it.

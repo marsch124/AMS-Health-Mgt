@@ -144,7 +144,7 @@ struct KroppsvardExerciseForm: View {
             #endif
         }
         .tint(m.ink(scheme))
-        .macSheetFrame(minWidth: 520, minHeight: 760)
+        .macSheetFrame(minWidth: 520, minHeight: 560)
         .accessibilityIdentifier("kroppsvard-ex-form")
     }
 

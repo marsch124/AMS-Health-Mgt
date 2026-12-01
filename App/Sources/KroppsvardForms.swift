@@ -127,7 +127,7 @@ struct KroppsvardTreatmentForm: View {
             .onAppear(perform: load)
         }
         .tint(m.ink(scheme))
-        .macSheetFrame(minWidth: 520, minHeight: 760)
+        .macSheetFrame(minWidth: 520, minHeight: 560)
         .accessibilityIdentifier("kroppsvard-form")
     }
 
