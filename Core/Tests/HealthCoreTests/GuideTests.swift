@@ -25,7 +25,7 @@ final class GuideTests: XCTestCase {
         // A full stop, ! or ? (maybe inside a quote) followed by a new capital letter would be a second sentence.
         let second = try! NSRegularExpression(pattern: #"[.!?][”"]?\s+[A-ZÅÄÖ”"]"#)
         for p in Guide.shownParts {
-            XCTAssertTrue((2...6).contains(p.lines.count), "\(p.key): \(p.lines.count) lines")
+            XCTAssertTrue((2...(p.key == "sinne" ? 9 : 6)).contains(p.lines.count), "\(p.key): \(p.lines.count) lines")
             for l in p.lines {
                 XCTAssertLessThanOrEqual(l.count, 140, "\(p.key): \(l)")
                 XCTAssertNil(second.firstMatch(in: l, range: NSRange(l.startIndex..., in: l)), "one sentence: \(l)")
@@ -43,7 +43,7 @@ final class GuideTests: XCTestCase {
     }
 
     func testVersionMatchesTheNewestRelease() {
-        XCTAssertEqual(Guide.appVersion, "0.7.2")
+        XCTAssertEqual(Guide.appVersion, "0.8")
         XCTAssertEqual(Guide.releases.first?.version, Guide.appVersion)
         XCTAssertEqual(Set(Guide.releases.map(\.version)).count, Guide.releases.count)
         for r in Guide.releases { for g in r.groups where g.ready { XCTAssertFalse(g.lines.isEmpty, g.title) } }

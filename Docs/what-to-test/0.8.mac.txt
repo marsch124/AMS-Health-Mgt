@@ -1,0 +1,15 @@
+AMS Health Mgt 0.8 for Mac - what to test (Sinne, Öppna det första direkt, Skriv ut)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (5): uppdatera BÅDA enheterna till 0.8 innan du skriver något i Sinne. En enhet med 0.7 visar allt men sparar inget.
+Mac-filen heter nu "AMS Health Mgt.app". Vid en uppdatering behåller den det gamla filnamnet; bara en ny installation får det nya.
+1. Klicka på bandet Sinne. Är det i full färg, och står tre rutor och två knappar överst?
+2. Använd ⌘N. Öppnas "Ny rad i dagboken"? Skriv en rad och klicka Spara; Escape stänger bladet utan att spara.
+3. Gör fönstret så brett att det fyller skärmen. Står "Det som stressar", "Det som lugnar" och "Vem kan jag ringa?" i en kolumn till höger? Smalt fönster: ligger allt under varandra?
+4. Klicka ett av de fem orden i "Hur känns det just nu?". Kommer "Sparat" med ordet och tiden, och går det att ångra?
+5. Klicka "Nytt samtal", välj Bokad och en dag framåt. Står det i kortet Samtal med märket Bokad?
+6. Klicka "Inför samtalet": står det du skrivit sedan förra samtalet där?
+7. "Formulär för vården": klicka "Lägg till formulärsvar", välj PHQ-9, skriv 7 och spara. Står det "7 av 27" utan färg och utan omdöme? Visar "Visa för vården" alla summor?
+8. "Vem kan jag ringa?": har varje linje ett nummer, en källa och en dag? Klicka inte på numren.
+9. Inställningar > "Den här enheten": finns "Öppna det första direkt", och är den påslagen?
+10. Läkemedel, Blodvärden, Hälsoärenden och Livslängd: visas det första i listan till höger direkt, utan "Inget valt"? Slå av inställningen: står "Inget valt" då, tills du klickar på en rad?
+11. Kroppsvård > "Visa för behandlaren" > "Skriv ut": öppnas skrivarfönstret med en ren A4-sida? Finns "Spara som PDF" i panelen? Spara gärna en PDF och titta på den.
+12. Läs Inställningar > Så fungerar det (Sinne), Tecken i appen och Nyheter 0.8: är varje mening sann mot det du ser?

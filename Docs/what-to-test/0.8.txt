@@ -1,0 +1,16 @@
+AMS Health Mgt 0.8 for iPhone - what to test (Sinne, Skriv ut)
+Först: uppdatera BÅDA enheterna till 0.8 innan du skriver något i Sinne. Dataformatet är nytt (5); en enhet med 0.7 visar allt men sparar inget.
+1. Första skärmen: är bandet Sinne nu i full färg, och öppnar ett tryck en egen sida?
+2. Överst: står tre rutor (samtal, i dagboken, formulärsvar) och två lika stora knappar, "Skriv i dagboken" och "Nytt samtal"?
+3. Tryck "Hur känns det just nu?" på ett av de fem orden. Kommer ett "Sparat" med ordet och tiden, och går det att ångra?
+4. Syns ordet under "Senaste två veckorna" med dag, klockslag och väderbild, utan någon siffra?
+5. Tryck "Skriv i dagboken", skriv en rad och spara. Står den överst i kortet Dagbok?
+6. Tryck "Nytt samtal", välj Bokad och en dag framåt. Står det i kortet Samtal med märket Bokad, och finns samma besök i Tidslinje?
+7. Tryck "Inför samtalet". Står det du skrivit sedan förra samtalet där, och nästa samtal?
+8. "Det som stressar" och "Det som lugnar": lägg till en rad i vardera med "Lägg till". Står de i bokstavsordning?
+9. Kortet "Sömn och HRV": står sömnen och HRV bredvid varandra utan något som säger varför?
+10. "Formulär för vården": tryck "Lägg till formulärsvar", välj PHQ-9, skriv 7 och spara. Står det "7 av 27", utan färg och utan omdöme?
+11. Tryck "Visa för vården". Står formulären med alla summor, och stänger "Klar" sidan?
+12. "Vem kan jag ringa?": finns 112, 1177, Psykiatri och beroendejouren, Självmordslinjen, Jourhavande medmänniska och Anhöriglinjen, var och en med ett nummer, en källa och en dag? Starta inget samtal.
+13. Kroppsvård > "Visa för behandlaren" > "Skriv ut": öppnas Apples utskriftsblad med en ren A4-sida (namn, smärtlinje, fem behandlingar, appens rad längst ner)? Skriv inte ut om du inte vill.
+14. Läs Inställningar > Så fungerar det (Sinne), Tecken i appen (de fem vädertecknen) och Nyheter 0.8: är varje mening sann mot det du ser?

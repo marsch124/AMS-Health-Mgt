@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.7.2"
+    public static let appVersion = "0.8"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -49,7 +49,7 @@ public enum Guide {
             "Det som visas gäller den du valt överst: förnamnet på någon av er, eller ”Vi två”.",
             "”Vi två” visar båda på en gång, med namnet vid varje rad.",
             "En ny uppgift hör till den som använder enheten när ”Vi två” visas.",
-            "Vem som använder enheten väljer du i Inställningar under ”Vem använder appen här”.",
+            "Under ”Vem använder appen här” i Inställningar väljer du vem som använder enheten; på Mac finns också ”Öppna det första direkt”.",
             "Namnet skrivs i ändringsloggen vid varje ändring som görs på enheten.",
             "Den andra personen läggs till i Inställningar med ”Lägg till en person till”.",
         ]),
@@ -101,6 +101,17 @@ public enum Guide {
             "”Recept” säger att 1177 kräver BankID, så uttag kvar och giltig till skriver du själv; ”Jämfört idag” sparar dagen.",
             "Sist kommer ”Används inte nu” och ”Källor och hjälp”; appen kontrollerar aldrig krockar mellan läkemedel.",
         ]),
+        part("sinne", "Sinne", "brain.head.profile", "sinne", [
+            "Tre rutor överst: ”samtal”, ”i dagboken” och ”formulärsvar”; de räknar bara det som är skrivet.",
+            "Två knappar: ”Skriv i dagboken” i full färg och ”Nytt samtal”; den lilla ”Inför samtalet” samlar det sedan förra samtalet.",
+            "”Hur känns det just nu?” har fem ord, från Tungt till Riktigt bra; ett tryck sparar ordet, och inget räknas.",
+            "”Dagbok” är dina egna rader med dag och klockslag; fem visas, och ”Visa alla N” öppnar resten.",
+            "”Samtal” är samma besök som i Tidslinje; kommande samtal har märket ”Bokad”.",
+            "”Det som stressar” och ”Det som lugnar” är två listor du skriver själv; på en bred Mac står de i en kolumn till höger.",
+            "”Sömn och HRV” visar sömnen de senaste 7 nätterna och HRV bredvid varandra, utan att säga vad som orsakar vad.",
+            "”Formulär för vården” visar summan som på pappret, till exempel ”7 av 27”, utan färg och utan bedömning.",
+            "”Vem kan jag ringa?” har ringlänkar till 112, 1177 och jourerna, med källa och dagen uppgiften kollades.",
+        ]),
         part("tandvard", "Tandvård", "mouth.fill", "tandvard", [
             "Tre rutor överst: ”besök”, ”åtgärder” och ”kr senaste 12 månaderna”, det som tandläkarbesöken kostade.",
             "Två lika stora knappar: ”Lägg till åtgärd” skriver in något som gjorts, ”Lägg till besök” ett tandläkarbesök.",
@@ -111,7 +122,7 @@ public enum Guide {
         ]),
         part("kroppsvard", "Kroppsvård", "figure.arms.open", "kroppsvard", [
             "Tre rutor överst: ”behandlingar”, ”övningar i gång” och ”kr senaste 12 månaderna”; ”Dagen efter” står överst när något väntar.",
-            "”Visa för behandlaren” öppnar en lugn sida: smärtlinjen och de fem senaste behandlingarna; ”Klar” stänger.",
+            "”Visa för behandlaren” visar smärtlinjen och fem behandlingar; ”Skriv ut” ger en A4-sida, på Mac också som PDF; ”Klar” stänger.",
             "”Kroppskarta” har 34 namngivna ställen; på Mac står kartan till vänster och det valda ställets historik till höger.",
             "Färgen är senaste smärtan 0–10, och grått är ”Har historik”; tryck på ett ställe för dess smärta över tid.",
             "”Hemövningar” har ”Bocka av” eller ”Gjord idag”, ”4 av 7 dagar senaste veckan” och ”Påminnelse” en gång om dagen.",
@@ -239,6 +250,11 @@ public enum Guide {
             let built = m.built ? "Bandet, rubrikerna och knapparna i \(m.name)." : "Bandet för \(m.name), som kommer i en senare version."
             out.append(Sign(kind: .colour, symbol: m.symbol, dayHex: m.dayHex, nightHex: m.nightHex, name: "\(m.name) · \(colourWords[m.key] ?? "")", meaning: built, mark: nil))
         }
+        // 0.8 Sinne: the five feeling words and the print button. Marks of their own screens, not `Mark` cases: they carry no state.
+        for f in Feeling.all {
+            out.append(Sign(kind: .mark, symbol: f.symbol, dayHex: nil, nightHex: nil, name: f.word, meaning: "Hur det kändes: ett ord du tryckte på, aldrig en siffra. Säger inget om bra eller dåligt.", mark: nil))
+        }
+        out.append(Sign(kind: .mark, symbol: "printer", dayHex: nil, nightHex: nil, name: "Skriv ut", meaning: "Skriver ut sidan på A4; på Mac kan du också spara den som PDF.", mark: nil))
         out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
         return out
@@ -265,6 +281,88 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.8", date: date, intro: "En ny del: Sinne, för samtal, dagbok och hur det känns, utan siffror och utan råd. Dessutom ”Skriv ut” för behandlaren och ”Öppna det första direkt” på Mac. Båda enheterna måste uppdateras, och dataformatet är nu 5.", groups: [
+            ReleaseGroup("Sinne: ny del", [
+                "Ny del i indigo: samtal med psykolog, kurator eller terapeut, en dagbok, hur det känns just nu och vem du kan ringa, på en sida.",
+                "Före: bandet Sinne var blekt och sa ”kommer”. Nu: bandet är i full färg och öppnar en egen sida.",
+                "Bandet på första skärmen visar till exempel ”2 samtal · 5 i dagboken”; utan något skrivet står ”inget skrivet än”.",
+                "Tre rutor överst: ”samtal”, ”i dagboken” och ”formulärsvar”. De räknar bara det som är skrivet, aldrig dagar.",
+                "Två lika stora knappar: ”Skriv i dagboken” i full färg (på Mac också ⌘N) och ”Nytt samtal” med ram.",
+                "Under dem står den lilla knappen ”Inför samtalet”; med ”Vi två” finns en per person.",
+                "Ni båda ser varandras Sinne; det är valt så, och det finns ingen dold del.",
+                "Appen bedömer ingenting: den säger aldrig om ett ord, en rad eller en summa är bra eller dåligt, och den ger inga råd.",
+            ]),
+            ReleaseGroup("Hur känns det just nu?", [
+                "Ett kort med fem ord: Tungt, Lite tungt, Okej, Bra och Riktigt bra. Varje ord har en väderbild: regn, moln, sol bakom moln, liten sol och stor sol.",
+                "Ett tryck på ett ord sparar det med dagens dag och klockslag. Ett meddelande säger ”Sparat” med ordet och tiden, och du kan ångra direkt.",
+                "Orden är aldrig siffror, och inget räknas: inga serier, ingen summa och ingen skuld. En dag utan tryck lämnar inget hål.",
+                "”Senaste två veckorna” visar de sju senaste tryckningarna med dag, klockslag och ord; ett tryck på en rad ändrar ordet, lägger till några ord eller tar bort den.",
+                "Bladet ”Ändra känslan” har Känsla, Dag, Klockan (TT:MM) och Några ord, med Avbryt och Spara; på Mac är Escape Avbryt.",
+            ]),
+            ReleaseGroup("Dagbok, samtal och Inför samtalet", [
+                "”Dagbok · N” visar dina egna rader, nyaste först: dag, klockslag och texten. Fem visas, och ”Visa alla N” öppnar resten.",
+                "Bladet ”Ny rad i dagboken” har Dag (Apples kalender) och ”Vad vill du skriva?”; klockslaget sätts när du sparar, och en gammal rad kan ändras eller tas bort.",
+                "”Samtal · N” är samma besök som i Tidslinje, med sorten samtal: inget är flyttat eller kopierat. Ett kommande samtal har märket Bokad eller Planerad.",
+                "Bladet ”Nytt samtal” har Dag, Status (Klar eller Bokad), Med vem, Rubrik, Vad pratade vi om och Kostnad; gamla kontakter går att välja.",
+                "”Inför samtalet” är en lugn sida med det du skrivit sedan förra samtalet: känslor och dagbok, och när nästa samtal är bokat.",
+                "Finns inget tidigare samtal visas de senaste 30 dagarna; är inget skrivet står ”Inget skrivet sedan dess.”",
+            ]),
+            ReleaseGroup("Det som stressar, det som lugnar, sömn och HRV", [
+                "”Det som stressar” och ”Det som lugnar” är två listor med korta rader som du skriver själv, ordnade efter bokstav; ”Lägg till” öppnar ett litet blad.",
+                "På en bred Mac står de två listorna och ”Vem kan jag ringa?” i en kolumn till höger; i ett smalare fönster står korten under varandra.",
+                "”Sömn och HRV” visar bredvid varandra sömnen, i snitt per natt de senaste 7 nätterna med antal nätter som har mätning, och HRV-meningen från Kondition och kropp.",
+                "Kortet säger ”Appen säger inget om orsaker”: sömn och HRV står bara bredvid varandra. Saknas en mätning står ”ingen mätning”.",
+            ]),
+            ReleaseGroup("Formulär för vården", [
+                "Kortet ”Formulär för vården” sparar summan av ett formulär som vården gett dig: PHQ-9, GAD-7 eller MADRS-S, eller ett annat du själv namnger.",
+                "Du skriver av summan från pappret; den visas som ”7 av 27” (PHQ-9 högst 27, GAD-7 högst 21, MADRS-S högst 54), med dag och var den fylldes i.",
+                "Aldrig färger, nivåer eller ord som ”lätt” eller ”svår”: appen bedömer inte summan, och den ställer inte frågorna själv.",
+                "Bladet ”Nytt formulärsvar” har Formulär, Summa (en siffra, med plus och minus), Dag, Var och Anteckning; summan måste rymmas i formuläret.",
+                "”Visa för vården” är en lugn sida med varje formulär och alla summor, äldst först, att visa upp; den finns när något är inskrivet.",
+            ]),
+            ReleaseGroup("Vem kan jag ringa?", [
+                "Ett kort med sex nummer: 112, 1177, Psykiatri och beroendejouren i Norrköping, Självmordslinjen, Jourhavande medmänniska och Anhöriglinjen.",
+                "Varje rad har en ringlänk med numret, öppettider där de är kontrollerade, en kort rad om vad linjen är, och en källa med dagen då den kollades, 2026-11-30.",
+                "Öppettider står bara där de är kontrollerade; för två linjer hänvisar raden till deras webbplats.",
+                "En rad nämner utlandet: 112 fungerar i hela EU, men de svenska linjerna går kanske inte att nå därifrån.",
+                "Appen ringer inget själv; ett tryck på numret startar samtalet i telefonen.",
+            ]),
+            ReleaseGroup("Mac: Öppna det första direkt", [
+                "Före: i Läkemedel, Blodvärden, Hälsoärenden och Livslängd stod ”Inget valt” till höger tills du klickade på en rad.",
+                "Nu: det första i listan öppnas till höger direkt. Ett du själv valt ligger kvar, och är listan tom händer ingenting.",
+                "Du slår av och på det i Inställningar under ”Den här enheten”, med ”Öppna det första direkt”. Det är påslaget från början och gäller bara den enheten.",
+                "På iPhone finns inte inställningen, och ingenting är ändrat där.",
+            ]),
+            ReleaseGroup("Kroppsvård: Skriv ut", [
+                "Före: ”Visa för behandlaren” kunde bara visas på skärmen. Nu: knappen ”Skriv ut” med en skrivare ger en ren A4-sida.",
+                "Sidan har namnet, ”Kroppsvård — för behandlaren”, dagen den gjordes, smärtlinjen för 12 månader (0–10), de fem senaste behandlingarna och appens vanliga rad längst ner.",
+                "På Mac öppnas skrivarfönstret, som också kan spara sidan som PDF. På iPhone öppnas Apples utskriftsblad.",
+                "Sidan är svart och grå på vitt, och den visar bara det du redan skrivit in.",
+            ]),
+            ReleaseGroup("Mac-appens filnamn", [
+                "Före: Mac-appen hette ”AMSHealthMgt.app” som fil. Nu heter filen ”AMS Health Mgt.app”.",
+                "En uppdatering via TestFlight behåller det gamla filnamnet; bara en ny installation får det nya.",
+            ]),
+            ReleaseGroup("Tecken", [
+                "De fem orden har varsitt väder som tecken i ”Tecken i appen”: regn (Tungt), moln (Lite tungt), sol bakom moln (Okej), liten sol (Bra) och stor sol (Riktigt bra).",
+                "Alla fem betyder samma sak: hur det kändes, ett ord och aldrig en siffra. De är inte betyg och har ingen färg som säger bra eller dåligt.",
+                "Skrivaren är tecknet för ”Skriv ut”. Indigo betyder bara Sinne; rött är fortfarande bara Försenad och bärnsten bara att något saknas.",
+            ]),
+            ReleaseGroup("Dataformat 5", [
+                "Nytt sparat: en rad i Sinne (känsla, dagbok, det som stressar eller lugnar) och ett formulärsvar. Dataformatet är nu 5.",
+                "Uppdatera BÅDA enheterna till 0.8 innan du skriver något i Sinne. En enhet som ännu har 0.7 visar allt men sparar ingenting, och säger ”Uppdatera den här enheten först”.",
+                "Det du redan skrivit är orört: besöken, åtgärderna och allt annat finns kvar och ändras inte.",
+                "På en Mac väljer du macOS-versionen i TestFlight, inte iPhone-versionen.",
+            ]),
+            ReleaseGroup("Guiden", [
+                "Guidens del ”Sinne” är ny med nio rader och en bild som görs; ”Kroppsvård” och ”Ni två” har en ändrad rad; ”Tecken i appen” har sex nya tecken.",
+            ]),
+            ReleaseGroup("Bra att veta", [
+                "Appen ställer inte formulärfrågorna själv: orden i PHQ-9, GAD-7 och MADRS-S får inte ändras, så du skriver av summan från pappret.",
+                "Appen läser inte ”Sinnestillstånd” i Apple Hälsa; Sinne har bara det du själv skriver.",
+                "Allergier och Kostnader är fortfarande bleka och säger ”kommer”.",
+            ]),
+        ]),
         Release(version: "0.7.2", date: date, intro: "Mac först: alla delar använder nu det breda fönstret på Mac, de små knapparna har en liten bild före ordet, och Kroppsvård har den nya knappen ”Visa för behandlaren”. Inget nytt sparas, dataformatet är fortfarande 4.", groups: [
             ReleaseGroup("Mac: alla delar sida vid sida", [
                 "Före: bara Kroppsvård använde det breda Mac-fönstret sida vid sida; i övriga delar gick du till en ny sida och tillbaka.",
