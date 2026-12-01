@@ -1,0 +1,16 @@
+AMS Health Mgt 0.9 for Mac - what to test (Allergier, Nödkort, Medicinskt ID, Pollen)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (6): uppdatera BÅDA enheterna till 0.9 innan du skriver något i Allergier. En enhet med 0.8.1 visar allt men sparar inget.
+1. Klicka på bandet Allergier. Är det i full färg (senapsbrunt), och står tre rutor och två lika stora knappar överst?
+2. Använd ⌘N. Öppnas "Ny överkänslighet"? Skriv ett ämne och välj grupp och typ; Escape stänger bladet utan att spara.
+3. Lägg till en allergi med vald typ Allergi, sätt "Vården har kallat det anafylaxi" och "Bekräftad av vården", och spara. Står raden i kortet Allergier med "Anafylaxi" i fet stil (inte rött) och märket "På nödkortet"?
+4. Lägg till en Intolerans. Hamnar den i ett eget kort, och är "På nödkortet" avslaget från början?
+5. Öppna en rad, slå på "Gäller inte längre" med en dag och en orsak, och spara. Flyttar den till "Tidigare, gäller inte längre", och står den inte längre på nödkortet?
+6. "Lägg till penna": välj en månad inom 30 dagar och spara. Står "går ut …" bredvid namnet med ringen "Att göra", och finns en rad på Idag? Välj sedan en månad som har passerat: står "gick ut …" i rött?
+7. "Läkarens plan": skriv av några rader och spara. Står planen under pennan som en anteckning med formatering?
+8. "Ändra nödkortet": fyll i tillstånd, språk, blodgrupp med källa och två nödkontakter, och dra en kontakt till ny plats. Ändras ordningen?
+9. "Visa nödkortet": står huvudet med NÖDKORT och namnet, allergierna i den största texten och korten i ordning (adrenalinpenna, tillstånd, blodförtunnande, läkemedel, implantat, nödkontakter, blodgrupp sist)? Står det "Ej ifyllt" där inget är skrivet, och ingen anteckning, inget papper och ingen plantext?
+10. På nödkortet: "Skriv ut" öppnar skrivarfönstret med en A4-sida. Finns "Spara som PDF", och står samma kort på sidan med "Utskriven" och dagen?
+11. "Medicinskt ID …": står stegen och texterna per fält, och står det att Medicinskt ID bara finns på din iPhone? Klicka "Kopiera": står det "Kopierat" i två sekunder? Klicka "Klart, jag har fört över": säger kortet "Förd över" med dagen? Ändra nödkortet och öppna igen: står "Nödkortet har ändrats sedan …"?
+12. Lås appen (vänta 5 minuter eller starta om): finns knappen Nödkort på låssidan, och visar den bara kortet? Finns bara "Klar" längst ner? Slå av "Nödkortet får öppnas utan att låsa upp appen" och lås igen: är knappen borta?
+13. Profil: står "Överkänslighet" som en lista från Allergier med din gamla rad under som "Egen rad från förr"? Visa på mottagningen: står samma lista? Kortet "Pollen i Norrköping": står källan, och säger kortet att säsongen är över?
+14. Läs Inställningar > Så fungerar det (Allergier och Nödkort och Medicinskt ID), Tecken i appen och Nyheter 0.9: är varje mening sann mot det du ser?

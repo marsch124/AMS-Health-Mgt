@@ -1,0 +1,16 @@
+AMS Health Mgt 0.9 for iPhone - what to test (Allergier, Nödkort, Medicinskt ID, Pollen)
+Först: uppdatera BÅDA enheterna till 0.9 innan du skriver något i Allergier. Dataformatet är nytt (6); en enhet med 0.8.1 visar allt men sparar inget.
+1. Första skärmen: är bandet Allergier nu i full färg, och öppnar ett tryck en egen sida?
+2. Överst: står tre rutor och två lika stora knappar, "Lägg till överkänslighet" och "Visa nödkortet"?
+3. Tryck "Lägg till överkänslighet", skriv ett ämne, välj grupp och typ och spara. Står raden i rätt kort?
+4. Lägg till en allergi med "Vården har kallat det anafylaxi" och "Bekräftad av vården". Står "Anafylaxi" i fet stil (inte rött) med märket "På nödkortet"?
+5. Lägg till en Intolerans. Hamnar den i ett eget kort, och är "På nödkortet" avslaget från början?
+6. Öppna en rad, slå på "Gäller inte längre" med en dag och en orsak. Flyttar den till "Tidigare, gäller inte längre", och står den inte på nödkortet?
+7. "Lägg till penna": välj en månad inom 30 dagar. Står "går ut …" med ringen "Att göra", och finns en rad på Idag? Välj en månad som har passerat: står "gick ut …" i rött?
+8. "Ändra nödkortet": fyll i tillstånd, språk, blodgrupp med källa och en nödkontakt. Står "Ej ifyllt" kvar på det du lät vara tomt?
+9. "Visa nödkortet": står namnet i huvudet, allergierna i den största texten och korten i ordning, med nödkontaktens nummer som en ringlänk? Starta inget samtal.
+10. "Skriv ut" på nödkortet: öppnas Apples utskriftsblad med en A4-sida? Skriv inte ut om du inte vill.
+11. "Medicinskt ID …": står stegen och texterna per fält? "Kopiera" ger "Kopierat"; öppna Hälsa, klistra in en text i Medicinskt ID och bocka av "Inskrivet". Tryck "Klart, jag har fört över": står "Förd över" med dagen?
+12. Lås appen (vänta 5 minuter eller starta om): finns knappen Nödkort på låssidan, och visar den bara kortet? Finns bara "Klar" längst ner? Slå av "Nödkortet får öppnas utan att låsa upp appen" och lås igen: är knappen borta?
+13. Profil och Visa på mottagningen: står "Överkänslighet" som en lista från Allergier, med din gamla rad under som "Egen rad från förr"? Kortet "Pollen i Norrköping": står källan, och säger kortet att säsongen är över?
+14. Läs Inställningar > Så fungerar det (Allergier och Nödkort och Medicinskt ID), Tecken i appen och Nyheter 0.9: är varje mening sann mot det du ser?

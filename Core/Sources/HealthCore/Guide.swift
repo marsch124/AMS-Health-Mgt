@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.8.1"
+    public static let appVersion = "0.9"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -136,6 +136,26 @@ public enum Guide {
             "”Hemövningar” har ”Bocka av” eller ”Gjord idag”, ”4 av 7 dagar senaste veckan” och ”Påminnelse” en gång om dagen.",
             "”Behandlingar” är samma besök som i Tidslinje, med ställen, smärta före och efter, dagen efter och kostnad.",
         ]),
+        part("allergier", "Allergier", "allergens.fill", "allergier", [
+            "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”, den sista i bärnsten när något saknas.",
+            "Två lika stora knappar: ”Lägg till överkänslighet” i full färg och ”Visa nödkortet” med ram.",
+            "Kortet ”Nödkort” visar kortets första rader och om det öppnas utan upplåsning; ”Ändra nödkortet” och ”Medicinskt ID” ligger under.",
+            "Varje typ har ett eget kort med ämne, reaktion, visshet och ”På nödkortet”; allergi, intolerans och biverkning hålls isär.",
+            "”Adrenalinpenna” har en rad per penna och när den går ut; inom 30 dagar står ”Att göra”, efter datumet rött ”gick ut”.",
+            "”Läkarens plan” är planen avskriven från pappret, med pappret bredvid; appen skriver aldrig en plan själv.",
+            "”Tidigare, gäller inte längre” sparar det som inte gäller längre som historik, och det står aldrig på nödkortet.",
+            "”Pollen i Norrköping” visar prognosen från pollenrapporten.se oförändrad, med nivåns ord; utanför säsong säger kortet det.",
+            "”Källor och hjälp” har länkar med den dag de kontrollerades; appen jämför aldrig en överkänslighet med dina läkemedel.",
+        ]),
+        part("nodkort", "Nödkort och Medicinskt ID", "cross.case.fill", "allergier", [
+            "Huvudet i delens färg har ordet ”NÖDKORT”, namnet stort och födelsedag och språk.",
+            "Under huvudet står ”Överkänslighet” i den största texten, med ”ANAFYLAXI” först när du satt det.",
+            "Små kort står i den ordning en ambulans läser dem: adrenalinpenna, tillstånd, blodförtunnande, läkemedel, implantat, viktigt att veta.",
+            "Det som inte är ifyllt står som ”Ej ifyllt” i grått, aldrig som ”Inga”.",
+            "Nödkontakterna har sitt nummer som en ringlänk, och blodgruppen står sist och liten.",
+            "”Skriv ut” ger kortet på A4, ”Medicinskt ID …” ger texter att kopiera till Apples Medicinskt ID, och ”Klar” stänger.",
+            "Från låssidan öppnas samma kort med bara ”Klar”, och det visar aldrig anteckningar, papper, planens text eller antal pennor.",
+        ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
             "”Senaste provet” visar senaste provtillfället; ”Alla värden” visar alla.",
@@ -172,7 +192,7 @@ public enum Guide {
             "Överst väljer du person, och tre rutor visar ålder, dagar sedan översyn och ”uppgifter saknas”.",
             "Knappen ”Ändra profil” står bredvid rutorna på Mac och under dem på iPhone.",
             "Kortet med namnet visar Född, Personnummer när det finns och Listad på; en bärnstensbricka säger vad som saknas.",
-            "”Frågas vid varje besök” har Överkänslighet och Läkemedel just nu; läkemedlen kommer från listan, din gamla rad står under.",
+            "”Frågas vid varje besök” har Överkänslighet från Allergier och Läkemedel från Läkemedel; din gamla rad står under, ”Egen rad från förr”.",
             "”Visa på mottagningen” är en stor, lugn sida att hålla upp hos läkaren, och den är inte en journalhandling.",
             "”Skriv ut” och ”Dela som PDF” ger samma sida på A4; personnumret står bara där.",
         ]),
@@ -203,8 +223,8 @@ public enum Guide {
             "Appen visar era egna uppgifter och publicerade källor med datum.",
             "Den ger aldrig personliga medicinska råd och föreslår ingen behandling.",
             "Den säger aldrig om ett värde är bra eller dåligt, utan jämför bara med ditt eget tidigare värde.",
-            "En låst iPhone kan inte visa ett nödkort från en app, så fyll i Apples Medicinskt ID.",
-            "Öppna appen Hälsa, tryck på din bild uppe till höger och välj Medicinskt ID.",
+            "Appens nödkort syns inte på iPhones egen låsskärm; där syns bara Apples Medicinskt ID, som appen inte kan skriva i.",
+            "Fyll i det i appen Hälsa: tryck på din bild uppe till höger och välj Medicinskt ID; Allergier har texterna att kopiera.",
             "Slå på att det visas vid låst skärm, så når en hjälpare det via Nödsamtal.",
         ]),
     ]
@@ -240,8 +260,13 @@ public enum Guide {
         .noteActionSent: "Raden är lagd i PARAGON:s inkorg; i skrivrutan börjar den med ☑. Appen ändrar den inte där.",
         .onCard: "Uppgiften står på nödkortet, som kan öppnas utan att låsa upp appen.",
     ]
+    /// 0.9: the one place the ring and the red mark also mean a date on an adrenaline pen.
+    static let penMeaning = " Vid en adrenalinpenna: ringen är de 30 dagarna före månaden som står tryckt på pennan, och rött är när den har gått ut."
 
-    public static func meaning(of mark: Mark) -> String { meaningOverrides[mark] ?? mark.meaning }
+    public static func meaning(of mark: Mark) -> String {
+        let base = meaningOverrides[mark] ?? mark.meaning
+        return mark == .due || mark == .overdue ? base + penMeaning : base
+    }
 
     /// The Swedish word for each part's colour.
     static let colourWords: [String: String] = [
@@ -266,6 +291,11 @@ public enum Guide {
         for f in Feeling.all {
             out.append(Sign(kind: .mark, symbol: f.symbol, dayHex: nil, nightHex: nil, name: f.word, meaning: "Hur det kändes: ett ord du tryckte på, aldrig en siffra. Säger inget om bra eller dåligt.", mark: nil))
         }
+        // 0.9 Allergier: signs of the part's own screens. None carries a colour that grades anything.
+        out.append(Sign(kind: .mark, symbol: "ellipsis.rectangle", dayHex: nil, nightHex: nil, name: "Ej ifyllt", meaning: "Du har inte skrivit något här, och det betyder inte ”inga”. På nödkortet står ordet i grått.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "bold", dayHex: nil, nightHex: nil, name: "Anafylaxi", meaning: "Ett ord i fet stil som du själv ställer in när vården har använt det om en reaktion. Appen avgör det aldrig, och det är aldrig rött.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "calendar", dayHex: nil, nightHex: nil, name: "Pennan går ut …", meaning: "Grå rad med månaden som står tryckt på pennan, mer än 30 dagar bort. Det är ett datum, ingen uppmaning.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "circle.fill", dayHex: nil, nightHex: nil, name: "Pollenprick", meaning: "En prick för nivån i Norrköpings pollenprognos, alltid med nivåns eget ord, till exempel ”Höga”. Den säger inget om dig.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "printer", dayHex: nil, nightHex: nil, name: "Skriv ut", meaning: "Skriver ut sidan på A4; på Mac kan du också spara den som PDF.", mark: nil))
         out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
@@ -293,6 +323,116 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.9", date: date, intro: "En ny del: Allergier, med ett nödkort som kan öppnas utan att låsa upp appen, en guide till Apples Medicinskt ID och en pollenprognos för Norrköping. Dataformatet är nu 6, så uppdatera BÅDA enheterna till 0.9 innan du skriver något i Allergier.", groups: [
+            ReleaseGroup("Allergier: ny del", [
+                "Ny del i senapsbrunt: dina överkänsligheter, adrenalinpennan, nödkortet och Medicinskt ID på en sida.",
+                "Före: bandet Allergier var blekt och sa ”kommer”. Nu: bandet är i full färg och öppnar en egen sida.",
+                "Bandet på första skärmen visar till exempel ”3 överkänsligheter · penna går ut mars 2027”; utan något inskrivet står ”inget inskrivet än”.",
+                "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”; den sista blir bärnsten bara när något saknas.",
+                "Två lika stora knappar: ”Lägg till överkänslighet” i full färg (på Mac också ⌘N) och ”Visa nödkortet” med ram; med ”Vi två” väljer du person.",
+                "Appen skriver bara ner det du själv uppger: den drar aldrig slutsatser, gör aldrig en grupp större och bedömer aldrig en reaktion.",
+                "Appen jämför aldrig en överkänslighet med dina läkemedel. Fråga vården eller apoteket.",
+                "Vården har sin egen uppmärksamhetssignal i journalen; det här är din egen anteckning.",
+            ]),
+            ReleaseGroup("Överkänsligheter, typer och visshet", [
+                "Varje överkänslighet har Ämne, Grupp (läkemedel, kontrastmedel, narkos och bedövning, latex, mat, insekter, pollen, djur, hudkontakt eller annat) och Typ.",
+                "Typerna hålls isär: Allergi, Annan överkänslighet, Intolerans, Biverkning och Okänt. Varje typ har ett eget kort med sin korta förklaring.",
+                "Visshet är ”Bekräftad av vården” (med vem och när, om du vet) eller ”Misstänkt, egen uppgift”.",
+                "Reaktion skriver du med egna ord. Du kan också skriva när du först märkte det och när den senaste reaktionen var, som år, månad eller dag.",
+                "Anafylaxi är en brytare som du ställer in när vården har använt ordet. Appen avgör det aldrig, och ordet står i fet stil, aldrig rött.",
+                "”Substansgrupp enligt vården” finns för läkemedel, kontrastmedel och narkos och bedövning; du skriver bara det vården har skrivit, och appen lägger aldrig till en grupp.",
+                "Raderna står med anafylaxi först, sedan efter typ, grupp och ämne.",
+                "”Gäller inte längre” med dag och orsak flyttar en post till kortet ”Tidigare, gäller inte längre”; den tas inte bort och står aldrig på nödkortet.",
+                "En rad som lämnar en lista heter ”Ta bort” och kan ångras direkt. Anteckningen är en rik anteckning, och papper kan läggas till.",
+            ]),
+            ReleaseGroup("Adrenalinpenna och Läkarens plan", [
+                "Kortet ”Adrenalinpenna” visas alltid; utan någon står ”Ingen adrenalinpenna inskriven.”",
+                "Varje penna har namn och styrka som det står på pennan, månad och år då den går ut, antal 1–6 och var den förvaras; datumet kan vara ”Inte sagt”.",
+                "Raden visar namnet och ”går ut mars 2027” intill; har datumet passerat står ”gick ut …” i rött, och saknas datumet står ”datum saknas” i bärnsten.",
+                "En penna är bra till slutet av den månad som står på den. Appen ger inga råd om att förnya.",
+                "På första skärmens rad Idag står pennan från 30 dagar före månaden som är tryckt på den, med ringen ”Att göra”, och i rött när datumet har passerat.",
+                "”Läkarens plan” är planen för en allergisk reaktion, avskriven från pappret som en rik anteckning, med pappret som bilaga.",
+                "Appen skriver aldrig en plan själv, och planens text står inte på nödkortet; där står bara ”Skriftlig åtgärdsplan finns (i appen)”.",
+            ]),
+            ReleaseGroup("Nödkortet", [
+                "Nytt kort, ”Nödkort”, med ett färgat huvud som har ”NÖDKORT”, namnet stort och födelsedag, ålder och språk.",
+                "Under huvudet står ”Överkänslighet” i den största texten; ”ANAFYLAXI” står först på en rad där du ställt in det, och därefter typ, reaktion och visshet.",
+                "Har du själv valt ”Inga kända läkemedelsallergier” står den raden; annars, och när inget är skrivet, står ”Ej ifyllt”, aldrig ”Inga”.",
+                "Små kort i den ordning en ambulans läser: adrenalinpenna, tillstånd och diagnoser, blodförtunnande, läkemedel, implantat, viktigt att veta, nödkontakter och sist blodgrupp.",
+                "Blodförtunnande läkemedel (ATC-kod från B01A) har en egen rubrik; appen markerar ingen annan grupp.",
+                "Läkemedlen kommer från delen Läkemedel, och överkänsligheterna från listan i Allergier. Nödkontakterna har namn, relation och ett nummer som går att ringa.",
+                "Blodgruppen står sist och liten, ”enligt blodgivarkort”, med texten att vården alltid testar blodgruppen själv.",
+                "Kortet visar bara kortets egna fält: aldrig en anteckning, ett papper, planens text, hur många pennor du har eller en adress.",
+                "Längst ner står raden ”Uppgifter lämnade av personen själv · inte en journal” och knapparna ”Skriv ut”, ”Medicinskt ID …” och ”Klar”.",
+                "Kortet ”Nödkort · namn” på Allergier-sidan visar de första raderna och har knapparna ”Ändra nödkortet”, ”Medicinskt ID” och ”Visa”.",
+                "Bladet ”Nödkortet för …” ändrar tillstånd och diagnoser, implantat, viktigt att veta, språk, blodgrupp och nödkontakter.",
+                "Blodgruppen skriver du själv med källan ”blodgivarkort”; appen läser den inte från Apple Hälsa.",
+                "Personnumret står på kortet bara om du slår på ”Visa personnummer på nödkortet”.",
+                "”Skriv ut” ger en A4-sida med samma kort i samma ordning, stor text för överkänsligheterna och ”Utskriven” med dagen. På Mac kan du också spara den som PDF.",
+                "Ett tomt svar står som ”Ej ifyllt” överallt, och den bärnstensfärgade rutan räknar vad som saknas på kortet.",
+            ]),
+            ReleaseGroup("Nödkort utan upplåsning", [
+                "Före: appen öppnades bara efter Face ID, Touch ID eller lösenord. Nu: kortet kan läsas från appens låssida, om du tillåter det.",
+                "Det är påslaget från början: ”Nödkortet får öppnas utan att låsa upp appen” i bladet ”Nödkortet för …”, och du kan slå av det per person.",
+                "Låssidan har då en knapp ”Nödkort · namn” per person som tillåter det och vars kort inte är tomt, och raden ”Nödkortet kan läsas utan att låsa upp.”",
+                "Kortet från låssidan har bara knappen ”Klar”: ingen utskrift, ingen guide och ingen väg vidare in i appen.",
+                "Är filen inte läst än visas ingen knapp. Kortet väntar aldrig på något och stoppar aldrig låssidan.",
+                "Kortet på Allergier-sidan säger om det öppnas utan upplåsning eller bara när appen är upplåst.",
+                "Det här är den enda sidan som öppnas utan lås. Appens egen låsskärm på iPhone visar inget; där syns bara Apples Medicinskt ID.",
+            ]),
+            ReleaseGroup("Medicinskt ID på iPhone", [
+                "Appen kan inte skriva i Apples Medicinskt ID. Guiden ”Medicinskt ID …” ger i stället sex steg i Apples egna ord och texterna att skriva in.",
+                "Per fält står Apples namn (Hälsotillstånd, Anteckningar, Allergier, Läkemedel, Blodgrupp, Språk, Nödkontakter), texten under och knappen ”Kopiera”, som sedan säger ”Kopierat”.",
+                "Blodgrupp, språk och nödkontakter går inte att klistra in; där står att de väljs i Hälsa-appen.",
+                "Varje fält har ”Inskrivet” som du bockar av medan bladet är öppet; det sparas inte.",
+                "Under ”Så ser andra det” står hur en hjälpare öppnar Medicinskt ID på en låst iPhone, och att det i Sverige inte skickas med automatiskt i ett samtal till 112.",
+                "”Klart, jag har fört över” sparar dagen. Därefter säger kortet ”Förd över 2026-12-01”, ”Inte förd över än” eller ”Nödkortet har ändrats sedan …”.",
+                "Raden ”Nödkortet har ändrats sedan …” står när det som kortet säger har ändrats; ålder och sparningstid räknas inte, så en synk mellan enheterna ändrar den inte.",
+                "På Mac står att Medicinskt ID bara finns på iPhone, och att du kan kopiera härifrån.",
+                "Ett tomt kort ger ”Nödkortet är inte ifyllt än.” och inga fält.",
+            ]),
+            ReleaseGroup("Pollen i Norrköping", [
+                "Nytt kort ”Pollen i Norrköping” med prognosen från pollenrapporten.se.",
+                "Prognosens text och nivåernas ord visas oförändrade, med källan ”Palynologiska laboratoriet, Naturhistoriska riksmuseet”.",
+                "Nivåerna står som Inga halter, Låga, Låga till måttliga, Måttliga, Måttliga till höga, Höga, Höga till mycket höga och Mycket höga; en prick står alltid med nivåns ord.",
+                "Utanför säsongen, när prognosen är avslutad, står det på kortet och inga nivåer visas.",
+                "Det som hämtas är prognosen för Norrköping; den sparas inte bland dina uppgifter.",
+                "Appen kopplar inte pollenprognosen till dina överkänsligheter och säger inte vad den betyder för dig.",
+            ]),
+            ReleaseGroup("Profil, Visa på mottagningen och Idag", [
+                "Före: ”Överkänslighet” i Profil var en rad du skrev för hand. Nu: raden listar posterna från Allergier, och ”Inga kända läkemedelsallergier” när du valt det.",
+                "Din gamla skrivna rad står kvar under som ”Egen rad från förr”; ingenting försvinner.",
+                "”Visa på mottagningen” och A4-sidan har samma lista: ämne, typ och reaktion, och under varje rad visshet, ”först märkt” och varifrån uppgiften kom. Bara det som gäller står där.",
+                "Ändringsloggen har nu svenska ord för alla nya fält, till exempel ”på nödkortet”, ”går ut” och ”läkarens plan”.",
+                "Raden Idag får en rad för en penna som går ut inom 30 dagar, eller som har gått ut; ingenting annat från Allergier hamnar där.",
+            ]),
+            ReleaseGroup("Tecken", [
+                "Nytt tecken: ”På nödkortet” (en väska med kors) för en uppgift som står på nödkortet.",
+                "Nya tecken i ”Tecken i appen”: Ej ifyllt, Anafylaxi, Pennan går ut … och Pollenprick; ringen ”Att göra” och det röda ”Försenad” har fått en mening om pennans datum.",
+                "Senapsbrunt betyder bara Allergier. Rött är fortfarande bara Försenad och bärnsten bara att något saknas; en överkänslighet är aldrig röd eller bärnsten.",
+            ]),
+            ReleaseGroup("Dataformat 6", [
+                "Nytt sparat: en överkänslighet, en adrenalinpenna och nödkortets fält hos varje person. Dataformatet är nu 6.",
+                "Uppdatera BÅDA enheterna till 0.9 innan du skriver något i Allergier. En enhet som ännu har 0.8.1 visar allt men sparar ingenting, och säger ”Uppdatera den här enheten först”.",
+                "Det du redan skrivit är orört. Din gamla rad ”Överkänslighet” i Profil finns kvar.",
+                "På en Mac väljer du macOS-versionen i TestFlight, inte iPhone-versionen.",
+            ]),
+            ReleaseGroup("Guiden", [
+                "Två nya delar i ”Så fungerar det”: ”Allergier” med nio rader och ”Nödkort och Medicinskt ID” med sju, båda med en bild som görs.",
+                "Raden i ”Visa på mottagningen” och de tre raderna i ”Vad appen inte gör” är ändrade, och ”Tecken i appen” har fyra nya tecken.",
+            ]),
+            ReleaseGroup("Inte i 0.9", [
+                "Ingen widget och inget på iPhones egen låsskärm: bara Apples Medicinskt ID syns där, och det fyller du i själv med hjälp av guiden.",
+                "Claude läser inte allergipapper in i listan; du skriver av dem.",
+                "Ingen kontroll av en överkänslighet mot läkemedlen, och inga varningar.",
+                "Ingen FHIR-export.",
+                "Appen skriver aldrig i Apples Medicinskt ID, och den hämtar inte blodgruppen från Apple Hälsa.",
+            ]),
+            ReleaseGroup("Bra att veta", [
+                "Pollenprognosen är inget råd och inte en uppgift om dig; nivåerna står som de är.",
+                "Kostnader är fortfarande blekt och säger ”kommer”.",
+            ]),
+        ]),
         Release(version: "0.8.1", date: date, intro: "Anteckningar med formatering i alla delar, och Retur sparar aldrig mer: Retur ger en ny rad, och på Mac sparar du med ⌘Retur. Inget nytt fält sparas och dataformatet är fortfarande 5, men uppdatera BÅDA enheterna.", groups: [
             ReleaseGroup("Anteckningar med formatering", [
                 "Före: en anteckning var vanlig text utan formatering. Nu: varje längre anteckningsruta i appen kan ha fet, kursiv, understruken och genomstruken text, rubriker, punktlistor och åtgärdsrader.",
