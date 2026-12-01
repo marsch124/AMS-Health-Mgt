@@ -73,6 +73,7 @@ struct KostnaderScreen: View {
                 Task { try? await Task.sleep(nanoseconds: 400_000_000); sheet = .editVisit(e) }
             }
         case .editVisit(let e): TidslinjeEditView(entry: e, module: visitModule).visaSheetFrame()
+        case .reimbursement: ReimbursementView()
         }
     }
 
@@ -110,6 +111,7 @@ struct KostnaderScreen: View {
         VStack(spacing: 8) {
             tiles
             ArendeTwinButtons { newPayment } b: { newCost }.fixedSize(horizontal: false, vertical: true)
+            HStack { SmallButton(word: "Kvitton för ersättning", module: m, symbol: "doc.richtext") { sheet = .reimbursement }.accessibilityIdentifier("kostnader-reimbursement"); Spacer(minLength: 0) }
         }
     }
 
@@ -348,11 +350,13 @@ enum KostnaderSheet: Identifiable {
     case payment(existing: Payment?, person: String, kind: String)
     case visit(String)
     case editVisit(TimelineEntry)
+    case reimbursement
     var id: String {
         switch self {
         case .payment(let e, let p, let k): return "payment-\(e?.id ?? "new")-\(p)-\(k)"
         case .visit(let i): return "visit-\(i)"
         case .editVisit(let e): return "edit-\(e.id)"
+        case .reimbursement: return "reimbursement"
         }
     }
 }

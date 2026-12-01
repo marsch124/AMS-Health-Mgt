@@ -8,6 +8,10 @@ struct TidslinjeEditView: View {
     let module: Module
     @State private var entry: TimelineEntry
     @State private var costText: String
+    /// 0.11: the receipt of the fee. `receiptCost` is the text the "Från kvittot" mark belongs to; `offer` a different figure the receipt shows.
+    @StateObject private var fill = ReceiptFill()
+    @State private var receiptCost: String?
+    @State private var offer: String?
     @Environment(\.colorScheme) private var scheme
     /// The person's cases (and any case the visit already points to), to pick from.
     private var ownCases: [Condition] {
@@ -87,6 +91,12 @@ struct TidslinjeEditView: View {
                 Section("Kostnad") {
                     HStack { TextField("Belopp", text: $costText).multilineTextAlignment(.leading).accessibilityIdentifier("tidslinje-edit-cost").autocorrectionDisabled().macTypingRow("Belopp"); Text("kr").foregroundStyle(.secondary) }
                     if !costOK { Text("Skriv beloppet som 650 eller 1 150,50.").font(.footnote).foregroundStyle(.secondary) }
+                    if let rc = receiptCost, rc == costText { MarkLabel(mark: .fromReceipt).accessibilityIdentifier("tidslinje-edit-cost-mark") }
+                    if let o = offer, o != costText {
+                        ReceiptOffer(word: "Kvittot visar \(o) kr.") { costText = o; receiptCost = o; offer = nil }.accessibilityIdentifier("tidslinje-edit-cost-offer")
+                    }
+                    KvittoPickButton(module: module, id: "tidslinje-edit-read-receipt") { fill.pick($0) }
+                    ReceiptFillStatus(fill: fill)
                     if (Sv.number(costText).value ?? 0) > 0 {
                         Picker("Räknas mot högkostnadsskyddet", selection: $entry.ceiling) {
                             Text("Enligt typ").tag("")
@@ -104,6 +114,13 @@ struct TidslinjeEditView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar { VisaEditToolbar(canSave: canSave, cancel: { dismiss() }, save: save) }
+            .onAppear {
+                fill.onRead = { r in
+                    guard let t = r.total, t > 0 else { return }
+                    let text = Sv.text(t)
+                    if costText.trimmingCharacters(in: .whitespaces).isEmpty { costText = text; receiptCost = text; offer = nil } else { offer = text }
+                }
+            }
         }
     }
 
@@ -114,6 +131,7 @@ struct TidslinjeEditView: View {
         e.day = e.day.trimmingCharacters(in: .whitespaces)
         e.cost = costText.trimmingCharacters(in: .whitespaces).isEmpty ? nil : Sv.number(costText).value
         if (e.cost ?? 0) <= 0 { e.ceiling = "" }
+        if let id = fill.file(person: e.meta.personID, store: store), !e.receiptIDs.contains(id) { e.receiptIDs.append(id) }
         store.put(e, in: \.timeline)
         dismiss()
     }
