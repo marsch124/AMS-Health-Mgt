@@ -1,0 +1,16 @@
+AMS Health Mgt 0.11 for Mac - what to test (Läs kvitto, Kvitton för ersättning)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (8): uppdatera BÅDA enheterna till 0.11 innan du sparar ett kvitto. En enhet med 0.10 visar allt men sparar inget.
+1. Öppna Kostnader. Står två lika stora knappar överst, "Nytt apoteksköp" och "Läs kvitto", och "Kvitton för ersättning" under dem?
+2. Dra ett foto eller en PDF av ett apotekskvitto till sidan Kostnader. Öppnas granskningen med fotot, och är dag, apotek, belopp och kvittots rader ifyllda?
+3. Har varje ifyllt värde märket "Från kvittot"? Klicka på märket: visas en ruta runt platsen på fotot där värdet stod?
+4. Är raderna uppdelade i Recept och Receptfritt? Byt en rad. Ändras det som räknas mot högkostnadsskyddet?
+5. Står en rad med ett av dina läkemedel kopplad till det läkemedlet?
+6. Om kvittot visar apotekets egen summa mot högkostnadsskyddet: står en mening när appens summa skiljer sig?
+7. Spara. Står köpet i "Alla kostnader", och ligger fotot i Dokument med ett namn som "2026-12-01 Apotek … kr"? Har läkemedlets "uttag kvar" minskat med ett?
+8. Läs in samma kvitto igen. Står "Det här kvittot finns redan" med "Hoppa över" och "Spara ändå"? Välj Hoppa över.
+9. Välj "Läs kvitto" och sedan "Ta bild med iPhone". Tar telefonen bilden, och kommer den in i granskningen?
+10. Välj flera kvittofiler på en gång. Står "Kvitto 1 av …", och kommer du till nästa efter Spara?
+11. Öppna ett besök i Tidslinje och välj "Läs kvitto". Fylls Kostnad i med märket "Från kvittot"? Escape stänger utan att spara.
+12. Tandvård, "Lägg till åtgärd": fyller "Läs kvitto" i Pris, Referenspris och Ersättning från ett tandläkarkvitto?
+13. "Kvitton för ersättning": välj person, Från och Till. Har kostnader utan kvitto märket "Kvitto saknas"? Ger "Skapa PDF" en A4-sida med listan och sedan ett kvitto per sida?
+14. Läs Inställningar > Så fungerar det (Kostnader), Tecken i appen (Från kvittot) och Nyheter 0.11: är varje mening sann mot det du ser?

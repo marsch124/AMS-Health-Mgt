@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.10"
+    public static let appVersion = "0.11"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -158,11 +158,11 @@ public enum Guide {
         ]),
         part("kostnader", "Kostnader", "banknote.fill", "kostnader", [
             "Tre rutor överst: ”kr senaste 12 månaderna” och ”kvar till frikort” för vård och för läkemedel; ”Vi två” ger ett block per person.",
-            "Två knappar: ”Nytt apoteksköp” i full färg och ”Ny kostnad” för en kostnad som inte hör till ett besök.",
+            "Två knappar: ”Nytt apoteksköp” och ”Läs kvitto”, som fyller i köpet från ett foto av kvittot.",
+            "Det som lästs har märket ”Från kvittot”; ett tryck visar var på fotot det stod, och inget sparas före Spara.",
             "Korten ”Högkostnadsskydd, vård” och ”läkemedel” säger ”ungefär” hur mycket som är betalt, med en list och periodens dagar.",
-            "”År för år” har en rad per år med antal och summa, och på Mac beloppen per typ i kolumner.",
-            "”Alla kostnader” har dag, vad, typ, ”Räknas” och belopp; chips väljer typ, och ett tryck öppnar besöket eller köpet.",
-            "”Så fungerar skydden” har reglerna med källa och dag; Regionen räknar det som gäller, och appen lovar ingen återbetalning.",
+            "”Alla kostnader” har dag, vad, typ, ”Räknas” och belopp; chips väljer typ, och ett tryck öppnar raden.",
+            "”Kvitton för ersättning” gör en PDF med valda kostnader och kvitton, till exempel för en försäkring.",
         ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
@@ -331,6 +331,73 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.11", date: date, intro: "Kvitto: ett foto av kvittot fyller i köpet åt dig. Appen läser kvittot på enheten först, gratis och utan att något skickas, och frågar Claude bara när den är osäker. Dessutom Läs kvitto på besök och tandvård, och en PDF med kvitton för ersättning. Dataformatet är nu 8, så uppdatera BÅDA enheterna till 0.11 innan du sparar ett kvitto.", groups: [
+            ReleaseGroup("Läs kvitto", [
+                "Före: du skrev av beloppet från kvittot för hand. Nu: knappen ”Läs kvitto” på Kostnader fyller i dag, apotek, belopp och kvittots rader åt dig.",
+                "Kostnader har nu två lika stora knappar överst: ”Nytt apoteksköp” och ”Läs kvitto”. ”Ny kostnad” finns kvar under dem.",
+                "Bladet ”Nytt apoteksköp” har också ”Läs kvitto” överst, så att du kan läsa in ett kvitto på ett köp du redan börjat skriva.",
+                "Inget sparas förrän du trycker Spara. Avbryt slänger det som lästs, och Escape är Avbryt på Mac.",
+            ]),
+            ReleaseGroup("Ta bilden", [
+                "På iPhone: ”Skanna kvitto” öppnar Apples pappersskanner, som hittar kvittots kanter, rätar upp det och gör blek text skarpare.",
+                "På iPhone kan du också välja en bild ur Bilder eller en fil.",
+                "På Mac: släpp ett foto eller en PDF på sidan Kostnader, välj en fil, eller välj ”Ta bild med iPhone” för att fotografera med telefonen.",
+                "Digitala kvitton: öppna en PDF eller bild från Mail i AMS Health Mgt. Appen frågar ”Kvitto eller dokument?”.",
+                "Flera kvitton på en gång: skanna eller välj flera, och appen visar dem ett i taget, ”Kvitto 1 av 4”.",
+            ]),
+            ReleaseGroup("Så läses kvittot", [
+                "Först läser enheten själv med Apples textläsning. Det är gratis, och inget lämnar enheten.",
+                "Bara när enheten inte hittar både dag och belopp frågar appen Claude, om du har en nyckel och läsningen är påslagen. Det kostar ungefär 50 öre per kvitto.",
+                "Till Claude skickas bara en kopia av fotot där personnummer är svärtade, precis som för andra papper.",
+                "Varje rad på kvittot blir en rad i köpet. En rad som har samma namn som ett av dina läkemedel kopplas till det.",
+                "Raderna delas i Recept och Receptfritt. Bara receptraderna räknas mot högkostnadsskyddet för läkemedel; du kan ändra valet på varje rad.",
+            ]),
+            ReleaseGroup("Kontrollera det som lästs", [
+                "Varje värde som lästs av kvittot har det nya märket ”Från kvittot”.",
+                "Ett tryck på märket visar fotot med en ruta runt platsen där värdet stod.",
+                "Står apotekets egen summa mot högkostnadsskyddet på kvittot, jämför appen den med sin. Skiljer de mer än 1 kr säger en mening det; apotekets siffra är den som gäller.",
+                "Finns samma köp redan (samma person, dag, belopp och apotek) står ”Det här kvittot finns redan”, med ”Hoppa över” och ”Spara ändå”.",
+            ]),
+            ReleaseGroup("När du sparar", [
+                "Fotot sparas orört i Dokument och i din pappersmapp med ett tydligt namn, till exempel ”2026-12-01 Apotek Hjärtat 245 kr”.",
+                "För varje receptrad som hör till ett läkemedel minskar ”uttag kvar” på receptet med ett. Ändrar du köpet senare dras inget uttag en gång till.",
+                "Köpet räknas i Kostnader som förut; har kvittot receptfria rader står bara receptdelen i skyddets list.",
+            ]),
+            ReleaseGroup("Läs kvitto på besök och tandvård", [
+                "I besökets ändringsblad finns ”Läs kvitto”: det fyller i Kostnad och sparar kvittot på besöket.",
+                "I ”Ny åtgärd” och ”Ändra åtgärd” i Tandvård fyller ”Läs kvitto” i Pris, Referenspris och Ersättning från tandläkarens kvitto.",
+                "Fält som redan är ifyllda skrivs inte över utan att du ser det, och allt som lästs har märket ”Från kvittot”.",
+            ]),
+            ReleaseGroup("Kvitton för ersättning", [
+                "Ny knapp på Kostnader: ”Kvitton för ersättning”. Välj person, dagarna Från och Till, och vilka typer av kostnader.",
+                "Listan visar varje kostnad; en kostnad utan foto av kvittot har bärnstensmärket ”Kvitto saknas”, så att du ser vad som fattas.",
+                "”Skapa PDF” ger en A4-sida med alla kostnader och summan, och sedan varje kvitto på en egen sida. Du kan skriva ut eller dela den.",
+                "Bra till en sjukvårdsförsäkring eller arbetsgivarens friskvårdsbidrag. Appen säger aldrig vad som ersätts.",
+            ]),
+            ReleaseGroup("Tecken", [
+                "Nytt tecken: ”Från kvittot” (ett kvitto) för ett värde som lästs av ett kvittofoto och som du kontrollerar innan du sparar.",
+                "”Räknas” betyder som förut bara att en kostnad räknas mot ett högkostnadsskydd. Bärnsten betyder fortfarande bara att något saknas.",
+            ]),
+            ReleaseGroup("Dataformat 8", [
+                "Nytt sparat på ett köp: kvittots rader (text, belopp, Recept eller Receptfritt, läkemedel), apotekets egen summa, vem som läste kvittot, var värdena stod och vilka uttag som redan dragits.",
+                "Dataformatet är nu 8. Uppdatera BÅDA enheterna till 0.11 innan du sparar ett kvitto.",
+                "En enhet som ännu har 0.10 visar allt men sparar ingenting, och säger ”Uppdatera den här enheten först”.",
+                "Köp du redan sparat är orörda och räknas som förut.",
+            ]),
+            ReleaseGroup("Guiden", [
+                "Kostnader i ”Så fungerar det” har tre nya rader: Läs kvitto, märket ”Från kvittot” och Kvitton för ersättning.",
+                "”Tecken i appen” har det nya tecknet ”Från kvittot”.",
+            ]),
+            ReleaseGroup("Inte i 0.11", [
+                "Ingen koppling till apotekens egna appar eller till 1177; kvittot kommer alltid från ett foto eller en fil.",
+                "Appen läser inte receptfria köp in i Läkemedel; den kopplar bara rader till läkemedel som redan står i listan.",
+                "Kvittots rader kan inte flyttas mellan två köp.",
+            ]),
+            ReleaseGroup("Bra att veta", [
+                "Apotekens kvitton ser olika ut. Kontrollera alltid beloppet mot kvittot innan du sparar.",
+                "Termokvitton bleknar; fotografera dem gärna samma dag.",
+            ]),
+        ]),
         Release(version: "0.10", date: date, intro: "En ny del: Kostnader, med de två högkostnadsskydden räknade ungefär, och en läkarsida i den ordning en husläkare läser. Dessutom ”Skriv ut ärendet” i Hälsoärenden. Dataformatet är nu 7, så uppdatera BÅDA enheterna till 0.10 innan du skriver något i Kostnader.", groups: [
             ReleaseGroup("Kostnader: ny del", [
                 "Ny del i gråbrunt: alla kostnader appen redan känner till, på en sida, och hur långt du har kommit mot de två högkostnadsskydden.",

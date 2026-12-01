@@ -1,0 +1,13 @@
+AMS Health Mgt 0.11 for iPhone - what to test (Läs kvitto, Kvitton för ersättning)
+Dataformatet är nytt (8): uppdatera BÅDA enheterna till 0.11 innan du sparar ett kvitto. En enhet med 0.10 visar allt men sparar inget.
+1. Öppna Kostnader. Står "Nytt apoteksköp" och "Läs kvitto" överst, och "Kvitton för ersättning" under dem?
+2. Tryck "Läs kvitto" > "Skanna kvitto" och fotografera ett apotekskvitto. Hittar skannern kanterna, och fylls dag, apotek, belopp och rader i?
+3. Har varje ifyllt värde märket "Från kvittot"? Tryck på märket: visas en ruta på fotot där värdet stod?
+4. Är raderna uppdelade i Recept och Receptfritt, och står en rad med ett av dina läkemedel kopplad till det?
+5. Spara. Står köpet i "Alla kostnader", ligger fotot i Dokument, och har läkemedlets "uttag kvar" minskat med ett?
+6. Skanna samma kvitto igen. Står "Det här kvittot finns redan"? Tryck "Hoppa över".
+7. Skanna tre kvitton i samma skanning. Står "Kvitto 1 av 3"?
+8. I Mail: öppna en PDF-bilaga från ett apotek och välj AMS Health Mgt. Frågar appen "Kvitto eller dokument?"?
+9. Läs kvitto på ett besök i Tidslinje (fyller Kostnad) och på en åtgärd i Tandvård (fyller Pris, Referenspris, Ersättning)?
+10. "Kvitton för ersättning": ger "Skapa PDF" en sida att dela eller skriva ut?
+11. Läs Så fungerar det (Kostnader), Tecken i appen och Nyheter 0.11: är varje mening sann?
