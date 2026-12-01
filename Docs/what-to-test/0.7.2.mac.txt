@@ -1,6 +1,6 @@
 AMS Health Mgt 0.7.2 for Mac - what to test (the wide window, symbols, Visa för behandlaren)
 1. Läkemedel, Blodvärden and Ärenden: is the list on the left, and does the chosen item open on the right without going to a new page?
-2. Vaccin, Tandvård, Tidslinje, Dokument, Kontakter, Livslängd and Profil: with a wide window, do the cards stand in two columns (main list left, the rest right)? Make the window narrow: do they go back to one column?
+2. Make the window fill the screen (Window › Fill). Vaccin, Tandvård and Dokument: do the smaller cards (Kommande, Kostnader, Att göra klart …) stand in a column on the right? Kontakter does the same while there is something to merge. Make the window narrow: one column again, in the old order?
 3. Does every small button have a symbol before its word (Ändra, Fyll i, Ångra, Lägg till åtgärd and the others)?
 4. Kroppsvård > "Visa för behandlaren": do you see the pain line of the last 12 months and the last five treatments? Does "Klar" close it, and does Escape too?
 5. Read Settings > Nyheter 0.7.2: is every sentence true to what you see?

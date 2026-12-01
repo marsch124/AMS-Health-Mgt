@@ -44,11 +44,11 @@ struct MacSplit<ListPart: View, Detail: View>: View {
     @Binding var picked: AnyHashable?
     /// Shown on the right while nothing is chosen, e.g. "Klicka på ett läkemedel till vänster …".
     let hint: String
-    var listWidth: CGFloat = 440
+    var listWidth: CGFloat = 400
     @ViewBuilder let list: () -> ListPart
     @ViewBuilder let detail: (AnyHashable) -> Detail
     @State private var width: CGFloat = 0
-    static var minWide: CGFloat { 900 }
+    static var minWide: CGFloat { 800 }
 
     var body: some View {
         #if os(macOS)
@@ -60,12 +60,14 @@ struct MacSplit<ListPart: View, Detail: View>: View {
                     Group {
                         if let p = picked { detail(p).id(p).environment(\.macPick, nil) }
                         else {
+                            ScrollView {   // like the list beside it: keeps clear of the title bar
                             VStack(alignment: .leading, spacing: 6) {
                                 Text("Inget valt").font(.headline).foregroundStyle(.secondary)
                                 Text(hint).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             }
-                            .padding(16).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                            .padding(16).frame(maxWidth: .infinity, alignment: .topLeading)
                             .accessibilityIdentifier("mac-split-hint")
+                            }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -83,17 +85,26 @@ struct MacSplit<ListPart: View, Detail: View>: View {
 
 /// Main cards left, smaller cards in a side column on the right (Mac, wide); one column elsewhere — same order as before.
 struct MacColumns<Main: View, Side: View>: View {
-    var sideWidth: CGFloat = 340
+    var sideWidth: CGFloat = 300
     /// One column (iPhone, narrow window): the side cards first, as the page had them before 0.7.2.
     var sideFirst = false
     /// false: nothing for the side column right now — the main cards take the whole width.
     var hasSide = true
     @ViewBuilder let main: () -> Main
     @ViewBuilder let side: () -> Side
+    static var minWide: CGFloat { 880 }
+    /// Whether a page this wide shows the side column (Mac only).
+    static func sideBySide(_ width: CGFloat) -> Bool {
+        #if os(macOS)
+        return width >= minWide
+        #else
+        return false
+        #endif
+    }
     var body: some View {
         #if os(macOS)
         if !hasSide { VStack(alignment: .leading, spacing: 12) { main() } } else {
-        SideColumnLayout(sideWidth: sideWidth, minWide: 920) {
+        SideColumnLayout(sideWidth: sideWidth, minWide: Self.minWide) {
             VStack(alignment: .leading, spacing: 12) { main() }
             VStack(alignment: .leading, spacing: 12) { side() }.environment(\.inSideColumn, true)
         }

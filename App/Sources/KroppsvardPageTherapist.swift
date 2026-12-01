@@ -44,7 +44,7 @@ struct KroppsvardTherapistView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-therapist-done") }
+                ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() }.buttonStyle(.borderedProminent).tint(Modules.module("kroppsvard").ink(scheme)).keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-therapist-done") }
             }
         }
         .tint(m.ink(scheme))

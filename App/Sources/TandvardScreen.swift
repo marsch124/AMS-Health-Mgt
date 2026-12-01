@@ -23,6 +23,8 @@ struct TandvardScreen: View {
 
     private var filter: String { store.personFilter }
     private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
+    /// Mac, wide window (0.7.2): the smaller cards stand in a side column (same width rule as `MacColumns`).
+    private var macWide: Bool { MacColumns<EmptyView, EmptyView>.sideBySide(width) }
     private var shownPeople: [Person] { store.showsBoth ? store.data.livePeople : (store.activePerson.map { [$0] } ?? []) }
     private var who: (String) -> String { { store.showsBoth ? store.name(of: $0) : "" } }
 
@@ -47,24 +49,24 @@ struct TandvardScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading).padding(12).vaccinCardLook()
                     .accessibilityIdentifier("tandvard-empty")
                 } else {
-                    #if !os(macOS)
+                    if !macWide {
                     let coming = TandvardRules.coming(store.data, person: filter)
                     if !coming.isEmpty { comingCard(coming) }
-                    #endif
+                    }
                     visitsCard(TandvardRules.past(store.data, person: filter))
-                    #if !os(macOS)
+                    if !macWide {
                     let mouth = TandvardRules.wholeMouth(store.data, person: filter)
                     if !mouth.isEmpty { mouthCard(mouth) }
-                    #endif
+                    }
                     if !works.isEmpty { worksCard(works) }
-                    #if !os(macOS)
+                    if !macWide {
                     let costs = TandvardRules.costsByYear(store.data, person: filter)
                     if !costs.isEmpty { costsCard(costs) }
                     TandvardPageSupportCard(people: shownPeople, showsBoth: store.showsBoth, open: { sheet = $0 })
-                    #endif
+                    }
                 }
                 } side: {
-                    #if os(macOS)
+                    if macWide {
                     if !empty {
                         let coming = TandvardRules.coming(store.data, person: filter)
                         if !coming.isEmpty { comingCard(coming) }
@@ -74,7 +76,7 @@ struct TandvardScreen: View {
                         if !costs.isEmpty { costsCard(costs) }
                         TandvardPageSupportCard(people: shownPeople, showsBoth: store.showsBoth, open: { sheet = $0 })
                     }
-                    #endif
+                    }
                     TandvardPageSourcesCard(people: shownPeople)
                 }
                 Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary).padding(.top, 4)

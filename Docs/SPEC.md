@@ -414,7 +414,10 @@ Mac first, symbols on small buttons, and the therapist screen. No new stored fie
 
 **Layout on a wide Mac window (iPhone unchanged)**
 - Läkemedel, Blodvärden, Hälsoärenden (Ärenden): master-detail. The list stands on the left, the chosen item opens on the right in the same window; there is no push to a new page and back.
-- Vaccin, Tandvård, Tidslinje, Dokument, Kontakter, Livslängd, Profil: the cards stand in two columns when the window is wide (main list left, the other cards right). A narrow window keeps one column, as before.
+- `MacColumns` (App/Sources/MacLayout.swift): from 880 pt page width (Mac only; his screen is 1312 pt, so the window must fill it) the main cards stand left and the smaller cards in a 300 pt side column; rows there always stack (`inSideColumn`). Vaccin: side = Kommande, Slutför serien, Inför resa, Visa kort. Tandvård: side = Kommande besök, Hela munnen, Kostnader, Tandvårdsstöd, Källor. Dokument: side = Att göra klart. Kontakter: side = Slå ihop? (only when there is something to merge). Narrower: one column in the pre-0.7.2 order.
+- `MacSplit`: from 800 pt page width the list is 400 pt on the left and the item picked with `PickLink` opens on the right (picked row lightly shaded; before a pick, "Inget valt" + a hint, id `mac-split-hint`). Läkemedel, Blodvärden, Hälsoärenden and Livslängd (an area opens on the right). Narrower, and on the iPhone: ordinary pages.
+- Tidslinje and Profil keep one column (their tables need the whole width).
+- The Mac window starts at 1312 × 820 (was 1120 × 760).
 - Kroppsvård keeps its map-left / history-right layout from 0.7.
 
 **Symbols on small buttons (iPhone and Mac)**

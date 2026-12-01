@@ -269,7 +269,7 @@ public enum Guide {
             ReleaseGroup("Mac: alla delar sida vid sida", [
                 "Före: bara Kroppsvård använde det breda Mac-fönstret sida vid sida; i övriga delar gick du till en ny sida och tillbaka.",
                 "Nu, Läkemedel, Blodvärden och Hälsoärenden: listan står till vänster, och det du väljer öppnas till höger. Du går inte längre till en ny sida och tillbaka.",
-                "Nu, Vaccin, Tandvård, Tidslinje, Dokument, Kontakter, Livslängd och Profil: korten står i två kolumner när Mac-fönstret är brett, huvudlistan till vänster och resten till höger.",
+                "Vaccin, Tandvård och Dokument: när fönstret fyller skärmen står de mindre korten (Kommande, Kostnader, Att göra klart) i en kolumn till höger. Kontakter gör likadant när något kan slås ihop. Livslängd: området du klickar på öppnas till höger. Tidslinje och Profil har kvar en kolumn – deras tabeller behöver hela bredden.",
                 "Är fönstret smalt står korten som förut, under varandra.",
                 "På iPhone är inget ändrat.",
             ]),

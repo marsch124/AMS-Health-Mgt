@@ -25,7 +25,7 @@ struct HealthApp: App {
                 }   // device series: reload and refresh when the app opens (enheter lane)
         }
         #if os(macOS)
-        .defaultSize(width: 1120, height: 760)
+        .defaultSize(width: 1312, height: 820)   // 0.7.2: as wide as his screen, so list + detail and the side column fit
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("Importera dokument…") { NotificationCenter.default.post(name: .importPapers, object: nil) }.keyboardShortcut("i", modifiers: .command)

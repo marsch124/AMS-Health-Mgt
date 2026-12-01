@@ -23,6 +23,8 @@ struct VaccinScreen: View {
     private var today: String { Day.today }
     /// Columns side by side when there is room; two lines per dose on an iPhone and at the largest text sizes.
     private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
+    /// Mac, wide window (0.7.2): the smaller cards stand in a side column (same width rule as `MacColumns`).
+    private var macWide: Bool { MacColumns<EmptyView, EmptyView>.sideBySide(width) }
     private var mine: [VaccineDose] { store.data.of(store.data.doses, store.personFilter) }
     private var todo: [VaccineDose] { mine.filter { $0.given && VaccineRules.needsFinishing($0) }.sorted { $0.day > $1.day } }
 
@@ -32,17 +34,17 @@ struct VaccinScreen: View {
                 topRow
                 // Mac (0.7.2): the vaccination card on the left, the coming doses, travel and show buttons beside it.
                 MacColumns {
-                    #if !os(macOS)
+                    if !macWide {
                     upcomingCard
                     finishingCard
-                    #endif
+                    }
                     PartHeading(text: "Vaccinationskort", module: m).accessibilityIdentifier("vaccin-card")
                     diseaseCards
                 } side: {
-                    #if os(macOS)
+                    if macWide {
                     upcomingCard
                     finishingCard
-                    #endif
+                    }
                     travelCard
                     showCardButtons
                 }
