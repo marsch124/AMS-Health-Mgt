@@ -80,15 +80,15 @@ struct KostnaderScreen: View {
 
     private func left(_ kind: CeilingKind, today: String) -> String {
         if store.showsBoth {
-            return shownPeople.map { Sv.text(KostnaderRules.left(KostnaderRules.items(store.data, person: $0.id, today: today), kind: kind, today: today)) }.joined(separator: " · ")
+            return shownPeople.map { Sv.text(KostnaderRules.left(KostnaderRules.items(store.data, person: $0.id, today: today), kind: kind, today: today).rounded(), decimals: 0) }.joined(separator: " · ")
         }
-        return Sv.text(KostnaderRules.left(KostnaderRules.items(store.data, person: filter, today: today), kind: kind, today: today))
+        return Sv.text(KostnaderRules.left(KostnaderRules.items(store.data, person: filter, today: today), kind: kind, today: today).rounded(), decimals: 0)
     }
 
     @ViewBuilder private func topRow(_ items: [CostItem], today: String) -> some View {
         let last12 = KostnaderRules.total(KostnaderRules.last12Months(items, today: today))
         let tiles = ArendeTileRow {
-            VaccinTile(value: Sv.text(last12), word: "kr senaste 12 månaderna", id: "kostnader-tile-12m")
+            VaccinTile(value: Sv.text(last12.rounded(), decimals: 0), word: "kr senaste 12 månaderna", id: "kostnader-tile-12m")
             VaccinTile(value: left(.vard, today: today), word: "kvar till frikort, vård", id: "kostnader-tile-vard")
             VaccinTile(value: left(.lakemedel, today: today), word: "kvar till frikort, läkemedel", id: "kostnader-tile-lakemedel")
         }
@@ -191,13 +191,13 @@ struct KostnaderScreen: View {
                                 Text(verbatim: y.heading).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
                                 ForEach(cats) { c in
                                     let a = y.byCategory.first { $0.category == c }?.amount
-                                    Text(verbatim: a.map { Self.kr($0) } ?? "—").font(.footnote).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7).frame(width: yearColumn, alignment: .trailing)
+                                    Text(verbatim: a.map { Sv.kronor($0) } ?? "—").font(.footnote).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7).frame(width: yearColumn, alignment: .trailing)
                                 }
                             }
                         } else {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(verbatim: y.heading).font(.subheadline)
-                                Text(verbatim: y.byCategory.map { $0.category.word + " " + Self.kr($0.amount) }.joined(separator: " · ")).font(.footnote).foregroundStyle(.secondary)
+                                Text(verbatim: y.byCategory.map { $0.category.word + " " + Sv.kronor($0.amount) }.joined(separator: " · ")).font(.footnote).foregroundStyle(.secondary)
                             }
                         }
                     }

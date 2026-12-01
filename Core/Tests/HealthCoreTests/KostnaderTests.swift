@@ -70,7 +70,7 @@ final class KostnaderTests: XCTestCase {
 
     func testTheBandFigureCountsTheLastTwelveMonths() {
         let d = data([visit("old", "2025-11-30", "lakarbesok", 250), visit("new", "2026-11-30", "kiropraktor", 650)])
-        XCTAssertEqual(KostnaderRules.figure(d, person: "p", today: "2026-12-01"), "650 kr senaste 12 månaderna")
+        XCTAssertEqual(KostnaderRules.figure(d, person: "p", today: "2026-12-01"), "650 kr på ett år")
         XCTAssertEqual(KostnaderRules.figure(AppData(), person: "", today: "2026-12-01"), "")
     }
 

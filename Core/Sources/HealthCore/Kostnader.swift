@@ -234,6 +234,6 @@ public enum KostnaderRules {
     /// The band's figure on the first screen: "2 340 kr senaste 12 månaderna", or "" when there is no cost.
     public static func figure(_ data: AppData, person: String, today: String = Day.today) -> String {
         let t = total(last12Months(items(data, person: person, today: today), today: today))
-        return t > 0 ? "\(Sv.kronor(t)) senaste 12 månaderna" : ""
+        return t > 0 ? "\(Sv.kronor(t)) på ett år" : ""
     }
 }

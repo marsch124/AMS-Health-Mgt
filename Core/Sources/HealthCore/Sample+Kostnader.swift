@@ -11,12 +11,12 @@ public extension Sample {
             return e
         }
         d.timeline += [
-            v("v_kost1", 130, "lakarbesok", "Läkarbesök, vårdcentralen", cost: 250, contact: "Vårdcentralen Exempelgården"),
+            v("v_kost1", 130, "lakarbesok", "Läkarbesök, vårdcentralen", cost: 250, contact: "Vårdcentralen Exempelby"),
             v("v_kost2", 75, "fysioterapi", "Fysioterapi, axeln", cost: 200, contact: "Exempel Fysio"),
             v("v_kost3", 22, "lakarbesok", "Privat läkare, hudkontroll", cost: 1200, contact: "Exempel Privatläkare", ceiling: "nej"),
-            v("v_kost4", 400, "lakarbesok", "Läkarbesök, vårdcentralen", cost: 250, contact: "Vårdcentralen Exempelgården"),
-            v("v_kost_m1", 50, "lakarbesok", "Läkarbesök, vårdcentralen", cost: 250, who: maria, contact: "Vårdcentralen Exempelgården"),
-            v("v_kost_m2", 20, "lakarbesok", "Läkarbesök, ryggen", cost: 250, who: maria, contact: "Vårdcentralen Exempelgården"),
+            v("v_kost4", 400, "lakarbesok", "Läkarbesök, vårdcentralen", cost: 250, contact: "Vårdcentralen Exempelby"),
+            v("v_kost_m1", 50, "lakarbesok", "Läkarbesök, vårdcentralen", cost: 250, who: maria, contact: "Vårdcentralen Exempelby"),
+            v("v_kost_m2", 20, "lakarbesok", "Läkarbesök, ryggen", cost: 250, who: maria, contact: "Vårdcentralen Exempelby"),
         ]
         func p(_ id: String, _ who: String, _ n: Int, _ kind: String, _ amount: Double, _ what: String, place: String, counts: String = "", meds: [String] = [], note: String = "") -> Payment {
             Payment(id: id, meta: meta(who), day: ago(n), kind: kind, amount: amount, what: what, medicineIDs: meds, counts: counts, place: place, note: note)
