@@ -23,12 +23,15 @@ private struct TandvardDayField: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack {
-                TextField(label, text: $text).accessibilityIdentifier(fieldID).autocorrectionDisabled()
-                    #if os(iOS)
-                    .keyboardType(.numbersAndPunctuation)
-                    #endif
-                Button("Idag") { text = Day.today }.accessibilityIdentifier(todayID)
+            // The name stays in sight when the field is filled in (a placeholder alone disappears).
+            LabeledContent(label) {
+                HStack(spacing: 10) {
+                    TextField("ÅÅÅÅ-MM-DD", text: $text).multilineTextAlignment(.trailing).accessibilityIdentifier(fieldID).autocorrectionDisabled()
+                        #if os(iOS)
+                        .keyboardType(.numbersAndPunctuation)
+                        #endif
+                    Button("Idag") { text = Day.today }.buttonStyle(.borderless).accessibilityIdentifier(todayID)
+                }
             }
             if !ok { Text("Skriv ÅÅÅÅ-MM-DD.").font(.footnote).foregroundStyle(.secondary) }
         }
@@ -42,12 +45,14 @@ private struct TandvardKronorField: View {
     let fieldID: String
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack {
-                TextField(label, text: $text).accessibilityIdentifier(fieldID).autocorrectionDisabled()
-                    #if os(iOS)
-                    .keyboardType(.numbersAndPunctuation)
-                    #endif
-                Text("kr").foregroundStyle(.secondary)
+            LabeledContent(label) {
+                HStack(spacing: 6) {
+                    TextField("", text: $text).multilineTextAlignment(.trailing).accessibilityIdentifier(fieldID).autocorrectionDisabled()
+                        #if os(iOS)
+                        .keyboardType(.numbersAndPunctuation)
+                        #endif
+                    Text("kr").foregroundStyle(.secondary)
+                }
             }
             if !TandvardKronor.ok(text) { Text("Skriv ett belopp, t.ex. 1 150 eller 1150,50.").font(.footnote).foregroundStyle(.secondary) }
         }
@@ -125,37 +130,40 @@ struct TandvardWorkForm: View {
                     Picker("Vad gjordes?", selection: $kind) {
                         ForEach(DentalKind.all) { k in Label(k.word, systemImage: k.symbol).tag(k.key) }
                     }.accessibilityIdentifier("tandvard-form-kind")
-                    TandvardDayField(label: "Dag (ÅÅÅÅ-MM-DD)", text: $day, fieldID: "tandvard-form-day", todayID: "tandvard-form-today")
+                    TandvardDayField(label: "Dag", text: $day, fieldID: "tandvard-form-day", todayID: "tandvard-form-today")
                     VStack(alignment: .leading, spacing: 2) {
-                        TextField("Tänder (nummer, flera med komma — tomt = hela munnen)", text: $teethText, axis: .vertical)
-                            .accessibilityIdentifier("tandvard-form-teeth").autocorrectionDisabled()
-                            #if os(iOS)
-                            .keyboardType(.numbersAndPunctuation)
-                            #endif
-                        ForEach(notTeeth, id: \.self) { Text("\($0) är inget tandnummer.").font(.footnote).foregroundStyle(.secondary) }
-                        Text(verbatim: TandvardRules.teethText(parsed)).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("tandvard-form-teeth-read")
-                    }
-                    if kindInfo.perTooth {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Ytor").font(.subheadline)
-                            ForEach(ToothSurface.all) { s in
-                                Toggle(s.word, isOn: Binding(get: { surfaces.contains(s.key) }, set: { on in if on { surfaces.insert(s.key) } else { surfaces.remove(s.key) } }))
-                                    .accessibilityIdentifier("tandvard-form-surface-\(s.key)")
-                            }
+                        LabeledContent("Tänder") {
+                            TextField("t.ex. 36, 37", text: $teethText).multilineTextAlignment(.trailing)
+                                .accessibilityIdentifier("tandvard-form-teeth").autocorrectionDisabled()
+                                #if os(iOS)
+                                .keyboardType(.numbersAndPunctuation)
+                                #endif
                         }
+                        Text("Tandens nummer, flera med komma. Tomt = hela munnen.").font(.footnote).foregroundStyle(.secondary)
+                        ForEach(notTeeth, id: \.self) { Text("\($0) är inget tandnummer.").font(.footnote).foregroundStyle(.secondary) }
+                        Text(verbatim: "Gäller: " + TandvardRules.teethText(parsed)).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("tandvard-form-teeth-read")
                     }
                     LabeledContent("Material") { TextField("", text: $material).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-form-material") }
+                }
+                if kindInfo.perTooth {
+                    // One row per surface: five switches in one row's stack sat on top of each other on iPhone.
+                    Section("Ytor på tanden") {
+                        ForEach(ToothSurface.all) { s in
+                            Toggle(s.word, isOn: Binding(get: { surfaces.contains(s.key) }, set: { on in if on { surfaces.insert(s.key) } else { surfaces.remove(s.key) } }))
+                                .accessibilityIdentifier("tandvard-form-surface-\(s.key)")
+                        }
+                    }
                 }
                 Section {
                     LabeledContent("Åtgärdskod") { TextField("", text: $code).multilineTextAlignment(.trailing).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-code") }
                     LabeledContent("Tillståndskod") { TextField("", text: $conditionCode).multilineTextAlignment(.trailing).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-condition") }
-                    TandvardKronorField(label: "Pris (kr)", text: $price, fieldID: "tandvard-form-price")
-                    TandvardKronorField(label: "Referenspris (kr)", text: $reference, fieldID: "tandvard-form-reference")
-                    TandvardKronorField(label: "Ersättning från Försäkringskassan (kr)", text: $support, fieldID: "tandvard-form-support")
+                    TandvardKronorField(label: "Pris", text: $price, fieldID: "tandvard-form-price")
+                    TandvardKronorField(label: "Referenspris", text: $reference, fieldID: "tandvard-form-reference")
+                    TandvardKronorField(label: "Ersättning", text: $support, fieldID: "tandvard-form-support")
                 } header: {
                     Text("Från kvittot")
                 } footer: {
-                    Text("Skriv bara av det som står på kvittot.")
+                    Text("Skriv bara av det som står på kvittot. Ersättning är det Försäkringskassan betalat.")
                 }
                 if kind == "tandkott" {
                     Section {
@@ -208,6 +216,8 @@ struct TandvardWorkForm: View {
             pockets = e.pockets; bleeding = e.bleeding; visitID = e.visitID; note = e.note
         } else {
             who = personID.isEmpty ? store.personForNew : personID
+            // With no tooth given, the commonest thing done to the whole mouth; with a tooth, the commonest for one tooth.
+            kind = presetTeeth.isEmpty ? "undersokning" : "fyllning"
             day = Day.today
             teethText = presetTeeth.map(String.init).joined(separator: ", ")
             visitID = presetVisitID
@@ -309,11 +319,11 @@ struct TandvardSupportSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TandvardDayField(label: "Perioden började (ÅÅÅÅ-MM-DD, står på kvittot — kan lämnas tom)", text: $start,
+                    TandvardDayField(label: "Perioden började", text: $start,
                                      fieldID: "tandvard-support-start", todayID: "tandvard-support-today", emptyOK: true, exact: true)
                     Toggle("Jag har tandvård till fast pris (Frisktandvård)", isOn: $subscription).accessibilityIdentifier("tandvard-support-subscription")
                 } footer: {
-                    Text("Perioden är tolv månader. Tandläkaren startar den vid ett besök.")
+                    Text("Perioden är tolv månader. Skriv startdagen om du vet den — fältet kan lämnas tomt.")
                 }
             }
             .formStyle(.grouped).navigationTitle("Mitt tandvårdsstöd")
