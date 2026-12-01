@@ -58,6 +58,9 @@ struct KroppsvardPageExercisesCard: View {
                             Text(verbatim: e.name).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                             Text(verbatim: [KroppsvardRules.amountLine(e), BodyZone.words(e.zones)].filter { !$0.isEmpty }.joined(separator: " · ")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading)
                             Text(verbatim: KroppsvardRules.weekLine(e)).font(.footnote).foregroundStyle(.secondary)
+                            if !e.howTo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                                RichNoteView(text: e.howTo, module: m, maxLines: 3).font(.footnote).padding(.top, 2)
+                            }
                         }
                         Spacer(minLength: 4)
                         if let id = e.paperIDs.first { KroppsvardPageThumb(paperID: id) }

@@ -96,7 +96,7 @@ struct KroppsvardPageMapCard: View {
                                 DayText(day: n.day)
                                 Text(verbatim: "\(n.pain) av 10").font(.subheadline.weight(.semibold))
                             }
-                            if !n.note.isEmpty { Text(verbatim: n.note).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading) }
+                            if !n.note.isEmpty { Text(verbatim: RichNote.plain(n.note)).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading) }
                         }
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(Rectangle())
                     }

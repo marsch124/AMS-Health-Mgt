@@ -44,7 +44,7 @@ struct TandvardPageChartCard: View {
                 Text(verbatim: TandvardRules.place(fdi) + " · " + TandvardRules.sort(fdi) + " · " + TandvardRules.events(info.count)).font(.footnote).foregroundStyle(.secondary)
             }
             if !info.state.isEmpty { Text(ToothState.word(info.state)).font(.subheadline.weight(.semibold)) }
-            if !note.isEmpty { Text(verbatim: note).font(.subheadline).foregroundStyle(.secondary) }
+            if !note.isEmpty { RichNoteView(text: note, module: m, context: "Tand \(fdi)").font(.subheadline).foregroundStyle(.secondary) }
             if works.isEmpty {
                 Text("Inget inskrivet för den här tanden.").font(.subheadline).foregroundStyle(.secondary)
             } else {

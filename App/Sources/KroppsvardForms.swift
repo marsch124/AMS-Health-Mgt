@@ -86,7 +86,7 @@ struct KroppsvardTreatmentForm: View {
                     KroppsvardZonePicker(personID: who, zones: $zones, fieldID: "kroppsvard-form-zones")
                 } header: { Text("Ställen") } footer: { Text("Tryck på kroppen där behandlingen gavs; tryck igen för att ta bort ett ställe.") }
                 Section {
-                    TypingRow("Vad gjordes") { TextField("", text: $text, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-form-text") }
+                    RichNoteRow("Vad gjordes", text: $text, module: m, minLines: 2, id: "kroppsvard-form-text")
                 }
                 Section {
                     KroppsvardOptionalPainRow(label: "Före behandlingen", on: $beforeOn, value: $before, fieldID: "kroppsvard-form-before")
@@ -122,7 +122,7 @@ struct KroppsvardTreatmentForm: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(!canSave).accessibilityIdentifier("kroppsvard-form-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("kroppsvard-form-save") }
             }
             .onAppear(perform: load)
         }
@@ -202,7 +202,7 @@ struct KroppsvardPainSheet: View {
                     }.accessibilityIdentifier("kroppsvard-pain-zone")
                     KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "kroppsvard-pain-day")
                     KroppsvardPainRow(label: "Hur ont, 0–10", value: $pain, fieldID: "kroppsvard-pain-value")
-                    TypingRow("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-pain-note") }
+                    RichNoteRow("Anteckning", text: $note, module: m, minLines: 2, id: "kroppsvard-pain-note")
                 } footer: { Text("Så som du själv känner det: 0 är ingen smärta, 10 är den värsta du kan tänka dig.") }
                 if let e = existing {
                     Section {
@@ -219,7 +219,7 @@ struct KroppsvardPainSheet: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-pain-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(!canSave).accessibilityIdentifier("kroppsvard-pain-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("kroppsvard-pain-save") }
             }
             .onAppear(perform: load)
         }
