@@ -6,6 +6,9 @@ import UniformTypeIdentifiers
 
 struct SettingsDeviceSection: View {
     @EnvironmentObject private var store: Store
+    #if os(macOS)
+    @AppStorage("macOpenFirst") private var macOpenFirst = true
+    #endif
     var body: some View {
         Section {
             Picker("Vem använder appen här", selection: Binding(get: { store.device.operatorID }, set: { store.device.operatorID = $0 })) {
@@ -15,6 +18,10 @@ struct SettingsDeviceSection: View {
             Picker("Utseende", selection: Binding(get: { store.device.appearance }, set: { store.device.appearance = $0 })) {
                 ForEach(AppearanceChoice.allCases) { Text($0.title).tag($0) }
             }.accessibilityIdentifier("settings-appearance")
+            #if os(macOS)
+            Toggle("Öppna det första direkt", isOn: $macOpenFirst).accessibilityIdentifier("settings-mac-open-first")
+            Text("På Macen: Läkemedel, Blodvärden, Hälsoärenden och Livslängd visar det första i listan till höger direkt, i stället för ”Inget valt”.").font(.footnote).foregroundStyle(.secondary)
+            #endif
         } header: { SettingsHeader(text: "Den här enheten", part: "dokument") }
     }
 }

@@ -22,7 +22,8 @@ struct LivslangdScreen: View {
     private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
 
     var body: some View {
-        MacSplit(picked: $macPicked, hint: "Klicka på ett område till vänster. Här visas då värdena, kurvorna och vad de bygger på.") {
+        MacSplit(picked: $macPicked, hint: "Klicka på ett område till vänster. Här visas då värdena, kurvorna och vad de bygger på.",
+                 available: people.flatMap { p in [LivslangdRoute.blod, .hjarta(p.id), .kondition, .bio(p.id)] }.map { AnyHashable($0) }) {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow

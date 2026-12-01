@@ -1,4 +1,5 @@
 import SwiftUI
+import HealthCore
 
 // "Mac first" (0.7.2): every part uses the wide Mac window side by side, as Kroppsvård has since 0.7.
 // - `MacSplit`: a part with a list and a detail page shows the list on the left and the chosen item on the right.
@@ -44,10 +45,20 @@ struct MacSplit<ListPart: View, Detail: View>: View {
     @Binding var picked: AnyHashable?
     /// Shown on the right while nothing is chosen, e.g. "Klicka på ett läkemedel till vänster …".
     let hint: String
+    /// Every item the list shows, in the list's order: the first one opens at once ("Öppna det första direkt", Mac).
+    var available: [AnyHashable] = []
     var listWidth: CGFloat = 400
     @ViewBuilder let list: () -> ListPart
     @ViewBuilder let detail: (AnyHashable) -> Detail
     @State private var width: CGFloat = 0
+    #if os(macOS)
+    @AppStorage("macOpenFirst") private var openFirst = true
+    private func applyOpenFirst() {
+        guard width >= Self.minWide else { return }
+        let next = MacPick.initial(current: picked, available: available, openFirst: openFirst)
+        if next != picked { picked = next }
+    }
+    #endif
     static var minWide: CGFloat { 800 }
 
     var body: some View {
@@ -77,6 +88,10 @@ struct MacSplit<ListPart: View, Detail: View>: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .onAppear { applyOpenFirst() }
+        .onChange(of: width) { applyOpenFirst() }
+        .onChange(of: available) { applyOpenFirst() }
+        .onChange(of: openFirst) { applyOpenFirst() }
         #else
         list()
         #endif
