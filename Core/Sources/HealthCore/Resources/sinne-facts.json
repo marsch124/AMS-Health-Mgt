@@ -1,8 +1,8 @@
 {
  "checked": "2026-11-30",
- "abroad": "Utomlands fungerar 112 i hela EU, men de svenska linjerna går kanske inte att nå därifrån.",
+ "abroad": "Utomlands gäller 112 i hela EU. De svenska linjerna går inte alltid att nå därifrån.",
  "lines": [
-  {"key": "112", "name": "112", "who": "SOS Alarm", "number": "112", "dial": "112", "hours": "", "what": "Vid fara för liv. 1177 skriver: ring 112 om du har tankar eller planer på att ta ditt liv.", "url": "https://www.sosalarm.se/", "pageDate": "", "checked": "2026-11-30"},
+  {"key": "112", "name": "112", "who": "SOS Alarm", "number": "112", "dial": "112", "hours": "", "what": "Vid fara för liv – även om du har tankar eller planer på att ta ditt liv.", "url": "https://www.sosalarm.se/", "pageDate": "", "checked": "2026-11-30"},
   {"key": "1177", "name": "1177", "who": "Vårdguiden", "number": "1177", "dial": "1177", "hours": "Dygnet runt", "what": "Sjukvårdsrådgivning på telefon.", "url": "https://www.1177.se/", "pageDate": "", "checked": "2026-11-30"},
   {"key": "psykjour", "name": "Psykiatri och beroendejouren", "who": "Vrinnevisjukhuset, Norrköping", "number": "010-104 22 52", "dial": "0101042252", "hours": "Dygnet runt", "what": "Psykiatrisk akutmottagning. Ingen remiss behövs; ring gärna innan du kommer.", "url": "https://www.1177.se/hitta-vard/kontaktkort/Psykiatri-och-beroendejouren-Psykiatriska-kliniken-i-Norrkoping/", "pageDate": "", "checked": "2026-11-30"},
   {"key": "sjalvmordslinjen", "name": "Självmordslinjen", "who": "Mind", "number": "901 01", "dial": "90101", "hours": "", "what": "Telefon och chatt. Öppettider: se mind.se.", "url": "https://www.1177.se/stodlinjer", "pageDate": "2025-08-27", "checked": "2026-11-30"},

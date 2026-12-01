@@ -53,7 +53,7 @@ final class SinneTests: XCTestCase {
 
     func testSleepLineAveragesOnlyTheLastWeek() {
         let pts = [TrendPoint(day: "2026-11-20", value: 4), TrendPoint(day: "2026-11-29", value: 7), TrendPoint(day: "2026-12-01", value: 7.4)]
-        XCTAssertEqual(SinneRules.sleepLine(pts, today: today), "7,2 tim per natt i snitt, senaste 7 nätterna (2 med mätning)")
+        XCTAssertEqual(SinneRules.sleepLine(pts, today: today), "i snitt 7,2 tim per natt de senaste 7 nätterna (2 med mätning)")
         XCTAssertNil(SinneRules.sleepLine([TrendPoint(day: "2026-11-01", value: 7)], today: today))
     }
 }

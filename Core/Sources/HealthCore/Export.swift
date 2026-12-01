@@ -321,6 +321,7 @@ public enum Safety {
 
 public enum ChangeWords {
     static let fields: [String: String] = [
+        "feeling": "känsla", "time": "klockslag", "form": "formulär", "total": "summa", "paperIDs": "papper", "contact": "kontakt", "cost": "kostnad",
         "day": "dag", "endDay": "slutdag", "product": "preparat", "doseLabel": "dos", "doseNumber": "dosnummer", "batch": "batchnummer", "place": "plats",
         "vaccinator": "vaccinatör", "given": "given", "note": "anteckning", "analysis": "analys", "printed": "värde", "unit": "enhet", "rangePrinted": "referensintervall",
         "sampleDay": "provtagningsdatum", "title": "rubrik", "text": "text", "name": "namn", "born": "född", "sex": "kön", "personnummer": "personnummer",

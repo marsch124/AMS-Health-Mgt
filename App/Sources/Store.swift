@@ -586,7 +586,7 @@ final class Store: ObservableObject {
         data.savedAt = now
         scheduleSave()
         if let undoWord {
-            showToast("\(undoWord) borttagen") { [weak self] in
+            showToast("\(undoWord) " + (undoWord.hasSuffix("et") ? "borttaget" : "borttagen")) { [weak self] in
                 var back = before; back.meta.deletedAt = nil
                 self?.put(back, in: path, action: "återställd")
             }

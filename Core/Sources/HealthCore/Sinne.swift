@@ -128,14 +128,14 @@ public enum SinneRules {
         return parts.isEmpty ? "inget skrivet än" : parts.joined(separator: " · ")
     }
 
-    /// "7,1 tim per natt i snitt, senaste 7 nätterna (6 med mätning)" — nil when no night of the last `days` has a value.
+    /// "i snitt 7,1 tim per natt de senaste 7 nätterna (6 med mätning)" — nil when no night of the last `days` has a value.
     /// Shown beside HRV with no claim of cause.
     public static func sleepLine(_ points: [TrendPoint], today: String, days: Int = 7) -> String? {
         let from = Day.adding(today, days: -(days - 1)) ?? today
         let v = points.filter { $0.day >= from && $0.day <= today && !$0.weekly }.map(\.value)
         guard !v.isEmpty else { return nil }
         let avg = Sv.text(v.reduce(0, +) / Double(v.count), decimals: 1)
-        return "\(avg) tim per natt i snitt, senaste \(days) nätterna (\(v.count) med mätning)"
+        return "i snitt \(avg) tim per natt de senaste \(days) nätterna (\(v.count) med mätning)"
     }
 
     /// The help lines, from the facts file (checked dates inside).
