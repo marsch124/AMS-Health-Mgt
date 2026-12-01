@@ -50,13 +50,13 @@ struct ProfileScreen: View {
                                 .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
                                 Divider()
                             }
-                            line("Överkänslighet", RichNote.plain(p.hypersensitivity), at: hyperAt, by: p.hypersensitivityBy.isEmpty ? p.meta.changedBy : p.hypersensitivityBy, id: "profil-hyper", person: p)
+                            hypersensitivityLine(p, typedAt: hyperAt)
                             medicinesLine(p, typedAt: medsAt)
                         }
                     }
                     Button { showing = true } label: { Label("Visa på mottagningen", systemImage: "rectangle.on.rectangle") }
                         .frame(minHeight: 44).accessibilityIdentifier("profil-show")
-                    Text("Överkänslighet skrivs för hand tills delen Allergier finns. Läkemedel kommer från delen Läkemedel; din gamla rad står kvar under.").font(.footnote).foregroundStyle(.secondary)
+                    Text("Överkänslighet kommer från delen Allergier och läkemedel från delen Läkemedel; dina gamla rader står kvar under.").font(.footnote).foregroundStyle(.secondary)
                 } else {
                     ContentUnavailableView("Ingen person än", systemImage: "person").frame(maxWidth: .infinity)
                 }
@@ -116,6 +116,19 @@ struct ProfileScreen: View {
     }
 
     /// "Läkemedel just nu" comes from the real list (the medicines in use); the person's old typed line stays right under it.
+    /// The list from Allergier (0.9) first; the person's old typed line stays under it, labelled.
+    @ViewBuilder private func hypersensitivityLine(_ p: Person, typedAt: Date) -> some View {
+        let list = AllergiRules.active(store.data, person: p.id)
+        var listed = AllergiRules.summaryLines(store.data, person: p.id).map(\.text)
+        if p.noKnownDrugAllergies && !list.contains(where: { $0.category == "lakemedel" }) { listed.append(EmergencyCard.noDrugAllergies) }
+        let old = RichNote.plain(p.hypersensitivity).trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = (listed + (old.isEmpty ? [] : [listed.isEmpty ? old : "\(Summary.oldLineLabel): " + old])).joined(separator: "\n")
+        let newest = list.max { $0.meta.modifiedAt < $1.meta.modifiedAt }
+        let useList = (newest?.meta.modifiedAt ?? .distantPast) > typedAt
+        line("Överkänslighet", text, at: useList ? newest!.meta.modifiedAt : typedAt,
+             by: useList ? newest!.meta.changedBy : (p.hypersensitivityBy.isEmpty ? p.meta.changedBy : p.hypersensitivityBy), id: "profil-hyper", person: p)
+    }
+
     @ViewBuilder private func medicinesLine(_ p: Person, typedAt: Date) -> some View {
         let meds = LakemedelRules.inUse(store.data, person: p.id)
         let listed = meds.map { LakemedelRules.title($0) + ($0.dosage.trimmingCharacters(in: .whitespaces).isEmpty ? "" : " — " + $0.dosage.trimmingCharacters(in: .whitespaces)) }

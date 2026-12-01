@@ -330,12 +330,12 @@ public enum AllergiRules {
             + (c.noKnownDrugAllergies ? [EmergencyCard.noDrugAllergies] : [])
         let blood = c.bloodLine.components(separatedBy: " · ").first ?? ""
         let all = [
-            MedicalIDField(key: "conditions", appleName: facts.fieldName("conditions", default: "Medicinska tillstånd"), text: c.conditions, copyable: true),
-            MedicalIDField(key: "notes", appleName: facts.fieldName("notes", default: "Medicinska anteckningar"), text: notes.joined(separator: ". "), copyable: true),
-            MedicalIDField(key: "allergies", appleName: facts.fieldName("allergies", default: "Allergier och reaktioner"), text: allergies.joined(separator: "; "), copyable: true),
-            MedicalIDField(key: "medicines", appleName: facts.fieldName("medicines", default: "Mediciner"), text: meds, copyable: true),
+            MedicalIDField(key: "conditions", appleName: facts.fieldName("conditions", default: "Hälsotillstånd"), text: c.conditions, copyable: true),
+            MedicalIDField(key: "notes", appleName: facts.fieldName("notes", default: "Anteckningar"), text: notes.joined(separator: ". "), copyable: true),
+            MedicalIDField(key: "allergies", appleName: facts.fieldName("allergies", default: "Allergier"), text: allergies.joined(separator: "; "), copyable: true),
+            MedicalIDField(key: "medicines", appleName: facts.fieldName("medicines", default: "Läkemedel"), text: meds, copyable: true),
             MedicalIDField(key: "blood", appleName: facts.fieldName("blood", default: "Blodgrupp"), text: blood, copyable: false),
-            MedicalIDField(key: "language", appleName: facts.fieldName("language", default: "Primärt språk"), text: c.language, copyable: false),
+            MedicalIDField(key: "language", appleName: facts.fieldName("language", default: "Språk"), text: c.language, copyable: false),
             MedicalIDField(key: "contacts", appleName: facts.fieldName("contacts", default: "Nödkontakter"), text: c.contacts.map(contactLine).joined(separator: "\n"), copyable: false),
         ]
         return all.filter { !$0.text.isEmpty }

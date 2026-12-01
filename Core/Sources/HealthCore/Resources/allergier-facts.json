@@ -1,1 +1,34 @@
-{"checked": "", "medicalIDSteps": [], "medicalIDLocked": [], "medicalIDFields": [], "medicalIDSource": "", "sources": []}
+{
+  "checked": "2026-12-01",
+  "medicalIDSteps": [
+    "Öppna appen Hälsa.",
+    "Tryck på din bild och sedan på Medicinskt ID.",
+    "Tryck på Kom igång eller Ändra och skriv in uppgifterna här nedanför. Fälten kan heta lite annorlunda på din iPhone.",
+    "Under Nödkontakter trycker du på Lägg till nödkontakt.",
+    "Rulla längst ner och slå på ”Visa på låsskärm och Nödsamtal”. Utan det ser ingen annan något.",
+    "Tryck på Klar."
+  ],
+  "medicalIDLocked": [
+    "På en låst iPhone: svep uppåt eller tryck på hemknappen, tryck på Nödsituation och sedan på Medicinskt ID.",
+    "I Sverige skickas Medicinskt ID inte med automatiskt i ett samtal till 112. Det gör Apple bara i USA och Kanada."
+  ],
+  "medicalIDFields": [
+    {"key": "conditions", "name": "Hälsotillstånd"},
+    {"key": "notes", "name": "Anteckningar"},
+    {"key": "allergies", "name": "Allergier"},
+    {"key": "medicines", "name": "Läkemedel"},
+    {"key": "blood", "name": "Blodgrupp"},
+    {"key": "language", "name": "Språk"},
+    {"key": "contacts", "name": "Nödkontakter"}
+  ],
+  "medicalIDSource": "https://support.apple.com/sv-se/guide/iphone/iph08022b192/ios",
+  "sources": [
+    {"key": "112", "name": "112", "what": "Ring 112 direkt vid misstanke om allergisk chock.", "url": "https://www.1177.se/olyckor--skador/akuta-rad---forsta-hjalpen/allergisk-chock--anafylaxi/", "checked": "2026-12-01"},
+    {"key": "1177-chock", "name": "1177: Allergisk chock – anafylaxi", "what": "Första hjälpen, steg för steg.", "url": "https://www.1177.se/olyckor--skador/akuta-rad---forsta-hjalpen/allergisk-chock--anafylaxi/", "checked": "2026-12-01"},
+    {"key": "1177-allergi", "name": "1177: Allergi och överkänslighet", "what": "Vad som skiljer allergi från annan överkänslighet.", "url": "https://www.1177.se/sjukdomar--besvar/allergier-och-overkanslighet/allergi-och-overkanslighet/", "checked": "2026-12-01"},
+    {"key": "1177-blod", "name": "1177: Blodgrupper", "what": "Vården testar alltid blodet själv före en transfusion.", "url": "https://www.1177.se/liv--halsa/sa-fungerar-kroppen/blodgrupper/", "checked": "2026-12-01"},
+    {"key": "fass", "name": "Fass", "what": "Sök din adrenalinpenna och se om den finns att få.", "url": "https://fass.se/", "checked": "2026-12-01"},
+    {"key": "gift", "name": "Giftinformationscentralen", "what": "010-456 67 00, dygnet runt. Vid fara för liv: 112.", "url": "https://giftinformation.se/", "checked": "2026-12-01"},
+    {"key": "apple", "name": "Apple: Ställ in och visa ditt medicinska ID", "what": "Apples egen beskrivning av Medicinskt ID.", "url": "https://support.apple.com/sv-se/guide/iphone/iph08022b192/ios", "checked": "2026-12-01"}
+  ]
+}
