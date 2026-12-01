@@ -273,7 +273,7 @@ struct SinneScreen: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: sleep.map { "Sömn: " + $0 } ?? "Sömn: ingen mätning de senaste 7 nätterna.").font(.subheadline)
                     .accessibilityIdentifier("sinne-sleep-line")
-                Text(verbatim: hrv.map { "HRV: " + $0 } ?? "HRV: ingen mätning än.").font(.subheadline)
+                Text(verbatim: hrv.map { $0.hasPrefix("HRV") ? $0 : "HRV: " + $0 } ?? "HRV: ingen mätning än.").font(.subheadline)
                 Text("Från klockan eller Apple Hälsa, bredvid varandra. Appen säger inget om orsaker.").font(.footnote).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
@@ -297,7 +297,7 @@ struct SinneScreen: View {
                                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                                     DayText(day: s.day)
                                     Text(verbatim: g.form).font(.subheadline.weight(.semibold)).frame(minWidth: 70, alignment: .leading)
-                                    Text(verbatim: SinneRules.totalText(s)).font(.subheadline)
+                                    Text(verbatim: SinneRules.totalText(s)).font(.subheadline).monospacedDigit().frame(minWidth: 64, alignment: .leading)
                                     Text(verbatim: s.place).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
                                     Spacer(minLength: 0)
                                 }

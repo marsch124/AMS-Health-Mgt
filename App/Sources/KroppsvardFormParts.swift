@@ -24,9 +24,10 @@ struct KroppsvardDayRow: View {
     @Binding var date: Date
     @Binding var partial: String
     let fieldID: String
+    /// The part whose colour the calendar toggle takes (Kroppsvård, Sinne …).
+    var m: Module = Modules.module("kroppsvard")
     @State private var open = false
     @Environment(\.colorScheme) private var scheme
-    private let m = Modules.module("kroppsvard")
 
     var body: some View {
         if partial.isEmpty {

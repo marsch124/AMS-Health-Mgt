@@ -94,7 +94,7 @@ struct SinneNoteForm: View {
                 switch k {
                 case "dagbok":
                     Section {
-                        KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day")
+                        KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day", m: Modules.module("sinne"))
                         TypingRow("Vad vill du skriva?") { TextField("", text: $text, axis: .vertical).lineLimit(4...12).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-note-text") }
                     }
                 case "kansla":
@@ -105,7 +105,7 @@ struct SinneNoteForm: View {
                         }.pickerStyle(.inline).accessibilityIdentifier("sinne-note-feeling")
                     }
                     Section {
-                        KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day")
+                        KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day", m: Modules.module("sinne"))
                         TypingRow("Klockan") { TextField("", text: $time, prompt: Text("HH:MM")).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("sinne-note-time") }
                         if !validTime(time) { Text("Skriv klockan som TT:MM, t.ex. 08:10.").font(.footnote).foregroundStyle(.secondary) }
                         TypingRow("Några ord") { TextField("", text: $text, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-note-text") }
@@ -227,7 +227,7 @@ struct SinneFormScoreForm: View {
                     } else if typedTotal == nil {
                         Text("Skriv en siffra.").font(.footnote).foregroundStyle(.secondary)
                     }
-                    KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-score-day")
+                    KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-score-day", m: Modules.module("sinne"))
                     TypingRow("Var") { TextField("", text: $place).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-score-place") }
                     TypingRow("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...5).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-score-note") }
                 } footer: { Text("Skriv summan som den står på pappret. Appen ställer inte frågorna och bedömer inte siffran.") }
@@ -314,7 +314,7 @@ struct SinneTalkForm: View {
             Form {
                 if isNew { SinnePersonPicker(who: $who, id: "sinne-talk-person") }
                 Section {
-                    KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-talk-day")
+                    KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-talk-day", m: Modules.module("sinne"))
                     Picker("Status", selection: $status) {
                         Text("Klar").tag("klar"); Text("Bokad").tag("bokad")
                     }.accessibilityIdentifier("sinne-talk-status")

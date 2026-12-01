@@ -18,7 +18,13 @@ struct KroppsvardTherapistView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text(verbatim: store.name(of: personID)).font(.footnote).foregroundStyle(.secondary)
+                    HStack {
+                        Text(verbatim: store.name(of: personID)).font(.footnote).foregroundStyle(.secondary)
+                        Spacer(minLength: 0)
+                        // In the page, not the toolbar: a Mac sheet does not show a primary toolbar item.
+                        SmallButton(word: "Skriv ut", module: m, symbol: "printer") { printPage(view) }
+                            .accessibilityIdentifier("kroppsvard-therapist-print")
+                    }
                     VaccinCard(module: m, symbol: "waveform.path.ecg", title: "Smärta senaste 12 månaderna") {
                         VStack(alignment: .leading, spacing: 6) {
                             if view.points.isEmpty {
@@ -44,16 +50,21 @@ struct KroppsvardTherapistView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { printPage(view) } label: { Label("Skriv ut", systemImage: "printer") }
-                        .tint(m.ink(scheme)).accessibilityIdentifier("kroppsvard-therapist-print")
-                }
                 ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() }.buttonStyle(.borderedProminent).tint(Modules.module("kroppsvard").ink(scheme)).keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-therapist-done") }
             }
         }
         .tint(m.ink(scheme))
         .macSheetFrame(minWidth: 480, minHeight: 560)
         .accessibilityIdentifier("kroppsvard-therapist")
+        #if DEBUG
+        // Check of the printed page without a print panel: "-therapistPDF:/path/file.pdf" writes the page there.
+        .onAppear {
+            if let path = RunMode.value("therapistPDF"),
+               let pdf = TherapistPDF.make(data: KroppsvardRules.therapistView(store.data, person: personID), person: store.name(of: personID)) {
+                try? pdf.write(to: URL(fileURLWithPath: path))
+            }
+        }
+        #endif
     }
 
     /// One A4 page, then the system print panel (it also offers "Spara som PDF").
