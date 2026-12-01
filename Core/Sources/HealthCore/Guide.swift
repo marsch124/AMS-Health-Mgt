@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.6"
+    public static let appVersion = "0.6.1"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -103,10 +103,10 @@ public enum Guide {
         ]),
         part("tandvard", "Tandvård", "mouth.fill", "tandvard", [
             "Tre rutor överst: ”besök”, ”åtgärder” och ”kr senaste 12 månaderna”, det som tandläkarbesöken kostade.",
-            "Knappen ”Lägg till åtgärd” skriver in något som gjorts, till exempel en fyllning, en krona, en rengöring eller en röntgen.",
+            "Två lika stora knappar: ”Lägg till åtgärd” skriver in något som gjorts, ”Lägg till besök” ett tandläkarbesök.",
             "”Tandkarta” har 32 tänder, din högra sida till vänster; ”Har historik” är tonad, ”Finns inte” streckad och ”Vald tand” i full färg.",
             "Tryck på en tand för att se dess historik under kartan, med knapparna ”Lägg till åtgärd på tand N” och ”Ändra tanden”.",
-            "”Besök” är samma tandläkarbesök som i Tidslinje, med kostnad, antal åtgärder och gem; ett tryck öppnar besöket.",
+            "”Besök” är samma som i Tidslinje, med kostnad och gem; varje besök har ”Lägg till åtgärd”, och ett tryck öppnar besöket.",
             "”Tandvårdsstöd — ungefär” lägger ihop det du skrivit av från kvittona, med källa och datum; vad du får tillbaka räknar Försäkringskassan.",
         ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
@@ -256,6 +256,37 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.6.1", date: date, intro: "Rättningar i Tandvård efter första provet på riktiga enheter. Ingen ny uppgift sparas, så dataformatet är detsamma som i 0.6.", groups: [
+            ReleaseGroup("Datum", [
+                "Före: på en Mac med större text blev datumkolumnen för smal, så ”2023-03-20” stod som ”2023-03-2” med ”0” på nästa rad (i korten Besök och Alla åtgärder, och i samma kolumn på andra sidor).",
+                "Nu: ett datum står alltid på en rad, och kolumnen blir bredare när texten blir större. Det gäller i hela appen.",
+            ]),
+            ReleaseGroup("Knapparna överst", [
+                "Före: ”Lägg till åtgärd” var en stor knapp i full färg och ”Lägg till besök” en liten knapp med ram inne i kortet Besök.",
+                "Nu: två lika stora knappar i full färg, med samma bredd och höjd, sida vid sida under de tre rutorna, på iPhone och Mac.",
+                "Den lilla knappen i kortet Besök är borta. På Mac öppnar ⌘N fortfarande ”Ny åtgärd”.",
+            ]),
+            ReleaseGroup("Bladet Ny åtgärd", [
+                "Bladet ”Ny åtgärd” och ”Ändra åtgärd” är ombyggt som Apples egna formulär. Ordningen uppifrån: Person (bara för en ny åtgärd med två personer), Vad gjordes?, Dag, Vid besök, Tänder, Ytor på tanden, Material, Från kvittot, Anteckning och ”Ta bort åtgärden”.",
+                "Dag. Före: dagen skrevs som ÅÅÅÅ-MM-DD med knappen ”Idag”. Nu: Apples datumväljare.",
+                "En gammal åtgärd vars dag bara är en månad eller ett år behåller ett skrivet dagfält i stället för datumväljaren.",
+                "Vid besök. Före: längre ner. Nu: högre upp. När du väljer ett besök sätts ”Dag” till besökets dag.",
+                "Tänder. Före: du skrev tandnummer med komma. Nu: en liten tandkarta i formuläret där du trycker på de tänder arbetet gäller och trycker igen för att ta bort en.",
+                "Under tandkartan står ”Gäller: Tand 36”, ”Gäller: Tänder 14, 15, 16” eller ”Gäller: Hela munnen”.",
+                "Knappen ”Rensa” tar bort alla valda tänder och visas bara när en tand är vald.",
+                "Raden ”19 är inget tandnummer.” finns inte längre, eftersom ett tandnummer inte längre skrivs.",
+                "Från kvittot. På iPhone öppnar beloppsfälten nu sifferknappsatsen.",
+            ]),
+            ReleaseGroup("Besök", [
+                "Före: att lägga till arbete vid ett besök var gömt bakom ett långt tryck eller högerklick (”Lägg till åtgärd vid besöket”).",
+                "Nu: varje rad i kortet Besök har den lilla knappen ”Lägg till åtgärd”, i kolumnen Åtgärder på Mac och under raden på iPhone.",
+                "Den öppnar ”Ny åtgärd” med besöket valt och dagen satt till besökets dag. Antalet, till exempel ”2 åtgärder”, står kvar bredvid när det finns arbete.",
+                "Långt tryck och högerklick fungerar fortfarande.",
+            ]),
+            ReleaseGroup("Oförändrat", [
+                "Samma dataformat 3 som i 0.6, inget nytt sparat fält, samma uppgifter och samma tecken. Du behöver inte uppdatera enheterna i någon ordning.",
+            ]),
+        ]),
         Release(version: "0.6", date: date, intro: "En ny del: Tandvård, med tandkarta, åtgärder, besök och tandvårdsstöd. Båda enheterna måste uppdateras.", groups: [
             ReleaseGroup("Tandvård: ny del", [
                 "Ny del i rosa: allt om tänderna på en sida, med tandkarta, det som gjorts hos tandläkaren, besöken och det statliga stödet.",
