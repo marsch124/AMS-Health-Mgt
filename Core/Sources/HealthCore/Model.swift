@@ -1031,17 +1031,52 @@ public struct Payment: Record {
     public var place: String
     public var note: String
     public var paperIDs: [String]
+    // 0.11 (format 8): the receipt.
+    /// The receipt's rows (prescription / over the counter). Empty = only the total is known.
+    public var lines: [PaymentLine]
+    /// What the pharmacy printed as its own running total toward the medicine protection ("ackumulerat"), or nil.
+    public var pharmacyTotal: Double?
+    /// Who read the receipt: "" = typed, "enheten" = read on the device, "claude" = read by Claude.
+    public var readBy: String
+    /// Where each value stood on the receipt photo ("day", "amount", "place", "pharmacyTotal", "line:<id>"); origin top-left.
+    public var spots: [String: ReadSpot]
+    /// Medicines whose "uttag kvar" this purchase already took one off (so an edit never takes it twice).
+    public var withdrawalsTaken: [String]
     public init(id: String = newID("pay"), meta: Meta = Meta(), day: String = "", kind: String = "apotek", amount: Double? = nil, what: String = "",
-                medicineIDs: [String] = [], counts: String = "", place: String = "", note: String = "", paperIDs: [String] = []) {
+                medicineIDs: [String] = [], counts: String = "", place: String = "", note: String = "", paperIDs: [String] = [],
+                lines: [PaymentLine] = [], pharmacyTotal: Double? = nil, readBy: String = "", spots: [String: ReadSpot] = [:], withdrawalsTaken: [String] = []) {
         self.id = id; self.meta = meta; self.day = day; self.kind = kind; self.amount = amount; self.what = what
         self.medicineIDs = medicineIDs; self.counts = counts; self.place = place; self.note = note; self.paperIDs = paperIDs
+        self.lines = lines; self.pharmacyTotal = pharmacyTotal; self.readBy = readBy; self.spots = spots; self.withdrawalsTaken = withdrawalsTaken
     }
-    enum CodingKeys: String, CodingKey { case id, meta, day, kind, amount, what, medicineIDs, counts, place, note, paperIDs }
+    enum CodingKeys: String, CodingKey { case id, meta, day, kind, amount, what, medicineIDs, counts, place, note, paperIDs, lines, pharmacyTotal, readBy, spots, withdrawalsTaken }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); day = try c.get(.day, ""); kind = try c.get(.kind, "apotek")
         amount = try c.opt(.amount); what = try c.get(.what, ""); medicineIDs = try c.get(.medicineIDs, []); counts = try c.get(.counts, "")
         place = try c.get(.place, ""); note = try c.get(.note, ""); paperIDs = try c.get(.paperIDs, [])
+        lines = try c.get(.lines, []); pharmacyTotal = try c.opt(.pharmacyTotal); readBy = try c.get(.readBy, ""); spots = try c.get(.spots, [:])
+        withdrawalsTaken = try c.get(.withdrawalsTaken, [])
+    }
+}
+
+/// One row of a receipt.
+public struct PaymentLine: Codable, Equatable, Identifiable {
+    public var id: String
+    /// The row as printed ("Omeprazol Krka 20 mg 56 st").
+    public var text: String
+    public var amount: Double?
+    /// "recept" (within the benefit: counts toward the medicine protection), "handkop" (over the counter: does not), "" = not said.
+    public var type: String
+    /// The medicine in Läkemedel this row is, or "".
+    public var medicineID: String
+    public init(id: String = newID("pl"), text: String = "", amount: Double? = nil, type: String = "", medicineID: String = "") {
+        self.id = id; self.text = text; self.amount = amount; self.type = type; self.medicineID = medicineID
+    }
+    enum CodingKeys: String, CodingKey { case id, text, amount, type, medicineID }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.get(.id, newID("pl")); text = try c.get(.text, ""); amount = try c.opt(.amount); type = try c.get(.type, ""); medicineID = try c.get(.medicineID, "")
     }
 }
 
@@ -1084,7 +1119,7 @@ public struct AppData: Codable, Equatable {
     /// field to anything in here: a device still on an older version then says "Uppdatera den här enheten först"
     /// and does not write the file — it would save it without the fields it does not know.
     public var format = AppData.currentFormat
-    public static let currentFormat = 7   // 0.10: 7 (payments, a visit's ceiling switch) · 0.9: 6 (allergies, pens, the person's emergency-card fields and Medical ID day) · 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
+    public static let currentFormat = 8   // 0.11: 8 (a payment's receipt: lines, pharmacy total, read by, spots, withdrawals taken) · 0.10: 7 (payments, a visit's ceiling switch) · 0.9: 6 (allergies, pens, the person's emergency-card fields and Medical ID day) · 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
     public init() {}
     /// Entries of the file this version could not read, per list — kept exactly and written back exactly.
     /// (A hand edit, a repair tool, a newer version's change: whatever it was, it is never thrown away.)

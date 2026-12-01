@@ -51,6 +51,10 @@ public struct CostItem: Equatable, Identifiable {
     public var source: Source
     public var recordID: String
     public var paperCount: Int
+    /// What of `amount` counts toward the protection when only part does (a receipt split into prescription and
+    /// over-the-counter rows, 0.11). Nil = the whole amount.
+    public var counted: Double? = nil
+    public var countingAmount: Double { counted ?? amount }
 }
 
 public struct CostYear: Equatable {
@@ -154,9 +158,11 @@ public enum KostnaderRules {
         for p in data.of(data.payments, person) {
             guard let a = p.amount, a > 0 else { continue }
             let cat: CostCategory = p.kind == "apotek" ? .of("lakemedel") : .of("annat")
-            let counter: CeilingKind? = counts(payment: p) ? (p.kind == "apotek" ? .lakemedel : .vard) : nil
+            let part = KvittoRules.countedAmount(p)
+            let counter: CeilingKind? = (part ?? 0) > 0 ? (p.kind == "apotek" ? .lakemedel : .vard) : nil
             out.append(CostItem(personID: p.meta.personID, day: p.day, category: cat, title: p.what.isEmpty ? (p.kind == "apotek" ? "Apoteksköp" : "Kostnad") : p.what,
-                                who: p.place, amount: a, counter: counter, source: .payment, recordID: p.id, paperCount: p.paperIDs.count))
+                                who: p.place, amount: a, counter: counter, source: .payment, recordID: p.id, paperCount: p.paperIDs.count,
+                                counted: part.flatMap { $0 < a ? $0 : nil }))
         }
         return out.sorted { ($0.day, $0.id) > ($1.day, $1.id) }
     }
@@ -195,14 +201,14 @@ public enum KostnaderRules {
         for i in counting {
             if var last = out.last, last.contains(i.day) {
                 if last.reachedDay.isEmpty {
-                    last.paid = min(c.ceiling, last.paid + i.amount)
+                    last.paid = min(c.ceiling, last.paid + i.countingAmount)
                     if last.paid >= c.ceiling { last.reachedDay = i.day }
                 }
                 last.items.append(i)
                 out[out.count - 1] = last
             } else {
                 guard let next = Day.adding(i.day, months: c.periodMonths), let end = Day.adding(next, days: -1) else { continue }
-                let paid = min(c.ceiling, i.amount)
+                let paid = min(c.ceiling, i.countingAmount)
                 out.append(CeilingPeriod(kind: kind, start: i.day, end: end, ceiling: c.ceiling, paid: paid,
                                          reachedDay: paid >= c.ceiling ? i.day : "", items: [i]))
             }

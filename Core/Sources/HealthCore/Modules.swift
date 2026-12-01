@@ -68,6 +68,8 @@ public enum Mark: String, CaseIterable {
     case onCard
     /// 0.10 Kostnader: a cost that counts toward a high-cost protection.
     case counts
+    /// 0.11 Kvitto: a value read off a receipt photo, not yet changed by the person.
+    case fromReceipt
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -111,6 +113,7 @@ public enum Mark: String, CaseIterable {
         case .noteActionSent: return "paperplane.fill"
         case .onCard: return "cross.case"
         case .counts: return "checkmark.seal"
+        case .fromReceipt: return "receipt"
         }
     }
     /// The word shown beside the mark.
@@ -157,6 +160,7 @@ public enum Mark: String, CaseIterable {
         case .noteActionSent: return "Lagd i PARAGON"
         case .onCard: return "På nödkortet"
         case .counts: return "Räknas"
+        case .fromReceipt: return "Från kvittot"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -203,6 +207,7 @@ public enum Mark: String, CaseIterable {
         case .noteActionSent: return "Raden är lagd i PARAGON:s inkorg. Appen ändrar den inte där."
         case .onCard: return "Uppgiften står på nödkortet, som kan öppnas utan att låsa upp appen."
         case .counts: return "Kostnaden räknas mot ett högkostnadsskydd, ungefär så som appen räknar; regionen räknar det som gäller."
+        case .fromReceipt: return "Värdet lästes av kvittots foto. Kontrollera det mot kvittot innan du sparar; tryck för att se var det stod."
         }
     }
 }
