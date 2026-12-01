@@ -117,6 +117,7 @@ public enum Sample {
         addKroppsvard(to: &d)
         addSinne(to: &d)
         addAllergier(to: &d)
+        addKostnader(to: &d)
         d.savedAt = t0
         return d
     }

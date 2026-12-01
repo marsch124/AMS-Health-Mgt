@@ -87,6 +87,13 @@ struct TidslinjeEditView: View {
                 Section("Kostnad") {
                     HStack { TextField("Belopp", text: $costText).multilineTextAlignment(.leading).accessibilityIdentifier("tidslinje-edit-cost").autocorrectionDisabled().macTypingRow("Belopp"); Text("kr").foregroundStyle(.secondary) }
                     if !costOK { Text("Skriv beloppet som 650 eller 1 150,50.").font(.footnote).foregroundStyle(.secondary) }
+                    if (Sv.number(costText).value ?? 0) > 0 {
+                        Picker("Räknas mot högkostnadsskyddet", selection: $entry.ceiling) {
+                            Text("Enligt typ").tag("")
+                            Text("Ja").tag("ja")
+                            Text("Nej").tag("nej")
+                        }.accessibilityIdentifier("tidslinje-edit-ceiling")
+                    }
                 }
                 Section("Anteckning") {
                     RichNoteRow("Vad hände?", text: $entry.text, module: Modules.module("tidslinje"), minLines: 4, id: "tidslinje-edit-text")
@@ -106,6 +113,7 @@ struct TidslinjeEditView: View {
         e.contact = e.contact.trimmingCharacters(in: .whitespaces)
         e.day = e.day.trimmingCharacters(in: .whitespaces)
         e.cost = costText.trimmingCharacters(in: .whitespaces).isEmpty ? nil : Sv.number(costText).value
+        if (e.cost ?? 0) <= 0 { e.ceiling = "" }
         store.put(e, in: \.timeline)
         dismiss()
     }

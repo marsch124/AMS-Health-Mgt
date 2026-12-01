@@ -23,6 +23,7 @@ enum PictureArgs {
         "kroppTreatment", "kroppTreatmentEdit", "kroppPain", "kroppExercise", "kroppReminder", "kroppTherapist",
         "sinneNote", "sinneScore", "sinneTalk", "sinnePrep", "sinneForCare",
         "allergiForm", "allergiFormEdit", "allergiPen", "allergiPlan", "allergiCardEdit", "nodkort", "nodkortLocked", "medicalID",
+        "kostnadPayment", "kostnadPaymentEdit",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -105,6 +106,8 @@ struct PictureSheet: View {
         case "allergiForm": AllergiForm(personID: erik)
         case "allergiFormEdit": if let a = store.data.allergies.first(where: { $0.id == "al_geting" && !$0.isRemoved }) { AllergiForm(existing: a) }
         case "allergiPen": if let pen = store.data.pens.first(where: { $0.id == "pen_e1" && !$0.isRemoved }) { AllergiPenForm(existing: pen) }
+        case "kostnadPayment": PaymentForm(personID: erik)
+        case "kostnadPaymentEdit": if let p = store.data.payments.first(where: { $0.id == "pay_e1" && !$0.isRemoved }) { PaymentForm(existing: p) }
         case "allergiPlan": AllergiPlanSheet(personID: erik)
         case "allergiCardEdit": AllergiCardEditForm(personID: erik)
         case "nodkort": NodkortView(personID: erik)
