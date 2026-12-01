@@ -111,14 +111,11 @@ public enum Guide {
         ]),
         part("kroppsvard", "Kroppsvård", "figure.arms.open", "kroppsvard", [
             "Tre rutor överst: ”behandlingar”, ”övningar i gång” och ”kr senaste 12 månaderna”; ”Dagen efter” står överst när något väntar.",
-            "Två lika stora knappar: ”Lägg till behandling” för kiropraktor, massage, fysioterapi eller naprapat, och ”Skriv in smärta”.",
-            "Knappen ”Visa för behandlaren” öppnar en lugn sida att visa upp: smärtlinjen senaste 12 månaderna och de fem senaste behandlingarna.",
-            "På sidan för behandlaren stänger du bara med ”Klar”; inget går att ändra där.",
-            "På Mac står kroppskartan till vänster och det valda ställets historik till höger.",
-            "”Kroppskarta” har 34 namngivna ställen, framsida och baksida; färgen är senaste smärtan 0–10, och grått är ”Har historik”.",
-            "Tryck på ett ställe för dess smärta över tid och historik, och för knapparna ”Skriv in smärta här” och ”Lägg till behandling här”.",
+            "Knapparna ”Lägg till behandling” och ”Skriv in smärta” är lika stora; ”Visa för behandlaren” öppnar en lugn sida med smärtlinjen och de fem senaste behandlingarna, stängd med ”Klar”.",
+            "”Kroppskarta” har 34 namngivna ställen, framsida och baksida; på Mac står kartan till vänster och det valda ställets historik till höger.",
+            "Färgen är senaste smärtan 0–10, och grått är ”Har historik”; tryck på ett ställe för dess smärta över tid.",
             "”Hemövningar” har ”Bocka av” eller ”Gjord idag”, ”4 av 7 dagar senaste veckan” och ”Påminnelse” en gång om dagen.",
-            "”Behandlingar” är samma besök som i Tidslinje, med ställen, smärta före och efter, dagen efter och kostnad; ”Kostnader” räknar per år.",
+            "”Behandlingar” är samma besök som i Tidslinje, med ställen, smärta före och efter, dagen efter och kostnad.",
         ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
