@@ -101,6 +101,20 @@ enum ImportPages {
         return (lines.joined(separator: "\n"), boxes, Masking.pageReadable(texts))
     }
 
+    /// The text boxes Vision finds on one page, as the receipt reader wants them (0…1, origin bottom-left). Nil = reading threw.
+    /// Same settings as `recognize`: Swedish, accurate, no "correction" that could change a digit. Never masked: only the
+    /// device sees these (a receipt sent to Claude goes through `recognize` + `blackOut` first).
+    static func textBoxes(_ image: CGImage) -> [TextBox]? {
+        let req = VNRecognizeTextRequest()
+        req.recognitionLevel = .accurate
+        req.recognitionLanguages = ["sv-SE"]
+        req.usesLanguageCorrection = false
+        do { try VNImageRequestHandler(cgImage: image, options: [:]).perform([req]) } catch { return nil }
+        return (req.results ?? []).compactMap { o in
+            o.topCandidates(1).first.map { TextBox($0.string, x: Double(o.boundingBox.minX), y: Double(o.boundingBox.minY), w: Double(o.boundingBox.width), h: Double(o.boundingBox.height)) }
+        }
+    }
+
     /// A copy of the page with black boxes (a little larger than the text) over the given spots.
     static func blackOut(_ image: CGImage, boxes: [CGRect]) -> CGImage {
         guard !boxes.isEmpty, let ctx = CGContext(data: nil, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: 0,

@@ -34,6 +34,8 @@ struct HealthApp: App {
             CommandGroup(replacing: .newItem) {
                 Button("Importera dokument…") { NotificationCenter.default.post(name: .importPapers, object: nil) }.keyboardShortcut("i", modifiers: .command)
             }
+            // Continuity Camera for receipts: "Importera från iPhone eller iPad" (the pick button on Kostnader receives it).
+            ImportFromDevicesCommands()
         }
         #endif
     }

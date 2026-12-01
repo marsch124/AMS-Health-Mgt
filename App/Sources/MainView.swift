@@ -12,6 +12,8 @@ struct MainView: View {
     @State private var path = NavigationPath(MainView.startKey.map { [$0] } ?? [])
     @State private var showSettings = false
     @State private var showImport = false
+    /// A file opened into the app waits for the answer to "Kvitto eller dokument?".
+    @State private var askFile: URL?
     @State private var pictureSheet: PictureTarget? = PictureArgs.show.flatMap { PictureArgs.sheetKeys.contains($0) ? PictureTarget(id: $0) : nil }
 
     /// "-open:" part, or a deeper screen from "-show:" (test-only).
@@ -44,12 +46,27 @@ struct MainView: View {
         // (They come through the lock: RootGate holds them back until the app is unlocked.)
         .onReceive(NotificationCenter.default.publisher(for: .openedFile)) { note in
             guard let url = note.object as? URL else { return }
-            ImportEngine.shared.attach(store); ImportEngine.shared.add(urls: [url], person: store.personForNew); showImport = true
+            askFile = url
         }
+        .confirmationDialog("Kvitto eller dokument?", isPresented: Binding(get: { askFile != nil }, set: { if !$0 { askFile = nil } }), titleVisibility: .visible, presenting: askFile) { url in
+            Button("Kvitto") { openAsReceipt(url) }
+            Button("Dokument") { ImportEngine.shared.attach(store); ImportEngine.shared.add(urls: [url], person: store.personForNew); showImport = true }
+            Button("Avbryt", role: .cancel) {}
+        } message: { _ in Text("Ett kvitto läses av och fyller i ett köp. Ett dokument sparas i Dokument och läses som vanligt.") }
         .onReceive(NotificationCenter.default.publisher(for: .lockedWhileOpen)) { _ in
             store.showToast("Appen låstes medan den var öppen. Det som inte var sparat finns inte kvar.")
         }
         .overlay(alignment: .bottom) { ToastView() }
+    }
+}
+
+extension MainView {
+    /// A receipt opened into the app: the Kostnader page opens the review.
+    fileprivate func openAsReceipt(_ url: URL) {
+        let files = KvittoFiles.read(urls: [url])
+        guard !files.isEmpty else { store.showToast("Det här är inte en PDF eller en bild."); return }
+        KvittoInbox.shared.hand(files)
+        if width == .compact { path = NavigationPath(["kostnader"]) } else { open = "kostnader" }
     }
 }
 

@@ -107,3 +107,9 @@ Open the page with `-open:allergier`.
 | `-show:nodkort` (sheet) | the emergency card of Erik |
 | `-show:nodkortLocked` (sheet) | the same card as opened from the lock page (only "Klar") |
 | `-show:medicalID` (sheet) | "Medicinskt ID på iPhone" for Erik |
+
+## Kvitto (0.11)
+
+| Argument | Meaning |
+|---|---|
+| `-show:kvittoReview` | (sheet) "Läs kvitton": an invented receipt drawn in code (Exempelapoteket, 468 kr, two rows, pharmacy total 1 120 kr), "Kvitto 1 av 2", the amount's mark tapped so the box shows on the photo. Combine with `-open:kostnader` |
