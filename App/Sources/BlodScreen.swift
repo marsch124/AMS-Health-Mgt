@@ -20,9 +20,15 @@ struct BlodScreen: View {
     }
 
     private var labs: [LabValue] { store.data.labs(for: store.personFilter) }
+    /// The values the list shows, top to bottom, for "Öppna det första direkt".
+    private var macChoices: [AnyHashable] {
+        let shown: [[LabValue]] = mode == .latest ? LabAnalysis.latestDraws(labs).map(\.values) : [labs]
+        return shown.flatMap { LabAnalysis.grouped($0).flatMap(\.values) }.map { AnyHashable(BlodRoute(valueID: $0.id)) }
+    }
 
     var body: some View {
-        MacSplit(picked: $macPicked, hint: "Klicka på ett blodvärde till vänster. Här visas då värdet över åren och referensen.") {
+        MacSplit(picked: $macPicked, hint: "Klicka på ett blodvärde till vänster. Här visas då värdet över åren och referensen.",
+                 available: macChoices) {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: Look.gap) {
                 if labs.isEmpty {

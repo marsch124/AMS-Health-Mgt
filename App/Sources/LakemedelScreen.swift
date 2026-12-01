@@ -28,7 +28,8 @@ struct LakemedelScreen: View {
     var body: some View {
         let inUse = LakemedelRules.inUse(store.data, person: filter)
         let stopped = LakemedelRules.stopped(store.data, person: filter)
-        MacSplit(picked: $macPicked, hint: "Klicka på ett läkemedel till vänster. Här visas då dos, tider, recept och historik.") {
+        MacSplit(picked: $macPicked, hint: "Klicka på ett läkemedel till vänster. Här visas då dos, tider, recept och historik.",
+                 available: (inUse + stopped).map { AnyHashable(LakemedelRoute(medicineID: $0.id)) }) {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow(inUse)

@@ -25,10 +25,10 @@ enum SummaryPDF {
         var height: CGFloat = 0
     }
 
-    private static func font(_ size: CGFloat, bold: Bool = false) -> CTFont {
+    static func font(_ size: CGFloat, bold: Bool = false) -> CTFont {
         CTFontCreateWithName((bold ? "Helvetica-Bold" : "Helvetica") as CFString, size, nil)
     }
-    private static func attr(_ s: String, _ size: CGFloat, bold: Bool = false, grey: CGFloat = 0, align: CTTextAlignment = .left) -> NSAttributedString {
+    static func attr(_ s: String, _ size: CGFloat, bold: Bool = false, grey: CGFloat = 0, align: CTTextAlignment = .left) -> NSAttributedString {
         var a = align
         let style = withUnsafeMutablePointer(to: &a) { p -> CTParagraphStyle in
             var setting = CTParagraphStyleSetting(spec: .alignment, valueSize: MemoryLayout<CTTextAlignment>.size, value: p)
@@ -41,7 +41,7 @@ enum SummaryPDF {
         ])
     }
 
-    private static func height(_ s: NSAttributedString, width: CGFloat) -> CGFloat {
+    static func height(_ s: NSAttributedString, width: CGFloat) -> CGFloat {
         let fs = CTFramesetterCreateWithAttributedString(s)
         return ceil(CTFramesetterSuggestFrameSizeWithConstraints(fs, CFRange(location: 0, length: 0), nil, CGSize(width: width, height: .greatestFiniteMagnitude), nil).height)
     }

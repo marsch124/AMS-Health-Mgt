@@ -92,7 +92,8 @@ struct ArendenScreen: View {
         let prep = ArendenRules.prepVisits(store.data, person: person, today: today)
         let after = ArendenRules.afterVisits(store.data, person: person, today: today)
         let steps = ArendenRules.dueSteps(store.data, person: person, today: today)
-        MacSplit(picked: $macPicked, hint: "Klicka på ett hälsoärende till vänster. Här visas då besök, frågor, dagbok och papper.") {
+        MacSplit(picked: $macPicked, hint: "Klicka på ett hälsoärende till vänster. Här visas då besök, frågor, dagbok och papper.",
+                 available: (ongoing + closed).map { AnyHashable(ArendeRoute(id: $0.id)) }) {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow(ongoing: ongoing.count, person: person)

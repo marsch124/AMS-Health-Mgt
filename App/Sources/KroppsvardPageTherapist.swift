@@ -44,12 +44,23 @@ struct KroppsvardTherapistView: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { printPage(view) } label: { Label("Skriv ut", systemImage: "printer") }
+                        .tint(m.ink(scheme)).accessibilityIdentifier("kroppsvard-therapist-print")
+                }
                 ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() }.buttonStyle(.borderedProminent).tint(Modules.module("kroppsvard").ink(scheme)).keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-therapist-done") }
             }
         }
         .tint(m.ink(scheme))
         .macSheetFrame(minWidth: 480, minHeight: 560)
         .accessibilityIdentifier("kroppsvard-therapist")
+    }
+
+    /// One A4 page, then the system print panel (it also offers "Spara som PDF").
+    private func printPage(_ view: KroppsvardTherapistData) {
+        let name = store.data.person(personID)?.name ?? store.name(of: personID)
+        guard let pdf = TherapistPDF.make(data: view, person: name) else { return }
+        _ = TherapistPDF.print(pdf, jobName: "Kroppsvård — för behandlaren \(name) \(Day.today)")
     }
 
     private func row(_ v: TimelineEntry) -> some View {
