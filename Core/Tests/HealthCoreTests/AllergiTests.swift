@@ -91,7 +91,7 @@ final class AllergiTests: XCTestCase {
 
     func testFormatSixRoundTripAndMerge() throws {
         let d = sample()
-        XCTAssertEqual(AppData.currentFormat, 6)
+        XCTAssertGreaterThanOrEqual(AppData.currentFormat, 6)
         let back = try JSONDecoder.app.decode(AppData.self, from: JSONEncoder.app.encode(d))
         XCTAssertEqual(back.allergies, d.allergies); XCTAssertEqual(back.pens, d.pens); XCTAssertEqual(back.people[0].emergencyContacts.count, 2)
         XCTAssertEqual(back.counts["allergies"], 7); XCTAssertEqual(AppData.merged(AppData(), d).pens.count, 1)

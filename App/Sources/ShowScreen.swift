@@ -26,16 +26,20 @@ struct ShowScreen: View {
                         if !s.ageLine.isEmpty { Text(s.ageLine).font(.title3).foregroundStyle(.secondary) }
                         if s.hasPersonnummer { Text(s.personnummer).font(.title3).foregroundStyle(.secondary) }
                     }
-                    // The warning strip at the very top — where Swedish records put "Uppmärksamhetsinformation".
+                    // 0.10: the order a GP reads — problems, then the strip (medicines and hypersensitivity, where Swedish
+                    // records put "Uppmärksamhetsinformation"), then blood values, what changed, my questions, vaccinations.
+                    if let b = s.section("besvar") { block(b, strip: false).accessibilityIdentifier("visa-problems") }
                     VStack(alignment: .leading, spacing: 12) {
-                        ForEach(0..<2, id: \.self) { i in block(s.sections[i], strip: true) }
+                        ForEach(["lakemedel", "overkanslighet"], id: \.self) { k in if let sec = s.section(k) { block(sec, strip: true) } }
                     }
                     .padding(14)
                     .background(module.ink(scheme).opacity(0.12), in: RoundedRectangle(cornerRadius: Look.corner))
                     .overlay(RoundedRectangle(cornerRadius: Look.corner).stroke(module.ink(scheme), lineWidth: 2))
                     .accessibilityIdentifier("visa-strip")
-                    block(s.sections[2], strip: false).accessibilityIdentifier("visa-vaccines")
-                    block(s.sections[3], strip: false).accessibilityIdentifier("visa-labs")
+                    if let sec = s.section("blodprov") { block(sec, strip: false).accessibilityIdentifier("visa-labs") }
+                    if let sec = s.section("andrat") { block(sec, strip: false).accessibilityIdentifier("visa-changed") }
+                    if let sec = s.section("fragor") { block(sec, strip: false).accessibilityIdentifier("visa-questions") }
+                    if let sec = s.section("vaccin") { block(sec, strip: false).accessibilityIdentifier("visa-vaccines") }
                     Text(Summary.heredityLine).font(.title3)
                     Text(Disclaimer.line).font(.callout).foregroundStyle(.secondary)
                     HStack(spacing: 12) {

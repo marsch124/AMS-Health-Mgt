@@ -55,31 +55,31 @@ final class VisaTests: XCTestCase {
 
     func testSummaryOrderAndFixedLines() {
         let s = Summary.build(.sample, person: Sample.erik, today: "2026-11-30")
-        XCTAssertEqual(s.sections.map(\.title), ["Överkänslighet", "Läkemedel just nu", "Vaccinationer, senaste dos per sjukdom", "Blodprov, senaste tre värdena per prov"])
+        XCTAssertEqual(s.sections.map(\.key), ["besvar", "lakemedel", "overkanslighet", "blodprov", "andrat", "fragor", "vaccin"], "the order a GP reads")
         XCTAssertEqual(s.heredity, "Ärftlighet: registreras inte i appen")
         XCTAssertEqual(Summary.statement, "Patientens egen sammanställning — inte en journalhandling")
         XCTAssertEqual(Summary.pageLabel(1, of: 2), "sida 1 (2)")
         XCTAssertEqual(s.headerLine, "Erik Testsson · 19680412-XXXX")
         XCTAssertEqual(s.ageLine, "Född 1968-04-12 (58 år)")
-        XCTAssertTrue(s.sections[0].lines.contains { $0.text.contains("Penicillin") })
+        XCTAssertTrue(s.section("overkanslighet")!.lines.contains { $0.text.contains("Penicillin") })
         for sec in s.sections { for l in sec.lines { XCTAssertFalse(l.detail.isEmpty, "every line has its day and source") } }
     }
 
     func testSummaryLastThreeValuesAndTrend() {
         let s = Summary.build(.sample, person: Sample.erik, today: "2026-11-30")
-        let kol = s.sections[3].lines.first { $0.text.hasPrefix("P-Kolesterol") }!
+        let kol = s.section("blodprov")!.lines.first { $0.text.hasPrefix("P-Kolesterol") }!
         XCTAssertEqual(kol.text, "P-Kolesterol: 5,6 · 5,1 · 5,4 mmol/L (intervall 3,9–7,8)", "newest first, decimal comma, unit and range as printed")
         XCTAssertTrue(kol.detail.contains("2026-10-06 · 2025-03-12 · 2023-03-08"))
         XCTAssertTrue(kol.detail.contains("Uppåt"), "5,6 against 5,1 is higher than last time")
         XCTAssertTrue(kol.detail.contains("från dokument, ej bekräftad"))
-        let crp = s.sections[3].lines.first { $0.text.hasPrefix("P-CRP") }!
+        let crp = s.section("blodprov")!.lines.first { $0.text.hasPrefix("P-CRP") }!
         XCTAssertFalse(crp.detail.contains("Uppåt") || crp.detail.contains("Nedåt"), "a '<5' value has no trend")
-        XCTAssertEqual(s.sections[3].lines.count, 9)
+        XCTAssertEqual(s.section("blodprov")!.lines.count, 9)
     }
 
     func testSummaryVaccinationsOnlyGivenDoses() {
         let s = Summary.build(.sample, person: Sample.erik, today: "2026-11-30")
-        let tbe = s.sections[2].lines.first { $0.text.hasPrefix("TBE") }!
+        let tbe = s.section("vaccin")!.lines.first { $0.text.hasPrefix("TBE") }!
         XCTAssertEqual(tbe.text, "TBE, dos 4: 2024-06-03, FSME-Immun", "the planned dose 5 is not a vaccination")
     }
 
@@ -91,9 +91,9 @@ final class VisaTests: XCTestCase {
         let s = Summary.build(d, person: Sample.maria, today: "2026-11-30")
         XCTAssertFalse(s.hasPersonnummer)
         XCTAssertEqual(s.headerLine, "Maria Testsson · personnummer ____________-____", "a blank to fill in by hand")
-        XCTAssertEqual(s.sections[0].lines.count, 0)
-        XCTAssertEqual(s.sections[0].emptyNote, "Inget angivet i appen", "an empty field never reads as 'none'")
-        XCTAssertEqual(s.sections[3].lines.count, 0, "nothing of Erik's leaks into Maria's page")
-        XCTAssertEqual(s.sections[2].lines.map { String($0.text.prefix(6)) }, ["bältro", "difter", "hepati", "hepati", "kikhos", "stelkr", "TBE, d"])
+        XCTAssertEqual(s.section("overkanslighet")!.lines.count, 0)
+        XCTAssertEqual(s.section("overkanslighet")!.emptyNote, "Inget angivet i appen", "an empty field never reads as 'none'")
+        XCTAssertEqual(s.section("blodprov")!.lines.count, 0, "nothing of Erik's leaks into Maria's page")
+        XCTAssertEqual(s.section("vaccin")!.lines.map { String($0.text.prefix(6)) }, ["bältro", "difter", "hepati", "hepati", "kikhos", "stelkr", "TBE, d"])
     }
 }

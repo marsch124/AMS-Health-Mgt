@@ -67,7 +67,7 @@ enum SummaryPDF {
                 }
             }
         }
-        add(attr(Summary.heredityLine, body, bold: true), before: 10)
+        if s.showsHeredity { add(attr(Summary.heredityLine, body, bold: true), before: 10) }
         return out
     }
 
@@ -134,7 +134,7 @@ enum SummaryPDF {
     /// The PDF as a file to share (for a message to the clinic in 1177). The caller removes it when done.
     static func file(for s: Summary) -> URL? {
         guard let d = data(for: s) else { return nil }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Sammanställning \(s.fullName) \(s.printedOn).pdf")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(s.fileTitle) \(s.fullName) \(s.printedOn).pdf".replacingOccurrences(of: "/", with: "-"))
         do { try d.write(to: url, options: .completeFileProtection); return url } catch { return nil }
     }
 

@@ -33,6 +33,8 @@ struct ArendenCaseView: View {
     @State private var sheet: ArendeSheet?
     @State private var width: CGFloat = 700
     @State private var open: Set<String> = []
+    @State private var casePDF: URL?
+    @State private var printProblem = false
     private static let shownAtFirst = 15
 
     private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
@@ -48,6 +50,8 @@ struct ArendenCaseView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .navigationDestination(for: ArendePrepRoute.self) { ArendenPrepView(visitID: $0.visitID).partColoured("arenden") }
+        .alert("Utskriften gick inte att göra", isPresented: $printProblem) { Button("Klar", role: .cancel) {} }
+        .onDisappear { if let u = casePDF { try? FileManager.default.removeItem(at: u) } }
     }
 
     private func toggle(_ key: String) { if open.contains(key) { open.remove(key) } else { open.insert(key) } }
@@ -128,9 +132,34 @@ struct ArendenCaseView: View {
                     ArendeOutlineButton(word: c.endDay.isEmpty ? "Avsluta ärendet" : "Öppna igen", symbol: c.endDay.isEmpty ? "checkmark.circle" : "arrow.uturn.backward") { toggleClosed(c) }.accessibilityIdentifier("arenden-close")
                 }
                 .padding(.top, 4)
+                // 0.10: the whole case on A4 — print, or share as PDF.
+                ArendeTwinButtons {
+                    ArendeOutlineButton(word: "Skriv ut ärendet", symbol: "printer") { printCase(c) }.accessibilityIdentifier("arenden-print")
+                } b: {
+                    if let url = casePDF {
+                        // Same look, width and height as its neighbour.
+                        ShareLink(item: url) {
+                            HStack(spacing: 4) {
+                                Image(systemName: "square.and.arrow.up").font(.footnote.weight(.semibold))
+                                Text("Dela som PDF").font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                            }
+                            .foregroundStyle(module.ink(scheme))
+                            .padding(.horizontal, 10).padding(.vertical, 3).frame(maxWidth: .infinity, minHeight: 34)
+                            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain).frame(minHeight: 44).accessibilityIdentifier("arenden-share")
+                    }
+                }
+                .task(id: c) { casePDF = Summary.caseFolder(store.data, condition: c.id, today: today).flatMap { SummaryPDF.file(for: $0) } }
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
         }
+    }
+
+    private func printCase(_ c: Condition) {
+        guard let s = Summary.caseFolder(store.data, condition: c.id, today: today), let data = SummaryPDF.data(for: s),
+              SummaryPDF.print(data, jobName: s.fileTitle) else { printProblem = true; return }
     }
 
     private func toggleClosed(_ c: Condition) {
