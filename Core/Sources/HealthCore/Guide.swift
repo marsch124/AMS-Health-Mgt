@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.6.1"
+    public static let appVersion = "0.7"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
