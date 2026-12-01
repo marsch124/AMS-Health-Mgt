@@ -327,7 +327,7 @@ public enum Guide {
             ReleaseGroup("Allergier: ny del", [
                 "Ny del i senapsbrunt: dina överkänsligheter, adrenalinpennan, nödkortet och Medicinskt ID på en sida.",
                 "Före: bandet Allergier var blekt och sa ”kommer”. Nu: bandet är i full färg och öppnar en egen sida.",
-                "Bandet på första skärmen visar till exempel ”3 överkänsligheter · penna går ut mars 2027”; utan något inskrivet står ”inget inskrivet än”.",
+                "Bandet på första skärmen visar till exempel ”3 överkänsligheter”, och ”penna går ut snart” eller ”penna har gått ut” när det är så; utan något inskrivet står ”inget inskrivet än”.",
                 "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”; den sista blir bärnsten bara när något saknas.",
                 "Två lika stora knappar: ”Lägg till överkänslighet” i full färg (på Mac också ⌘N) och ”Visa nödkortet” med ram; med ”Vi två” väljer du person.",
                 "Appen skriver bara ner det du själv uppger: den drar aldrig slutsatser, gör aldrig en grupp större och bedömer aldrig en reaktion.",
@@ -383,6 +383,8 @@ public enum Guide {
             ReleaseGroup("Medicinskt ID på iPhone", [
                 "Appen kan inte skriva i Apples Medicinskt ID. Guiden ”Medicinskt ID …” ger i stället sex steg i Apples egna ord och texterna att skriva in.",
                 "Per fält står Apples namn (Hälsotillstånd, Anteckningar, Allergier, Läkemedel, Blodgrupp, Språk, Nödkontakter), texten under och knappen ”Kopiera”, som sedan säger ”Kopierat”.",
+                "Det du kopierar försvinner ur urklippet efter två minuter; från Macen kan det nå din egen iPhone genom Apples delade urklipp.",
+                "Knappen ”Nödkort” på låssidan kommer först när du själv har skrivit något på kortet; läkemedelslistan ensam räcker inte.",
                 "Blodgrupp, språk och nödkontakter går inte att klistra in; där står att de väljs i Hälsa-appen.",
                 "Varje fält har ”Inskrivet” som du bockar av medan bladet är öppet; det sparas inte.",
                 "Under ”Så ser andra det” står hur en hjälpare öppnar Medicinskt ID på en låst iPhone, och att det i Sverige inte skickas med automatiskt i ett samtal till 112.",
