@@ -15,7 +15,7 @@ final class AllergiTests: XCTestCase {
         XCTAssertEqual(AllergiRules.title(d.allergies[0]), "Penicillin (penicilliner)")
         XCTAssertEqual(AllergiRules.certaintyLine(d.allergies[0]), "Bekräftad av vården · Exempel Allergimottagning · 2019")
         XCTAssertEqual(AllergiRules.reactionText(d.allergies[1]), "Anafylaxi · andnöd, svullnad i ansiktet")
-        XCTAssertEqual(AllergiRules.figure(d, person: Sample.erik, today: today), "5 överkänsligheter · penna går ut mars 2027")
+        XCTAssertEqual(AllergiRules.figure(d, person: Sample.erik, today: today), "5 överkänsligheter")
         XCTAssertEqual(AllergiRules.figure(AppData(), person: "", today: today), "inget inskrivet än")
     }
 
@@ -33,6 +33,7 @@ final class AllergiTests: XCTestCase {
         var d = sample()
         XCTAssertTrue(AllergiRules.todayItems(d, person: Sample.erik, today: today).isEmpty)
         d.pens[0].expiry = "2026-12"
+        XCTAssertEqual(AllergiRules.figure(d, person: Sample.erik, today: today), "5 överkänsligheter · penna går ut snart")
         let items = Today.items(d, person: Sample.erik, today: today).filter { $0.kind == .penExpiry }
         XCTAssertEqual(items.map(\.text), ["Exempelpenna 300 mikrogram · går ut december 2026"]); XCTAssertEqual(items.first?.overdue, false)
         d.pens[0].expiry = "2026-11"

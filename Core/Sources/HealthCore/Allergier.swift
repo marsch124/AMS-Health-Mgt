@@ -353,12 +353,14 @@ public enum AllergiRules {
             return SummaryLine(text: text, detail: detail.joined(separator: " · "))
         }
     }
-    /// Band figure: "3 överkänsligheter · penna går ut mars 2027"; "inget inskrivet än" when empty.
+    /// Band figure: "3 överkänsligheter", plus "penna går ut snart" / "penna har gått ut" when so; "inget inskrivet än" when empty.
     public static func figure(_ data: AppData, person: String, today: String = Day.today) -> String {
         let n = active(data, person: person).count
         var parts: [String] = []
         if n > 0 { parts.append(n == 1 ? "1 överkänslighet" : "\(n) överkänsligheter") }
-        if let pen = pens(data, person: person).first(where: { lastGoodDay($0.expiry) != nil }) { parts.append("penna " + expiryText(pen, today: today)) }
+        // The pen is named on the band only when its date is near or has passed — the band has room for a few words.
+        let states = pens(data, person: person).map { status($0, today: today) }
+        if states.contains(.expired) { parts.append("penna har gått ut") } else if states.contains(.soon) { parts.append("penna går ut snart") }
         return parts.isEmpty ? "inget inskrivet än" : parts.joined(separator: " · ")
     }
     /// How many things the card still says "Ej ifyllt" about (allergies, conditions, medicines, implants, contacts) — for the amber tile.

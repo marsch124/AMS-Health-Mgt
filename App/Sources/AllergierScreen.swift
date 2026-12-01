@@ -42,11 +42,12 @@ struct AllergierScreen: View {
                     }
                     if !macWide { penCard(pens, today: today) }
                     if !ended.isEmpty { endedCard(ended) }
-                    if !macWide { sourcesCard }
+                    if !macWide { PollenCard(); sourcesCard }
                 } side: {
                     if macWide {
                         ForEach(shownPeople) { cardBox($0) }
                         penCard(pens, today: today)
+                        PollenCard()
                         sourcesCard
                     }
                 }
@@ -120,15 +121,16 @@ struct AllergierScreen: View {
 
     private func cardBox(_ p: Person) -> some View {
         let c = AllergiRules.card(store.data, person: p.id)
-        let lines = Array(AllergiRules.cardText(c).dropFirst())
         let state = AllergiRules.medicalIDState(store.data, person: p.id)
         let idLine = AllergiRules.medicalIDLine(state)
         return VaccinCard(module: m, symbol: "cross.case", title: "Nödkort · " + store.name(of: p.id), titleID: "allergier-cardbox-\(p.id)") {
             VStack(alignment: .leading, spacing: 4) {
-                ForEach(Array(lines.prefix(6).enumerated()), id: \.offset) { _, l in
-                    Text(verbatim: l).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                // A short reading of the card: the name of each thing with its value right beside it. The whole card is one click away.
+                ForEach(Array(boxRows(c).enumerated()), id: \.offset) { _, r in
+                    (Text(verbatim: r.0 + "  ").font(.subheadline.weight(.semibold)).foregroundStyle(m.ink(scheme))
+                     + Text(verbatim: r.1.isEmpty ? EmergencyCard.notFilled : r.1).font(.subheadline).foregroundStyle(r.1.isEmpty ? .secondary : .primary))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                if lines.count > 6 { Text(verbatim: "…").font(.subheadline).foregroundStyle(.secondary) }
                 Text(p.cardOpen ? "Öppnas utan att låsa upp appen" : "Öppnas bara när appen är upplåst").font(.footnote).foregroundStyle(.secondary)
                 switch state {
                 case .inLine: MarkLabel(mark: .done, word: idLine)
@@ -144,6 +146,19 @@ struct AllergierScreen: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
         }
+    }
+
+    private func boxRows(_ c: EmergencyCard) -> [(String, String)] {
+        var allergies = c.allergies.map { ($0.anaphylaxis ? "Anafylaxi: " : "") + $0.substance }
+        if c.noKnownDrugAllergies { allergies.append(EmergencyCard.noDrugAllergies) }
+        var rows: [(String, String)] = [("Överkänslighet", allergies.joined(separator: ", "))]
+        if !c.pens.isEmpty { rows.append(("Adrenalinpenna", "Ja" + (c.hasPlan ? " · åtgärdsplan finns" : ""))) }
+        rows.append(("Tillstånd", c.conditions))
+        if !c.thinners.isEmpty { rows.append((AllergiRules.thinnerHeading, c.thinners.map(\.text).joined(separator: ", "))) }
+        rows.append(("Läkemedel", (c.thinners + c.otherMedicines).isEmpty ? "" : c.otherMedicines.isEmpty ? "inga fler" : c.otherMedicines.map(\.text).joined(separator: ", ")))
+        rows.append(("Implantat", c.implants))
+        rows.append(("Nödkontakter", c.contacts.map(\.name).joined(separator: ", ")))
+        return rows
     }
 
     @ViewBuilder private func cardButtons(_ p: Person) -> some View {
