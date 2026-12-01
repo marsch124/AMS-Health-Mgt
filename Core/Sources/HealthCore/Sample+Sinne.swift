@@ -13,7 +13,8 @@ public extension Sample {
             n("mind_f3", 3, "07:55", "kansla", "bra"),
             n("mind_f4", 6, "19:20", "kansla", "riktigt-bra", "Långpromenad i solen."),
             n("mind_f5", 9, "22:05", "kansla", "tungt"),
-            n("mind_d1", 1, "21:30", "dagbok", "", "Sov dåligt. Tankarna snurrade kring presentationen på fredag."),
+            // A rich note (0.8.1): heading, bold word, two bullets and an action line.
+            n("mind_d1", 1, "21:30", "dagbok", "", "# Inför samtalet\nSov **dåligt**. Tankarna snurrade kring presentationen på fredag.\n- Promenad efter jobbet\n- Ingen skärm efter nio\n- [ ] Boka tid hos sjukgymnasten"),
             n("mind_d2", 5, "20:15", "dagbok", "", "Bra samtal med en vän. Kändes lättare efteråt."),
             n("mind_d3", 12, "22:00", "dagbok", "", "Testade andningsövningen från samtalet. Hjälpte lite."),
             n("mind_s1", 30, "", "stress", "", "Många möten i rad"),
