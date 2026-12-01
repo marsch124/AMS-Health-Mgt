@@ -22,6 +22,7 @@ enum PictureArgs {
         "tandWork", "tandWorkEdit", "tandTooth", "tandSupport",
         "kroppTreatment", "kroppTreatmentEdit", "kroppPain", "kroppExercise", "kroppReminder", "kroppTherapist",
         "sinneNote", "sinneScore", "sinneTalk", "sinnePrep", "sinneForCare",
+        "allergiForm", "allergiFormEdit", "allergiPen", "allergiPlan", "allergiCardEdit", "nodkort", "nodkortLocked", "medicalID",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -101,6 +102,14 @@ struct PictureSheet: View {
         case "sinneTalk": SinneTalkForm(personID: erik)
         case "sinnePrep": SinnePrepView(personID: erik)
         case "sinneForCare": SinneForCareView(personID: erik)
+        case "allergiForm": AllergiForm(personID: erik)
+        case "allergiFormEdit": if let a = store.data.allergies.first(where: { $0.id == "al_geting" && !$0.isRemoved }) { AllergiForm(existing: a) }
+        case "allergiPen": if let pen = store.data.pens.first(where: { $0.id == "pen_e1" && !$0.isRemoved }) { AllergiPenForm(existing: pen) }
+        case "allergiPlan": AllergiPlanSheet(personID: erik)
+        case "allergiCardEdit": AllergiCardEditForm(personID: erik)
+        case "nodkort": NodkortView(personID: erik)
+        case "nodkortLocked": NodkortView(personID: erik, locked: true)
+        case "medicalID": MedicalIDGuide(personID: erik)
         case "erase": if let p = store.data.livePeople.first { EraseConfirmView(person: p) { } }
         case let k where k.hasPrefix("arende"): ArendenPictureSheet(key: k)
         default: Text("Okänd bild: \(key)")

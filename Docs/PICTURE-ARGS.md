@@ -91,3 +91,18 @@ Open the page with `-open:sinne`.
 | `-show:sinneTalk` (sheet) | "Nytt samtal" for Erik |
 | `-show:sinnePrep` (sheet) | "Inför samtalet" for Erik |
 | `-show:sinneForCare` (sheet) | "För vården" for Erik |
+
+## Allergier (0.9, form lane)
+
+Open the page with `-open:allergier`.
+
+| Key | What it shows |
+|---|---|
+| `-show:allergiForm` (sheet) | "Ny överkänslighet" for Erik |
+| `-show:allergiFormEdit` (sheet) | "Ändra överkänslighet" for Erik's bee sting, anaphylaxis (`al_geting`) |
+| `-show:allergiPen` (sheet) | "Ändra adrenalinpenna" for Erik's pen (`pen_e1`) |
+| `-show:allergiPlan` (sheet) | "Läkarens plan" for Erik |
+| `-show:allergiCardEdit` (sheet) | "Nödkortet för Erik" |
+| `-show:nodkort` (sheet) | the emergency card of Erik |
+| `-show:nodkortLocked` (sheet) | the same card as opened from the lock page (only "Klar") |
+| `-show:medicalID` (sheet) | "Medicinskt ID på iPhone" for Erik |
