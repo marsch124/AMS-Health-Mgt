@@ -56,7 +56,7 @@ struct KroppsvardExerciseForm: View {
                 }
                 Section {
                     TypingRow("Namn") { TextField("", text: $name).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-ex-form-name") }
-                    TextField("Så gör du", text: $howTo, prompt: Text("Så gör du"), axis: .vertical).multilineTextAlignment(.leading).lineLimit(3...8).accessibilityIdentifier("kroppsvard-ex-form-howto").macTypingRow("Så gör du")
+                    RichNoteRow("Så gör du", text: $howTo, module: m, minLines: 3, id: "kroppsvard-ex-form-howto")
                     TypingRow("Mängd") { TextField("", text: $amount, prompt: Text(verbatim: "3 × 12")).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-ex-form-amount") }
                     LabeledContent("Gånger om dagen") {
                         Stepper(value: $perDay, in: 1...6) { Text(verbatim: String(perDay)).monospacedDigit() }.accessibilityIdentifier("kroppsvard-ex-form-perday")
@@ -113,7 +113,7 @@ struct KroppsvardExerciseForm: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-ex-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(!canSave).accessibilityIdentifier("kroppsvard-ex-form-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("kroppsvard-ex-form-save") }
             }
             .onAppear(perform: load)
             .onChange(of: who) { _, _ in if isNew, !visits.contains(where: { $0.id == visitID }) { visitID = "" } }
@@ -243,7 +243,7 @@ struct KroppsvardReminderSheet: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-reminder-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).accessibilityIdentifier("kroppsvard-reminder-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().accessibilityIdentifier("kroppsvard-reminder-save") }
             }
             .onAppear(perform: load)
             .task { if !store.isTestRun { status = await SummaryNotifier.status() } }

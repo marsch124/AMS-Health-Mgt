@@ -200,7 +200,7 @@ struct TandvardWorkForm: View {
                     }
                 }
                 Section {
-                    TypingRow("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("tandvard-form-note") }
+                    RichNoteRow("Anteckning", text: $note, module: m, minLines: 2, id: "tandvard-form-note")
                 }
                 if let e = existing {
                     Section {
@@ -218,7 +218,7 @@ struct TandvardWorkForm: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("tandvard-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(!canSave).accessibilityIdentifier("tandvard-form-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("tandvard-form-save") }
             }
             .onAppear(perform: load)
             .onChange(of: who) { _, _ in if isNew, !visits.contains(where: { $0.id == visitID }) { visitID = "" } }
@@ -292,7 +292,7 @@ struct TandvardToothSheet: View {
                     Text(verbatim: TandvardRules.place(fdi) + " · " + TandvardRules.sort(fdi)).font(.subheadline).foregroundStyle(.secondary)
                         .accessibilityIdentifier("tandvard-tooth-place")
                     Picker("Läge", selection: $state) { ForEach(ToothState.all) { Text($0.word).tag($0.key) } }.accessibilityIdentifier("tandvard-tooth-state")
-                    TypingRow("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("tandvard-tooth-note") }
+                    RichNoteRow("Anteckning", text: $note, module: m, minLines: 2, id: "tandvard-tooth-note")
                 } footer: {
                     Text("Utan val räknas tanden som ”Finns”. En tandutdragning eller ett implantat du lagt in som åtgärd visas av sig själv.")
                 }
@@ -303,7 +303,7 @@ struct TandvardToothSheet: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("tandvard-tooth-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).accessibilityIdentifier("tandvard-tooth-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().accessibilityIdentifier("tandvard-tooth-save") }
             }
             .onAppear(perform: load)
         }
@@ -362,7 +362,7 @@ struct TandvardSupportSheet: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("tandvard-support-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(!startOK || person == nil).accessibilityIdentifier("tandvard-support-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!startOK || person == nil).accessibilityIdentifier("tandvard-support-save") }
             }
             .onAppear(perform: load)
         }

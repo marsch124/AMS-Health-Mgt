@@ -262,7 +262,7 @@ struct TandvardScreen: View {
                             DoseLine(wide: wide, day: w.day,
                                      lead: AnyView(Image(systemName: DentalKind.of(w.kind).symbol).foregroundStyle(m.ink(scheme)).accessibilityHidden(true)),
                                      main: Text(verbatim: TandvardRules.titleText(w)).fontWeight(.semibold),
-                                     caption: [who(w.meta.personID), TandvardRules.detailText(w), w.note].filter { !$0.isEmpty }.joined(separator: " · "),
+                                     caption: [who(w.meta.personID), TandvardRules.detailText(w), RichNote.plain(w.note)].filter { !$0.isEmpty }.joined(separator: " · "),
                                      dw: 92, tw: 0, lw: 0, third: { EmptyView() }, last: { EmptyView() })
                                 .contentShape(Rectangle())
                         }
