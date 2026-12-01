@@ -10,6 +10,8 @@ struct BlodScreen: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var mode: Mode = .latest
     @State private var adding = false
+    /// The item open beside the list on the wide Mac (0.7.2).
+    @State private var macPicked: AnyHashable?
     private let module = Modules.module("livslangd")
 
     enum Mode: String, CaseIterable, Identifiable {
@@ -20,6 +22,7 @@ struct BlodScreen: View {
     private var labs: [LabValue] { store.data.labs(for: store.personFilter) }
 
     var body: some View {
+        MacSplit(picked: $macPicked, hint: "Klicka på ett blodvärde till vänster. Här visas då värdet över åren och referensen.") {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: Look.gap) {
                 if labs.isEmpty {
@@ -49,6 +52,9 @@ struct BlodScreen: View {
             .padding(.horizontal, Look.side).padding(.bottom, 12)
         }
         .pictureScroll()
+        } detail: { picked in
+            if let r = picked.base as? BlodRoute { BlodDetailView(valueID: r.valueID) }
+        }
         .navigationTitle("Blodvärden")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -95,7 +101,7 @@ struct BlodScreen: View {
         ForEach(LabAnalysis.grouped(values), id: \.group) { g in
             PartHeading(text: g.group, module: module)
             ForEach(g.values) { v in
-                NavigationLink(value: BlodRoute(valueID: v.id)) {
+                PickLink(value: BlodRoute(valueID: v.id)) {
                     BlodRow(value: v, previous: LabAnalysis.previous(of: v, in: store.data.labs), showDay: showDay, person: store.showsBoth ? store.name(of: v.meta.personID) : "")
                 }
                 .buttonStyle(.plain)

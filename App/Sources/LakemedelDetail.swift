@@ -135,11 +135,11 @@ struct LakemedelDetailView: View {
     /// Ändra / Sluta använda / Sök på FASS as small outlined buttons right under the title, so they are in sight.
     @ViewBuilder private func actions(_ med: Medicine) -> some View {
         AdaptiveRow(spacing: 8) {
-            SmallButton(word: "Ändra", module: m) { editing = MedicineEdit(medicine: med) }.frame(minHeight: 44).accessibilityIdentifier("lakemedel-edit")
+            SmallButton(word: "Ändra", module: m, symbol: "pencil") { editing = MedicineEdit(medicine: med) }.frame(minHeight: 44).accessibilityIdentifier("lakemedel-edit")
             if med.inUse {
-                SmallButton(word: "Sluta använda", module: m) { stopping = true }.frame(minHeight: 44).accessibilityIdentifier("lakemedel-stop")
+                SmallButton(word: "Sluta använda", module: m, symbol: "stop.circle") { stopping = true }.frame(minHeight: 44).accessibilityIdentifier("lakemedel-stop")
             } else {
-                SmallButton(word: "Börja använda igen", module: m) { resume(med) }.frame(minHeight: 44).accessibilityIdentifier("lakemedel-resume")
+                SmallButton(word: "Börja använda igen", module: m, symbol: "arrow.clockwise.circle") { resume(med) }.frame(minHeight: 44).accessibilityIdentifier("lakemedel-resume")
             }
             if let url = LakemedelRules.fassURL(med.name) {
                 PartLink(destination: url) {

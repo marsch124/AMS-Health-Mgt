@@ -41,6 +41,10 @@ struct DokumentScreen: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading).padding(12).vaccinCardLook()
                 }
+                // Mac (0.7.2): all papers on the left, "Att göra klart" beside them.
+                MacColumns(sideFirst: true) {
+                    allCard(list: list, searching: searching)
+                } side: {
                 if !todo.isEmpty {
                     VaccinCard(module: m, symbol: "pencil", title: "Att göra klart · \(todo.count)") {
                         VStack(alignment: .leading, spacing: 0) {
@@ -58,31 +62,6 @@ struct DokumentScreen: View {
                         }
                     }
                 }
-                if !list.isEmpty {
-                    let open = searching || showAll
-                    VaccinCard(module: m, symbol: "doc.text", title: "Alla dokument · \(list.count)") {
-                        VStack(spacing: 0) {
-                            if wide {
-                                HStack(spacing: 10) {
-                                    Text("Datum").frame(width: 92, alignment: .leading)
-                                    Text("Dokument").frame(maxWidth: .infinity, alignment: .leading)
-                                    Text("Status").frame(width: 200, alignment: .leading)
-                                    Text("Original").frame(width: 80, alignment: .leading)
-                                }
-                                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
-                                Divider()
-                            }
-                            ForEach(open ? list : Array(list.prefix(15))) { p in
-                                paperRow(p).padding(.horizontal, 12).padding(.vertical, 6)
-                                Divider()
-                            }
-                            if !searching && list.count > 15 {
-                                MoreButton(word: showAll ? "Visa färre" : "Visa alla \(list.count)", open: showAll) { showAll.toggle() }
-                            }
-                        }
-                    }
-                } else if searching {
-                    Text("Inget dokument innehåller ”\(search)”.").foregroundStyle(.secondary)
                 }
             }
             .padding(.horizontal, Look.side).padding(.bottom, 24)
@@ -94,6 +73,37 @@ struct DokumentScreen: View {
         .sheet(item: Binding(get: { confirming.map { PaperRef(id: $0) } }, set: { confirming = $0?.id })) { ref in ImportConfirmView(paperID: ref.id) }
         .sheet(isPresented: $showImport) { ImportTray() }
         .onAppear { engine.attach(store); engine.keyChanged() }
+    }
+
+    // MARK: All papers (the main column on the Mac)
+
+    @ViewBuilder private func allCard(list: [Paper], searching: Bool) -> some View {
+        if !list.isEmpty {
+            let open = searching || showAll
+            VaccinCard(module: m, symbol: "doc.text", title: "Alla dokument · \(list.count)") {
+                VStack(spacing: 0) {
+                    if wide {
+                        HStack(spacing: 10) {
+                            Text("Datum").frame(width: 92, alignment: .leading)
+                            Text("Dokument").frame(maxWidth: .infinity, alignment: .leading)
+                            Text("Status").frame(width: 200, alignment: .leading)
+                            Text("Original").frame(width: 80, alignment: .leading)
+                        }
+                        .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
+                        Divider()
+                    }
+                    ForEach(open ? list : Array(list.prefix(15))) { p in
+                        paperRow(p).padding(.horizontal, 12).padding(.vertical, 6)
+                        Divider()
+                    }
+                    if !searching && list.count > 15 {
+                        MoreButton(word: showAll ? "Visa färre" : "Visa alla \(list.count)", open: showAll) { showAll.toggle() }
+                    }
+                }
+            }
+        } else if searching {
+            Text("Inget dokument innehåller ”\(search)”.").foregroundStyle(.secondary)
+        }
     }
 
     @ViewBuilder private func topRow(count: Int, todo: Int, unconfirmed: Int) -> some View {

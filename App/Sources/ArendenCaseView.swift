@@ -206,7 +206,7 @@ struct ArendenCaseView: View {
                                 Text(verbatim: n.text).font(.subheadline)
                                 Text(verbatim: "Skriven " + Day.shown(n.day)).font(.footnote).foregroundStyle(.secondary)
                             }.frame(maxWidth: .infinity, alignment: .leading)
-                            SmallButton(word: "Ställd", module: module) { sheet = .answer(n.id) }.frame(minHeight: 44).accessibilityIdentifier("arenden-asked-\(n.id)")
+                            SmallButton(word: "Ställd", module: module, symbol: "checkmark.bubble") { sheet = .answer(n.id) }.frame(minHeight: 44).accessibilityIdentifier("arenden-asked-\(n.id)")
                         }
                     }
                     .contextMenu { Button(role: .destructive) { store.remove(n.id, in: \.caseNotes, undoWord: "Frågan") } label: { Label("Ta bort", systemImage: "trash") } }
@@ -291,7 +291,7 @@ struct ArendenCaseView: View {
             if future || afterMissing {
                 HStack(spacing: 8) {
                     if future { NavigationLink(value: ArendePrepRoute(visitID: e.id)) { ArendeSmallLinkLabel(word: "Inför besöket") }.buttonStyle(.plain).frame(minHeight: 44).accessibilityIdentifier("arenden-prep-\(e.id)") }
-                    if afterMissing { SmallButton(word: "Vad sa läkaren?", module: module) { sheet = .after(e) }.frame(minHeight: 44).accessibilityIdentifier("arenden-after-\(e.id)") }
+                    if afterMissing { SmallButton(word: "Vad sa läkaren?", module: module, symbol: "text.bubble") { sheet = .after(e) }.frame(minHeight: 44).accessibilityIdentifier("arenden-after-\(e.id)") }
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 12).padding(.bottom, 4)
@@ -422,7 +422,7 @@ struct ArendenCaseView: View {
     }
 
     private func addRow(_ word: String, id: String, action: @escaping () -> Void) -> some View {
-        HStack { SmallButton(word: word, module: module, action: action).frame(minHeight: 44).accessibilityIdentifier(id); Spacer(minLength: 0) }
+        HStack { SmallButton(word: word, module: module, symbol: "plus.circle", action: action).frame(minHeight: 44).accessibilityIdentifier(id); Spacer(minLength: 0) }
             .padding(.horizontal, 12).padding(.vertical, 2)
     }
 }

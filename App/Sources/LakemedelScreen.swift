@@ -9,6 +9,8 @@ struct LakemedelScreen: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var editing: MedicineEdit?
+    /// The item open beside the list on the wide Mac (0.7.2).
+    @State private var macPicked: AnyHashable?
     @State private var skipping: SkipTarget?
     @State private var showAllStopped = false
     @State private var width: CGFloat = 700
@@ -26,6 +28,7 @@ struct LakemedelScreen: View {
     var body: some View {
         let inUse = LakemedelRules.inUse(store.data, person: filter)
         let stopped = LakemedelRules.stopped(store.data, person: filter)
+        MacSplit(picked: $macPicked, hint: "Klicka på ett läkemedel till vänster. Här visas då dos, tider, recept och historik.") {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow(inUse)
@@ -49,6 +52,9 @@ struct LakemedelScreen: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         }
         .pictureScroll()
+        } detail: { picked in
+            if let r = picked.base as? LakemedelRoute { LakemedelDetailView(medicineID: r.medicineID).partColoured("lakemedel") }
+        }
         .navigationTitle("Läkemedel")
         .navigationDestination(for: LakemedelRoute.self) { LakemedelDetailView(medicineID: $0.medicineID).partColoured("lakemedel") }
         .sheet(item: $editing) { LakemedelForm(existing: $0.medicine) }
@@ -136,7 +142,7 @@ struct LakemedelScreen: View {
         let rx = LakemedelRules.prescriptionLine(med)
         let kind = MedicineKind.word(med.kind)
         let who = store.showsBoth ? store.name(of: med.meta.personID) : ""
-        let nameBlock = NavigationLink(value: LakemedelRoute(medicineID: med.id)) {
+        let nameBlock = PickLink(value: LakemedelRoute(medicineID: med.id)) {
             VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: LakemedelRules.title(med)).font(.subheadline.weight(.semibold)).foregroundStyle(m.ink(scheme)).multilineTextAlignment(.leading)
                 if !who.isEmpty { Text(verbatim: who).font(.footnote).foregroundStyle(.secondary) }
@@ -205,7 +211,7 @@ struct LakemedelScreen: View {
                                  + "Jämförd med 1177 eller apoteket: " + (p.medicineListCheckedDay.isEmpty ? "aldrig" : Day.shown(p.medicineListCheckedDay)))
                                 .font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
                                 .accessibilityIdentifier("lakemedel-checked-text-\(p.id)")
-                            SmallButton(word: "Jämfört idag", module: m) { var q = p; q.medicineListCheckedDay = Day.today; store.put(q, in: \.people) }
+                            SmallButton(word: "Jämfört idag", module: m, symbol: "checklist.checked") { var q = p; q.medicineListCheckedDay = Day.today; store.put(q, in: \.people) }
                                 .accessibilityIdentifier("lakemedel-checked-\(p.id)")
                         }
                     }
@@ -221,7 +227,7 @@ struct LakemedelScreen: View {
             VStack(spacing: 0) {
                 ForEach(showAllStopped ? list : Array(list.prefix(Self.shownAtFirst))) { med in
                     CardLine {
-                        NavigationLink(value: LakemedelRoute(medicineID: med.id)) {
+                        PickLink(value: LakemedelRoute(medicineID: med.id)) {
                             DoseLine(wide: wide, day: "", dateText: Visa.period(med.startDay, med.endDay).isEmpty ? "Utan datum" : Visa.period(med.startDay, med.endDay),
                                      main: Text(verbatim: LakemedelRules.title(med)), caption: store.showsBoth ? store.name(of: med.meta.personID) : "",
                                      dw: 190, tw: med.stopReason.isEmpty ? 0 : 220, lw: 0,
@@ -332,7 +338,7 @@ struct DueRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 10) {
                     MarkLabel(mark: .later, word: LakemedelRules.statusWord(line.intake ?? Intake()))
-                    SmallButton(word: "Ångra", module: module, action: undo).accessibilityIdentifier("lakemedel-undo-\(key)")
+                    SmallButton(word: "Ångra", module: module, symbol: "arrow.uturn.backward", action: undo).accessibilityIdentifier("lakemedel-undo-\(key)")
                 }
                 buttons([("Tagit", "lakemedel-taken-\(key)", { tick("tagit") }), ("Hoppa över", "lakemedel-skip-\(key)", skip)])
             }
@@ -340,7 +346,7 @@ struct DueRow: View {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 MarkLabel(mark: LakemedelRules.mark(forStatus: line.intake?.status ?? "tagit"), word: line.intake.map(LakemedelRules.statusWord) ?? "Klar")
                     .multilineTextAlignment(.leading)
-                SmallButton(word: "Ångra", module: module, action: undo).accessibilityIdentifier("lakemedel-undo-\(key)")
+                SmallButton(word: "Ångra", module: module, symbol: "arrow.uturn.backward", action: undo).accessibilityIdentifier("lakemedel-undo-\(key)")
             }
         }
     }
@@ -391,7 +397,7 @@ struct AsNeededRow: View {
             if !takenText.isEmpty {
                 HStack(spacing: 8) {
                     Text(verbatim: takenText).font(.footnote).foregroundStyle(.secondary)
-                    SmallButton(word: "Ångra", module: module, action: undoLast).accessibilityIdentifier("lakemedel-undo-\(medicine.id)-vb")
+                    SmallButton(word: "Ångra", module: module, symbol: "arrow.uturn.backward", action: undoLast).accessibilityIdentifier("lakemedel-undo-\(medicine.id)-vb")
                 }
             }
         }

@@ -134,7 +134,7 @@ struct ProfileScreen: View {
                      main: Text(title).fontWeight(.semibold).foregroundStyle(module.ink(scheme)) + Text(verbatim: "\n" + (shown.isEmpty ? Summary.nothingEntered : shown)),
                      dw: Self.dayWidth, tw: Self.byWidth, lw: Self.lastWidth,
                      third: { if !by.isEmpty { Text(verbatim: "av \(by)").font(.footnote).foregroundStyle(.secondary) } },
-                     last: { SmallButton(word: "Ändra", module: module) { editing = person } })
+                     last: { SmallButton(word: "Ändra", module: module, symbol: "pencil") { editing = person } })
             .accessibilityElement(children: .combine).accessibilityIdentifier(id)
         }
     }

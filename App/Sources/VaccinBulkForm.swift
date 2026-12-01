@@ -52,7 +52,7 @@ struct DoseBulkForm: View {
                             Text("\(g.title) · \(g.doses.count)").font(.subheadline.weight(.semibold)).foregroundStyle(m.ink(scheme))
                             Spacer(minLength: 8)
                             let all = g.doses.allSatisfy { picked.contains($0.id) }
-                            SmallButton(word: all ? "Kryssa ur" : "Kryssa alla", module: m) {
+                            SmallButton(word: all ? "Kryssa ur" : "Kryssa alla", module: m, symbol: all ? "square" : "checkmark.square") {
                                 if all { picked.subtract(g.doses.map(\.id)) } else { picked.formUnion(g.doses.map(\.id)) }
                             }
                             .accessibilityIdentifier("bulk-all-\(g.doses.first?.id ?? "")")

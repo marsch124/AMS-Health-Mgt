@@ -20,12 +20,47 @@ struct KontakterScreen: View {
     private static let webWidth: CGFloat = 170
     private static let shownAtFirst = 12
 
+    // MARK: All contacts (the main column on the Mac)
+
+    @ViewBuilder private func listPart(_ list: [Contact]) -> some View {
+                if list.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Lägg till din första kontakt").font(.headline)
+                Text("Vårdcentral, tandläkare, labb — numret finns då nära till hands.").font(.subheadline).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading).padding(12).vaccinCardLook()
+        } else {
+            VaccinCard(module: module, symbol: "person.crop.rectangle.stack", title: "Alla kontakter · \(list.count)") {
+                VStack(spacing: 0) {
+                    if columns {
+                        HStack(spacing: 10) {
+                            Text("Namn").frame(maxWidth: .infinity, alignment: .leading)
+                            Text("Telefon").frame(width: Self.phoneWidth, alignment: .leading)
+                            Text("Adress").frame(maxWidth: .infinity, alignment: .leading)
+                            Text("Webb").frame(width: Self.webWidth, alignment: .leading)
+                        }
+                        .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
+                        Divider()
+                    }
+                    ForEach(showAll ? list : Array(list.prefix(Self.shownAtFirst))) { c in row(c) }
+                    if list.count > Self.shownAtFirst {
+                        MoreButton(word: showAll ? "Visa färre" : "Visa alla \(list.count)", open: showAll) { showAll.toggle() }
+                    }
+                }
+            }
+        }
+    }
+
     var body: some View {
         let list = contacts
         let dups = Visa.duplicateGroups(list)
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow(list)
+                // Mac (0.7.2): "Slå ihop?" beside the list, only while there is something to merge.
+                MacColumns(sideFirst: true, hasSide: !dups.isEmpty) {
+                    listPart(list)
+                } side: {
                 if !dups.isEmpty {
                     VaccinCard(module: module, symbol: "arrow.triangle.merge", title: "Slå ihop? · \(dups.count)") {
                         VStack(spacing: 0) {
@@ -34,7 +69,7 @@ struct KontakterScreen: View {
                                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                                         Text(verbatim: "\(group.count) kontakter heter ”\(group[0].name)”").font(.subheadline)
                                             .frame(maxWidth: .infinity, alignment: .leading)
-                                        SmallButton(word: "Slå ihop", module: module) { merging = group }
+                                        SmallButton(word: "Slå ihop", module: module, symbol: "arrow.triangle.merge") { merging = group }
                                             .accessibilityIdentifier("kontakter-merge-\(group[0].id)")
                                     }
                                 }
@@ -42,31 +77,6 @@ struct KontakterScreen: View {
                         }
                     }
                 }
-                if list.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Lägg till din första kontakt").font(.headline)
-                        Text("Vårdcentral, tandläkare, labb — numret finns då nära till hands.").font(.subheadline).foregroundStyle(.secondary)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(12).vaccinCardLook()
-                } else {
-                    VaccinCard(module: module, symbol: "person.crop.rectangle.stack", title: "Alla kontakter · \(list.count)") {
-                        VStack(spacing: 0) {
-                            if columns {
-                                HStack(spacing: 10) {
-                                    Text("Namn").frame(maxWidth: .infinity, alignment: .leading)
-                                    Text("Telefon").frame(width: Self.phoneWidth, alignment: .leading)
-                                    Text("Adress").frame(maxWidth: .infinity, alignment: .leading)
-                                    Text("Webb").frame(width: Self.webWidth, alignment: .leading)
-                                }
-                                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
-                                Divider()
-                            }
-                            ForEach(showAll ? list : Array(list.prefix(Self.shownAtFirst))) { c in row(c) }
-                            if list.count > Self.shownAtFirst {
-                                MoreButton(word: showAll ? "Visa färre" : "Visa alla \(list.count)", open: showAll) { showAll.toggle() }
-                            }
-                        }
-                    }
                 }
             }
             .padding(.horizontal, Look.side).padding(.bottom, 24)

@@ -30,12 +30,22 @@ struct VaccinScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow
-                upcomingCard
-                finishingCard
-                PartHeading(text: "Vaccinationskort", module: m).accessibilityIdentifier("vaccin-card")
-                diseaseCards
-                travelCard
-                showCardButtons
+                // Mac (0.7.2): the vaccination card on the left, the coming doses, travel and show buttons beside it.
+                MacColumns {
+                    #if !os(macOS)
+                    upcomingCard
+                    finishingCard
+                    #endif
+                    PartHeading(text: "Vaccinationskort", module: m).accessibilityIdentifier("vaccin-card")
+                    diseaseCards
+                } side: {
+                    #if os(macOS)
+                    upcomingCard
+                    finishingCard
+                    #endif
+                    travelCard
+                    showCardButtons
+                }
                 Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary).padding(.top, 4)
             }
             .padding(.horizontal, Look.side).padding(.bottom, 24)
@@ -89,7 +99,7 @@ struct VaccinScreen: View {
                                 DoseLine(wide: wide, day: p.day,
                                          main: Text(rowTitle(u.personID, u.disease)).fontWeight(.semibold) + Text(" · \(p.doseLabel.isEmpty ? "Dos" : p.doseLabel)"),
                                          caption: "", third: { MarkLabel(mark: .planned) },
-                                         last: { SmallButton(word: "Ändra", module: m) { editing = DoseEdit(dose: p) } })
+                                         last: { SmallButton(word: "Ändra", module: m, symbol: "pencil") { editing = DoseEdit(dose: p) } })
                             }
                         }
                         ForEach(u.suggestions) { s in
@@ -125,7 +135,7 @@ struct VaccinScreen: View {
                             AdaptiveStack(wide: wide) {
                                 Text("\(noProduct) doser saknar produkt. Samma vaccin på flera? Fyll i dem på en gång.").font(.footnote).foregroundStyle(.secondary)
                                     .frame(maxWidth: .infinity, alignment: .leading)
-                                SmallButton(word: "Fyll i flera", module: m) { fillingMany = true }.accessibilityIdentifier("vaccin-fill-many")
+                                SmallButton(word: "Fyll i flera", module: m, symbol: "square.and.pencil.circle") { fillingMany = true }.accessibilityIdentifier("vaccin-fill-many")
                             }
                         }
                     }
@@ -135,7 +145,7 @@ struct VaccinScreen: View {
                                      main: Text(personPrefix(d) + diseaseNames(d)).fontWeight(.semibold) + Text(" · \(seriesText(d))"),
                                      caption: "",
                                      third: { MissingChip(dose: d) },
-                                     last: { SmallButton(word: "Fyll i", module: m) { editing = DoseEdit(dose: d) }.accessibilityIdentifier("dose-fill-\(d.id)") })
+                                     last: { SmallButton(word: "Fyll i", module: m, symbol: "square.and.pencil") { editing = DoseEdit(dose: d) }.accessibilityIdentifier("dose-fill-\(d.id)") })
                         }
                         .accessibilityIdentifier("dose-row-\(d.id)")
                     }

@@ -34,6 +34,8 @@ struct TandvardScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow(visits: visits.count, works: works.count)
+                // Mac (0.7.2): tooth chart, visits and work on the left; coming, whole mouth, costs and support beside them.
+                MacColumns {
                 ForEach(shownPeople) { p in
                     TandvardPageChartCard(person: p, title: store.showsBoth ? "Tandkarta · " + store.name(of: p.id) : "Tandkarta", open: { sheet = $0 })
                 }
@@ -45,17 +47,36 @@ struct TandvardScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading).padding(12).vaccinCardLook()
                     .accessibilityIdentifier("tandvard-empty")
                 } else {
+                    #if !os(macOS)
                     let coming = TandvardRules.coming(store.data, person: filter)
                     if !coming.isEmpty { comingCard(coming) }
+                    #endif
                     visitsCard(TandvardRules.past(store.data, person: filter))
+                    #if !os(macOS)
                     let mouth = TandvardRules.wholeMouth(store.data, person: filter)
                     if !mouth.isEmpty { mouthCard(mouth) }
+                    #endif
                     if !works.isEmpty { worksCard(works) }
+                    #if !os(macOS)
                     let costs = TandvardRules.costsByYear(store.data, person: filter)
                     if !costs.isEmpty { costsCard(costs) }
                     TandvardPageSupportCard(people: shownPeople, showsBoth: store.showsBoth, open: { sheet = $0 })
+                    #endif
                 }
-                TandvardPageSourcesCard(people: shownPeople)
+                } side: {
+                    #if os(macOS)
+                    if !empty {
+                        let coming = TandvardRules.coming(store.data, person: filter)
+                        if !coming.isEmpty { comingCard(coming) }
+                        let mouth = TandvardRules.wholeMouth(store.data, person: filter)
+                        if !mouth.isEmpty { mouthCard(mouth) }
+                        let costs = TandvardRules.costsByYear(store.data, person: filter)
+                        if !costs.isEmpty { costsCard(costs) }
+                        TandvardPageSupportCard(people: shownPeople, showsBoth: store.showsBoth, open: { sheet = $0 })
+                    }
+                    #endif
+                    TandvardPageSourcesCard(people: shownPeople)
+                }
                 Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary).padding(.top, 4)
             }
             .padding(.horizontal, Look.side).padding(.bottom, 24)
@@ -174,7 +195,7 @@ struct TandvardScreen: View {
         let title = Text(verbatim: v.title.isEmpty ? "Tandläkarbesök" : v.title).font(.subheadline).multilineTextAlignment(.leading)
         let caption = [who(v.meta.personID), v.contact].filter { !$0.isEmpty }.joined(separator: " · ")
         // Adding work at a visit is a button in sight on every row (0.6.1: it was only behind a long press).
-        let addHere = SmallButton(word: "Lägg till åtgärd", module: m) { sheet = .work(existing: nil, person: v.meta.personID, teeth: [], visit: v.id) }
+        let addHere = SmallButton(word: "Lägg till åtgärd", module: m, symbol: "plus.circle") { sheet = .work(existing: nil, person: v.meta.personID, teeth: [], visit: v.id) }
             .accessibilityIdentifier("tandvard-visit-add-\(v.id)")
         return CardLine {
             Group {

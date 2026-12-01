@@ -11,6 +11,8 @@ struct LivslangdScreen: View {
     @State private var showForm = false
     @State private var editingLetter: CheckupLetter?
     @State private var width: CGFloat = 700
+    /// The item open beside the list on the wide Mac (0.7.2).
+    @State private var macPicked: AnyHashable?
     private let m = Modules.module("livslangd")
 
     private var people: [Person] {
@@ -20,6 +22,7 @@ struct LivslangdScreen: View {
     private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
 
     var body: some View {
+        MacSplit(picked: $macPicked, hint: "Klicka på ett område till vänster. Här visas då värdena, kurvorna och vad de bygger på.") {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow
@@ -33,6 +36,16 @@ struct LivslangdScreen: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         }
         .pictureScroll()
+        } detail: { picked in
+            if let route = picked.base as? LivslangdRoute {
+                switch route {
+                case .blod: BlodScreen()
+                case .hjarta(let id): LivslangdHjartaScreen(personID: id)
+                case .kondition: TrendsScreen()
+                case .bio(let id): LivslangdBioScreen(personID: id)
+                }
+            }
+        }
         .navigationTitle(m.name)
         // Value links, not destination links: a screen pushed by a destination link could not push its own value links
         // (a blood value did nothing when tapped on the iPhone).
@@ -133,7 +146,7 @@ struct LivslangdCards: View {
     /// One area: the whole row opens it.
     private func area(_ route: LivslangdRoute, _ id: String, _ title: String, _ symbol: String, _ figure: (day: String, text: String),
                       past: (Mark, String)?, plain: String? = nil, hint: String = "") -> some View {
-        NavigationLink(value: route) {
+        PickLink(value: route) {
             CardLine {
                 DoseLine(wide: wide, day: figure.day, dateText: figure.day.isEmpty ? "—" : nil,
                          lead: AnyView(Image(systemName: symbol).font(.footnote).foregroundStyle(m.ink(scheme)).frame(width: 18).accessibilityHidden(true)),

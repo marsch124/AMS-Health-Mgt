@@ -17,7 +17,7 @@ struct ArendeSmallLinkLabel: View {
     let word: String
     @Environment(\.colorScheme) private var scheme
     var body: some View {
-        Text(word).font(.footnote.weight(.semibold)).foregroundStyle(Modules.module("arenden").ink(scheme))
+        Label(word, systemImage: "list.clipboard").font(.footnote.weight(.semibold)).foregroundStyle(Modules.module("arenden").ink(scheme))
             .padding(.horizontal, 10).padding(.vertical, 3)
             .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Modules.module("arenden").ink(scheme)))
             .contentShape(Rectangle())
@@ -77,6 +77,8 @@ struct ArendenScreen: View {
     @State private var afterVisit: TimelineEntry?
     @State private var showAllClosed = false
     @State private var showAllCare = false
+    /// The item open beside the list on the wide Mac (0.7.2).
+    @State private var macPicked: AnyHashable?
     private static let shownAtFirst = 15
 
     private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
@@ -90,6 +92,7 @@ struct ArendenScreen: View {
         let prep = ArendenRules.prepVisits(store.data, person: person, today: today)
         let after = ArendenRules.afterVisits(store.data, person: person, today: today)
         let steps = ArendenRules.dueSteps(store.data, person: person, today: today)
+        MacSplit(picked: $macPicked, hint: "Klicka på ett hälsoärende till vänster. Här visas då besök, frågor, dagbok och papper.") {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow(ongoing: ongoing.count, person: person)
@@ -134,6 +137,9 @@ struct ArendenScreen: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         }
         .pictureScroll()
+        } detail: { picked in
+            if let r = picked.base as? ArendeRoute { ArendenCaseView(conditionID: r.id).partColoured("arenden") }
+        }
         .navigationTitle("Hälsoärenden")
         .navigationDestination(for: ArendeRoute.self) { ArendenCaseView(conditionID: $0.id).partColoured("arenden") }
         .sheet(item: $creating) { c in ArendeForm(condition: c) }
@@ -183,7 +189,7 @@ struct ArendenScreen: View {
                                 Text(verbatim: visitTitle(e)).font(.subheadline)
                                 Text(verbatim: personPrefix(e.meta.personID) + Day.shown(e.day)).font(.footnote).foregroundStyle(.secondary)
                             }.frame(maxWidth: .infinity, alignment: .leading)
-                            SmallButton(word: "Vad sa läkaren?", module: module) { afterVisit = e }.frame(minHeight: 44).accessibilityIdentifier("arenden-after-\(e.id)")
+                            SmallButton(word: "Vad sa läkaren?", module: module, symbol: "text.bubble") { afterVisit = e }.frame(minHeight: 44).accessibilityIdentifier("arenden-after-\(e.id)")
                         }
                     }
                 }
@@ -216,7 +222,7 @@ struct ArendenScreen: View {
         let who = store.showsBoth ? "\(store.name(of: c.meta.personID)) · " : ""
         let caption = c.types.joined(separator: ", ")
         VStack(spacing: 0) {
-            NavigationLink(value: ArendeRoute(id: c.id)) {
+            PickLink(value: ArendeRoute(id: c.id)) {
                 Group {
                     if closed {
                         DoseLine(wide: wide, day: "", dateText: Visa.period(c.startDay, c.endDay).isEmpty ? "Utan datum" : Visa.period(c.startDay, c.endDay),

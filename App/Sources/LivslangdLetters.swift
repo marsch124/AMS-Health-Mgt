@@ -37,7 +37,7 @@ struct LivslangdLetters: View {
                                  caption: l.note, tw: 200, lw: 70,
                                  third: { MarkLabel(mark: l.doneDay.isEmpty ? .due : .done, word: Poang.letterStatus(l)) },
                                  last: {
-                                     SmallButton(word: "Ändra", module: m) { editing = l }
+                                     SmallButton(word: "Ändra", module: m, symbol: "pencil") { editing = l }
                                          .accessibilityIdentifier("letter-\(l.id)")
                                          .accessibilityHint("Öppnar kallelsen för ändring")
                                  })
@@ -50,7 +50,7 @@ struct LivslangdLetters: View {
                     Divider()
                 }
                 HStack {
-                    SmallButton(word: "Lägg till kallelse", module: m) {
+                    SmallButton(word: "Lägg till kallelse", module: m, symbol: "envelope.badge") {
                         editing = CheckupLetter(meta: Meta(personID: store.personForNew, provenance: .typed), receivedDay: Day.today)
                     }
                     .accessibilityIdentifier("livslangd-add-letter")

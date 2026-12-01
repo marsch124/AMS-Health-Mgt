@@ -68,8 +68,9 @@ struct VaccinTile: View {
 struct AdaptiveStack<Content: View>: View {
     let wide: Bool
     @ViewBuilder var content: () -> Content
+    @Environment(\.inSideColumn) private var inSide
     var body: some View {
-        if wide { HStack(alignment: .firstTextBaseline, spacing: 8, content: content) } else { VStack(alignment: .leading, spacing: 2, content: content) }
+        if wide && !inSide { HStack(alignment: .firstTextBaseline, spacing: 8, content: content) } else { VStack(alignment: .leading, spacing: 2, content: content) }
     }
 }
 
@@ -102,8 +103,10 @@ struct DoseLine<Third: View, Last: View>: View {
             if !caption.isEmpty { Text(caption).font(.footnote).foregroundStyle(.secondary) }
         }
     }
+    /// In the Mac side column (0.7.2) a row always stacks, however wide the page is.
+    @Environment(\.inSideColumn) private var inSide
     var body: some View {
-        if wide {
+        if wide && !inSide {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 date.frame(minWidth: dw, alignment: .leading)
                 what.frame(maxWidth: .infinity, alignment: .leading)

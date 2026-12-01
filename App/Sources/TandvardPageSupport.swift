@@ -53,7 +53,7 @@ struct TandvardPageSupportCard: View {
                 if p.dentalSubscription {
                     Text("Du har angett tandvård till fast pris: högkostnadsskyddet gäller inte för det som ingår i avtalet.").font(.subheadline)
                 }
-                SmallButton(word: "Ändra", module: m) { open(.support(person: p.id)) }
+                SmallButton(word: "Ändra", module: m, symbol: "pencil") { open(.support(person: p.id)) }
                     .frame(minHeight: 44, alignment: .leading)
                     .accessibilityIdentifier(people.count > 1 ? "tandvard-support-edit-\(p.id)" : "tandvard-support-edit")
             }

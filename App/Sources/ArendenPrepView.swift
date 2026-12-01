@@ -81,7 +81,7 @@ struct ArendenPrepView: View {
                     .accessibilityElement(children: .combine).accessibilityIdentifier("arenden-prep-question-\(n.id)")
                 }
                 if !cases.isEmpty {
-                    HStack { SmallButton(word: "Lägg till fråga", module: module) { adding = true }.frame(minHeight: 44).accessibilityIdentifier("arenden-prep-add-question"); Spacer(minLength: 0) }
+                    HStack { SmallButton(word: "Lägg till fråga", module: module, symbol: "plus.bubble") { adding = true }.frame(minHeight: 44).accessibilityIdentifier("arenden-prep-add-question"); Spacer(minLength: 0) }
                         .padding(.horizontal, 12).padding(.vertical, 2)
                 }
             }
