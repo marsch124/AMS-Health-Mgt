@@ -33,7 +33,7 @@ one() {   # one <name> <destination>
     2>&1 | grep -E "error:|warning: .*provision|ARCHIVE (SUCCEEDED|FAILED)" | sort -u
   # Every facts file of the Core package must be inside the archived app, or nothing is uploaded.
   for f in Core/Sources/HealthCore/Resources/*.json; do
-    if [ -z "$(find "$OUT/$1.xcarchive/Products" -name "$(basename "$f")" -path "*AMSHealthMgt.app*" | head -1)" ]; then
+    if [ -z "$(find "$OUT/$1.xcarchive/Products" -name "$(basename "$f")" -path "*AMS Health Mgt.app*" | head -1)" ]; then
       echo "release.sh: $(basename "$f") is NOT inside the archived $1 app — stopped before upload" >&2; exit 1
     fi
   done

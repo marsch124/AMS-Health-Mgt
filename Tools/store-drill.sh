@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 xcodegen generate >/dev/null
 xcodebuild -project AMSHealthMgt.xcodeproj -scheme AMSHealthMgt -destination 'platform=macOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error|BUILD (SUCCEEDED|FAILED)"
 OUT="${TMPDIR:-/tmp}/amshealth-store-drill.txt"; rm -f "$OUT"
-BIN=build/Build/Products/Debug/AMSHealthMgt.app/Contents/MacOS/AMSHealthMgt
+BIN="build/Build/Products/Debug/AMS Health Mgt.app/Contents/MacOS/AMSHealthMgt"
 "$BIN" "-storeDrill:$OUT" >/dev/null 2>&1 & PID=$!
 for i in $(seq 1 90); do kill -0 $PID 2>/dev/null || break; sleep 1; done
 if kill -0 $PID 2>/dev/null; then kill -9 $PID; echo "FAIL  the drill hung (a hanging check is a failed check)"; exit 99; fi
