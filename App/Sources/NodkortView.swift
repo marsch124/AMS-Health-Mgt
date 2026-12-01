@@ -70,7 +70,6 @@ private struct NodkortSheet: View {
         }
         .background(.background)
         .macSheetFrame(minWidth: 620, minHeight: 640)
-        .accessibilityIdentifier(locked ? "nodkort-locked" : "nodkort")
     }
 
     private var band: some View {

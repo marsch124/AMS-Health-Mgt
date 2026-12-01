@@ -54,7 +54,6 @@ struct MedicalIDGuide: View {
         .background(.background)
         .tint(m.ink(scheme))
         .macSheetFrame(minWidth: 560, minHeight: 600)
-        .accessibilityIdentifier("medicalid")
     }
 
     @ViewBuilder private var steps: some View {
