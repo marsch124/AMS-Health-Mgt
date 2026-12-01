@@ -9,7 +9,7 @@ struct AllergierScreen: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var sheet: AllergierPageSheet?
-    @State private var width: CGFloat = 700
+    @State private var width: CGFloat = 390
     private let m = Modules.module("allergier")
     @ScaledMetric(relativeTo: .subheadline) private var reactionWidth: CGFloat = 170
     @ScaledMetric(relativeTo: .subheadline) private var certaintyWidth: CGFloat = 170
@@ -54,8 +54,8 @@ struct AllergierScreen: View {
                 Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary).padding(.top, 4)
             }
             .padding(.horizontal, Look.side).padding(.bottom, 24)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .pictureScroll()
         .navigationTitle("Allergier")
         .sheet(item: $sheet) { sheetView($0) }
@@ -113,7 +113,7 @@ struct AllergierScreen: View {
     }
 
     private func topLabel(_ word: String, _ symbol: String) -> some View {
-        Label(word, systemImage: symbol).font(.headline).lineLimit(1).minimumScaleFactor(0.8).padding(.horizontal, 6)
+        Label(word, systemImage: symbol).font(.headline).lineLimit(1).minimumScaleFactor(0.6).padding(.horizontal, 6)
             .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
     }
 
