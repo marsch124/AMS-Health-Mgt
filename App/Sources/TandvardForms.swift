@@ -107,6 +107,10 @@ struct TandvardWorkForm: View {
     @State private var bleeding = ""
     @State private var visitID = ""
     @State private var note = ""
+    /// 0.11: a receipt read into Pris / Referenspris / Ersättning; `receiptFilled` holds the text each mark belongs to.
+    @StateObject private var fill = ReceiptFill()
+    @State private var receiptFilled: [String: String] = [:]
+    @State private var receiptOffers: [String: String] = [:]
 
     private var isNew: Bool { existing == nil }
     private var kindInfo: DentalKind { DentalKind.of(kind) }
@@ -183,9 +187,14 @@ struct TandvardWorkForm: View {
                 Section {
                     TypingRow("Åtgärdskod") { TextField("", text: $code).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-code") }
                     TypingRow("Tillståndskod") { TextField("", text: $conditionCode).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-condition") }
+                    KvittoPickButton(module: m, id: "tandvard-form-read-receipt") { fill.pick($0) }
+                    ReceiptFillStatus(fill: fill)
                     TandvardKronorField(label: "Pris", text: $price, fieldID: "tandvard-form-price")
+                    receiptHints("price", current: price) { price = $0 }
                     TandvardKronorField(label: "Referenspris", text: $reference, fieldID: "tandvard-form-reference")
+                    receiptHints("reference", current: reference) { reference = $0 }
                     TandvardKronorField(label: "Ersättning", text: $support, fieldID: "tandvard-form-support")
+                    receiptHints("support", current: support) { support = $0 }
                 } header: {
                     Text("Från kvittot")
                 } footer: {
@@ -220,13 +229,33 @@ struct TandvardWorkForm: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("tandvard-form-cancel") }
                 ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("tandvard-form-save") }
             }
-            .onAppear(perform: load)
+            .onAppear { load(); fill.onRead = { receiptRead($0) } }
             .onChange(of: who) { _, _ in if isNew, !visits.contains(where: { $0.id == visitID }) { visitID = "" } }
             // The work was done at the visit: choosing one moves the day to the visit's day.
             .onChange(of: visitID) { _, id in if loaded, partialDay.isEmpty { takeDay(fromVisit: id) } }
         }
         .tint(m.ink(scheme))
         .macSheetFrame(minWidth: 500, minHeight: 720)
+    }
+
+    /// The mark "Från kvittot" while the field still holds what the receipt gave, or the receipt's other figure to take.
+    @ViewBuilder private func receiptHints(_ key: String, current: String, use: @escaping (String) -> Void) -> some View {
+        if let t = receiptFilled[key], t == current { MarkLabel(mark: .fromReceipt).accessibilityIdentifier("tandvard-form-\(key)-mark") }
+        if let o = receiptOffers[key], o != current {
+            ReceiptOffer(word: "Kvittot visar \(o) kr.") { use(o); receiptFilled[key] = o; receiptOffers[key] = nil }.accessibilityIdentifier("tandvard-form-\(key)-offer")
+        }
+    }
+
+    /// Empty fields take the reading (and carry the mark); a field that already holds something else is only offered the figure.
+    private func receiptRead(_ r: ReceiptReading) {
+        func take(_ key: String, _ v: Double?, _ current: String, _ set: (String) -> Void) {
+            guard let v, v >= 0 else { return }
+            let text = Sv.text(v)
+            if tvTrim(current).isEmpty { set(text); receiptFilled[key] = text; receiptOffers[key] = nil } else { receiptOffers[key] = text }
+        }
+        take("price", r.price ?? r.total, price) { price = $0 }
+        take("reference", r.referencePrice, reference) { reference = $0 }
+        take("support", r.support, support) { support = $0 }
     }
 
     private func takeDay(fromVisit id: String) {
@@ -264,6 +293,7 @@ struct TandvardWorkForm: View {
         x.pockets = kind == "tandkott" ? tvTrim(pockets) : ""; x.bleeding = kind == "tandkott" ? tvTrim(bleeding) : ""
         x.visitID = visitID; x.note = tvTrim(note)
         if isNew { x.meta.personID = who }
+        if let id = fill.file(person: x.meta.personID, store: store), !x.paperIDs.contains(id) { x.paperIDs.append(id) }
         store.put(x, in: \.dentalWorks)
         dismiss()
     }
