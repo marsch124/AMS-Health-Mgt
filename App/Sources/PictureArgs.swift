@@ -20,7 +20,7 @@ enum PictureArgs {
         "medForm", "medEdit", "medSkip", "medStop",
         "arendeForm", "arendeStep", "arendeQuestion", "arendeAnswer", "arendeDiary", "arendeAfter", "arendeLink", "arendeVisitNew",
         "tandWork", "tandWorkEdit", "tandTooth", "tandSupport",
-        "kroppTreatment", "kroppTreatmentEdit", "kroppPain", "kroppExercise", "kroppReminder",
+        "kroppTreatment", "kroppTreatmentEdit", "kroppPain", "kroppExercise", "kroppReminder", "kroppTherapist",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -94,6 +94,7 @@ struct PictureSheet: View {
         case "kroppPain": KroppsvardPainSheet(personID: erik, zone: "landrygg")
         case "kroppExercise": if let e = store.data.exercises.first(where: { $0.id == "ex_cat" && !$0.isRemoved }) { KroppsvardExerciseForm(existing: e) }
         case "kroppReminder": KroppsvardReminderSheet(personID: erik)
+        case "kroppTherapist": KroppsvardTherapistView(personID: erik)
         case "erase": if let p = store.data.livePeople.first { EraseConfirmView(person: p) { } }
         case let k where k.hasPrefix("arende"): ArendenPictureSheet(key: k)
         default: Text("Okänd bild: \(key)")

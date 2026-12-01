@@ -64,4 +64,14 @@ final class KroppsvardTests: XCTestCase {
         let v = try JSONDecoder.app.decode(TimelineEntry.self, from: Data(old.utf8))
         XCTAssertEqual(v.bodyZones, []); XCTAssertNil(v.painBefore); XCTAssertEqual(v.nextDay, "")
     }
+
+    func testTherapistViewIsFiveNewestOfThatPerson() {
+        let d = data
+        let v = KroppsvardRules.therapistView(d, person: Sample.erik, today: today)
+        XCTAssertLessThanOrEqual(v.lastFive.count, 5); XCTAssertFalse(v.lastFive.isEmpty)
+        XCTAssertEqual(v.lastFive.map(\.day), v.lastFive.map(\.day).sorted(by: >))
+        XCTAssertTrue(v.lastFive.allSatisfy { $0.meta.personID == Sample.erik })
+        XCTAssertTrue(v.points.allSatisfy { $0.day > "2025-12-01" })
+        XCTAssertEqual(Set(v.points.map(\.id)).count, v.points.count)
+    }
 }

@@ -239,3 +239,26 @@ public enum KroppsvardRules {
         return e == 0 ? tt : tt + " · " + (e == 1 ? "1 övning" : "\(e) övningar")
     }
 }
+
+// MARK: - "Visa för behandlaren"
+
+/// What a person shows their therapist: the pain line of the last 12 months (all zones) and the five newest treatments.
+public struct KroppsvardTherapistData: Equatable {
+    public let points: [PainPoint]
+    public let lastFive: [TimelineEntry]
+}
+
+extension KroppsvardRules {
+    /// Facts only, nothing judged. Points are oldest first; a treatment's before and after share a day.
+    public static func therapistView(_ data: AppData, person: String, today: String = Day.today) -> KroppsvardTherapistData {
+        let from = Day.adding(today, years: -1) ?? today
+        var out: [PainPoint] = []
+        for z in BodyZone.all { out += points(zone: z.key, data, person: person, today: today) }
+        // A treatment with several zones would repeat its figure: keep each record once.
+        var seen = Set<String>()
+        let order: [PainPoint.Source: Int] = [.before: 0, .note: 1, .after: 2]
+        let pts = out.filter { $0.day > from && seen.insert($0.id).inserted }
+            .sorted { ($0.day, order[$0.source]!, $0.recordID) < ($1.day, order[$1.source]!, $1.recordID) }
+        return KroppsvardTherapistData(points: pts, lastFive: Array(past(data, person: person, today: today).prefix(5)))
+    }
+}
