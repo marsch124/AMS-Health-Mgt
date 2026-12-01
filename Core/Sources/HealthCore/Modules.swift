@@ -20,7 +20,7 @@ public enum Modules {
     public static let all: [Module] = [
         Module(key: "arenden", name: "Hälsoärenden", symbol: "stethoscope", dayHex: "2F5DB7", nightHex: "9CC8FF", built: true, small: false),
         Module(key: "vaccin", name: "Vaccin", symbol: "syringe.fill", dayHex: "3C8048", nightHex: "72B280", built: true, small: false),
-        Module(key: "kroppsvard", name: "Kroppsvård", symbol: "figure.arms.open", dayHex: "C25707", nightHex: "F59A25", built: false, small: false),
+        Module(key: "kroppsvard", name: "Kroppsvård", symbol: "figure.arms.open", dayHex: "C25707", nightHex: "F59A25", built: true, small: false),
         Module(key: "lakemedel", name: "Läkemedel", symbol: "pills.fill", dayHex: "8527F5", nightHex: "A77EC5", built: true, small: false),
         Module(key: "sinne", name: "Sinne", symbol: "brain.head.profile", dayHex: "2C3E9F", nightHex: "A39DFF", built: false, small: false),
         Module(key: "tandvard", name: "Tandvård", symbol: "mouth.fill", dayHex: "BB2773", nightHex: "DD86A2", built: true, small: false),

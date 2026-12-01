@@ -117,7 +117,7 @@ final class TandvardTests: XCTestCase {
         XCTAssertTrue(back.teeth.isEmpty); XCTAssertTrue(back.dentalWorks.isEmpty)
         XCTAssertEqual(back.people.first?.dentalPeriodStart, ""); XCTAssertEqual(back.people.first?.dentalSubscription, false)
         XCTAssertEqual(TandvardRules.visits(back, person: "").count, 1)
-        XCTAssertEqual(AppData.currentFormat, 3)
+        XCTAssertGreaterThanOrEqual(AppData.currentFormat, 3)
         // Round trip keeps the new lists.
         let again = try JSONDecoder.app.decode(AppData.self, from: JSONEncoder.app.encode(d))
         XCTAssertEqual(again.dentalWorks, d.dentalWorks); XCTAssertEqual(again.teeth, d.teeth)

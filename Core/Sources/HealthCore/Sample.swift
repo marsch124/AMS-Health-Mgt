@@ -114,6 +114,7 @@ public enum Sample {
         addArenden(to: &d)
         addLakemedel(to: &d)
         addTandvard(to: &d)
+        addKroppsvard(to: &d)
         d.savedAt = t0
         return d
     }

@@ -310,6 +310,7 @@ enum Figures {
         case "arenden": return ArendenRules.figure(data, person: person)
         case "lakemedel": return LakemedelRules.figure(data, person: person)
         case "tandvard": return TandvardRules.figure(data, person: person)
+        case "kroppsvard": return KroppsvardRules.figure(data, person: person)
         case "tidslinje": return "\(data.of(data.timeline, person).count) besök"
         case "kontakter": return "\(data.contacts.filter { !$0.isRemoved }.count) st"
         default: return ""
@@ -329,6 +330,7 @@ struct PartScreen: View {
         case "arenden": ArendenScreen()
         case "lakemedel": LakemedelScreen()
         case "tandvard": TandvardScreen()
+        case "kroppsvard": KroppsvardScreen()
         case "vaccin": VaccinScreen()
         case "livslangd": LivslangdScreen()
         case "dokument": DokumentScreen()

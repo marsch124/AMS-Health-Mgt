@@ -14,6 +14,8 @@ public struct VisitKind: Equatable, Identifiable {
         VisitKind(key: "vaccination", word: "Vaccination", symbol: "syringe"),
         VisitKind(key: "samtal", word: "Samtal", symbol: "bubble.left.and.bubble.right"),
         VisitKind(key: "massage", word: "Massage", symbol: "hand.raised"),
+        VisitKind(key: "fysioterapi", word: "Fysioterapi", symbol: "figure.strengthtraining.functional"),
+        VisitKind(key: "naprapat", word: "Naprapat", symbol: "figure.flexibility"),
         VisitKind(key: "halsokontroll", word: "Hälsokontroll", symbol: "heart.text.square"),
         VisitKind(key: "blodprov", word: "Blodprov", symbol: "drop"),
         VisitKind(key: "fystest", word: "Fystest", symbol: "figure.run"),
