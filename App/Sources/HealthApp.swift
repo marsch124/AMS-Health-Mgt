@@ -242,7 +242,13 @@ struct WaitingView: View {
 
 struct LockView: View {
     let unlock: () -> Void
+    @EnvironmentObject private var store: Store
+    /// The emergency card opened from the lock page (0.9): a dead end with only "Klar"; nothing else of the app.
+    @State private var cardFor: CardPerson?
+    struct CardPerson: Identifiable { let id: String }
     var body: some View {
+        // Only from data already read; while the shared file is not read yet there is no button — never wait here.
+        let cards = NodkortLayout.lockPeople(store.data, fileReady: store.fileState == .ready)
         ZStack {
             Rectangle().fill(.background).ignoresSafeArea()
             VStack(spacing: 14) {
@@ -252,7 +258,17 @@ struct LockView: View {
                     .buttonStyle(MainButtonStyle(module: Modules.module("livslangd")))
                     .frame(maxWidth: 300)
                     .accessibilityIdentifier("unlock")
+                if !cards.isEmpty {
+                    ForEach(cards) { p in
+                        Button { cardFor = CardPerson(id: p.id) } label: { Label("Nödkort · \(NodkortLayout.firstName(p))", systemImage: "cross.case") }
+                            .buttonStyle(NodkortButtonStyle(module: Modules.module("allergier"), main: false))
+                            .frame(maxWidth: 300)
+                            .accessibilityIdentifier("lock-card-\(p.id)")
+                    }
+                    Text("Nödkortet kan läsas utan att låsa upp.").font(.footnote).foregroundStyle(.secondary)
+                }
             }.padding()
         }
+        .sheet(item: $cardFor) { NodkortView(personID: $0.id, locked: true).environmentObject(store) }
     }
 }
