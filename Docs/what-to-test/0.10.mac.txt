@@ -1,0 +1,15 @@
+AMS Health Mgt 0.10 for Mac - what to test (Kostnader, läkarsidan, Skriv ut ärendet)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (7): uppdatera BÅDA enheterna till 0.10 innan du skriver något i Kostnader. En enhet med 0.9 visar allt men sparar inget.
+1. Klicka på bandet Kostnader. Är det i full färg (gråbrunt), och står tre rutor och två lika stora knappar överst?
+2. Står skydden i en kolumn till höger när fönstret är brett (från ungefär 880 punkter), och står "År för år" med beloppen per typ i kolumner?
+3. Använd ⌘N. Öppnas "Nytt apoteksköp"? Välj dag i kalendern, skriv ett belopp med decimalkomma, vad och apotek. Escape stänger bladet utan att spara; Spara sparar.
+4. Står köpet i "Alla kostnader" med dag, vad, typ, Räknas och belopp, och har kortet "Högkostnadsskydd, läkemedel — ungefär" en mening, en list och periodens dagar?
+5. Står "ungefär" och "Regionen räknar det som gäller" bredvid varje belopp, med en länk till källan? Står det aldrig att något "betalas tillbaka" eller att du "får frikort"?
+6. Öppna köpet och välj Nej under "Räknas mot högkostnadsskyddet". Försvinner märket "Räknas", och ändras kortet? Välj Enligt typ igen.
+7. Öppna ett besök med kostnad i Tidslinje: finns "Räknas mot högkostnadsskyddet" (Enligt typ / Ja / Nej)? Räknas ett läkarbesök mot vården och ett vaccinationsbesök inte?
+8. Filterchips i "Alla kostnader": väljer de rätt typ? Öppnar ett klick på ett besök besöket, och på ett köp "Ändra apoteksköp" med ett rött "Ta bort köpet" och "Ångra"?
+9. "Så fungerar skydden": står källorna med dag och "Kontrollerat 2026-12-01"?
+10. Visa på mottagningen: står Aktuella besvär först, sedan Läkemedel just nu (med "Tagit X av Y gånger de senaste 14 dagarna" där det finns), Överkänslighet, Blodprov, Sedan förra läkarbesöket, Mina frågor och Vaccinationer?
+11. "Skriv ut" öppnar skrivarfönstret med en A4-sida i samma ordning; finns "Spara som PDF"?
+12. Hälsoärenden, öppna ett ärende: ger "Skriv ut ärendet" en A4-sida eller en PDF med ärende, besök, frågor, steg, läkemedel och dagbok?
+13. Läs Inställningar > Så fungerar det (Kostnader, Profil och Visa på mottagningen), Tecken i appen (Räknas) och Nyheter 0.10: är varje mening sann mot det du ser?

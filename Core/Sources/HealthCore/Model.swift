@@ -439,6 +439,9 @@ public struct TimelineEntry: Record {
     public var painBefore: Int?
     public var painAfter: Int?
     public var nextDay: String
+    /// Kostnader (0.10): whether this visit counts toward the outpatient high-cost protection — "" = by its kind
+    /// (`KostnaderFacts.countingKinds`), "ja", "nej" (a private clinic without region agreement, say).
+    public var ceiling: String = ""
     public init(id: String = newID("visit"), meta: Meta = Meta(), day: String = "", endDay: String = "", kind: String = "annat", title: String = "", text: String = "", contact: String = "",
                 cost: Double? = nil, status: String = "klar", conditionIDs: [String] = [], paperIDs: [String] = [], receiptIDs: [String] = [], directoryID: String = "", said: String = "", next: String = "", afterAskedAt: Date? = nil,
                 bodyZones: [String] = [], painBefore: Int? = nil, painAfter: Int? = nil, nextDay: String = "") {
@@ -447,7 +450,7 @@ public struct TimelineEntry: Record {
         self.cost = cost; self.status = status; self.conditionIDs = conditionIDs; self.paperIDs = paperIDs; self.receiptIDs = receiptIDs; self.directoryID = directoryID
         self.said = said; self.next = next; self.afterAskedAt = afterAskedAt
     }
-    enum CodingKeys: String, CodingKey { case id, meta, day, endDay, kind, title, text, contact, cost, status, conditionIDs, paperIDs, receiptIDs, directoryID, said, next, afterAskedAt, bodyZones, painBefore, painAfter, nextDay }
+    enum CodingKeys: String, CodingKey { case id, meta, day, endDay, kind, title, text, contact, cost, status, conditionIDs, paperIDs, receiptIDs, directoryID, said, next, afterAskedAt, bodyZones, painBefore, painAfter, nextDay, ceiling }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); day = try c.get(.day, ""); endDay = try c.get(.endDay, ""); kind = try c.get(.kind, "annat")
@@ -455,6 +458,7 @@ public struct TimelineEntry: Record {
         conditionIDs = try c.get(.conditionIDs, []); paperIDs = try c.get(.paperIDs, []); receiptIDs = try c.get(.receiptIDs, []); directoryID = try c.get(.directoryID, "")
         said = try c.get(.said, ""); next = try c.get(.next, ""); afterAskedAt = try c.opt(.afterAskedAt)
         bodyZones = try c.get(.bodyZones, []); painBefore = try c.opt(.painBefore); painAfter = try c.opt(.painAfter); nextDay = try c.get(.nextDay, "")
+        ceiling = try c.get(.ceiling, "")
     }
 }
 
@@ -1009,6 +1013,38 @@ public struct RescuePen: Record {
     }
 }
 
+/// Kostnader (0.10): a cost that has no visit — a purchase at the pharmacy, or anything else health-related.
+public struct Payment: Record {
+    public static let kindName = "Kostnad"
+    public var id: String
+    public var meta: Meta
+    public var day: String
+    /// "apotek" (counts toward the medicine high-cost protection unless `counts` is "nej") or "annat".
+    public var kind: String
+    public var amount: Double?
+    /// As written ("Omeprazol 20 mg, 56 st").
+    public var what: String
+    public var medicineIDs: [String]
+    /// "" = by kind, "ja", "nej".
+    public var counts: String
+    /// The pharmacy or shop, as written.
+    public var place: String
+    public var note: String
+    public var paperIDs: [String]
+    public init(id: String = newID("pay"), meta: Meta = Meta(), day: String = "", kind: String = "apotek", amount: Double? = nil, what: String = "",
+                medicineIDs: [String] = [], counts: String = "", place: String = "", note: String = "", paperIDs: [String] = []) {
+        self.id = id; self.meta = meta; self.day = day; self.kind = kind; self.amount = amount; self.what = what
+        self.medicineIDs = medicineIDs; self.counts = counts; self.place = place; self.note = note; self.paperIDs = paperIDs
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, day, kind, amount, what, medicineIDs, counts, place, note, paperIDs }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); day = try c.get(.day, ""); kind = try c.get(.kind, "apotek")
+        amount = try c.opt(.amount); what = try c.get(.what, ""); medicineIDs = try c.get(.medicineIDs, []); counts = try c.get(.counts, "")
+        place = try c.get(.place, ""); note = try c.get(.note, ""); paperIDs = try c.get(.paperIDs, [])
+    }
+}
+
 public struct AppData: Codable, Equatable {
     public var people: [Person] = []
     public var papers: [Paper] = []
@@ -1037,6 +1073,8 @@ public struct AppData: Codable, Equatable {
     /// 0.9 Allergier: hypersensitivities and adrenaline pens.
     public var allergies: [Allergy] = []
     public var pens: [RescuePen] = []
+    /// 0.10 Kostnader: pharmacy purchases and other costs without a visit.
+    public var payments: [Payment] = []
     public var settings = AppSettings()
     /// People whose data was erased on purpose ("Radera en persons uppgifter"). Every device checks this list:
     /// a record for one of these ids is never accepted again, so an old device cannot bring the data back.
@@ -1046,13 +1084,13 @@ public struct AppData: Codable, Equatable {
     /// field to anything in here: a device still on an older version then says "Uppdatera den här enheten först"
     /// and does not write the file — it would save it without the fields it does not know.
     public var format = AppData.currentFormat
-    public static let currentFormat = 6   // 0.9: 6 (allergies, pens, the person's emergency-card fields and Medical ID day) · 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
+    public static let currentFormat = 7   // 0.10: 7 (payments, a visit's ceiling switch) · 0.9: 6 (allergies, pens, the person's emergency-card fields and Medical ID day) · 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
     public init() {}
     /// Entries of the file this version could not read, per list — kept exactly and written back exactly.
     /// (A hand edit, a repair tool, a newer version's change: whatever it was, it is never thrown away.)
     public var unreadable: [String: [JSONValue]] = [:]
     public var unreadableCount: Int { unreadable.values.reduce(0) { $0 + $1.count } }
-    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, painNotes, exercises, mindNotes, formScores, allergies, pens, settings, erasedPersonIDs, savedAt, format }
+    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, painNotes, exercises, mindNotes, formScores, allergies, pens, payments, settings, erasedPersonIDs, savedAt, format }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         func list<T: Decodable>(_ key: CodingKeys) throws -> [T] {
@@ -1067,7 +1105,7 @@ public struct AppData: Codable, Equatable {
         teeth = try list(.teeth); dentalWorks = try list(.dentalWorks)
         painNotes = try list(.painNotes); exercises = try list(.exercises)
         mindNotes = try list(.mindNotes); formScores = try list(.formScores)
-        allergies = try list(.allergies); pens = try list(.pens)
+        allergies = try list(.allergies); pens = try list(.pens); payments = try list(.payments)
         // Only the format number can make the whole file unreadable (without it nobody knows which version wrote it).
         settings = (try? c.get(.settings, AppSettings())) ?? AppSettings()
         savedAt = (try? c.get(.savedAt, .distantPast)) ?? .distantPast
@@ -1087,7 +1125,7 @@ public struct AppData: Codable, Equatable {
         try list(intakes, .intakes); try list(caseNotes, .caseNotes)
         try list(teeth, .teeth); try list(dentalWorks, .dentalWorks); try list(painNotes, .painNotes); try list(exercises, .exercises)
         try list(mindNotes, .mindNotes); try list(formScores, .formScores)
-        try list(allergies, .allergies); try list(pens, .pens)
+        try list(allergies, .allergies); try list(pens, .pens); try list(payments, .payments)
         try c.encode(settings, forKey: .settings); try c.encode(erasedPersonIDs, forKey: .erasedPersonIDs)
         try c.encode(savedAt, forKey: .savedAt); try c.encode(format, forKey: .format)
     }
@@ -1117,6 +1155,7 @@ public struct AppData: Codable, Equatable {
         out.formScores = mergeRecords(a.formScores, b.formScores)
         out.allergies = mergeRecords(a.allergies, b.allergies)
         out.pens = mergeRecords(a.pens, b.pens)
+        out.payments = mergeRecords(a.payments, b.payments)
         out.settings = b.settings.modifiedAt > a.settings.modifiedAt ? b.settings : a.settings
         out.erasedPersonIDs = Array(Set(a.erasedPersonIDs).union(b.erasedPersonIDs)).sorted()
         for key in Set(a.unreadable.keys).union(b.unreadable.keys) {
@@ -1137,13 +1176,13 @@ public struct AppData: Codable, Equatable {
                 "contacts": live(contacts), "letters": live(letters), "forms": live(forms), "intakes": live(intakes), "caseNotes": live(caseNotes),
                 "teeth": live(teeth), "dentalWorks": live(dentalWorks),
                 "painNotes": live(painNotes), "exercises": live(exercises), "mindNotes": live(mindNotes), "formScores": live(formScores),
-                "allergies": live(allergies), "pens": live(pens)]
+                "allergies": live(allergies), "pens": live(pens), "payments": live(payments)]
     }
     public var isEmpty: Bool { counts.values.allSatisfy { $0 == 0 } }
     /// Truly nothing: no record of any kind (not even a removed one), nothing unreadable, nobody erased.
     public var holdsNothing: Bool {
         people.isEmpty && papers.isEmpty && doses.isEmpty && labs.isEmpty && measurements.isEmpty && timeline.isEmpty && conditions.isEmpty
-            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && painNotes.isEmpty && exercises.isEmpty && mindNotes.isEmpty && formScores.isEmpty && allergies.isEmpty && pens.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
+            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && painNotes.isEmpty && exercises.isEmpty && mindNotes.isEmpty && formScores.isEmpty && allergies.isEmpty && pens.isEmpty && payments.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
     }
 }
 

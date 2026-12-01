@@ -110,7 +110,7 @@ struct ChangeDetailView: View {
         let done = go(Person.self, \.people) || go(Paper.self, \.papers) || go(VaccineDose.self, \.doses) || go(LabValue.self, \.labs) || go(Measurement.self, \.measurements)
             || go(TimelineEntry.self, \.timeline) || go(Condition.self, \.conditions) || go(Medicine.self, \.medicines) || go(OwnCare.self, \.ownCare)
             || go(Contact.self, \.contacts) || go(CheckupLetter.self, \.letters) || go(LifestyleForm.self, \.forms)
-            || go(Intake.self, \.intakes) || go(CaseNote.self, \.caseNotes) || go(Tooth.self, \.teeth) || go(DentalWork.self, \.dentalWorks) || go(PainNote.self, \.painNotes) || go(Exercise.self, \.exercises) || go(MindNote.self, \.mindNotes) || go(FormScore.self, \.formScores) || go(Allergy.self, \.allergies) || go(RescuePen.self, \.pens)
+            || go(Intake.self, \.intakes) || go(CaseNote.self, \.caseNotes) || go(Tooth.self, \.teeth) || go(DentalWork.self, \.dentalWorks) || go(PainNote.self, \.painNotes) || go(Exercise.self, \.exercises) || go(MindNote.self, \.mindNotes) || go(FormScore.self, \.formScores) || go(Allergy.self, \.allergies) || go(RescuePen.self, \.pens) || go(Payment.self, \.payments)
         store.showToast(done ? "Versionen är tillbaka." : "Den här sortens post kan inte läggas tillbaka.")
         if done { dismiss() }
     }

@@ -1,0 +1,25 @@
+{
+ "checked": "2026-12-01",
+ "region": "Region Östergötland",
+ "outpatient": {"ceiling": 1450, "periodMonths": 12, "year": 2026},
+ "medicines": {"ceiling": 3800, "periodMonths": 12, "steps": [2000, 3190, 3618, 3800]},
+ "countingKinds": ["lakarbesok", "fysioterapi"],
+ "facts": [
+  {"key": "vard", "title": "Högkostnadsskydd för öppenvård",
+   "text": "I Region Östergötland betalar du högst 1 450 kr för besök i öppenvården under 12 månader. Perioden börjar vid ditt första besök, och efter 1 450 kr får du frikort resten av perioden. Frikortet är elektroniskt och regionen räknar själv.",
+   "url": "https://www.1177.se/Ostergotland/sa-fungerar-varden/kostnader-och-ersattningar/hogkostnadsskydd-for-oppenvard/",
+   "sourceName": "1177: Högkostnadsskydd för öppenvård", "pageDate": "2025-12-31", "checked": "2026-11-30"},
+  {"key": "raknasinte", "title": "Det här räknas inte",
+   "text": "Vaccinationer, intyg, hälsoundersökningar, uteblivna besök och kopior av journaler räknas inte. Vård hos en privat mottagning utan avtal med regionen räknas inte heller.",
+   "url": "https://www.1177.se/Ostergotland/sa-fungerar-varden/kostnader-och-ersattningar/hogkostnadsskydd-for-oppenvard/",
+   "sourceName": "1177: Högkostnadsskydd för öppenvård", "pageDate": "2026-01-01", "checked": "2026-11-30"},
+  {"key": "lakemedel", "title": "Högkostnadsskydd för läkemedel",
+   "text": "Du betalar högst 3 800 kr för läkemedel inom förmånen under 12 månader, räknat från ditt första köp. Upp till 2 000 kr betalar du fullt pris, sedan blir det billigare i steg vid 3 190 och 3 618 kr, och vid 3 800 kr får du frikort resten av perioden.",
+   "url": "https://www.tlv.se/apotek/hogkostnadsskyddet.html",
+   "sourceName": "TLV: Högkostnadsskyddet", "pageDate": "2026-09-22", "checked": "2026-11-30"},
+  {"key": "tandvard", "title": "Tandvård räknas för sig",
+   "text": "Tandvården har ett eget skydd via Försäkringskassan, räknat på referenspriser. Det står i Tandvård, inte här.",
+   "url": "https://www.forsakringskassan.se/privatperson/tandvard/tandvardsstod",
+   "sourceName": "Försäkringskassan: Tandvårdsstöd", "pageDate": "2026-11-09", "checked": "2026-11-30"}
+ ]
+}

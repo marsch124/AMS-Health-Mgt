@@ -180,7 +180,7 @@ public enum Erase {
     public static func recordCount(_ data: AppData, personID: String) -> Int {
         func n<T: Record>(_ r: [T]) -> Int { r.filter { $0.meta.personID == personID || $0.id == personID }.count }
         return n(data.people) + n(data.papers) + n(data.doses) + n(data.labs) + n(data.measurements) + n(data.timeline) + n(data.conditions)
-            + n(data.medicines) + n(data.ownCare) + n(data.contacts) + n(data.letters) + n(data.forms) + n(data.intakes) + n(data.caseNotes) + n(data.teeth) + n(data.dentalWorks) + n(data.painNotes) + n(data.exercises) + n(data.mindNotes) + n(data.formScores) + n(data.allergies) + n(data.pens)
+            + n(data.medicines) + n(data.ownCare) + n(data.contacts) + n(data.letters) + n(data.forms) + n(data.intakes) + n(data.caseNotes) + n(data.teeth) + n(data.dentalWorks) + n(data.painNotes) + n(data.exercises) + n(data.mindNotes) + n(data.formScores) + n(data.allergies) + n(data.pens) + n(data.payments)
     }
 
     /// The files in the papers folder that belong to the person's papers.
@@ -204,7 +204,7 @@ public enum Erase {
         var d = data
         func go<T: Record>(_ list: inout [T]) { list = list.map { $0.meta.personID == personID || $0.id == personID ? blank($0, now: now) : $0 } }
         go(&d.people); go(&d.papers); go(&d.doses); go(&d.labs); go(&d.measurements); go(&d.timeline); go(&d.conditions)
-        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes); go(&d.teeth); go(&d.dentalWorks); go(&d.painNotes); go(&d.exercises); go(&d.mindNotes); go(&d.formScores); go(&d.allergies); go(&d.pens)
+        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes); go(&d.teeth); go(&d.dentalWorks); go(&d.painNotes); go(&d.exercises); go(&d.mindNotes); go(&d.formScores); go(&d.allergies); go(&d.pens); go(&d.payments)
         // Every device refuses this id from now on (the list is merged as a union between devices).
         if !personID.isEmpty, !d.erasedPersonIDs.contains(personID) { d.erasedPersonIDs = (d.erasedPersonIDs + [personID]).sorted() }
         d.savedAt = now
@@ -225,7 +225,7 @@ public enum Erase {
         var d = data
         func go<T: Record>(_ list: inout [T]) { list.removeAll { $0.meta.personID == personID || $0.id == personID } }
         go(&d.people); go(&d.papers); go(&d.doses); go(&d.labs); go(&d.measurements); go(&d.timeline); go(&d.conditions)
-        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes); go(&d.teeth); go(&d.dentalWorks); go(&d.painNotes); go(&d.exercises); go(&d.mindNotes); go(&d.formScores); go(&d.allergies); go(&d.pens)
+        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes); go(&d.teeth); go(&d.dentalWorks); go(&d.painNotes); go(&d.exercises); go(&d.mindNotes); go(&d.formScores); go(&d.allergies); go(&d.pens); go(&d.payments)
         return d
     }
 

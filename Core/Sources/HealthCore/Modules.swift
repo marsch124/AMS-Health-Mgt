@@ -29,7 +29,7 @@ public enum Modules {
         Module(key: "dokument", name: "Dokument", symbol: "doc.text.fill", dayHex: "596D80", nightHex: "D6DFEC", built: true, small: true),
         Module(key: "tidslinje", name: "Tidslinje", symbol: "calendar.day.timeline.left", dayHex: "4C3110", nightHex: "DEC0B1", built: true, small: true),
         Module(key: "kontakter", name: "Kontakter", symbol: "person.crop.rectangle.stack.fill", dayHex: "556930", nightHex: "C6CD89", built: true, small: true),
-        Module(key: "kostnader", name: "Kostnader", symbol: "swedishkronasign.circle.fill", dayHex: "6B5B4B", nightHex: "D9CDBF", built: false, small: true),
+        Module(key: "kostnader", name: "Kostnader", symbol: "swedishkronasign.circle.fill", dayHex: "6B5B4B", nightHex: "D9CDBF", built: true, small: true),
     ]
     public static func module(_ key: String) -> Module { all.first { $0.key == key } ?? all[0] }
     /// The order on the first screen: the person's own order first, then anything new at the end.
@@ -66,6 +66,8 @@ public enum Mark: String, CaseIterable {
     case noteAction, noteActionSent
     // 0.9 Allergier: an entry that is shown on the emergency card.
     case onCard
+    /// 0.10 Kostnader: a cost that counts toward a high-cost protection.
+    case counts
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -108,6 +110,7 @@ public enum Mark: String, CaseIterable {
         case .noteAction: return "paperplane"
         case .noteActionSent: return "paperplane.fill"
         case .onCard: return "cross.case"
+        case .counts: return "checkmark.seal"
         }
     }
     /// The word shown beside the mark.
@@ -153,6 +156,7 @@ public enum Mark: String, CaseIterable {
         case .noteAction: return "Åtgärd"
         case .noteActionSent: return "Lagd i PARAGON"
         case .onCard: return "På nödkortet"
+        case .counts: return "Räknas"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -198,6 +202,7 @@ public enum Mark: String, CaseIterable {
         case .noteAction: return "En rad i en anteckning som du kan lägga i PARAGON. Den är inte lagd där än."
         case .noteActionSent: return "Raden är lagd i PARAGON:s inkorg. Appen ändrar den inte där."
         case .onCard: return "Uppgiften står på nödkortet, som kan öppnas utan att låsa upp appen."
+        case .counts: return "Kostnaden räknas mot ett högkostnadsskydd, ungefär så som appen räknar; regionen räknar det som gäller."
         }
     }
 }

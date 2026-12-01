@@ -1,0 +1,15 @@
+AMS Health Mgt 0.10 for iPhone - what to test (Kostnader, läkarsidan, Skriv ut ärendet)
+Först: uppdatera BÅDA enheterna till 0.10 innan du skriver något i Kostnader. Dataformatet är nytt (7); en enhet med 0.9 visar allt men sparar inget.
+1. Första skärmen: är bandet Kostnader nu i full färg (gråbrunt) och öppnar ett tryck en egen sida?
+2. Överst: står tre rutor ("kr senaste 12 månaderna", "kvar till frikort, vård", "kvar till frikort, läkemedel") och två lika stora knappar, "Nytt apoteksköp" och "Ny kostnad"? Med "Vi två": ett block per person?
+3. Tryck "Nytt apoteksköp": välj en dag i kalendern, skriv ett belopp med decimalkomma, vad du köpte och apotek, och spara. Står köpet i "Alla kostnader" med märket "Räknas"? Går Spara inte att trycka utan dag och belopp? Avbryt stänger utan att spara.
+4. Kortet "Högkostnadsskydd, läkemedel — ungefär": säger meningen hur mycket som är betalt och kvar, och står "ungefär" och "Regionen räknar det som gäller" med en källa?
+5. Öppna köpet och sätt "Räknas mot högkostnadsskyddet" på Nej. Försvinner märket, och ändras kortet? Sätt tillbaka Enligt typ.
+6. Öppna ett besök i Tidslinje med en kostnad: finns raden "Räknas mot högkostnadsskyddet" (Enligt typ / Ja / Nej)? Ett läkarbesök räknas mot vården, ett vaccinationsbesök räknas inte.
+7. Kortet "Högkostnadsskydd, vård — ungefär": stämmer perioden med dagen för första betalningen som räknas? Står det aldrig att något "betalas tillbaka" eller att du "får frikort"?
+8. "År för år": en rad per år med antal och summa? "Alla kostnader": dag, vad, typ, Räknas och belopp; väljer chipsen rätt typ, och öppnar ett tryck besöket eller köpet?
+9. "Ta bort köpet" (rött) tar bort ett köp, och "Ångra" tar tillbaka det.
+10. Profil, Visa på mottagningen: står Aktuella besvär först, sedan Läkemedel just nu, Överkänslighet, Blodprov, Sedan förra läkarbesöket, Mina frågor och Vaccinationer? Står "Tagit X av Y gånger de senaste 14 dagarna" där du har kryssat Tagit?
+11. "Skriv ut" på sidan: öppnas Apples utskriftsblad med samma ordning på en A4-sida? Skriv inte ut om du inte vill.
+12. Hälsoärenden, öppna ett ärende: ger "Skriv ut ärendet" en A4-sida med ärende, besök, frågor, steg, läkemedel och dagbok?
+13. Läs Inställningar > Så fungerar det (Kostnader, Profil och Visa på mottagningen), Tecken i appen (Räknas) och Nyheter 0.10: är varje mening sann mot det du ser?

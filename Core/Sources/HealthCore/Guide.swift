@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.9"
+    public static let appVersion = "0.10"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -40,7 +40,7 @@ public enum Guide {
         part("forsta", "Första skärmen", "square.stack.fill", "vaccin", [
             "Varje del av appen är ett färgat band; tryck på bandet för att öppna den.",
             "Bredvid namnet står en siffra, till exempel ”7 doser”.",
-            "Dra ett band upp eller ner för att ändra ordningen; bleka band med ordet ”kommer” byggs i en senare version.",
+            "Dra ett band upp eller ner för att ändra ordningen; alla tolv delar har nu sin egen färg.",
             "Raden ”Idag” visar högst tre saker och är helt borta när inget ska göras.",
             "Knappen ”Importera” tar in papper; kugghjulet uppe till höger öppnar Inställningar.",
             "”Profil” och ”Visa på mottagningen” är två smala band under de färgade.",
@@ -89,7 +89,7 @@ public enum Guide {
             "Tre rutor överst: ”pågående”, ”frågor till nästa besök” och ”nästa steg”; de räknar bara pågående ärenden.",
             "Knappen ”Nytt ärende” startar en mapp för en skada, en sjukdom eller något du vill följa.",
             "”Att göra nu” visar ”Inför besöket”, ”Vad sa läkaren?” och steg vars dag har kommit, med knappen ”Markera klar”.",
-            "”Pågående” har en rad per ärende med antal frågor och steg; tryck på raden för att öppna ärendets mapp.",
+            "”Pågående” har en rad per ärende; i ärendets mapp ger ”Skriv ut ärendet” hela mappen på A4 eller som PDF.",
             "”Avslutade” visar period, namn och status som du skrev den; 15 rader visas, ”Visa alla N” öppnar resten.",
             "”Egenvård utan ärende” samlar det du gjort för dig själv och som inte hör till något ärende.",
         ]),
@@ -156,6 +156,14 @@ public enum Guide {
             "”Skriv ut” ger kortet på A4, ”Medicinskt ID …” ger texter att kopiera till Apples Medicinskt ID, och ”Klar” stänger.",
             "Från låssidan öppnas samma kort med bara ”Klar”, och det visar aldrig anteckningar, papper, planens text eller antal pennor.",
         ]),
+        part("kostnader", "Kostnader", "banknote.fill", "kostnader", [
+            "Tre rutor överst: ”kr senaste 12 månaderna” och ”kvar till frikort” för vård och för läkemedel; ”Vi två” ger ett block per person.",
+            "Två knappar: ”Nytt apoteksköp” i full färg och ”Ny kostnad” för en kostnad som inte hör till ett besök.",
+            "Korten ”Högkostnadsskydd, vård” och ”läkemedel” säger ”ungefär” hur mycket som är betalt, med en list och periodens dagar.",
+            "”År för år” har en rad per år med antal och summa, och på Mac beloppen per typ i kolumner.",
+            "”Alla kostnader” har dag, vad, typ, ”Räknas” och belopp; chips väljer typ, och ett tryck öppnar besöket eller köpet.",
+            "”Så fungerar skydden” har reglerna med källa och dag; Regionen räknar det som gäller, och appen lovar ingen återbetalning.",
+        ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
             "”Senaste provet” visar senaste provtillfället; ”Alla värden” visar alla.",
@@ -193,8 +201,8 @@ public enum Guide {
             "Knappen ”Ändra profil” står bredvid rutorna på Mac och under dem på iPhone.",
             "Kortet med namnet visar Född, Personnummer när det finns och Listad på; en bärnstensbricka säger vad som saknas.",
             "”Frågas vid varje besök” har Överkänslighet från Allergier och Läkemedel från Läkemedel; din gamla rad står under, ”Egen rad från förr”.",
-            "”Visa på mottagningen” är en stor, lugn sida att hålla upp hos läkaren, och den är inte en journalhandling.",
-            "”Skriv ut” och ”Dela som PDF” ger samma sida på A4; personnumret står bara där.",
+            "”Visa på mottagningen” följer läkarens ordning: besvär, läkemedel, överkänslighet, blodprov, sedan sist, frågor, vaccin.",
+            "Läkemedlen visar ”Tagit 12 av 14 gånger de senaste 14 dagarna”; ”Skriv ut” och ”Dela som PDF” ger samma sida på A4.",
         ]),
         part("trygg", "Era uppgifter är säkra", "lock.shield.fill", "livslangd", [
             "Uppgifterna ligger i en fil i appens mapp i iCloud och slås ihop post för post mellan era enheter.",
@@ -323,6 +331,86 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.10", date: date, intro: "En ny del: Kostnader, med de två högkostnadsskydden räknade ungefär, och en läkarsida i den ordning en husläkare läser. Dessutom ”Skriv ut ärendet” i Hälsoärenden. Dataformatet är nu 7, så uppdatera BÅDA enheterna till 0.10 innan du skriver något i Kostnader.", groups: [
+            ReleaseGroup("Kostnader: ny del", [
+                "Ny del i gråbrunt: alla kostnader appen redan känner till, på en sida, och hur långt du har kommit mot de två högkostnadsskydden.",
+                "Före: bandet Kostnader var blekt och sa ”kommer”. Nu: bandet är i full färg och öppnar en egen sida; alla tolv delar är nu byggda.",
+                                "Tre rutor överst: ”kr senaste 12 månaderna”, ”kvar till frikort, vård” och ”kvar till frikort, läkemedel”; med ”Vi två” står ett block per person.",
+                "Två lika stora knappar: ”Nytt apoteksköp” i full färg (på Mac också ⌘N) och ”Ny kostnad”.",
+                "Det som samlas är besökens kostnader från Tidslinje, vaccindoserna och de nya köpen; appen räknar bara det som är betalt, aldrig planerade besök.",
+                "En vaccindos räknas inte två gånger: har ett vaccinationsbesök samma dag redan en kostnad, används besökets belopp.",
+            ]),
+            ReleaseGroup("De två högkostnadsskydden, ungefär", [
+                "Kortet ”Högkostnadsskydd, vård — ungefär”: 1 450 kr på 12 månader (Region Östergötland 2026). Perioden börjar vid första betalningen som räknas.",
+                "Kortet ”Högkostnadsskydd, läkemedel — ungefär”: 3 800 kr på 12 månader från första köpet som räknas, med trappan 2 000, 3 190, 3 618 och 3 800 kr.",
+                "Varje kort har en mening, till exempel ”Betalt 850 kr av 1 450 kr, 600 kr kvar”, en smal list i delens färg och periodens första och sista dag.",
+                "När taket är nått står ”Frikort till …” med sista dagen; utan period står ”Ingen period pågår”.",
+                "Bredvid varje belopp står ”ungefär” och ”Regionen räknar det som gäller”, med länk till källan. Appen lovar aldrig en återbetalning eller ett frikort.",
+                "På en bred Mac står skydden i en kolumn till höger.",
+            ]),
+            ReleaseGroup("Vad som räknas, och brytaren per besök", [
+                "Från början räknas Läkarbesök och Fysioterapi mot vårdens skydd; vaccinationer, hälsokontroller och uteblivna besök räknas aldrig.",
+                "Privat vård utan avtal med regionen räknas inte, och apoteksköp räknas mot läkemedlens skydd om du inte slår av det.",
+                "Nytt i besökets ändringsblad, när kostnaden är större än 0: ”Räknas mot högkostnadsskyddet” med valen Enligt typ, Ja och Nej.",
+                "Samma val finns på ett köp eller en kostnad. ”Enligt typ” följer reglerna ovan; ”Ja” och ”Nej” går före dem.",
+                "Ett nytt tecken, ”Räknas” (ett sigill med bock), står vid varje rad som räknas mot ett skydd, och ingen annanstans.",
+                "Källorna och reglerna står under ”Så fungerar skydden” med dagen de kontrollerades, 2026-12-01.",
+            ]),
+            ReleaseGroup("Nytt apoteksköp och Ny kostnad", [
+                "Bladet ”Nytt apoteksköp” har Dag (en kalender), Belopp i kr med decimalkomma, Vad (som det står på kvittot), Apotek och Anteckning.",
+                "Du kan välja ett läkemedel ur din lista; då hör köpet till det, och papper som kvittot kan läggas till.",
+                "”Ny kostnad” är samma blad för en kostnad utan besök, till exempel en hjälpmedelsavgift; typen är Annat och du väljer själv om den räknas.",
+                "Avbryt och Spara finns på varje blad, och Escape är Avbryt på Mac. Spara fungerar först när dag och belopp är skrivna.",
+                "Ett befintligt köp öppnas med ett tryck på raden i ”Alla kostnader”; där finns ett rött ”Ta bort köpet”, som kan ångras direkt.",
+            ]),
+            ReleaseGroup("År för år, Alla kostnader och Så fungerar skydden", [
+                "Kortet ”År för år” har en rad per år, till exempel ”2026 · 14 kostnader · 6 420 kr”; på Mac står beloppen per typ i kolumner.",
+                "Typerna är Vård, Tandvård, Kroppsvård, Sinne, Vaccin, Läkemedel och Annat, var och en med sitt ord och sin symbol.",
+                "Kortet ”Alla kostnader” har kolumnerna Datum, Vad (med vem under, i grått), Typ, Räknas och Belopp, och ett gem när det finns papper.",
+                "Filterchips per typ väljer vilka rader som visas.",
+                "Ett tryck på ett besök öppnar besöket i Tidslinje, och ett tryck på ett köp öppnar ”Ändra apoteksköp”.",
+                "Kortet ”Så fungerar skydden” har reglerna med källa och sidans datum, och en liten grå rad ”Kontrollerat 2026-12-01”.",
+            ]),
+            ReleaseGroup("Läkarsidan: Visa på mottagningen", [
+                "Före: sidan hade fyra delar. Nu: den följer ordningen en husläkare läser, och ”Skriv ut” och ”Dela som PDF” ger samma sida på A4.",
+                "Först ”Aktuella besvär”: pågående ärenden med ICD-10-kod och ”angivet av läkare” eller ”egen anteckning”.",
+                "Sedan ”Läkemedel just nu”; där läkemedlet har tagits står ”Tagit 12 av 14 gånger de senaste 14 dagarna”, räknat från dina egna ”Tagit”.",
+                "Därefter Överkänslighet, Blodprov (de tre senaste per test, med utvecklingen), ”Sedan förra läkarbesöket”, ”Mina frågor” och Vaccinationer.",
+                "”Sedan förra läkarbesöket” samlar det som skrivits in sedan ditt senaste läkarbesök, med dag på varje rad.",
+                "”Mina frågor” är de öppna frågorna i dina pågående ärenden, så att de inte glöms bort vid besöket.",
+                "Varje rad har dag och varifrån uppgiften kom. Sidan bedömer ingenting och är inte en journalhandling.",
+            ]),
+            ReleaseGroup("Skriv ut ärendet", [
+                "Ny knapp i ett Hälsoärendes mapp: ”Skriv ut ärendet”. Den ger hela mappen på A4, och på Mac också som PDF.",
+                "Sidan har ärendet, besöken, frågorna, stegen, läkemedlen och dagboken, var och en med dag, i den ordning du läser mappen.",
+                "Inget fylls i åt dig, och inget bedöms; sidan är inte en journalhandling.",
+            ]),
+            ReleaseGroup("Tecken", [
+                "Nytt tecken: ”Räknas” (ett sigill med bock) för en kostnad som räknas mot ett högkostnadsskydd, ungefär så som appen räknar.",
+                "Gråbrunt betyder bara Kostnader. Rött är fortfarande bara Försenad och bärnsten bara att något saknas; ett belopp är aldrig rött.",
+            ]),
+            ReleaseGroup("Dataformat 7", [
+                "Nytt sparat: listan med köp och kostnader (dag, typ, belopp, vad, läkemedel, om det räknas, apotek, anteckning och papper), och valet ”Räknas” på ett besök.",
+                "Dataformatet är nu 7. Uppdatera BÅDA enheterna till 0.10 innan du skriver något i Kostnader.",
+                "En enhet som ännu har 0.9 visar allt men sparar ingenting, och säger ”Uppdatera den här enheten först”.",
+                "Det du redan skrivit är orört; kostnader du skrivit på besök och doser räknas med från start.",
+                "På en Mac väljer du macOS-versionen i TestFlight, inte iPhone-versionen.",
+            ]),
+            ReleaseGroup("Guiden", [
+                "Ny del i ”Så fungerar det”: ”Kostnader” med sex rader och en bild som görs.",
+                "Ändrade rader: första skärmen (alla delar är byggda), Hälsoärenden (Skriv ut ärendet) och ”Profil och Visa på mottagningen” (läkarens ordning).",
+                "”Tecken i appen” har ett nytt tecken, ”Räknas”, och Kostnader har fått sin färg bland delarnas färger.",
+            ]),
+            ReleaseGroup("Inte i 0.10", [
+                "Ingen ersättningsansökan, inget besked om vad Regionen betalar och ingen koppling till frikortet hos Regionen.",
+                "Ingen läsning av kvitton med Claude in i Kostnader; du skriver av beloppen.",
+                "Tandvårdens eget stöd räknas fortfarande i Tandvård och är inte ett av de två skydden här.",
+            ]),
+            ReleaseGroup("Bra att veta", [
+                "Summorna är ungefärliga och bygger på det du skrivit in. Regionen räknar det som gäller, så fråga 1177 eller Regionen om ett frikort.",
+                "Perioden räknas från första betalningen som räknas, inte från årsskiftet.",
+            ]),
+        ]),
         Release(version: "0.9", date: date, intro: "En ny del: Allergier, med ett nödkort som kan öppnas utan att låsa upp appen, en guide till Apples Medicinskt ID och en pollenprognos för Norrköping. Dataformatet är nu 6, så uppdatera BÅDA enheterna till 0.9 innan du skriver något i Allergier.", groups: [
             ReleaseGroup("Allergier: ny del", [
                 "Ny del i senapsbrunt: dina överkänsligheter, adrenalinpennan, nödkortet och Medicinskt ID på en sida.",
