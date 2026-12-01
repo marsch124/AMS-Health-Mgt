@@ -154,11 +154,14 @@ struct MissingChip: View {
 struct SmallButton: View {
     let word: String
     let module: Module
+    /// An SF Symbol before the word (every button: symbol + word).
+    var symbol: String? = nil
     let action: () -> Void
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         Button(action: action) {
-            Text(word).font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
+            Group { if let symbol { Label(word, systemImage: symbol) } else { Text(word) } }
+                .font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
                 .padding(.horizontal, 10).padding(.vertical, 3)
                 .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
                 .contentShape(Rectangle())

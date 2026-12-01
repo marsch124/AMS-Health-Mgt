@@ -100,11 +100,11 @@ struct KroppsvardPageMapCard: View {
     /// Same width, same height: the stack is as tall as the taller button and each button fills it.
     @ViewBuilder private func twinButtons(_ key: String) -> some View {
         let pain = Button { open(.pain(person: person.id, zone: key, existing: nil)) } label: {
-            Text("Skriv in smärta här").font(.subheadline.weight(.semibold)).multilineTextAlignment(.center).frame(maxHeight: .infinity)
+            Label("Skriv in smärta här", systemImage: "waveform.path.ecg").font(.subheadline.weight(.semibold)).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.85).frame(maxHeight: .infinity)
         }
         .buttonStyle(MainButtonStyle(module: m)).accessibilityIdentifier("kroppsvard-zone-pain")
         let add = Button { open(.treatment(existing: nil, person: person.id, zones: [key])) } label: {
-            Text("Lägg till behandling här").font(.subheadline.weight(.semibold)).multilineTextAlignment(.center).foregroundStyle(m.ink(scheme))
+            Label("Lägg till behandling här", systemImage: "plus").font(.subheadline.weight(.semibold)).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.85).padding(.horizontal, 6).foregroundStyle(m.ink(scheme))
                 .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
                 .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))

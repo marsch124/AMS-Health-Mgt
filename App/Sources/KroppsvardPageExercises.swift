@@ -23,9 +23,9 @@ struct KroppsvardPageExercisesCard: View {
                 }
                 ForEach(active) { exerciseRow($0) }
                 HStack(spacing: 8) {
-                    SmallButton(word: "Lägg till övning", module: m) { open(.exercise(existing: nil, person: person.id)) }
+                    SmallButton(word: "Lägg till övning", module: m, symbol: "plus") { open(.exercise(existing: nil, person: person.id)) }
                         .accessibilityIdentifier("kroppsvard-add-exercise")
-                    SmallButton(word: "Påminnelse: " + reminder, module: m) { open(.reminder(person: person.id)) }
+                    SmallButton(word: "Påminnelse: " + reminder, module: m, symbol: "bell") { open(.reminder(person: person.id)) }
                         .accessibilityIdentifier("kroppsvard-reminder")
                 }
                 .padding(.horizontal, 12).padding(.vertical, 8)

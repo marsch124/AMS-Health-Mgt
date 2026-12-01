@@ -34,8 +34,8 @@ struct KroppskartaView: View {
                         if let r = z.front { zone(z, r, ox: Self.frontX, view: "framsida", s) }
                         if let r = z.back { zone(z, r, ox: Self.backX, view: "baksida", s) }
                     }
-                    side("höger", x: Self.frontX + 40, s); side("vänster", x: Self.frontX + 60, s)
-                    side("vänster", x: Self.backX + 40, s); side("höger", x: Self.backX + 60, s)
+                    side("höger", x: Self.frontX + 16, s); side("vänster", x: Self.frontX + 84, s)
+                    side("vänster", x: Self.backX + 16, s); side("höger", x: Self.backX + 84, s)
                 }
             }
             .aspectRatio(Self.sheet.width / Self.sheet.height, contentMode: .fit)
@@ -64,8 +64,8 @@ struct KroppskartaView: View {
     private func fill(_ shade: ZoneShade) -> Color {
         let ink = m.ink(scheme)
         switch shade {
-        case .none: return Color.primary.opacity(scheme == .dark ? 0.10 : 0.045)
-        case .history: return Color.secondary.opacity(scheme == .dark ? 0.35 : 0.25)
+        case .none: return Color.primary.opacity(scheme == .dark ? 0.07 : 0.03)
+        case .history: return Color.secondary.opacity(scheme == .dark ? 0.62 : 0.42)
         case .low: return ink.opacity(scheme == .dark ? 0.32 : 0.22)
         case .mid: return ink.opacity(scheme == .dark ? 0.60 : 0.50)
         case .high: return ink.opacity(0.9)
@@ -85,9 +85,11 @@ struct KroppskartaView: View {
         let shade = shades[z.key] ?? .none
         let on = isPicked(z.key)
         // The head is round; every other zone a soft rectangle. A hairline gap keeps neighbours apart.
-        let corner = z.key == "huvud" ? min(r.w, r.h) / 2 : min(5, min(r.w, r.h) / 2.5)
+        // Head and limbs are capsules, the trunk soft rectangles — so the figure reads as a body, not a grid.
+        let trunk = ["brost", "mage", "skuldra", "brostrygg", "landrygg", "sate", "ljumske"].contains(z.key.split(separator: "-").first.map(String.init) ?? z.key)
+        let corner = trunk ? min(7, min(r.w, r.h) / 2.2) : min(r.w, r.h) / 2
         let shape = RoundedRectangle(cornerRadius: corner * s, style: .continuous)
-        let w = max(CGFloat(r.w) - 1.2, 1) * s, h = max(CGFloat(r.h) - 1.2, 1) * s
+        let w = max(CGFloat(r.w) - 0.8, 1) * s, h = max(CGFloat(r.h) - 0.8, 1) * s
         return Button {
             let change = {
                 if let set = self.picked {
@@ -99,7 +101,7 @@ struct KroppskartaView: View {
             if reduceMotion { change() } else { withAnimation(.snappy(duration: 0.18)) { change() } }
         } label: {
             shape.fill(fill(shade))
-                .overlay(shape.strokeBorder(on ? Color.primary : Color.secondary.opacity(shade == .none ? 0.45 : 0.3), lineWidth: on ? 2.4 : 0.8))
+                .overlay(shape.strokeBorder(on ? Color.primary : Color.secondary.opacity(shade == .none ? 0.35 : 0.2), lineWidth: on ? 2.4 : 0.7))
                 .frame(width: w, height: h)
                 .contentShape(shape)
         }

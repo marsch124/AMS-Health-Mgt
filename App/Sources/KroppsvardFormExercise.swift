@@ -56,7 +56,7 @@ struct KroppsvardExerciseForm: View {
                 }
                 Section {
                     LabeledContent("Namn") { TextField("", text: $name).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-ex-form-name") }
-                    LabeledContent("Så gör du") { TextField("", text: $howTo, axis: .vertical).lineLimit(3...8).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-ex-form-howto") }
+                    TextField("Så gör du", text: $howTo, prompt: Text("Så gör du"), axis: .vertical).lineLimit(3...8).accessibilityIdentifier("kroppsvard-ex-form-howto")
                     LabeledContent("Mängd") { TextField("", text: $amount, prompt: Text(verbatim: "3 × 12")).multilineTextAlignment(.trailing).accessibilityIdentifier("kroppsvard-ex-form-amount") }
                     LabeledContent("Gånger om dagen") {
                         Stepper(value: $perDay, in: 1...6) { Text(verbatim: String(perDay)).monospacedDigit() }.accessibilityIdentifier("kroppsvard-ex-form-perday")
