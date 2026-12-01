@@ -6,8 +6,8 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.5"
-    public static let date = "30 november 2026"
+    public static let appVersion = "0.6"
+    public static let date = "1 december 2026"
 
     // MARK: - How it works
 
@@ -100,6 +100,14 @@ public enum Guide {
             "”Används nu” visar dos, tider och sort; för recept också uttag kvar och giltig till; tryck på namnet för detaljer.",
             "”Recept” säger att 1177 kräver BankID, så uttag kvar och giltig till skriver du själv; ”Jämfört idag” sparar dagen.",
             "Sist kommer ”Används inte nu” och ”Källor och hjälp”; appen kontrollerar aldrig krockar mellan läkemedel.",
+        ]),
+        part("tandvard", "Tandvård", "mouth.fill", "tandvard", [
+            "Tre rutor överst: ”besök”, ”åtgärder” och ”kr senaste 12 månaderna”, det som tandläkarbesöken kostade.",
+            "Knappen ”Lägg till åtgärd” skriver in något som gjorts, till exempel en fyllning, en krona, en rengöring eller en röntgen.",
+            "”Tandkarta” har 32 tänder, din högra sida till vänster; ”Har historik” är tonad, ”Finns inte” streckad och ”Vald” i full färg.",
+            "Tryck på en tand för att se dess historik under kartan, med knapparna ”Lägg till åtgärd på tand N” och ”Ändra tanden”.",
+            "”Besök” är samma tandläkarbesök som i Tidslinje, med kostnad, antal åtgärder och gem; ett tryck öppnar besöket.",
+            "”Tandvårdsstöd — ungefär” lägger ihop det du skrivit av från kvittona, med källa och datum; vad du får tillbaka räknar Försäkringskassan.",
         ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
@@ -248,7 +256,92 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
-        Release(version: "0.5", date: date, intro: "Två nya delar: Hälsoärenden och Läkemedel. Första skärmen ordnas nu genom att dra banden. Båda enheterna måste uppdateras.", groups: [
+        Release(version: "0.6", date: date, intro: "En ny del: Tandvård, med tandkarta, åtgärder, besök och tandvårdsstöd. Båda enheterna måste uppdateras.", groups: [
+            ReleaseGroup("Tandvård: ny del", [
+                "Ny del i rosa: allt om tänderna på en sida, med tandkarta, det som gjorts hos tandläkaren, besöken och det statliga stödet.",
+                "Före: bandet Tandvård var blekt och sa ”kommer”. Nu: bandet är i full färg och öppnar en egen sida.",
+                "Bandet på första skärmen visar till exempel ”4 besök · 12 åtgärder”; med bara besök står bara ”4 besök”.",
+                "Tre rutor överst: ”besök”, ”åtgärder” och ”kr senaste 12 månaderna”. Rutorna är neutrala och aldrig i bärnsten eller rött.",
+                "”kr senaste 12 månaderna” lägger ihop det tandläkarbesöken kostade, så som du skrivit kostnaden på besöket.",
+                "Knappen ”Lägg till åtgärd” är i full färg; på Mac öppnas den också med ⌘N.",
+                "Utan besök, åtgärder eller tandposter står ”Lägg till din första åtgärd”; tandkartan och källorna finns ändå.",
+                "Med ”Vi två” får varje person sitt eget kort ”Tandkarta” med förnamnet i rubriken, och förnamnet står vid raderna i övriga kort.",
+                "Appen informerar och ger inga råd: den säger aldrig om en tand eller en behandling är bra eller dålig.",
+            ]),
+            ReleaseGroup("Tandkartan", [
+                "32 tänder i två bågar, överkäken ovanför och underkäken under, numrerade som tandläkaren gör (11–18, 21–28, 31–38 och 41–48).",
+                "Kartan är ritad som tandläkaren ser dig: din högra sida står till vänster. Det står i en rad under kartan.",
+                "Rubriken har till höger en rad som ”28 tänder · 7 med historik”: tänder som finns, och tänder med minst en åtgärd inskriven.",
+                "Tre utseenden, förklarade i en rad under kartan: ”Har historik” är tonad, ”Finns inte” är streckad och ”Vald” är i full färg.",
+                "En tand utan något inskrivet ritas vanlig, utan färg.",
+                "Tryck på en tand för att se dess historik under kartan; ett andra tryck på samma tand släpper den.",
+                "Under kartan står till exempel ”Tand 36” med ”underkäke, vänster · kindtand · 2 händelser” bredvid.",
+                "Därunder står tandens läge när det inte är ”Finns”, tandens anteckning och en rad för varje åtgärd på tanden, med dag, namn och uppgifterna från kvittot.",
+                "Tryck på en rad för att ändra åtgärden. Finns inget inskrivet står ”Inget inskrivet för den här tanden.”",
+                "Två lika stora knappar: ”Lägg till åtgärd på tand 36” i full färg och ”Ändra tanden” med ram.",
+                "”Ändra tanden” öppnar bladet ”Tand 36” med ”Läge” (Finns, Saknas, Utdragen, Ej frambruten, Implantat) och en anteckning.",
+                "Utan val räknas tanden som ”Finns”. Har du lagt in en tandutdragning eller ett implantat som åtgärd visas ”Utdragen” eller ”Implantat” av sig själv; det du själv valt gäller före.",
+                "Varje tand läses upp av skärmläsaren med nummer, plats, sort och antal händelser.",
+                "Två nya tecken i ”Tecken i appen”: ”Har historik” och ”Finns inte”.",
+            ]),
+            ReleaseGroup("Åtgärder", [
+                "Bladet ”Ny åtgärd” (och ”Ändra åtgärd”) har Avbryt och Spara; på Mac är Escape Avbryt. Spara kräver en riktig dag (ÅÅÅÅ-MM-DD) och belopp som går att läsa.",
+                "”Vad gjordes?” har tolv sorter: Undersökning, Röntgen, Rengöring, Tandköttsmätning, Fyllning, Rotfyllning, Krona, Bro, Implantat, Tandutdragning, Bettskena och Annat.",
+                "”Dag” har knappen ”Idag”. Med två personer väljer du först ”Person” (bara för en ny åtgärd).",
+                "”Tänder” skrivs som nummer med komma, till exempel 36, 37. Tomt betyder hela munnen. En grå rad säger vad appen förstod, till exempel ”Tänder 36, 37”.",
+                "Ett tal som inte är en tand sägs rakt ut, till exempel ”19 är inget tandnummer.”",
+                "”Ytor” (Mesial, Distal, Ocklusal, Buckal, Lingual) visas bara för sorter som görs på en tand, och ”Material” står alltid där.",
+                "Avsnittet ”Från kvittot” har Åtgärdskod, Tillståndskod, ”Pris (kr)”, ”Referenspris (kr)” och ”Ersättning från Försäkringskassan (kr)”.",
+                "Raden under lyder ”Skriv bara av det som står på kvittot.” Tomt fält betyder ”inte angivet”, och decimalkomma går bra.",
+                "Appen slår aldrig upp en kod, räknar aldrig ut ett belopp och hittar inte på något: allt står som du skrev det.",
+                "För ”Tandköttsmätning” kommer två fält: ”Fickor på 4 mm eller mer (antal, som det står)” och ”Blödning (som det står, t.ex. 8 %)”, bara efter papperet från tandhygienisten.",
+                "”Vid besök” kopplar åtgärden till ett av personens tandläkarbesök, nyaste först, eller ”Inget besök”. Sist kommer ”Anteckning”.",
+                "”Ta bort åtgärden” är röd och tar bort direkt; ”Åtgärden borttagen” visas med en knapp för att ångra.",
+                "Kortet ”Hela munnen” samlar åtgärder utan tand, som rengöring, röntgen, tandköttsmätning och bettskena, med ikon, anteckning och uppgifter; 6 rader visas, ”Visa alla N” öppnar resten.",
+                "Kortet ”Alla åtgärder” har kolumnerna datum, tänder och åtgärd med uppgifterna i grått under; 10 rader visas, ”Visa alla N” öppnar resten.",
+                "Tryck på en rad för att ändra den; högerklick (Mac) eller långtryck (iPhone) ger ”Ändra” och ”Ta bort”.",
+            ]),
+            ReleaseGroup("Besök och kostnader", [
+                "Besöken är samma tandläkarbesök som i Tidslinje. De är inte flyttade, kopierade eller ändrade: Tidslinje är som förut.",
+                "Kortet ”Kommande besök” finns bara när ett besök är bokat eller planerat: dag, titel, kontakt och märket ”Bokad” eller ”Planerad”.",
+                "Kortet ”Besök” har kolumnerna Datum, Besök (kontakten i grått under), Kostnad (till exempel ”Kostnad 1 150 kr”, annars —), Åtgärder (till exempel ”2 åtgärder”) och Papper (gem med antal).",
+                "6 besök visas, ”Visa alla N” öppnar resten. Ett tryck öppnar besöket, som i Tidslinje.",
+                "Högerklick eller långtryck på ett besök ger ”Lägg till åtgärd vid besöket”.",
+                "Den lilla knappen ”Lägg till besök” öppnar besöksformuläret med sorten tandläkare vald.",
+                "Under besöken står en grå rad: ”Besöken är samma som i Tidslinje.”",
+                "Kortet ”Kostnader” har en rad per år, till exempel ”2026 · 2 besök · 5 600 kr”, och finns bara när ett besök har en kostnad.",
+            ]),
+            ReleaseGroup("Tandvårdsstöd", [
+                "Kortet ”Tandvårdsstöd — ungefär” finns för varje visad person. Allt här är ungefärligt, och källorna står längst ner.",
+                "”Tandvårdsbidrag i år: ungefär 300 kr” följer det år du fyller, enligt ett faktablad med belopp, källa och dag.",
+                "Saknas födelsedag står ”Fyll i födelsedag i Profil för att se bidraget.” Är du 19 eller yngre står ”Tandvården är avgiftsfri till och med det år du fyller 19.”",
+                "Finns inget belopp för din ålder står ”Appen har inget belopp för din ålder i år — se Försäkringskassan.”",
+                "Har du skrivit in när perioden började står ”Period: <första dagen> – <sista dagen>”; annars ”Senaste tolv månaderna: … (ingen periodstart inskriven)”.",
+                "Sedan kommer summor för perioden: ”Åtgärder i perioden”, ”Pris, summa”, ”Referenspris, summa” (med hur många åtgärder som har referenspris) och ”Ersättning enligt kvittona”.",
+                "När minst en åtgärd har referenspris står en rad om var summan ligger mot de två gränserna, 3 000 och 15 000 kr, bara i ord och utan att räkna ut några kronor.",
+                "Grå rad: ”Summorna är det du själv skrivit av från kvittona. Vad du får tillbaka räknar Försäkringskassan ut — appen gör det inte.”",
+                "Den lilla knappen ”Ändra” öppnar bladet ”Mitt tandvårdsstöd”: ”Perioden började” (står på kvittot, kan lämnas tom) och strömbrytaren ”Jag har tandvård till fast pris (Frisktandvård)”.",
+                "Är strömbrytaren på står ”Du har angett tandvård till fast pris: högkostnadsskyddet gäller inte för det som ingår i avtalet.”",
+                "När beloppen kontrollerades ett tidigare år än i år står ”Beloppen kontrollerades 2026-11-30. De kan ha ändrats sedan dess.”",
+                "Kortet ”Så fungerar stödet” har ett stycke per fakta med länk och ”Källa: … · sidan uppdaterad … · kontrollerad 2026-11-30”.",
+                "Källorna är Försäkringskassan, 1177 och TLV. Stycket om 67 år och äldre visas bara när en visad person är 67 eller äldre.",
+            ]),
+            ReleaseGroup("Så sparas det", [
+                "Uppdatera BÅDE iPhone och Mac till 0.6 innan du ändrar något: formatet på uppgifterna är nu 3.",
+                "En enhet som ännu har 0.5 visar allt men sparar ingenting, och säger ”Uppdatera den här enheten först”.",
+                "Dina uppgifter ändras inte av uppdateringen; tänder, åtgärder och periodstart är tomma tills du skriver in dem.",
+                "Nytt som sparas: en tands läge och anteckning (bara för tänder du sagt något om), varje åtgärd, och per person periodens första dag och om du har tandvård till fast pris.",
+                "Åtgärder och tänder ligger i samma fil i iCloud som resten, och varje ändring loggas som förut.",
+            ]),
+            ReleaseGroup("Bra att veta", [
+                "Ännu inte: att Claude läser tandläkarkvitton. Papper sparas som dokument, men åtgärderna skrivs in för hand.",
+                "Ännu inte: att appen räknar ut vad Försäkringskassan betalar, eller slår upp en åtgärdskod.",
+                "Ännu inte: fickdjup per tand. Tandköttsmätningen är de två raderna som står på papperet.",
+                "Kroppsvård, Sinne, Allergier och Kostnader är fortfarande bleka och säger ”kommer”.",
+                "Guidens del ”Tandvård” är ny och bilden görs; ”Tecken i appen” har två nya tecken.",
+            ]),
+        ]),
+        Release(version: "0.5", date: "30 november 2026", intro: "Två nya delar: Hälsoärenden och Läkemedel. Första skärmen ordnas nu genom att dra banden. Båda enheterna måste uppdateras.", groups: [
             ReleaseGroup("Hälsoärenden: ny del", [
                 "Ny del i blått: varje skada, sjukdom eller sak du vill följa är ett ärende med en egen mapp.",
                 "Före: Hälsoärenden var en lista längst ner i Tidslinje, hämtad från de gamla anteckningarna. Nu: en egen sida; allt som togs över finns kvar.",
@@ -355,7 +448,7 @@ public enum Guide {
                 "Guidens delar ”Hälsoärenden” och ”Läkemedel” är nya; ”Första skärmen”, ”Tidslinje” och ”Profil och Visa på mottagningen” är ändrade, och deras bilder görs om.",
             ]),
         ]),
-        Release(version: "0.4", date: date, intro: "Livslängd, Kontakter och Profil har fått samma utseende som Vaccin, Tidslinje och Dokument. Under Vaccin fyller du nu i flera doser på en gång.", groups: [
+        Release(version: "0.4", date: "30 november 2026", intro: "Livslängd, Kontakter och Profil har fått samma utseende som Vaccin, Tidslinje och Dokument. Under Vaccin fyller du nu i flera doser på en gång.", groups: [
             ReleaseGroup("Livslängd: överblick", [
                 "Före: fyra färgade kort under varandra; nu: tre rutor överst som ger svaret direkt.",
                 "”provtagningar” visar antalet provtagningar av blod.",

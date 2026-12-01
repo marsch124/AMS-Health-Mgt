@@ -1,0 +1,13 @@
+AMS Health Mgt 0.6 - what to test (Tandvård)
+1. Update BOTH iPhone and Mac to 0.6 before you change anything. A device still on 0.5 shows everything but saves nothing. On the Mac, choose the macOS build in TestFlight, not the iPhone one.
+2. First screen: is the band Tandvård now in full colour (rosa) and no longer pale with "kommer"? Does it say something like "4 besök · 12 åtgärder"?
+3. Open Tandvård. Read the three tiles and press "Lägg till åtgärd": add a filling on tooth 36 with a day, a price, a reference price and what the receipt paid back. Do all fields make sense?
+4. Look at "Tandkarta": 32 teeth in two arches, numbered as the dentist does. Is your right side on the left? Are the three looks (tonad, streckad, full colour) clear from the line under the chart?
+5. Tap tooth 36. Does its history show under the chart, with "Lägg till åtgärd på tand 36" and "Ändra tanden" the same size? Tap it again: does it let go?
+6. Press "Ändra tanden", set "Läge" to "Saknas" and save. Is the tooth now dashed? Set it back to "Finns".
+7. Are your dentist visits the same as in Tidslinje? Open one from Tandvård and from Tidslinje. Add a visit with "Lägg till besök" and an action at a visit (hold or right-click a row).
+8. Try a cleaning with "Tandköttsmätning": do the two fields for pockets and bleeding appear? Type a wrong tooth number such as 19: is it said?
+9. Read "Tandvårdsstöd — ungefär": is the allowance for your age right on Försäkringskassan's page? Press "Ändra", type the day the period began, then check the sums against your receipts.
+10. Read "Så fungerar stödet": does every line have a source, a page date and "kontrollerad 2026-11-30"? Does anything sound like advice?
+11. Look at Tandvård on both iPhone and Mac, day and night: do the teeth numbers read and is "Vi två" clear?
+12. Read Settings > Så fungerar det (Tandvård) and Nyheter: is every sentence true to what you see? Tell me any word or mark you do not understand.
