@@ -52,7 +52,7 @@ struct TandvardPageChartCard: View {
                     Button { open(.work(existing: w, person: person.id, teeth: [], visit: "")) } label: {
                         VStack(alignment: .leading, spacing: 1) {
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text(verbatim: Day.shown(w.day)).font(.subheadline).monospacedDigit()
+                                Text(verbatim: Day.shown(w.day)).font(.subheadline).monospacedDigit().lineLimit(1).fixedSize()
                                 Text(verbatim: TandvardRules.titleText(w)).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
                             }
                             let detail = TandvardRules.detailText(w)

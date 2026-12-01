@@ -91,7 +91,11 @@ struct DoseLine<Third: View, Last: View>: View {
     var lw: CGFloat = 96
     @ViewBuilder var third: () -> Third
     @ViewBuilder var last: () -> Last
-    private var date: some View { Text(verbatim: dateText ?? (day.isEmpty ? "Utan datum" : Day.shown(day))).font(.subheadline.weight(.semibold)).monospacedDigit() }
+    // One line, always: on the iPad-wide layout the text is bigger and a 92 pt column broke "2023-03-20" in two (0.6.1).
+    private var date: some View {
+        Text(verbatim: dateText ?? (day.isEmpty ? "Utan datum" : Day.shown(day))).font(.subheadline.weight(.semibold)).monospacedDigit()
+            .lineLimit(1).fixedSize()
+    }
     private var what: some View {
         VStack(alignment: .leading, spacing: 1) {
             HStack(alignment: .firstTextBaseline, spacing: 6) { if let lead { lead }; main.font(.subheadline).multilineTextAlignment(.leading); if let chip { chip } }
@@ -101,7 +105,7 @@ struct DoseLine<Third: View, Last: View>: View {
     var body: some View {
         if wide {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                date.frame(width: dw, alignment: .leading)
+                date.frame(minWidth: dw, alignment: .leading)
                 what.frame(maxWidth: .infinity, alignment: .leading)
                 third().frame(width: tw, alignment: .leading)
                 last().frame(width: lw, alignment: .leading)
@@ -114,6 +118,16 @@ struct DoseLine<Third: View, Last: View>: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+    }
+}
+
+/// A day in a row: one line, never broken in two, at least `width` wide so the rows line up.
+struct DayText: View {
+    let day: String
+    var width: CGFloat = 0
+    var body: some View {
+        Text(verbatim: day.isEmpty ? "Utan datum" : Day.shown(day)).font(.subheadline.weight(.semibold)).monospacedDigit()
+            .lineLimit(1).fixedSize().frame(minWidth: width, alignment: .leading)
     }
 }
 

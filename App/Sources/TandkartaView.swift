@@ -10,6 +10,11 @@ struct TandkartaView: View {
     let teeth: [ToothInfo]
     /// The tooth the person tapped (nil = none). A second tap on the same tooth clears it.
     @Binding var selected: Int?
+    /// The form's way of using the chart (0.6.1): a tap adds a tooth to this set, a second tap takes it away.
+    /// nil = the page's way (one tooth, `selected`).
+    var picked: Binding<Set<Int>>? = nil
+    /// Smaller and without the legend — inside a form.
+    var compact = false
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let m = Modules.module("tandvard")
@@ -34,9 +39,9 @@ struct TandkartaView: View {
                 }
             }
             .aspectRatio(Self.sheet.width / Self.sheet.height, contentMode: .fit)
-            .frame(maxWidth: 430)
+            .frame(maxWidth: compact ? 330 : 430)
             .frame(maxWidth: .infinity)
-            legend
+            if !compact { legend }
             Text("Kartan visas som tandläkaren ser dig: din högra sida står till vänster.")
                 .font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("tandkarta-sides")
@@ -62,11 +67,18 @@ struct TandkartaView: View {
     }
 
     private func tooth(_ t: ToothInfo, _ spot: Spot, _ s: CGFloat) -> some View {
-        let picked = selected == t.fdi
+        let picked = self.picked?.wrappedValue.contains(t.fdi) ?? (selected == t.fdi)
         let ink = m.ink(scheme)
         let shape = RoundedRectangle(cornerRadius: 9 * s, style: .continuous)
         return Button {
-            if reduceMotion { selected = picked ? nil : t.fdi } else { withAnimation(.snappy(duration: 0.18)) { selected = picked ? nil : t.fdi } }
+            let change = {
+                if let set = self.picked {
+                    if picked { set.wrappedValue.remove(t.fdi) } else { set.wrappedValue.insert(t.fdi) }
+                } else {
+                    selected = picked ? nil : t.fdi
+                }
+            }
+            if reduceMotion { change() } else { withAnimation(.snappy(duration: 0.18)) { change() } }
         } label: {
             ZStack {
                 Group {

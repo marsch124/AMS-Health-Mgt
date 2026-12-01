@@ -49,7 +49,7 @@ private struct TandvardKronorField: View {
                 HStack(spacing: 6) {
                     TextField("", text: $text).multilineTextAlignment(.trailing).accessibilityIdentifier(fieldID).autocorrectionDisabled()
                         #if os(iOS)
-                        .keyboardType(.numbersAndPunctuation)
+                        .keyboardType(.decimalPad)
                         #endif
                     Text("kr").foregroundStyle(.secondary)
                 }
@@ -75,6 +75,8 @@ enum TandvardKronor {
 
 /// "Ny åtgärd" / "Ändra åtgärd": one thing done at the dentist's. `existing` nil = a new one for `store.personForNew`
 /// (or `personID` when given), with these teeth and this visit filled in from the start.
+/// 0.6.1: built the way Apple's own forms work — a date picker instead of a typed day, teeth picked by tapping a
+/// small chart instead of typing numbers, the visit right under the day (choosing one sets the day).
 struct TandvardWorkForm: View {
     var existing: DentalWork? = nil
     var personID: String = ""
@@ -88,9 +90,11 @@ struct TandvardWorkForm: View {
 
     @State private var loaded = false
     @State private var who = ""
-    @State private var kind = "fyllning"
-    @State private var day = ""
-    @State private var teethText = ""
+    @State private var kind = "undersokning"
+    @State private var dayDate = Date()
+    /// An old record whose day is only a month or a year keeps its day as text (a date picker would invent a day).
+    @State private var partialDay = ""
+    @State private var teeth: Set<Int> = []
     @State private var surfaces: Set<String> = []
     @State private var material = ""
     @State private var code = ""
@@ -105,20 +109,13 @@ struct TandvardWorkForm: View {
 
     private var isNew: Bool { existing == nil }
     private var kindInfo: DentalKind { DentalKind.of(kind) }
-    private var parsed: [Int] { TandvardRules.parseTeeth(teethText) }
-    /// Numbers in the text that are not a tooth ("19").
-    private var notTeeth: [String] {
-        var out: [String] = []
-        for piece in teethText.split(whereSeparator: { !$0.isNumber }) {
-            let s = String(piece)
-            if let n = Int(s), TandvardRules.isTooth(n) { continue }
-            if !out.contains(s) { out.append(s) }
-        }
-        return out
-    }
+    private var orderedTeeth: [Int] { teeth.sorted() }
     private var visits: [TimelineEntry] { TandvardRules.visits(store.data, person: who) }
     private var amountsOK: Bool { TandvardKronor.ok(price) && TandvardKronor.ok(reference) && TandvardKronor.ok(support) }
-    private var canSave: Bool { Day.isValid(tvTrim(day)) && amountsOK }
+    private var canSave: Bool { (partialDay.isEmpty || Day.isValid(tvTrim(partialDay))) && amountsOK }
+    /// Days are Swedish calendar days everywhere in the app; the picker must count the same way.
+    private static let stockholm = TimeZone(identifier: "Europe/Stockholm") ?? .current
+    private static var calendar: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = stockholm; c.locale = Locale(identifier: "sv_SE"); return c }
 
     var body: some View {
         NavigationStack {
@@ -130,20 +127,31 @@ struct TandvardWorkForm: View {
                     Picker("Vad gjordes?", selection: $kind) {
                         ForEach(DentalKind.all) { k in Label(k.word, systemImage: k.symbol).tag(k.key) }
                     }.accessibilityIdentifier("tandvard-form-kind")
-                    TandvardDayField(label: "Dag", text: $day, fieldID: "tandvard-form-day", todayID: "tandvard-form-today")
-                    VStack(alignment: .leading, spacing: 2) {
-                        LabeledContent("Tänder") {
-                            TextField("", text: $teethText, prompt: Text("t.ex. 36, 37")).labelsHidden().multilineTextAlignment(.trailing)
-                                .accessibilityIdentifier("tandvard-form-teeth").autocorrectionDisabled()
-                                #if os(iOS)
-                                .keyboardType(.numbersAndPunctuation)
-                                #endif
-                        }
-                        Text("Tandens nummer, flera med komma. Tomt = hela munnen.").font(.footnote).foregroundStyle(.secondary)
-                        ForEach(notTeeth, id: \.self) { Text("\($0) är inget tandnummer.").font(.footnote).foregroundStyle(.secondary) }
-                        Text(verbatim: "Gäller: " + TandvardRules.teethText(parsed)).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("tandvard-form-teeth-read")
+                    if partialDay.isEmpty {
+                        DatePicker("Dag", selection: $dayDate, displayedComponents: .date)
+                            .environment(\.locale, Locale(identifier: "sv_SE")).environment(\.timeZone, Self.stockholm).environment(\.calendar, Self.calendar)
+                            .accessibilityIdentifier("tandvard-form-day")
+                    } else {
+                        TandvardDayField(label: "Dag", text: $partialDay, fieldID: "tandvard-form-day", todayID: "tandvard-form-today")
                     }
-                    LabeledContent("Material") { TextField("", text: $material).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-form-material") }
+                    Picker("Vid besök", selection: $visitID) {
+                        Text("Inget besök").tag("")
+                        ForEach(visits) { v in Text(verbatim: v.day + " · " + (v.title.isEmpty ? "Tandläkarbesök" : v.title)).tag(v.id) }
+                        // A visit that is no longer in the list (removed) must not be dropped silently on save.
+                        if !visitID.isEmpty, !visits.contains(where: { $0.id == visitID }) { Text("Besöket finns inte längre").tag(visitID) }
+                    }.accessibilityIdentifier("tandvard-form-visit")
+                }
+                Section {
+                    TandkartaView(teeth: TandvardRules.chart(store.data, person: who), selected: .constant(nil), picked: $teeth, compact: true)
+                    HStack {
+                        Text(verbatim: "Gäller: " + TandvardRules.teethText(orderedTeeth)).font(.subheadline.weight(.semibold)).accessibilityIdentifier("tandvard-form-teeth-read")
+                        Spacer()
+                        if !teeth.isEmpty { Button("Rensa") { teeth = [] }.buttonStyle(.borderless).accessibilityIdentifier("tandvard-form-teeth-clear") }
+                    }
+                } header: {
+                    Text("Tänder")
+                } footer: {
+                    Text("Tryck på de tänder åtgärden gäller; tryck igen för att ta bort en. Ingen vald = hela munnen.")
                 }
                 if kindInfo.perTooth {
                     // One row per surface: five switches in one row's stack sat on top of each other on iPhone.
@@ -153,6 +161,9 @@ struct TandvardWorkForm: View {
                                 .accessibilityIdentifier("tandvard-form-surface-\(s.key)")
                         }
                     }
+                }
+                Section {
+                    LabeledContent("Material") { TextField("", text: $material).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-form-material") }
                 }
                 Section {
                     LabeledContent("Åtgärdskod") { TextField("", text: $code).multilineTextAlignment(.trailing).autocorrectionDisabled().accessibilityIdentifier("tandvard-form-code") }
@@ -174,12 +185,6 @@ struct TandvardWorkForm: View {
                     }
                 }
                 Section {
-                    Picker("Vid besök", selection: $visitID) {
-                        Text("Inget besök").tag("")
-                        ForEach(visits) { v in Text(verbatim: v.day + " · " + v.title).tag(v.id) }
-                        // A visit that is no longer in the list (removed) must not be dropped silently on save.
-                        if !visitID.isEmpty, !visits.contains(where: { $0.id == visitID }) { Text("Besöket finns inte längre").tag(visitID) }
-                    }.accessibilityIdentifier("tandvard-form-visit")
                     LabeledContent("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.trailing).accessibilityIdentifier("tandvard-form-note") }
                 }
                 if let e = existing {
@@ -194,6 +199,7 @@ struct TandvardWorkForm: View {
             .formStyle(.grouped).navigationTitle(isNew ? "Ny åtgärd" : "Ändra åtgärd")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            .scrollDismissesKeyboard(.interactively)   // the number keypad has no "done" key
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("tandvard-form-cancel") }
@@ -201,16 +207,23 @@ struct TandvardWorkForm: View {
             }
             .onAppear(perform: load)
             .onChange(of: who) { _, _ in if isNew, !visits.contains(where: { $0.id == visitID }) { visitID = "" } }
+            // The work was done at the visit: choosing one moves the day to the visit's day.
+            .onChange(of: visitID) { _, id in if loaded, partialDay.isEmpty { takeDay(fromVisit: id) } }
         }
         .tint(m.ink(scheme))
-        .macSheetFrame(minWidth: 480, minHeight: 640)
+        .macSheetFrame(minWidth: 500, minHeight: 720)
+    }
+
+    private func takeDay(fromVisit id: String) {
+        guard let v = visits.first(where: { $0.id == id }), Day.isExact(v.day), let d = Day.date(v.day) else { return }
+        dayDate = d
     }
 
     private func load() {
         guard !loaded else { return }
-        loaded = true
         if let e = existing {
-            who = e.meta.personID; kind = e.kind; day = e.day; teethText = e.teeth.map(String.init).joined(separator: ", ")
+            who = e.meta.personID; kind = e.kind; teeth = Set(e.teeth.filter(TandvardRules.isTooth))
+            if Day.isExact(e.day), let d = Day.date(e.day) { dayDate = d } else if !e.day.isEmpty { partialDay = e.day }
             surfaces = Set(e.surfaces); material = e.material; code = e.code; conditionCode = e.conditionCode
             price = e.price.map { Sv.text($0) } ?? ""; reference = e.referencePrice.map { Sv.text($0) } ?? ""; support = e.support.map { Sv.text($0) } ?? ""
             pockets = e.pockets; bleeding = e.bleeding; visitID = e.visitID; note = e.note
@@ -218,15 +231,17 @@ struct TandvardWorkForm: View {
             who = personID.isEmpty ? store.personForNew : personID
             // With no tooth given, the commonest thing done to the whole mouth; with a tooth, the commonest for one tooth.
             kind = presetTeeth.isEmpty ? "undersokning" : "fyllning"
-            day = Day.today
-            teethText = presetTeeth.map(String.init).joined(separator: ", ")
+            dayDate = Day.date(Day.today) ?? Date()
+            teeth = Set(presetTeeth.filter(TandvardRules.isTooth))
             visitID = presetVisitID
+            takeDay(fromVisit: presetVisitID)
         }
+        loaded = true
     }
 
     private func save() {
         var x = existing ?? DentalWork(meta: Meta(personID: who, provenance: .typed, now: Date(), by: store.operatorName))
-        x.kind = kind; x.day = tvTrim(day); x.teeth = parsed
+        x.kind = kind; x.day = partialDay.isEmpty ? Day.text(dayDate) : tvTrim(partialDay); x.teeth = orderedTeeth
         // Surfaces only mean something for a kind done on a tooth; kept in the dentist's order M D O B L.
         x.surfaces = kindInfo.perTooth ? ToothSurface.all.map(\.key).filter { surfaces.contains($0) } : []
         x.material = tvTrim(material); x.code = tvTrim(code); x.conditionCode = tvTrim(conditionCode)

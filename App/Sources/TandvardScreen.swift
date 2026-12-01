@@ -15,6 +15,11 @@ struct TandvardScreen: View {
     @State private var showAllWorks = false
     private let m = Modules.module("tandvard")
     private let shownAtFirst = (visits: 6, mouth: 6, works: 10)
+    // Column widths follow the text size, so nothing breaks in two where the text is bigger (iPad-wide layout).
+    @ScaledMetric(relativeTo: .subheadline) private var costWidth: CGFloat = 130
+    @ScaledMetric(relativeTo: .subheadline) private var paperWidth: CGFloat = 50
+    @ScaledMetric(relativeTo: .subheadline) private var workWidth: CGFloat = 132
+    @ScaledMetric(relativeTo: .subheadline) private var teethWidth: CGFloat = 120
 
     private var filter: String { store.personFilter }
     private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
@@ -90,11 +95,25 @@ struct TandvardScreen: View {
             VaccinTile(value: Sv.text(TandvardRules.paidLastYear(store.data, person: filter)), word: "kr senaste 12 månaderna", id: "tandvard-tile-paid")
         }
         .fixedSize(horizontal: false, vertical: true)
-        let add = Button { sheet = .work(existing: nil, person: "", teeth: [], visit: "") } label: { Label("Lägg till åtgärd", systemImage: "plus").padding(.horizontal, 14) }
+        // Two things are added on this page — something done, and a visit. Both are full-colour buttons of the same
+        // width and height (0.6.1: "Lägg till besök" was a small outlined button inside the card).
+        let addWork = Button { sheet = .work(existing: nil, person: "", teeth: [], visit: "") } label: { topLabel("Lägg till åtgärd") }
             .buttonStyle(MainButtonStyle(module: m))
             .keyboardShortcut("n", modifiers: .command)
             .accessibilityIdentifier("tandvard-add")
-        if wide { HStack(spacing: 8) { tiles; add.frame(width: 220) } } else { VStack(spacing: 8) { tiles; add } }
+        let addVisit = Button {
+            sheet = .newVisit(TimelineEntry(meta: Meta(personID: store.personForNew, provenance: .typed), day: Day.today, kind: "tandlakare", status: "klar"))
+        } label: { topLabel("Lägg till besök") }
+            .buttonStyle(MainButtonStyle(module: m))
+            .accessibilityIdentifier("tandvard-add-visit")
+        VStack(spacing: 8) {
+            tiles
+            HStack(spacing: 8) { addWork; addVisit }.fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func topLabel(_ word: String) -> some View {
+        Label(word, systemImage: "plus").lineLimit(1).minimumScaleFactor(0.8).padding(.horizontal, 6).frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     // MARK: Visits
@@ -122,25 +141,16 @@ struct TandvardScreen: View {
     private func visitsCard(_ list: [TimelineEntry]) -> some View {
         VaccinCard(module: m, symbol: "stethoscope", title: "Besök · \(list.count)", titleID: "tandvard-visits") {
             VStack(spacing: 0) {
-                HStack {
-                    SmallButton(word: "Lägg till besök", module: m) {
-                        sheet = .newVisit(TimelineEntry(meta: Meta(personID: store.personForNew, provenance: .typed), day: Day.today, kind: "tandlakare", status: "klar"))
-                    }
-                    .accessibilityIdentifier("tandvard-add-visit")
-                    Spacer()
-                }
-                .padding(.horizontal, 12).padding(.vertical, 6)
-                Divider()
                 if list.isEmpty {
                     CardLine { Text("Inga besök ännu.").font(.subheadline).foregroundStyle(.secondary) }
                 } else {
                     if wide {
                         HStack(spacing: 10) {
-                            Text("Datum").frame(width: 92, alignment: .leading)
+                            DayText(day: "0000-00-00").hidden().overlay(alignment: .leading) { Text("Datum") }   // as wide as a date is
                             Text("Besök").frame(maxWidth: .infinity, alignment: .leading)
-                            Text("Kostnad").frame(width: 130, alignment: .leading)
-                            Text("Åtgärder").frame(width: 90, alignment: .leading)
-                            Text("Papper").frame(width: 56, alignment: .leading)
+                            Text("Kostnad").frame(width: costWidth, alignment: .leading)
+                            Text("Papper").frame(width: paperWidth, alignment: .leading)
+                            Text("Åtgärder").frame(width: workWidth, alignment: .leading)
                         }
                         .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 4).accessibilityHidden(true)
                         Divider()
@@ -159,44 +169,59 @@ struct TandvardScreen: View {
     private func visitRow(_ v: TimelineEntry) -> some View {
         let n = TandvardRules.works(atVisit: v.id, store.data).count
         let cost = v.cost.map { "Kostnad " + Sv.kronor($0) } ?? "—"
-        let count = n == 0 ? "—" : n == 1 ? "1 åtgärd" : "\(n) åtgärder"
+        let count = n == 0 ? "" : n == 1 ? "1 åtgärd" : "\(n) åtgärder"
         let papers = v.paperIDs + v.receiptIDs
         let title = Text(verbatim: v.title.isEmpty ? "Tandläkarbesök" : v.title).font(.subheadline).multilineTextAlignment(.leading)
         let caption = [who(v.meta.personID), v.contact].filter { !$0.isEmpty }.joined(separator: " · ")
+        // Adding work at a visit is a button in sight on every row (0.6.1: it was only behind a long press).
+        let addHere = SmallButton(word: "Lägg till åtgärd", module: m) { sheet = .work(existing: nil, person: v.meta.personID, teeth: [], visit: v.id) }
+            .accessibilityIdentifier("tandvard-visit-add-\(v.id)")
         return CardLine {
-            Button { sheet = .visit(v.id) } label: {
-                Group {
-                    if wide {
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
-                            Text(verbatim: Day.shown(v.day)).font(.subheadline.weight(.semibold)).monospacedDigit().frame(width: 92, alignment: .leading)
-                            VStack(alignment: .leading, spacing: 1) {
+            Group {
+                if wide {
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Button { sheet = .visit(v.id) } label: {
+                            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                DayText(day: v.day)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    title
+                                    if !caption.isEmpty { Text(verbatim: caption).font(.footnote).foregroundStyle(.secondary) }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                Text(verbatim: cost).font(.subheadline).frame(width: costWidth, alignment: .leading)
+                                Group { if papers.isEmpty { Text("—").font(.subheadline) } else { Label("\(papers.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) } }
+                                    .frame(width: paperWidth, alignment: .leading)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain).accessibilityIdentifier("tandvard-visit-\(v.id)")
+                        VStack(alignment: .leading, spacing: 3) {
+                            if !count.isEmpty { Text(verbatim: count).font(.subheadline) }
+                            addHere
+                        }
+                        .frame(width: workWidth, alignment: .leading)
+                    }
+                } else {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Button { sheet = .visit(v.id) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                    DayText(day: v.day)
+                                    Spacer(minLength: 4)
+                                    if !papers.isEmpty { Label("\(papers.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) }
+                                }
                                 title
                                 if !caption.isEmpty { Text(verbatim: caption).font(.footnote).foregroundStyle(.secondary) }
+                                let line = [cost == "—" ? "" : cost, count].filter { !$0.isEmpty }.joined(separator: " · ")
+                                if !line.isEmpty { Text(verbatim: line).font(.footnote).foregroundStyle(.secondary) }
                             }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            Text(verbatim: cost).font(.subheadline).frame(width: 130, alignment: .leading)
-                            Text(verbatim: count).font(.subheadline).frame(width: 90, alignment: .leading)
-                            Group { if papers.isEmpty { Text("—").font(.subheadline) } else { Label("\(papers.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) } }
-                                .frame(width: 56, alignment: .leading)
+                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                         }
-                    } else {
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text(verbatim: Day.shown(v.day)).font(.subheadline.weight(.semibold)).monospacedDigit()
-                                Spacer(minLength: 4)
-                                if !papers.isEmpty { Label("\(papers.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) }
-                            }
-                            title
-                            if !caption.isEmpty { Text(verbatim: caption).font(.footnote).foregroundStyle(.secondary) }
-                            Text(verbatim: [cost, count].filter { $0 != "—" }.joined(separator: " · ")).font(.footnote).foregroundStyle(.secondary)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .buttonStyle(.plain).accessibilityIdentifier("tandvard-visit-\(v.id)")
+                        addHere
                     }
                 }
-                .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("tandvard-visit-\(v.id)")
             .contextMenu {
                 Button("Lägg till åtgärd vid besöket") { sheet = .work(existing: nil, person: v.meta.personID, teeth: [], visit: v.id) }
             }
@@ -249,8 +274,8 @@ struct TandvardScreen: View {
                 Group {
                     if wide {
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
-                            Text(verbatim: Day.shown(w.day)).font(.subheadline.weight(.semibold)).monospacedDigit().frame(width: 92, alignment: .leading)
-                            Text(verbatim: TandvardRules.teethText(w.teeth)).font(.subheadline).frame(width: 120, alignment: .leading)
+                            DayText(day: w.day)
+                            Text(verbatim: TandvardRules.teethText(w.teeth)).font(.subheadline).frame(width: teethWidth, alignment: .leading)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(verbatim: TandvardRules.titleText(w)).font(.subheadline).multilineTextAlignment(.leading)
                                 if !detail.isEmpty { Text(verbatim: detail).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading) }
@@ -261,7 +286,7 @@ struct TandvardScreen: View {
                     } else {
                         VStack(alignment: .leading, spacing: 2) {
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text(verbatim: Day.shown(w.day)).font(.subheadline.weight(.semibold)).monospacedDigit()
+                                DayText(day: w.day)
                                 Text(verbatim: TandvardRules.teethText(w.teeth)).font(.subheadline)
                                 Spacer(minLength: 4)
                             }

@@ -83,6 +83,15 @@ enum Disclaimer {
 enum RunMode {
     private static let args = ProcessInfo.processInfo.arguments
     static let isUITest = args.contains("-uiTesting")
+    /// The iPhone/iPad edition running on a Mac (TestFlight offers it beside the real Mac edition). "-phoneOnMac" shows the notice in a test run.
+    static var isPhoneEditionOnMac: Bool {
+        if isUITest && args.contains("-phoneOnMac") { return true }
+        #if os(iOS)
+        return ProcessInfo.processInfo.isiOSAppOnMac
+        #else
+        return false
+        #endif
+    }
     /// The value of "-name value" or "-name:value". The colon form is for pictures on the Mac, where a bare word
     /// after a flag can reach the app as a file to open (then it shows no window at all).
     static func value(_ name: String) -> String? {

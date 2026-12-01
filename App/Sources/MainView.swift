@@ -83,6 +83,8 @@ struct Bands: View {
         ScrollView {
             VStack(spacing: Look.gap) {
                 PersonSwitch()
+                // TestFlight on a Mac also offers the iPhone edition; twice it was installed by mistake (1 Dec 2026).
+                if RunMode.isPhoneEditionOnMac { Notice(text: "Det här är iPhone-versionen, som körs på en Mac. Välj macOS-versionen i TestFlight för att få Mac-appen.", symbol: "macbook.and.iphone") }
                 if store.needsUpdate { Notice(text: "En nyare version av appen har sparat era uppgifter. Uppdatera den här enheten först — den visar allt men sparar inget.", symbol: "arrow.down.app") }
                 if let n = store.storageNotice { Notice(text: n, symbol: "icloud").accessibilityIdentifier("storage-notice") }
                 if store.fileState == .damaged {
