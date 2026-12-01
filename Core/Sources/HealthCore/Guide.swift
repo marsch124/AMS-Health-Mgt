@@ -111,8 +111,8 @@ public enum Guide {
         ]),
         part("kroppsvard", "Kroppsvård", "figure.arms.open", "kroppsvard", [
             "Tre rutor överst: ”behandlingar”, ”övningar i gång” och ”kr senaste 12 månaderna”; ”Dagen efter” står överst när något väntar.",
-            "Knapparna ”Lägg till behandling” och ”Skriv in smärta” är lika stora; ”Visa för behandlaren” öppnar en lugn sida med smärtlinjen och de fem senaste behandlingarna, stängd med ”Klar”.",
-            "”Kroppskarta” har 34 namngivna ställen, framsida och baksida; på Mac står kartan till vänster och det valda ställets historik till höger.",
+            "”Visa för behandlaren” öppnar en lugn sida: smärtlinjen och de fem senaste behandlingarna; ”Klar” stänger.",
+            "”Kroppskarta” har 34 namngivna ställen; på Mac står kartan till vänster och det valda ställets historik till höger.",
             "Färgen är senaste smärtan 0–10, och grått är ”Har historik”; tryck på ett ställe för dess smärta över tid.",
             "”Hemövningar” har ”Bocka av” eller ”Gjord idag”, ”4 av 7 dagar senaste veckan” och ”Påminnelse” en gång om dagen.",
             "”Behandlingar” är samma besök som i Tidslinje, med ställen, smärta före och efter, dagen efter och kostnad.",
