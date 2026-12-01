@@ -3,7 +3,7 @@ Först: uppdatera BÅDA enheterna till 0.8 innan du skriver något i Sinne. Data
 1. Första skärmen: är bandet Sinne nu i full färg, och öppnar ett tryck en egen sida?
 2. Överst: står tre rutor (samtal, i dagboken, formulärsvar) och två lika stora knappar, "Skriv i dagboken" och "Nytt samtal"?
 3. Tryck "Hur känns det just nu?" på ett av de fem orden. Kommer ett "Sparat" med ordet och tiden, och går det att ångra?
-4. Syns ordet under "Senaste två veckorna" med dag, klockslag och väderbild, utan någon siffra?
+4. Syns ordet under "Senaste känslorna" med dag, klockslag och väderbild, utan någon siffra?
 5. Tryck "Skriv i dagboken", skriv en rad och spara. Står den överst i kortet Dagbok?
 6. Tryck "Nytt samtal", välj Bokad och en dag framåt. Står det i kortet Samtal med märket Bokad, och finns samma besök i Tidslinje?
 7. Tryck "Inför samtalet". Står det du skrivit sedan förra samtalet där, och nästa samtal?

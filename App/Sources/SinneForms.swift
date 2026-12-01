@@ -117,13 +117,13 @@ struct SinneNoteForm: View {
                     }
                     Section {
                         KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day", m: Modules.module("sinne"))
-                        TypingRow("Klockan") { TextField("", text: $time, prompt: Text("HH:MM")).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("sinne-note-time") }
-                        if !validTime(time) { Text("Skriv klockan som TT:MM, t.ex. 08:10.").font(.footnote).foregroundStyle(.secondary) }
+                        TypingRow("Klockan") { TextField("", text: $time, prompt: Text("tt:mm")).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("sinne-note-time") }
+                        if !validTime(time) { Text("Skriv klockan som tt:mm, t.ex. 08:10.").font(.footnote).foregroundStyle(.secondary) }
                         TypingRow("Några ord") { TextField("", text: $text, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-note-text") }
                     }
                 default:
                     Section {
-                        TypingRow("Vad?") { TextField("", text: $text).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-note-text") }
+                        TypingRow(kind == "stress" ? "Vad stressar?" : "Vad lugnar?") { TextField("", text: $text).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-note-text") }
                     }
                 }
                 if let e = existing {
@@ -234,7 +234,7 @@ struct SinneFormScoreForm: View {
                         }
                     }
                     if let t = typedTotal, !SinneRules.totalIsValid(form: formName, total: t) {
-                        Text("Summan ryms inte i formuläret.").font(.footnote).foregroundStyle(.secondary)
+                        Text(verbatim: known.map { "Summan ska vara mellan 0 och \($0.maxTotal)." } ?? "Summan kan inte vara under 0.").font(.footnote).foregroundStyle(.secondary)
                     } else if typedTotal == nil {
                         Text("Skriv en siffra.").font(.footnote).foregroundStyle(.secondary)
                     }
@@ -424,7 +424,7 @@ struct SinnePrepView: View {
                     }
                 }
                 if since.feelings.isEmpty && since.diary.isEmpty {
-                    Section { Text("Inget skrivet sedan dess.").foregroundStyle(.secondary) }
+                    Section { Text("Inget skrivet under den tiden.").foregroundStyle(.secondary) }
                 }
                 if !since.feelings.isEmpty {
                     Section {

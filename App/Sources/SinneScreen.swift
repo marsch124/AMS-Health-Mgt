@@ -130,7 +130,7 @@ struct SinneScreen: View {
                     .font(.footnote).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.bottom, 6)
                 if !recent.isEmpty {
                     Divider()
-                    Text("Senaste två veckorna").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.top, 6)
+                    Text("Senaste känslorna").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.top, 6)
                     ForEach(recent.prefix(7)) { n in
                         CardLine {
                             Button { sheet = .note(existing: n, person: n.meta.personID, kind: "kansla") } label: {
@@ -155,6 +155,11 @@ struct SinneScreen: View {
         let note = MindNote(meta: Meta(personID: person, provenance: .typed, now: Date(), by: store.operatorName),
                             day: Day.today, time: LakemedelRules.clock(Date()), kind: "kansla", feeling: f.key)
         store.put(note, in: \.mindNotes)
+        // Never say "Sparat" when the device could not save (it must be updated first, or the person was erased).
+        guard store.data.mindNotes.contains(where: { $0.id == note.id }) else {
+            if store.needsUpdate { store.showToast("Uppdatera den här enheten först.") }
+            return
+        }
         store.showToast("Sparat: \(f.word) \(note.time)") { [store] in store.remove(note.id, in: \.mindNotes) }
     }
 
@@ -280,7 +285,7 @@ struct SinneScreen: View {
                 Text(verbatim: sleep.map { "Sömn: " + $0 } ?? "Sömn: ingen mätning de senaste 7 nätterna.").font(.subheadline)
                     .accessibilityIdentifier("sinne-sleep-line")
                 Text(verbatim: hrv.map { $0.hasPrefix("HRV") ? $0 : "HRV: " + $0 } ?? "HRV: ingen mätning än.").font(.subheadline)
-                Text("Från klockan eller Apple Hälsa, bredvid varandra. Appen säger inget om orsaker.").font(.footnote).foregroundStyle(.secondary)
+                Text("Från klockan eller Apple Hälsa. Appen säger inget om orsaker.").font(.footnote).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 8)
         }
@@ -293,7 +298,7 @@ struct SinneScreen: View {
         return VaccinCard(module: m, symbol: "list.clipboard", title: titled("Formulär för vården", p), titleID: "sinne-forms-\(p.id)") {
             VStack(alignment: .leading, spacing: 0) {
                 if groups.isEmpty {
-                    Text("Inga formulärsvar. PHQ-9, GAD-7 och MADRS-S fylls i hos vården — skriv in summan härifrån om du vill.")
+                    Text("Inga formulärsvar. PHQ-9, GAD-7 och MADRS-S fylls i hos vården. Skriv in summan här om du vill.")
                         .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 12).padding(.vertical, 8)
                 }
                 ForEach(groups, id: \.form) { g in
@@ -349,8 +354,8 @@ struct SinneScreen: View {
                                 .fixedSize(horizontal: false, vertical: true)
                             if let url = URL(string: l.url) {
                                 Link(destination: url) {
-                                    Text(verbatim: "Källa: " + (URL(string: l.url)?.host() ?? l.url) + (l.checked.isEmpty ? "" : " · kollad " + l.checked))
-                                        .font(.caption)
+                                    Text(verbatim: "Källa: " + (URL(string: l.url)?.host() ?? l.url) + (l.checked.isEmpty ? "" : " · kontrollerad " + l.checked))
+                                        .font(.caption).multilineTextAlignment(.leading)
                                 }
                                 .tint(m.ink(scheme))
                             }
