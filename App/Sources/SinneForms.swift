@@ -106,7 +106,7 @@ struct SinneNoteForm: View {
                 case "dagbok":
                     Section {
                         KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day", m: Modules.module("sinne"))
-                        TypingRow("Vad vill du skriva?") { TextField("", text: $text, axis: .vertical).lineLimit(4...12).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-note-text") }
+                        SinneTextRow("Vad vill du skriva?", text: $text, lines: 4...12, id: "sinne-note-text")
                     }
                 case "kansla":
                     Section {
@@ -119,7 +119,7 @@ struct SinneNoteForm: View {
                         KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-note-day", m: Modules.module("sinne"))
                         TypingRow("Klockan") { TextField("", text: $time, prompt: Text("tt:mm")).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("sinne-note-time") }
                         if !validTime(time) { Text("Skriv klockan som tt:mm, t.ex. 08:10.").font(.footnote).foregroundStyle(.secondary) }
-                        TypingRow("Några ord") { TextField("", text: $text, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-note-text") }
+                        SinneTextRow("Några ord", text: $text, lines: 2...6, id: "sinne-note-text")
                     }
                 default:
                     Section {
@@ -240,7 +240,7 @@ struct SinneFormScoreForm: View {
                     }
                     KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "sinne-score-day", m: Modules.module("sinne"))
                     TypingRow("Var") { TextField("", text: $place).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-score-place") }
-                    TypingRow("Anteckning") { TextField("", text: $note, axis: .vertical).lineLimit(2...5).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-score-note") }
+                    SinneTextRow("Anteckning", text: $note, lines: 2...5, id: "sinne-score-note")
                 } footer: { Text("Skriv summan som den står på pappret. Appen ställer inte frågorna och bedömer inte siffran.") }
                 if let e = existing {
                     Section {
@@ -341,7 +341,7 @@ struct SinneTalkForm: View {
                     TypingRow("Rubrik") { TextField("", text: $title, prompt: Text("Samtal")).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-talk-title") }
                 }
                 Section {
-                    TypingRow("Vad pratade vi om") { TextField("", text: $text, axis: .vertical).lineLimit(3...8).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-talk-text") }
+                    SinneTextRow("Vad pratade vi om", text: $text, lines: 3...8, id: "sinne-talk-text")
                     VStack(alignment: .leading, spacing: 2) {
                         TypingRow("Kostnad (kr)") {
                             TextField("", text: $cost).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("sinne-talk-cost")
@@ -546,5 +546,23 @@ enum SinnePageSheet: Identifiable {
         case .visit(let i): return "visit-\(i)"
         case .editVisit(let e): return "edit-\(e.id)"
         }
+    }
+}
+
+
+/// A many-line typed row. On the Mac it is the usual label + box; on the iPhone the label is the field's own prompt, because a
+/// many-line field inside a label row collapses and clips its label there.
+struct SinneTextRow: View {
+    let label: String
+    @Binding var text: String
+    let lines: ClosedRange<Int>
+    let id: String
+    init(_ label: String, text: Binding<String>, lines: ClosedRange<Int>, id: String) { self.label = label; self._text = text; self.lines = lines; self.id = id }
+    var body: some View {
+        #if os(macOS)
+        TypingRow(label) { TextField("", text: $text, axis: .vertical).lineLimit(lines).multilineTextAlignment(.leading).accessibilityIdentifier(id) }
+        #else
+        TextField(label, text: $text, axis: .vertical).lineLimit(lines).multilineTextAlignment(.leading).accessibilityIdentifier(id)
+        #endif
     }
 }

@@ -297,7 +297,7 @@ public enum Guide {
                 "Ett tryck på ett ord sparar det med dagens dag och klockslag. Ett meddelande säger ”Sparat” med ordet och tiden, och du kan ångra direkt.",
                 "Orden är aldrig siffror, och inget räknas: inga serier, ingen summa och ingen skuld. En dag utan tryck lämnar inget hål.",
                 "”Senaste känslorna” visar de sju senaste tryckningarna med dag, klockslag och ord; ett tryck på en rad ändrar ordet, lägger till några ord eller tar bort den.",
-                "Bladet ”Ändra känslan” har Känsla, Dag, Klockan (TT:MM) och Några ord, med Avbryt och Spara; på Mac är Escape Avbryt.",
+                "Bladet ”Ändra känslan” har Känsla, Dag, Klockan (tt:mm) och Några ord, med Avbryt och Spara; på Mac är Escape Avbryt.",
             ]),
             ReleaseGroup("Dagbok, samtal och Inför samtalet", [
                 "”Dagbok · N” visar dina egna rader, nyaste först: dag, klockslag och texten. Fem visas, och ”Visa alla N” öppnar resten.",
