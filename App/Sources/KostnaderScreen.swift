@@ -11,6 +11,8 @@ struct KostnaderScreen: View {
     @State private var width: CGFloat = 700
     @State private var chosen: Set<String> = []
     @State private var showAll = false
+    @State private var dropping = false
+    @ObservedObject private var inbox = KvittoInbox.shared
     private let m = Modules.module("kostnader")
     private let facts = KostnaderFacts.shared
     private let shownAtFirst = 12
@@ -58,6 +60,20 @@ struct KostnaderScreen: View {
         .pictureScroll()
         .navigationTitle("Kostnader")
         .sheet(item: $sheet) { sheetView($0) }
+        // 0.11: a receipt dropped on the page is "Läs kvitto"; one opened into the app from Mail arrives through the inbox.
+        .onDrop(of: [.fileURL, .pdf, .image], isTargeted: $dropping) { providers in
+            Task { let files = await KvittoFiles.read(providers: providers); if !files.isEmpty { sheet = .kvitto(KvittoBatch(files: files)) } }
+            return true
+        }
+        .overlay {
+            if dropping {
+                RoundedRectangle(cornerRadius: Look.corner).stroke(m.ink(scheme), style: StrokeStyle(lineWidth: 3, dash: [8]))
+                    .overlay(Label("Släpp kvittot för att läsa det", systemImage: Mark.fromReceipt.symbol).font(.headline).foregroundStyle(m.ink(scheme)))
+                    .padding(8).allowsHitTesting(false)
+            }
+        }
+        .onAppear { ImportEngine.shared.attach(store); if let b = inbox.take() { sheet = .kvitto(b) } }
+        .onChange(of: inbox.pending?.id) { _, _ in if let b = inbox.take() { sheet = .kvitto(b) } }
         .accessibilityIdentifier("kostnader-screen")
     }
 
@@ -73,6 +89,7 @@ struct KostnaderScreen: View {
                 Task { try? await Task.sleep(nanoseconds: 400_000_000); sheet = .editVisit(e) }
             }
         case .editVisit(let e): TidslinjeEditView(entry: e, module: visitModule).visaSheetFrame()
+        case .kvitto(let b): KvittoReview(batch: b)
         }
     }
 
@@ -99,17 +116,16 @@ struct KostnaderScreen: View {
         .buttonStyle(MainButtonStyle(module: m))
         .keyboardShortcut("n", modifiers: .command)
         .accessibilityIdentifier("kostnader-new-payment")
-        let newCost = Button { sheet = .payment(existing: nil, person: "", kind: "annat") } label: {
-            Label("Ny kostnad", systemImage: "plus.circle").font(.headline).lineLimit(1).minimumScaleFactor(0.8)
-                .foregroundStyle(m.ink(scheme)).padding(.horizontal, 6).frame(maxWidth: .infinity, maxHeight: .infinity)
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain).frame(minHeight: 44)
-        .accessibilityIdentifier("kostnader-new-cost")
+        let readReceipt = KvittoPickButton(module: m, id: "kostnader-read-receipt", style: .outlined) { files in
+            sheet = .kvitto(KvittoBatch(files: files.map { KvittoFile(bytes: $0.bytes, ext: $0.ext) }))
+        }.frame(minHeight: 44)
+        // "Ny kostnad" (a cost that is not a pharmacy purchase) is the small button under the two main ones.
+        let newCost = SmallButton(word: "Ny kostnad", module: m, symbol: "plus.circle") { sheet = .payment(existing: nil, person: "", kind: "annat") }
+            .frame(minHeight: 44).accessibilityIdentifier("kostnader-new-cost")
         VStack(spacing: 8) {
             tiles
-            ArendeTwinButtons { newPayment } b: { newCost }.fixedSize(horizontal: false, vertical: true)
+            ArendeTwinButtons { newPayment } b: { readReceipt }.fixedSize(horizontal: false, vertical: true)
+            HStack { newCost; Spacer() }
         }
     }
 
@@ -348,11 +364,14 @@ enum KostnaderSheet: Identifiable {
     case payment(existing: Payment?, person: String, kind: String)
     case visit(String)
     case editVisit(TimelineEntry)
+    /// 0.11: receipts being read (picked, dropped or opened into the app).
+    case kvitto(KvittoBatch)
     var id: String {
         switch self {
         case .payment(let e, let p, let k): return "payment-\(e?.id ?? "new")-\(p)-\(k)"
         case .visit(let i): return "visit-\(i)"
         case .editVisit(let e): return "edit-\(e.id)"
+        case .kvitto(let b): return "kvitto-\(b.id)"
         }
     }
 }
