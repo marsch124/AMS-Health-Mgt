@@ -136,7 +136,7 @@ struct AllergierScreen: View {
                 case .inLine: MarkLabel(mark: .done, word: idLine)
                 case .changed: MarkLabel(mark: .due, word: idLine)
                 case .never:
-                    if c.isBlank { Text(verbatim: idLine).font(.footnote).foregroundStyle(.secondary) } else { MarkLabel(mark: .due, word: idLine) }
+                    if !c.hasOwnContent { Text(verbatim: idLine).font(.footnote).foregroundStyle(.secondary) } else { MarkLabel(mark: .due, word: idLine) }
                 }
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 8) { cardButtons(p) }

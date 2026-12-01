@@ -58,7 +58,9 @@ import HealthCore
         c.timeoutIntervalForRequest = 10; c.timeoutIntervalForResource = 10
         c.httpCookieStorage = nil; c.urlCredentialStorage = nil; c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0", "Accept": "application/json"]
         var r = URLRequest(url: url); r.timeoutInterval = 10
-        guard let (d, resp) = try? await URLSession(configuration: c).data(for: r), (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        let session = URLSession(configuration: c)
+        defer { session.finishTasksAndInvalidate() }
+        guard let (d, resp) = try? await session.data(for: r), (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         return d
     }
 

@@ -101,7 +101,9 @@ public enum NodkortLayout {
     /// has not been read yet there is no button at all — the lock page never waits and never shows a half card.
     public static func lockPeople(_ data: AppData, fileReady: Bool, today: String = Day.today) -> [Person] {
         guard fileReady else { return [] }
-        return data.livePeople.filter { $0.cardOpen && !AllergiRules.card(data, person: $0.id, today: today).isBlank }
+        // A card that holds nothing but the medicines list has not been set up by anyone yet (after the update to 0.9 that is
+        // every card): no button until the person has put something of their own on it.
+        return data.livePeople.filter { $0.cardOpen && AllergiRules.card(data, person: $0.id, today: today).hasOwnContent }
     }
 
     /// "Erik" — the button's first name.

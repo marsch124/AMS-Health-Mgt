@@ -54,6 +54,11 @@ final class AllergiTests: XCTestCase {
         XCTAssertEqual(AllergiRules.allergiesText(m), "Katt — allergi — nysningar — misstänkt; Inga kända läkemedelsallergier")
         var blank = AppData(); blank.people = [Person(id: "x", name: "Ny Person")]
         let b = AllergiRules.card(blank, person: "x", today: today)
+        // A card that holds only medicines has not been set up: no button on the lock page (every card right after the update).
+        var onlyMeds = blank; onlyMeds.medicines = [Medicine(id: "m", meta: Meta(personID: "x"), name: "Exempeltablett", inUse: true)]
+        XCTAssertFalse(AllergiRules.card(onlyMeds, person: "x", today: today).hasOwnContent)
+        XCTAssertTrue(NodkortLayout.lockPeople(onlyMeds, fileReady: true, today: today).isEmpty)
+        XCTAssertEqual(NodkortLayout.lockPeople(d, fileReady: true, today: today).count, 2); XCTAssertTrue(NodkortLayout.lockPeople(d, fileReady: false).isEmpty)
         XCTAssertTrue(b.isBlank); XCTAssertEqual(AllergiRules.allergiesText(b), "Ej ifyllt"); XCTAssertEqual(AllergiRules.notFilledCount(b), 5)
         // "Inga kända läkemedelsallergier" gives way as soon as a medicine entry exists.
         var d2 = d; d2.people[0].noKnownDrugAllergies = true

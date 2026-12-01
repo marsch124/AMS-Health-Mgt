@@ -92,6 +92,10 @@ public struct EmergencyCard: Equatable {
     public static let planLine = "Skriftlig åtgärdsplan finns (i appen)"
     public static let footer = "Uppgifter lämnade av personen själv · inte en journal"
     public var allergiesAreEmpty: Bool { allergies.isEmpty && !noKnownDrugAllergies }
+    /// The person has put something on the card themselves (the medicines list alone does not count: it fills in by itself).
+    public var hasOwnContent: Bool {
+        !allergiesAreEmpty || !pens.isEmpty || !conditions.isEmpty || !implants.isEmpty || !important.isEmpty || !contacts.isEmpty || !bloodLine.isEmpty || !language.isEmpty
+    }
     /// Nothing at all has been filled in beyond the name.
     public var isBlank: Bool {
         allergiesAreEmpty && pens.isEmpty && conditions.isEmpty && thinners.isEmpty && otherMedicines.isEmpty && implants.isEmpty && important.isEmpty && contacts.isEmpty && bloodLine.isEmpty
@@ -292,10 +296,17 @@ public enum AllergiRules {
     /// A short, stable print of what the card SAYS (not of when anything was saved): the same card gives the same print on
     /// every device, so a sync from the other device never makes a card look changed. Age is left out (it changes by itself).
     public static func print(_ c: EmergencyCard) -> String {
-        var lines = cardText(c)
-        lines[0] = [c.name, c.personnummer].joined(separator: "|")
+        // Only what the person has stated goes in — never a heading or a word like "Ej ifyllt", so a later version that
+        // rewords the card does not make every card look changed.
+        let unit = "\u{1F}"
+        var fields: [String] = [c.name, c.personnummer, c.language, c.noKnownDrugAllergies ? "1" : "0", c.hasPlan ? "1" : "0", c.conditions, c.implants, c.important, c.bloodLine]
+        fields += c.allergies.flatMap { [$0.substance, $0.typeWord, $0.reaction, $0.certainty, $0.anaphylaxis ? "1" : "0"] }
+        fields.append("pens"); fields += c.pens
+        fields.append("thin"); fields += c.thinners.map(\.text)
+        fields.append("meds"); fields += c.otherMedicines.map(\.text)
+        fields.append("ice"); fields += c.contacts.flatMap { [$0.name, $0.relation, $0.phone] }
         var h: UInt64 = 0xcbf29ce484222325
-        for b in lines.joined(separator: "\n").utf8 { h ^= UInt64(b); h = h &* 0x100000001b3 }
+        for b in fields.joined(separator: unit).utf8 { h ^= UInt64(b); h = h &* 0x100000001b3 }
         return String(h, radix: 16)
     }
     public enum MedicalIDState: Equatable { case never, inLine(day: String), changed(since: String) }

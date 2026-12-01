@@ -146,8 +146,8 @@ struct MedicalIDGuide: View {
         dismiss()
     }
 
-    /// The text goes to the pasteboard of THIS device only and is marked private, so it does not travel to other
-    /// devices or into clipboard history; on the iPhone it also expires after two minutes.
+    /// The copied text is marked private (kept out of clipboard-history tools) and is gone after two minutes. On the iPhone it
+    /// stays on that device; from the Mac it may reach the person's own iPhone through Apple's shared clipboard — which is the point there.
     private func copy(_ f: MedicalIDField) {
         #if os(iOS)
         UIPasteboard.general.setItems([[UTType.plainText.identifier: f.text]], options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(120)])
@@ -156,6 +156,13 @@ struct MedicalIDGuide: View {
         pb.clearContents()
         pb.setString(f.text, forType: .string)
         pb.setString("", forType: NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType"))
+        pb.setString("", forType: NSPasteboard.PasteboardType("org.nspasteboard.TransientType"))
+        // The Mac has no expiry of its own: after two minutes the text is taken away again, unless something else was copied since.
+        let stamp = pb.changeCount
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 120_000_000_000)
+            if NSPasteboard.general.changeCount == stamp { NSPasteboard.general.clearContents() }
+        }
         #endif
         copied = f.key
         Task { @MainActor in
