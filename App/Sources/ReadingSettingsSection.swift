@@ -60,7 +60,6 @@ struct ReadingSettingsSection: View {
                         .keyboardType(.numberPad)
                         #endif
                         .multilineTextAlignment(.leading).frame(maxWidth: 90)
-                        .onSubmit(saveCeiling)
                     Text("kr")
                     Spacer(minLength: 0)
                     Button("Spara") { saveCeiling() }.buttonStyle(.borderless)
