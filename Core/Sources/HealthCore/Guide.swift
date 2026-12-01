@@ -109,6 +109,14 @@ public enum Guide {
             "”Besök” är samma som i Tidslinje, med kostnad och gem; varje besök har ”Lägg till åtgärd”, och ett tryck öppnar besöket.",
             "”Tandvårdsstöd — ungefär” lägger ihop det du skrivit av från kvittona, med källa och datum; vad du får tillbaka räknar Försäkringskassan.",
         ]),
+        part("kroppsvard", "Kroppsvård", "figure.arms.open", "kroppsvard", [
+            "Tre rutor överst: ”behandlingar”, ”övningar i gång” och ”kr senaste 12 månaderna”; ”Dagen efter” står överst när något väntar.",
+            "Två lika stora knappar: ”Lägg till behandling” för kiropraktor, massage, fysioterapi eller naprapat, och ”Skriv in smärta”.",
+            "”Kroppskarta” har 34 namngivna ställen, framsida och baksida; färgen är senaste smärtan 0–10, och grått är ”Har historik”.",
+            "Tryck på ett ställe för dess smärta över tid och historik, och för knapparna ”Skriv in smärta här” och ”Lägg till behandling här”.",
+            "”Hemövningar” har ”Bocka av” eller ”Gjord idag”, ”4 av 7 dagar senaste veckan” och ”Påminnelse” en gång om dagen.",
+            "”Behandlingar” är samma besök som i Tidslinje, med ställen, smärta före och efter, dagen efter och kostnad; ”Kostnader” räknar per år.",
+        ]),
         part("blod", "Blodvärden", "drop.fill", "livslangd", [
             "Värdena står som de är tryckta: decimalkomma, prefix och enhet, och inget räknas om.",
             "”Senaste provet” visar senaste provtillfället; ”Alla värden” visar alla.",
@@ -169,6 +177,7 @@ public enum Guide {
             "Varje tecken betyder en sak i hela appen, och står alltid bredvid sitt ord.",
             "Varje del har sin egen färg på bandet, rubrikerna och knapparna.",
             "Rött betyder bara ”Försenad”; bärnsten betyder bara ”något saknas”; ett värde utanför labbets intervall är aldrig rött.",
+            "Kroppskartans fyra utseenden, ”Valt ställe” och de tre ”Dagen efter” har varsitt tecken här; bocken är ”Klar”.",
             "Listan nedan är hela uppsättningen.",
         ]),
         part("inte", "Vad appen inte gör", "hand.raised.fill", "", picture: false, [
@@ -256,6 +265,92 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.7", date: date, intro: "En ny del: Kroppsvård, med kroppskarta, behandlingar, smärta över tid och hemövningar. Alla enheter måste uppdateras, och dataformatet är nu 4.", groups: [
+            ReleaseGroup("Kroppsvård: ny del", [
+                "Ny del i orange: kiropraktor, massage, fysioterapi och naprapat på en sida, med kroppskarta, behandlingar, smärta och hemövningar.",
+                "Före: bandet Kroppsvård var blekt och sa ”kommer”. Nu: bandet är i full färg och öppnar en egen sida.",
+                "Bandet på första skärmen visar till exempel ”44 behandlingar · 2 övningar”; utan övning står bara behandlingarna.",
+                "Tre rutor överst: ”behandlingar”, ”övningar i gång” och ”kr senaste 12 månaderna”. Rutorna är neutrala och aldrig i bärnsten eller rött.",
+                "Två lika stora knappar under rutorna: ”Lägg till behandling” i full färg (på Mac också ⌘N) och ”Skriv in smärta” med ram.",
+                "Utan något inskrivet står ”Lägg till din första behandling”; kroppskartan syns ändå.",
+                "Med ”Vi två” får varje person sitt eget kort ”Kroppskarta · förnamn”, och förnamnet står vid raderna i övriga kort.",
+                "Appen informerar och ger inga råd: den bedömer ingen behandling, ger inget smärtråd och hittar inte på något övningsprogram.",
+            ]),
+            ReleaseGroup("Kroppskartan", [
+                "Kroppen är ritad framifrån och bakifrån bredvid varandra, uppdelad i 34 namngivna ställen, till exempel Ländrygg, Axel, höger och Knä, vänster.",
+                "Framsidan visas som när någon står framför dig (personens högra sida till vänster), baksidan som när du ser ryggen (högra sidan till höger). Det står i en rad under kartan.",
+                "Ett ställe som syns från båda hållen, till exempel en axel, är ett och samma ställe.",
+                "Färgen är den senaste smärtan du skrivit in för stället, 0–10 som du själv känner det: ljus orange för 1–3, mellanorange för 4–6 och full orange för 7–10, om det är inom ett år.",
+                "Grått, ”Har historik”, är ett ställe med behandling eller smärta inskriven där senaste värdet är 0 eller äldre än ett år. Ett ställe utan något inskrivet är vanligt, utan färg.",
+                "Rubriken har till höger en rad som ”3 zoner med smärta senaste året”, ”Ingen smärta inskriven senaste året” eller ”Inget inskrivet än”.",
+                "Under kartan förklarar en rad de fyra utseendena och ”Valt ställe”, och den grå raden ”Tryck på ett ställe för att se dess historik.” säger hur man öppnar ett ställe.",
+                "Skärmläsaren läser upp varje ställe med namn, framsida eller baksida och vilket utseende det har.",
+            ]),
+            ReleaseGroup("Ett ställe", [
+                "Tryck på ett ställe: det får en tjock ram, och under kartan står dess namn med en grå rad som ”12 behandlingar · senast 7 av 10 (2026-11-24)”. Ett andra tryck släpper stället.",
+                "Ett diagram visar smärtan över tid, med skalan 0–10 hela tiden och en prick för varje värde. En behandlings smärta före och efter blir två prickar på samma dag.",
+                "Under diagrammet står stället behandlingar (dag, rubrik och till exempel ”före 7 → efter 3” med dagen efter) och dess smärtanteckningar (dag, ”5 av 10” och anteckningen). Ett tryck öppnar behandlingen eller anteckningen.",
+                "Finns inget står ”Inget inskrivet för det här stället.”",
+                "Två lika stora knappar: ”Skriv in smärta här” i full färg och ”Lägg till behandling här” med ram. Stället är redan valt i bladet som öppnas.",
+            ]),
+            ReleaseGroup("Skriv in smärta", [
+                "Bladet ”Smärta” (och ”Ändra smärta”) har Avbryt och Spara; på Mac är Escape Avbryt.",
+                "Fälten: Person (bara för en ny smärta när ni är två), Ställe (en lista med alla 34 ställen), Dag (Apples kalender, i dag från början), Hur ont (0–10, som du själv känner det) och Anteckning.",
+                "Smärtan måste ha ett värde för att kunna sparas. Röda ”Ta bort” finns för en gammal smärta och kan ångras.",
+            ]),
+            ReleaseGroup("Behandlingar", [
+                "En behandling är samma besök som i Tidslinje: inget är flyttat, kopierat eller dubblerat. Ett gammalt besök hos en kiropraktor får ställen och smärta först när du lägger till dem.",
+                "Bladet ”Ny behandling” (och ”Ändra behandling”) är Apples eget formulär: Typ, Dag, Status (Klar, Bokad eller Planerad), Vem behandlade, Rubrik, Ställen, Vad gjordes, Smärta, Dagen efter och Kostnad.",
+                "Typ är Kiropraktor, Massage, Fysioterapi eller Naprapat. Lämnar du Rubrik tom blir den till exempel ”Kiropraktor, ländrygg”.",
+                "Ställen väljer du på en liten kroppskarta i formuläret, och de valda står som ord under den, till exempel ”Ländrygg, Säte och bäcken, höger”.",
+                "Smärta före och Smärta efter är var och en valfri, 0–10 som du själv känner det. En framtida dag med status Klar sägs under fältet.",
+                "Kostnad skrivs i kronor; decimalkomma går bra. Röda ”Ta bort behandlingen” finns för en gammal behandling och kan ångras.",
+                "Kortet ”Behandlingar · N” har kolumnerna Datum, Behandling, Ställen, Smärta, Dagen efter och Kostnad (”650 kr”). 8 rader visas, och ”Visa alla N” öppnar resten.",
+                "Ett tryck öppnar besöket som i Tidslinje; högerklick eller långt tryck har ”Ändra behandling”. Under raderna står den grå raden ”Behandlingarna är samma som i Tidslinje.”",
+                "Kortet ”Kommande · N” visar planerade och bokade behandlingar med tecknet för planerad och ordet Bokad eller Planerad.",
+                "Kortet ”Kostnader” har en rad per år, till exempel ”2026 · 5 behandlingar · 3 245 kr”.",
+                "Två nya sorters besök i Tidslinje och i alla besöksformulär: Fysioterapi och Naprapat.",
+            ]),
+            ReleaseGroup("Dagen efter", [
+                "Efter en behandling får du under de närmaste tre dagarna frågan ”Hur kändes dagen efter?” med tre lika stora knappar: Bättre, Som innan och Sämre.",
+                "Frågan står överst på Kroppsvård i ett kort i ljus orange och som en rad på Idag på första skärmen, och försvinner när du har svarat.",
+                "”Inte nu” gömmer kortet till nästa gång du öppnar appen; ingenting sparas, så frågan kommer tillbaka tills de tre dagarna gått.",
+                "Svaret sparas på behandlingen och står sedan i kolumnen Dagen efter och på stället. Appen säger aldrig om det betyder något.",
+                "Frågan gäller bara behandlingar med status Klar som gjordes de senaste tre dagarna, aldrig dagens behandling.",
+            ]),
+            ReleaseGroup("Hemövningar", [
+                "Kortet ”Hemövningar · N” visar övningarna som pågår: namn, mängd (till exempel ”3 × 12 · 2 gånger om dagen”), ställen och ”4 av 7 dagar senaste veckan”.",
+                "Före en bock står ”Bocka av”; efter står ”Gjord idag”. Ett tryck på bocken sätter dagens bock, och ett tryck till tar bort den.",
+                "Veckoraden räknar bara dagar (idag och sex dagar bakåt), utan beröm eller klander.",
+                "Övningens första bild syns som en liten bild på raden; ett tryck på raden öppnar ”Ändra övning”.",
+                "Bladet ”Ny övning” har Person, Namn, Så gör du, Mängd, Gånger om dagen (1–6), Ställen (en liten kroppskarta), Gavs vid (ett av personens behandlingar eller Inget besök), Gavs av, Startade, Pågår eller Slutade, och Bilder.",
+                "Bilder är samma papper som i resten av appen: ett foto eller en fil läggs till och kan tas bort igen. Röda ”Ta bort övningen” finns för en gammal övning.",
+                "Övningar som slutat ligger i ”Avslutade övningar · N”, hopfällda; de får ingen påminnelse och ingen bock.",
+            ]),
+            ReleaseGroup("Påminnelse", [
+                "Knappen ”Påminnelse” i kortet Hemövningar har tiden bredvid, eller ”av”. Bladet ”Påminnelse för övningar” har en strömbrytare ”Påminn mig varje dag” och en tid.",
+                "En påminnelse om dagen per person, och bara när personen har en övning i gång. Har du inga övningar kommer ingen påminnelse.",
+                "Låsskärmen visar bara ”Dags för din påminnelse”: aldrig övningens namn och aldrig ett ord om kroppen.",
+                "Tillåter enheten inte påminnelser än säger bladet vad de är till för först, och frågar sedan Apple, som för Läkemedel.",
+                "Tiden gäller personen, och en påminnelse sätts bara på en enhet där påminnelser är påslagna.",
+            ]),
+            ReleaseGroup("Tecken", [
+                "Fyra utseenden på kroppskartan har tecken i ”Tecken i appen”: 1–3, 4–6, 7–10 och Har historik. Ett femte, Valt ställe, är tjock ram.",
+                "Tre tecken för dagen efter: Bättre (pil upp), Som innan (lika med) och Sämre (pil ner). Pilen gäller hur dagen kändes, aldrig ett värde.",
+                "Bocken vid en övning är samma tecken som Klar, och cirkeln före bocken samma som Att göra; de har ingen ny betydelse.",
+                "Orange betyder bara Kroppsvård. Rött är fortfarande bara Försenad och bärnsten bara att något saknas.",
+                "”Har historik” betyder samma sak på tandkartan och på kroppskartan: något är inskrivet, men inget nytt. Förklaringen säger vilken karta.",
+            ]),
+            ReleaseGroup("Dataformat 4", [
+                "Nytt sparat: Smärta, Övning, och på en behandling ställen, smärta före, smärta efter och dagen efter; på en person tiden för påminnelsen. Dataformatet är nu 4.",
+                "Uppdatera ALLA enheter till 0.7 innan du ändrar något. En enhet som ännu har 0.6.1 visar allt men sparar ingenting, och säger ”Uppdatera den här enheten först”.",
+                "Det du redan skrivit är orört: besöken, åtgärderna och allt annat finns kvar och ändras inte.",
+                "På en Mac väljer du macOS-versionen i TestFlight, inte iPhone-versionen.",
+            ]),
+            ReleaseGroup("Guiden", [
+                "Guidens del ”Kroppsvård” är ny och bilden görs; ”Tecken i appen” har åtta nya tecken och en ny rad.",
+            ]),
+        ]),
         Release(version: "0.6.1", date: date, intro: "Rättningar i Tandvård efter första provet på riktiga enheter. Ingen ny uppgift sparas, så dataformatet är detsamma som i 0.6.", groups: [
             ReleaseGroup("Datum", [
                 "Före: i den breda vyn (iPad, och iPhone-versionen på en Mac) var datumkolumnen för smal, så ”2023-03-20” stod som ”2023-03-2” med ”0” på nästa rad.",

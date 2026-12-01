@@ -1,0 +1,10 @@
+AMS Health Mgt 0.7 for Mac - what to test (Kroppsvård)
+1. Open Kroppsvård: is the map card, the tiles and the two buttons "Lägg till behandling" and "Skriv in smärta" laid out side by side, with the two buttons the same size?
+2. Does Cmd+N open "Ny behandling"? Does Escape close it the way Avbryt does?
+3. Click the day in "Dag": does a calendar open right under it? Click two zones on the little map in the form: do the words under it follow?
+4. Click a zone on the big map: does it get a thick outline, with its line, treatments and notes under the map? Click it again: does it let go? Hover a zone: does its name show?
+5. Right-click a row in "Behandlingar": does "Ändra behandling" open the form? Does a click on the row open the visit as in Tidslinje?
+6. Click "Bocka av" on an exercise: does it become "Gjord idag" and the week line count up? Click it again: does it go back?
+7. Open "Påminnelse": set a time and a person. Does the sheet say what the lock screen shows?
+8. Check the page at a narrow and a wide window, day and night: are the columns in "Behandlingar" readable and every date on one line?
+9. Read Settings > Så fungerar det (Kroppsvård) and Nyheter 0.7: is every sentence true to what you see?

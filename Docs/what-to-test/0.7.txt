@@ -1,0 +1,13 @@
+AMS Health Mgt 0.7 - what to test (Kroppsvård, iPhone)
+1. Update BOTH iPhone and Mac to 0.7 before you change anything. A device still on 0.6.1 shows everything but saves nothing and says "Uppdatera den här enheten först".
+2. First screen: is the band Kroppsvård now in full colour (orange) and no longer pale with "kommer"? Does it say something like "44 behandlingar · 2 övningar"?
+3. Open Kroppsvård. Read the three tiles and press "Lägg till behandling": add a chiropractor visit with a day, a title, two zones, pain before and after, and a price. Do all fields make sense?
+4. Look at "Kroppskarta": front and back. Is the person's right side on the left in the front picture? Are the four looks (1-3, 4-6, 7-10, Har historik) clear from the line under it?
+5. Tap the place Ländrygg on the back. Does its line over time, its treatments and its notes show under the map, with "Skriv in smärta här" and "Lägg till behandling här" the same size? Tap it again: does it let go?
+6. Press "Skriv in smärta", pick a place and a number 0-10, and save. Does the place change colour?
+7. Is the visit also in Tidslinje? Do the new kinds Fysioterapi and Naprapat exist there?
+8. A treatment from yesterday: does the question "Hur kändes dagen efter?" show at the top of Kroppsvård and on Idag? Answer Bättre: does it leave, and does the word show in the list?
+9. Tick an exercise with "Bocka av": does it say "Gjord idag" and does the line say "1 av 7 dagar senaste veckan"? Add an exercise with a photo.
+10. Press "Påminnelse", set a time and allow notifications. Does the lock screen say only "Dags för din påminnelse" when it comes?
+11. Look at Kroppsvård day and night: is "Vi två" clear, and can you tell the four map looks apart?
+12. Read Settings > Så fungerar det (Kroppsvård), Tecken i appen and Nyheter: is every sentence true to what you see? Tell me any word or mark you do not understand.
