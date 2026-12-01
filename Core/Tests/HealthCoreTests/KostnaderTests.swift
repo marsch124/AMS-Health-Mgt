@@ -74,13 +74,13 @@ final class KostnaderTests: XCTestCase {
         XCTAssertEqual(KostnaderRules.figure(AppData(), person: "", today: "2026-12-01"), "")
     }
 
-    func testAPaymentSurvivesTheFileRoundTripAndTheFormatIsSeven() throws {
+    func testAPaymentSurvivesTheFileRoundTripAndTheFormatIsEight() throws {
         var d = data([visit("v", "2026-01-01", "lakarbesok", 250, ceiling: "nej")], payments: [Payment(id: "pay1", meta: Meta(personID: "p"), day: "2026-01-02", amount: 89.5, what: "Exempeltablett")])
         d.savedAt = Date(timeIntervalSince1970: 0)
         let back = try JSONDecoder.app.decode(AppData.self, from: JSONEncoder.app.encode(d))
         XCTAssertEqual(back.payments.first?.amount, 89.5)
         XCTAssertEqual(back.timeline.first?.ceiling, "nej")
-        XCTAssertEqual(AppData.currentFormat, 7)
+        XCTAssertEqual(AppData.currentFormat, 8)
         XCTAssertEqual(back.counts["payments"], 1)
     }
 }
