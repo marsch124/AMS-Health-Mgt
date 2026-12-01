@@ -60,6 +60,8 @@ public enum Mark: String, CaseIterable {
     case later, skipped
     // 0.6 Tandvård: what a tooth on the chart shows.
     case toothHistory, toothGone
+    // 0.7 Kroppsvård: what a place on the body map shows, and how the day after a treatment felt.
+    case zoneLow, zoneMid, zoneHigh, zoneHistory, zoneSelected, nextBetter, nextSame, nextWorse
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -91,6 +93,14 @@ public enum Mark: String, CaseIterable {
         case .skipped: return "minus.circle"
         case .toothHistory: return "app.fill"
         case .toothGone: return "app.dashed"
+        case .zoneLow: return "1.square.fill"
+        case .zoneMid: return "4.square.fill"
+        case .zoneHigh: return "7.square.fill"
+        case .zoneHistory: return "square.fill"
+        case .zoneSelected: return "square"
+        case .nextBetter: return "arrow.up.circle"
+        case .nextSame: return "equal.circle"
+        case .nextWorse: return "arrow.down.circle"
         }
     }
     /// The word shown beside the mark.
@@ -125,6 +135,14 @@ public enum Mark: String, CaseIterable {
         case .skipped: return "Hoppade över"
         case .toothHistory: return "Har historik"
         case .toothGone: return "Finns inte"
+        case .zoneLow: return "1–3"
+        case .zoneMid: return "4–6"
+        case .zoneHigh: return "7–10"
+        case .zoneHistory: return "Har historik"
+        case .zoneSelected: return "Valt ställe"
+        case .nextBetter: return "Bättre"
+        case .nextSame: return "Som innan"
+        case .nextWorse: return "Sämre"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -136,7 +154,7 @@ public enum Mark: String, CaseIterable {
         case .device: return "Mätt av klocka, våg eller blodtrycksmätare."
         case .due: return "Något som väntar på att göras."
         case .overdue: return "Dagen har passerat. Det enda som är rött i appen."
-        case .done: return "Gjort."
+        case .done: return "Gjort. Hos en övning: bockad för idag."
         case .original: return "Originaldokumentet finns ett tryck bort."
         case .locked: return "Appen är låst tills du låser upp."
         case .source: return "Varifrån regeln eller siffran kommer, med datum."
@@ -157,8 +175,16 @@ public enum Mark: String, CaseIterable {
         case .selected: return "En rad du har kryssat för. En tom ruta är inte vald."
         case .later: return "Du sköt upp tillfället och har inte tagit läkemedlet än."
         case .skipped: return "Du hoppade över tillfället. Varför kan stå bredvid."
-        case .toothHistory: return "Tanden på tandkartan har minst en åtgärd inskriven."
-        case .toothGone: return "Tanden saknas, är utdragen eller har inte kommit fram."
+        case .toothHistory: return "På tandkartan: tanden har minst en åtgärd inskriven."
+        case .toothGone: return "På tandkartan: tanden saknas, är utdragen eller har inte kommit fram."
+        case .zoneLow: return "På kroppskartan: ljus orange. Den senaste smärtan du skrev in för stället, inom ett år, är 1 till 3 av 10."
+        case .zoneMid: return "På kroppskartan: mellanorange. Den senaste smärtan du skrev in för stället, inom ett år, är 4 till 6 av 10."
+        case .zoneHigh: return "På kroppskartan: full orange. Den senaste smärtan du skrev in för stället, inom ett år, är 7 till 10 av 10."
+        case .zoneHistory: return "På kroppskartan: grått. Stället har en behandling eller smärta inskriven, men senaste värdet är 0 eller äldre än ett år."
+        case .zoneSelected: return "På kroppskartan: ställe med tjock ram. Det är det du tryckt på, och dess historik står under kartan."
+        case .nextBetter: return "Du sa att dagen efter behandlingen kändes bättre. Gäller bara den dagen, och säger inget om behandlingen."
+        case .nextSame: return "Du sa att dagen efter behandlingen kändes som innan."
+        case .nextWorse: return "Du sa att dagen efter behandlingen kändes sämre."
         }
     }
 }
