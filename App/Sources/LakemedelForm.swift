@@ -126,7 +126,7 @@ struct LakemedelForm: View {
                         .accessibilityIdentifier("lakemedel-form-cases")
                     }
                 }
-                Section { TypingRow("Anteckning") { TextField("", text: $med.note, axis: .vertical).lineLimit(2...6).multilineTextAlignment(.leading) } }
+                Section { RichNoteRow("Anteckning", text: $med.note, module: Modules.module("lakemedel"), minLines: 3, id: "lakemedel-form-note") }
                 if let e = existing {
                     Section {
                         Button("Ta bort läkemedlet", role: .destructive) {
@@ -143,7 +143,7 @@ struct LakemedelForm: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("lakemedel-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(!canSave).accessibilityIdentifier("lakemedel-form-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("lakemedel-form-save") }
             }
             .onAppear(perform: load)
             .onChange(of: med.timeCritical) { _, on in if on { askPermissionOnce() } }

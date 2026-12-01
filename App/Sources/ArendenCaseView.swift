@@ -114,8 +114,13 @@ struct ArendenCaseView: View {
                         Text(verbatim: c.icd10).font(.subheadline).accessibilityIdentifier("arenden-head-icd")
                     }
                 }
-                if !c.text.isEmpty { Text(c.text).font(.subheadline) }
-                if !c.consequences.isEmpty { factLine("Följder", c.consequences) }
+                if !c.text.isEmpty { RichNoteView(text: c.text, module: module, context: "Ärende · " + c.name) { new in var x = c; x.text = new; store.put(x, in: \.conditions) } }
+                if !c.consequences.isEmpty {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Följder").font(.footnote).foregroundStyle(.secondary)
+                        RichNoteView(text: c.consequences, module: module, context: "Ärende · " + c.name) { new in var x = c; x.consequences = new; store.put(x, in: \.conditions) }
+                    }
+                }
                 if store.showsBoth { factLine("Person", store.name(of: c.meta.personID)) }
                 ArendeTwinButtons {
                     ArendeOutlineButton(word: "Ändra", symbol: "pencil") { sheet = .edit }.accessibilityIdentifier("arenden-edit")
@@ -219,7 +224,7 @@ struct ArendenCaseView: View {
                             CardLine {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(verbatim: n.text).font(.subheadline)
-                                    if !n.answer.isEmpty { Text(verbatim: n.answer).font(.footnote).foregroundStyle(.secondary) }
+                                    if !n.answer.isEmpty { RichNoteView(text: n.answer, module: module, context: "Ärende · " + c.name) { new in var x = n; x.answer = new; store.put(x, in: \.caseNotes) } }
                                     if let v = store.data.timeline.first(where: { $0.id == n.visitID && !$0.isRemoved }) {
                                         Text(verbatim: "Ställd vid: \(visitTitle(v)), \(Day.shown(v.day))").font(.footnote).foregroundStyle(.secondary)
                                     }
@@ -264,8 +269,8 @@ struct ArendenCaseView: View {
         let afterMissing = !future && e.said.isEmpty && e.next.isEmpty && !["vaccination", "blodprov", "fystest"].contains(e.kind)
         var captions: [String] = []
         if !e.contact.isEmpty { captions.append(e.contact) }
-        if !e.said.isEmpty { captions.append("Läkaren sa: \(e.said)") }
-        if !e.next.isEmpty { captions.append("Sen: \(e.next)") }
+        if !e.said.isEmpty { captions.append("Läkaren sa: \(RichNote.plain(e.said))") }
+        if !e.next.isEmpty { captions.append("Sen: \(RichNote.plain(e.next))") }
         return VStack(spacing: 0) {
             Button { sheet = .detail(e.id) } label: {
                 DoseLine(wide: wide, day: e.day,
@@ -364,7 +369,10 @@ struct ArendenCaseView: View {
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Text(verbatim: Day.shown(n.day)).font(.subheadline.weight(.semibold)).monospacedDigit().frame(width: 92, alignment: .leading)
                             Text(verbatim: n.level.map { "\($0) av 10" } ?? "—").font(.subheadline).monospacedDigit().frame(width: 62, alignment: .leading)
-                            Text(verbatim: n.text.isEmpty ? "—" : n.text).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+                            Group {
+                                if n.text.isEmpty { Text(verbatim: "—").font(.subheadline) }
+                                else { RichNoteView(text: n.text, module: module, context: "Ärende · " + c.name + " · dagbok " + n.day) { new in var x = n; x.text = new; store.put(x, in: \.caseNotes) } }
+                            }.frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
                     .accessibilityElement(children: .combine).accessibilityIdentifier("arenden-diary-\(n.id)")

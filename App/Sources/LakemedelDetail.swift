@@ -73,10 +73,18 @@ struct LakemedelDetailView: View {
             ("Giltig till", med.validUntil.isEmpty ? "" : Day.shown(med.validUntil)),
             ("ATC-kod", v(med.atc)), ("Varunummer", v(med.productNumber)),
             ("Hör till ärende", cases),
-            ("Anteckning", v(med.note)),
+            ("Anteckning", med.note.trimmingCharacters(in: .whitespacesAndNewlines)),
         ]
         out.removeAll { $0.1.isEmpty }
         return out
+    }
+
+    @ViewBuilder private func noteOrText(_ med: Medicine, _ r: (String, String)) -> some View {
+        if r.0 == "Anteckning" {
+            RichNoteView(text: r.1, module: m, context: "Läkemedel · " + med.name) { new in var x = med; x.note = new; store.put(x, in: \.medicines) }
+        } else {
+            Text(verbatim: r.1).font(.subheadline)
+        }
     }
 
     private func fieldsCard(_ med: Medicine) -> some View {
@@ -88,12 +96,12 @@ struct LakemedelDetailView: View {
                             if wide {
                                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                                     Text(r.0).font(.subheadline).foregroundStyle(.secondary).frame(width: 190, alignment: .leading)
-                                    Text(verbatim: r.1).font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
+                                    noteOrText(med, r).frame(maxWidth: .infinity, alignment: .leading)
                                 }
                             } else {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(r.0).font(.footnote).foregroundStyle(.secondary)
-                                    Text(verbatim: r.1).font(.subheadline)
+                                    noteOrText(med, r)
                                 }
                             }
                         }
@@ -202,7 +210,7 @@ struct LakemedelStopSheet: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("lakemedel-stop-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(normalized == nil).accessibilityIdentifier("lakemedel-stop-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(normalized == nil).accessibilityIdentifier("lakemedel-stop-save") }
             }
         }
         .tint(Modules.module("lakemedel").ink(scheme))
@@ -243,7 +251,7 @@ struct LakemedelSkipSheet: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("lakemedel-skip-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).accessibilityIdentifier("lakemedel-skip-save") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().accessibilityIdentifier("lakemedel-skip-save") }
             }
         }
         #if os(iOS)

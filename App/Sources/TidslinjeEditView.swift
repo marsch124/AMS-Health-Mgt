@@ -89,7 +89,7 @@ struct TidslinjeEditView: View {
                     if !costOK { Text("Skriv beloppet som 650 eller 1 150,50.").font(.footnote).foregroundStyle(.secondary) }
                 }
                 Section("Anteckning") {
-                    TextField("Vad hände?", text: $entry.text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(3...10).accessibilityIdentifier("tidslinje-edit-text").macTypingRow("Vad hände?")
+                    RichNoteRow("Vad hände?", text: $entry.text, module: Modules.module("tidslinje"), minLines: 4, id: "tidslinje-edit-text")
                 }
             }
             .formStyle(.grouped).navigationTitle(isNew ? "Nytt besök" : "Ändra besök")

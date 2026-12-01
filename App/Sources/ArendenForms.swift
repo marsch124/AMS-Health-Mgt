@@ -99,8 +99,8 @@ struct ArendeForm: View {
                 TypingRow("Status") { TextField("som du skriver den", text: $c.status).multilineTextAlignment(.leading).accessibilityIdentifier("arenden-form-status") }
             }
             Section("Beskrivning") {
-                TextField("Beskrivning", text: $c.text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-form-text").macTypingRow("Beskrivning")
-                ArendeLabeled(label: "Följder") { TextField("", text: $c.consequences, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...6).accessibilityIdentifier("arenden-form-consequences").macTypingRow("") }
+                RichNoteRow("Beskrivning", text: $c.text, module: Modules.module("arenden"), minLines: 3, id: "arenden-form-text")
+                RichNoteRow("Följder", text: $c.consequences, module: Modules.module("arenden"), minLines: 2, id: "arenden-form-consequences")
             }
             Section {
                 Toggle("Angivet av läkare", isOn: $c.statedByDoctor).accessibilityIdentifier("arenden-form-doctor")
@@ -199,7 +199,7 @@ struct ArendeAnswerForm: View {
         SheetShell(title: "Vad svarade läkaren?", canSave: true, cancel: { dismiss() }, save: save) {
             Section { Text(note.text).font(.body) }
             Section {
-                ArendeLabeled(label: "Svar, kan lämnas tomt") { TextField("", text: $answer, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-answer-text").macTypingRow("") }
+                RichNoteRow("Svar, kan lämnas tomt", text: $answer, module: Modules.module("arenden"), minLines: 3, id: "arenden-answer-text")
                 if !visits.isEmpty {
                     Picker("Ställd vid besök", selection: $visitID) {
                         Text("Inget besök").tag("")
@@ -231,7 +231,7 @@ struct ArendeDiaryForm: View {
         SheetShell(title: "Skriv i dagboken", canSave: canSave, cancel: { dismiss() }, save: save) {
             Section {
                 ArendeDayField(title: "Dag (ÅÅÅÅ-MM-DD)", day: $day, id: "arenden-diary-day")
-                TextField("Hur har det varit?", text: $text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-diary-text").macTypingRow("Hur har det varit?")
+                RichNoteRow("Hur har det varit?", text: $text, module: Modules.module("arenden"), minLines: 3, id: "arenden-diary-text")
             }
             Section {
                 Picker("Hur kändes det?", selection: $level) {
@@ -311,8 +311,8 @@ struct ArendeAfterForm: View {
                 Text(Day.shown(visit.day)).font(.footnote).foregroundStyle(.secondary)
             }
             Section {
-                ArendeLabeled(label: "Vad sa läkaren?") { TextField("", text: $said, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-after-said").macTypingRow("") }
-                ArendeLabeled(label: "Vad händer sen?") { TextField("", text: $next, axis: .vertical).multilineTextAlignment(.leading).lineLimit(2...8).accessibilityIdentifier("arenden-after-next").macTypingRow("") }
+                RichNoteRow("Vad sa läkaren?", text: $said, module: Modules.module("arenden"), minLines: 3, id: "arenden-after-said")
+                RichNoteRow("Vad händer sen?", text: $next, module: Modules.module("arenden"), minLines: 3, id: "arenden-after-next")
                 if hasCase { Toggle("Gör ett nästa steg av det", isOn: $makeStep).accessibilityIdentifier("arenden-after-step") }
             }
             Section {
