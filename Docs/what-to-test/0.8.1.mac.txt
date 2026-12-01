@@ -1,0 +1,14 @@
+AMS Health Mgt 0.8.1 for Mac - what to test (anteckningar med formatering, Retur sparar aldrig)
+Först: uppdatera BÅDA enheterna till 0.8.1. En enhet som ännu har 0.8 visar en formaterad anteckning med tecken som ** och - [ ].
+1. Sinne > "Skriv i dagboken" (⌘N): står knapparna Fet, Kursiv, Understruken, Genomstruken, Rubrik, Punktlista och Åtgärd ovanför rutan? Står den grå raden "⌘Retur sparar · Retur ger ny rad · Esc avbryter · ⌘B fet · ⌘I kursiv · ⌘U understruken" under den?
+2. Skriv en rad, tryck Retur, skriv en rad till. Blir det en ny rad, och står bladet kvar? Retur får inte spara.
+3. Markera ett ord och tryck ⌘B. Blir det fett i rutan, utan tecken som ** runt det? Prova också ⌘I och ⌘U.
+4. Klicka Punktlista, skriv en punkt och tryck Retur. Kommer nästa punkt? Retur på en tom punkt: slutar listan?
+5. Klicka Åtgärd på en ny rad och skriv "Ring vårdcentralen". Börjar raden med ☐?
+6. Tryck ⌘Retur. Sparas anteckningen och stängs bladet?
+7. Står anteckningen i kortet Dagbok med fetstil, punkter och åtgärdsraden? Klicka "Lägg i PARAGON": öppnas PARAGON med raden i inkorgen, och står "Lagd i PARAGON" vid raden i appen?
+8. Öppna "Skriv i dagboken" igen, skriv något och tryck Esc. Stängs bladet utan att spara?
+9. Kroppsvård > "Lägg till behandling" > "Vad gjordes": har rutan knapparna och den grå raden? Retur ger en ny rad, ⌘Retur sparar.
+10. Hälsoärenden > ett ärende > dagboken: samma knappar och grå rad? Retur sparar inte, ⌘Retur sparar.
+11. Inställningar > Läsning med Claude, rutan "tak per månad": sparar Retur inte längre, men knappen Spara gör det?
+12. Läs Inställningar > Så fungerar det > Anteckningar, Tecken i appen (Åtgärd, Lagd i PARAGON) och Nyheter 0.8.1: är varje mening sann mot det du ser?

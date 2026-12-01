@@ -1,0 +1,14 @@
+AMS Health Mgt 0.8.1 for iPhone - what to test (anteckningar med formatering)
+Först: uppdatera BÅDA enheterna till 0.8.1. En enhet som ännu har 0.8 visar en formaterad anteckning med tecken som ** och - [ ].
+1. Sinne > "Skriv i dagboken": står knapparna Fet, Kursiv, Understruken, Genomstruken, Rubrik, Punktlista och Åtgärd ovanför rutan? Står en grå rad under den: "Retur ger ny rad. Spara med knappen Spara."?
+2. Skriv två rader och tryck Retur mellan dem. Blir det en ny rad, och står bladet kvar (sparas inte)?
+3. Markera ett ord och tryck Fet. Blir det fett i rutan, utan några tecken som ** runt det?
+4. Tryck Punktlista, skriv en punkt och tryck Retur. Kommer nästa punkt? Tryck Retur på en tom punkt: slutar listan?
+5. Tryck Rubrik på en rad: blir den större och fet?
+6. Tryck Åtgärd, skriv "Ring vårdcentralen" och tryck Spara. Står anteckningen med dess fetstil, punkter och rubrik i kortet Dagbok?
+7. Tryck "Lägg i PARAGON" vid åtgärdsraden. Öppnas PARAGON med raden i inkorgen, och står det sedan "Lagd i PARAGON" vid raden i appen?
+8. Öppna en gammal anteckning: ser den ut som förut?
+9. Kroppsvård > "Lägg till behandling": har "Vad gjordes" knapparna och den grå raden? Skriv en rubrik och spara.
+10. Hälsoärenden > ett ärende > dagboken: har rutan knapparna och den grå raden? Spara en punktlista.
+11. Kroppsvård > en övning med "Så gör du": står texten nu också under övningen på sidan?
+12. Läs Inställningar > Så fungerar det > Anteckningar, Tecken i appen (Åtgärd, Lagd i PARAGON) och Nyheter 0.8.1: är varje mening sann mot det du ser?

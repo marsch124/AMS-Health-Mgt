@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.8"
+    public static let appVersion = "0.8.1"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -52,6 +52,14 @@ public enum Guide {
             "Under ”Vem använder appen här” i Inställningar väljer du vem som använder enheten; på Mac finns också ”Öppna det första direkt”.",
             "Namnet skrivs i ändringsloggen vid varje ändring som görs på enheten.",
             "Den andra personen läggs till i Inställningar med ”Lägg till en person till”.",
+        ]),
+        part("anteckningar", "Anteckningar", "text.badge.checkmark", "", [
+            "Ovanför varje längre anteckningsruta står knapparna Fet, Kursiv, Understruken, Genomstruken, Rubrik, Punktlista och Åtgärd.",
+            "Gör ord feta, kursiva, understrukna eller genomstrukna med knappen, eller på Mac med ⌘B, ⌘I och ⌘U.",
+            "”Rubrik” gör raden större, och ”Punktlista” startar en lista där Retur ger nästa punkt och Retur på en tom punkt avslutar den.",
+            "”Åtgärd” gör raden till något att göra; i rutan börjar den med ☐, och efter PARAGON med ☑.",
+            "Den grå raden under rutan säger att Retur ger ny rad, att ⌘Retur sparar och att Esc avbryter.",
+            "I den sparade anteckningen har en åtgärdsrad knappen ”Lägg i PARAGON”, och sedan står ”Lagd i PARAGON”.",
         ]),
         part("importera", "Ta in ett papper", "doc.viewfinder", "dokument", [
             "”Importera” tar in PDF och bilder: ”Välj filer”, ”Skanna med kameran”, ”Klistra in” eller släpp filer i fönstret.",
@@ -227,6 +235,9 @@ public enum Guide {
     /// FINDING for the lead: `Mark.due` says "Tryck på ringen när det är gjort", but no ring can be tapped anywhere in 0.1.
     static let meaningOverrides: [Mark: String] = [
         .due: "Något som väntar på att göras.",
+        .selected: "En rad du har kryssat för i ett formulär. En tom ruta är inte vald; ☐ och ☑ i en anteckning betyder inte Vald, se Åtgärd.",
+        .noteAction: "En rad i en anteckning som du kan lägga i PARAGON; i skrivrutan börjar den med ☐. Den är inte lagd där än.",
+        .noteActionSent: "Raden är lagd i PARAGON:s inkorg; i skrivrutan börjar den med ☑. Appen ändrar den inte där.",
     ]
 
     public static func meaning(of mark: Mark) -> String { meaningOverrides[mark] ?? mark.meaning }
@@ -281,6 +292,50 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.8.1", date: date, intro: "Anteckningar med formatering i alla delar, och Retur sparar aldrig mer: Retur ger en ny rad, och på Mac sparar du med ⌘Retur. Inget nytt fält sparas och dataformatet är fortfarande 5, men uppdatera BÅDA enheterna.", groups: [
+            ReleaseGroup("Anteckningar med formatering", [
+                "Före: en anteckning var vanlig text utan formatering. Nu: varje längre anteckningsruta i appen kan ha fet, kursiv, understruken och genomstruken text, rubriker, punktlistor och åtgärdsrader.",
+                "Ovanför rutan står knapparna Fet, Kursiv, Understruken, Genomstruken, Rubrik, Punktlista och Åtgärd. Det du ser i rutan är det som sparas; inga tecken som ** eller # syns.",
+                "På Mac finns också tangenterna ⌘B (fet), ⌘I (kursiv) och ⌘U (understruken).",
+                "Rubrik gör raden till en större, fet rad. Punktlista startar en lista: Retur ger nästa punkt, och Retur på en tom punkt avslutar listan.",
+                "Det här gäller i Sinne (Vad vill du skriva?, Några ord, Vad pratade vi om, Anteckning), Kroppsvård (Vad gjordes, Smärta › Anteckning, Övning › Så gör du), Tandvård (Åtgärd › Anteckning, Tand › Anteckning), Hälsoärenden (Beskrivning, Följder, Svar, Hur har det varit?, Vad sa läkaren?, Vad händer sen?), Tidslinje (Vad hände?), Läkemedel, Kontakter och Livslängd › Kallelse (Anteckning), samt Profil och Inställningar › Personer (Överkänslighet, Läkemedel just nu, Egen rad från förr).",
+                "Korta rutor med en rad förblir vanliga: Steg, Fråga, Varför?, Adress, namn, rubriker och belopp.",
+                "Gamla anteckningar är oförändrade och ser ut precis som förut tills du formaterar dem.",
+            ]),
+            ReleaseGroup("Åtgärd: lägg i PARAGON", [
+                "Ny knapp Åtgärd gör en rad till en åtgärdsrad. I rutan börjar den med ☐; efter att den lagts i PARAGON börjar den med ☑.",
+                "Där anteckningen visas i sin helhet har en åtgärdsrad den lilla knappen ”Lägg i PARAGON”. Den öppnar PARAGON:s inkorg med radens text.",
+                "Därefter visar raden ”Lagd i PARAGON” med en fylld pappersflygare. Appen ändrar aldrig något inne i PARAGON.",
+                "På ställen där anteckningen bara visas på en rad finns ingen sådan knapp.",
+            ]),
+            ReleaseGroup("Retur sparar aldrig mer", [
+                "Före: på Mac sparade Retur i varje formulär, eftersom Spara var knappen som Retur tryckte på. Nu: Retur sparar ingenting någonstans i appen.",
+                "I en anteckning ger Retur en ny rad; i en ruta med en enda rad händer ingenting. Det gäller även rutan ”tak per månad” i Inställningar › Läsning med Claude; där sparar du med knappen Spara.",
+                "På Mac sparar ⌘Retur, och Esc avbryter som förut.",
+                "Under varje anteckningsruta står en grå rad som säger det. På Mac: ”⌘Retur sparar · Retur ger ny rad · Esc avbryter · ⌘B fet · ⌘I kursiv · ⌘U understruken”. På iPhone: ”Retur ger ny rad. Spara med knappen Spara.”",
+            ]),
+            ReleaseGroup("Anteckningar på ett rent sätt", [
+                "Där en anteckning står på en rad, i en tabell, i PDF-sidorna, på ”Visa på mottagningen” och i sökningen visas den som vanliga ord utan formatering; en punkt blir ”• ”.",
+                "Övning › Så gör du visas nu också under övningen på sidan; förut visades den ingenstans.",
+            ]),
+            ReleaseGroup("Tecken", [
+                "Två nya tecken i ”Tecken i appen”: Åtgärd (pappersflygare) för en rad du kan lägga i PARAGON, och Lagd i PARAGON (fylld pappersflygare) för en rad som redan lagts där.",
+                "☐ och ☑ inuti en anteckningsruta betyder bara Åtgärd och Lagd i PARAGON, inte ”Vald”.",
+            ]),
+            ReleaseGroup("Uppdatera båda enheterna", [
+                "Ingen ny sparad uppgift och dataformatet är fortfarande 5; anteckningen sparas i samma fält som förut.",
+                "En enhet som ännu har 0.8 visar en formaterad anteckning med tecknen synliga (** och - [ ]). Uppdatera både iPhone och Mac till 0.8.1.",
+            ]),
+            ReleaseGroup("Guiden", [
+                "Ny del i ”Så fungerar det”: ”Anteckningar” med sex rader och en bild som görs. ”Tecken i appen” har två nya tecken.",
+            ]),
+            ReleaseGroup("Bra att veta", [
+                "Inte byggt: ”Lägg i PARAGON” från ställen där anteckningen visas på en rad.",
+                "När du klistrar in text behålls bara fet, kursiv, understruken och genomstruken.",
+                "En tom rubrikrad blir en vanlig rad.",
+                "En anteckning som kommit från Notion och börjar en rad med ”# ” eller ”- ” läses som rubrik eller punkt.",
+            ]),
+        ]),
         Release(version: "0.8", date: date, intro: "En ny del: Sinne, för samtal, dagbok och hur det känns, utan siffror och utan råd. Dessutom ”Skriv ut” för behandlaren och ”Öppna det första direkt” på Mac. Båda enheterna måste uppdateras, och dataformatet är nu 5.", groups: [
             ReleaseGroup("Sinne: ny del", [
                 "Ny del i indigo: samtal med psykolog, kurator eller terapeut, en dagbok, hur det känns just nu och vem du kan ringa, på en sida.",
