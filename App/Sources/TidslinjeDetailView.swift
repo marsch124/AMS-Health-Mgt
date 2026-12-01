@@ -42,7 +42,7 @@ struct TidslinjeDetailView: View {
                 if store.showsBoth { line("Person", store.name(of: e.meta.personID)) }
                 VisaProvenance(meta: e.meta)
             }
-            if !e.text.isEmpty { Section("Anteckning") { Text(e.text).font(.body) } }
+            if !e.text.isEmpty { Section("Anteckning") { RichNoteView(text: e.text, module: module, context: "Besök · " + (e.title.isEmpty ? kind.word : e.title) + " · " + e.day) { new in var x = e; x.text = new; store.put(x, in: \.timeline) } } }
             if !conditions.isEmpty {
                 Section("Hälsoärenden") { ForEach(conditions) { c in Text(c.name).font(.body) } }
             }
