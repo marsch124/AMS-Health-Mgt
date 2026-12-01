@@ -71,13 +71,13 @@ struct RootGate: View {
                 lock.cameBack(minutes: store.data.settings.lockMinutes)
                 store.syncNow()
                 Task { await SummaryNotifier.reschedule(store) }
-                Task { await LakemedelNotifier.reschedule(store) }
+                Task { await LakemedelNotifier.reschedule(store); await KroppsvardNotifier.reschedule(store) }
             @unknown default: break
             }
         }
         .task { lock.start(minutes: { store.data.settings.lockMinutes }); lock.unlock() }
         // The evening summary follows the data: a new planned dose tonight is in tomorrow's count.
-        .onChange(of: store.data.savedAt) { _, _ in Task { await SummaryNotifier.reschedule(store); await LakemedelNotifier.reschedule(store) } }
+        .onChange(of: store.data.savedAt) { _, _ in Task { await SummaryNotifier.reschedule(store); await LakemedelNotifier.reschedule(store); await KroppsvardNotifier.reschedule(store) } }
     }
 }
 

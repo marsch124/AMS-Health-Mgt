@@ -66,3 +66,15 @@ Open the page with `-open:tandvard`; `-tooth:36` starts with tooth 36 picked on 
 | `-show:tandWorkEdit` (sheet) | "Ändra åtgärd" for Erik's crown on tooth 36 (`dw_crown36`) |
 | `-show:tandTooth` (sheet) | "Tand 36" (Erik) |
 | `-show:tandSupport` (sheet) | "Mitt tandvårdsstöd" (Erik) |
+
+## Kroppsvård (0.7, kroppform lane)
+
+Open the page with `-open:kroppsvard`; `-zone:landrygg` starts with the zone Ländrygg picked on the body map (Erik, sample).
+
+| Key | What it shows |
+|---|---|
+| `-show:kroppTreatment` (sheet) | "Ny behandling" |
+| `-show:kroppTreatmentEdit` (sheet) | "Ändra behandling" for Erik's chiropractor visit (`v_kropp4`) |
+| `-show:kroppPain` (sheet) | "Smärta" for Erik, place Ländrygg preset |
+| `-show:kroppExercise` (sheet) | "Ändra övning" for Erik's "Katten och kon" (`ex_cat`) |
+| `-show:kroppReminder` (sheet) | "Påminnelse för övningar" (Erik) |
