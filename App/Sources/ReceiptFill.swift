@@ -30,7 +30,9 @@ import HealthCore
     /// Files the picked receipt untouched (on Spara only) and returns the paper's id.
     func file(person: String, store: Store) -> String? {
         guard let bytes, let reading else { return nil }
-        return KvittoReader.file(bytes, ext: ext, reading: reading, person: person, store: store)
+        let id = KvittoReader.file(bytes, ext: ext, reading: reading, person: person, store: store)
+        if id == nil { store.showToast("Sparat, men kvittots foto kunde inte sparas i Dokument.") }
+        return id
     }
 }
 

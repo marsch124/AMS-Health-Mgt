@@ -17,7 +17,10 @@ final class KvittoUITests: XCTestCase {
         app.launchArguments = ["-uiTesting", "-sample", "-open:kostnader", "-show:kvittoReview"]
         app.launch()
         XCTAssertTrue(app.descendants(matching: .any)["kvitto-review"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.descendants(matching: .any)["kvitto-review-amount"].waitForExistence(timeout: 5))
+        // On iPhone the photo stands above the form: swipe until the amount is in sight.
+        let amount = app.descendants(matching: .any)["kvitto-review-amount"]
+        for _ in 0..<5 where !amount.exists { app.swipeUp() }
+        XCTAssertTrue(amount.waitForExistence(timeout: 5))
         XCTAssertTrue(app.descendants(matching: .any)["kvitto-mark-amount"].exists, "the read amount carries Från kvittot")
         XCTAssertTrue(app.buttons["kvitto-review-save"].exists)
         app.buttons["kvitto-review-cancel"].tap()
