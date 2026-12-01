@@ -106,7 +106,7 @@ struct TandkartaView: View {
         return AdaptiveRow(spacing: 14) {
             key(Mark.toothHistory.word) { box.fill(ink.opacity(scheme == .dark ? 0.28 : 0.16)).overlay(box.strokeBorder(ink, lineWidth: 1.4)) }
             key(Mark.toothGone.word) { box.strokeBorder(Color.secondary, style: StrokeStyle(lineWidth: 1.2, dash: [2.5, 2.5])) }
-            key("Vald") { box.fill(m.fill) }
+            key("Vald tand") { box.fill(m.fill) }
         }
     }
     private func key<S: View>(_ word: String, @ViewBuilder _ swatch: () -> S) -> some View {

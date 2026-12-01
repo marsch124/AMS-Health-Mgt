@@ -248,9 +248,9 @@ public enum LakemedelRules {
     // MARK: Words
 
     /// "4 används nu" or "4 används nu · 2 kvar idag".
-    public static func figure(_ data: AppData, person: String) -> String {
+    public static func figure(_ data: AppData, person: String, today: String = Day.today) -> String {
         let n = data.of(data.medicines, person).filter(\.inUse).count
-        let left = leftToday(data, person: person)
+        let left = leftToday(data, person: person, today: today)
         return left > 0 ? "\(n) används nu · \(left) kvar idag" : "\(n) används nu"
     }
 

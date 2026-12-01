@@ -26,7 +26,7 @@ private struct TandvardDayField: View {
             // The name stays in sight when the field is filled in (a placeholder alone disappears).
             LabeledContent(label) {
                 HStack(spacing: 10) {
-                    TextField("ÅÅÅÅ-MM-DD", text: $text).multilineTextAlignment(.trailing).accessibilityIdentifier(fieldID).autocorrectionDisabled()
+                    TextField("", text: $text, prompt: Text("ÅÅÅÅ-MM-DD")).labelsHidden().multilineTextAlignment(.trailing).accessibilityIdentifier(fieldID).autocorrectionDisabled()
                         #if os(iOS)
                         .keyboardType(.numbersAndPunctuation)
                         #endif
@@ -133,7 +133,7 @@ struct TandvardWorkForm: View {
                     TandvardDayField(label: "Dag", text: $day, fieldID: "tandvard-form-day", todayID: "tandvard-form-today")
                     VStack(alignment: .leading, spacing: 2) {
                         LabeledContent("Tänder") {
-                            TextField("t.ex. 36, 37", text: $teethText).multilineTextAlignment(.trailing)
+                            TextField("", text: $teethText, prompt: Text("t.ex. 36, 37")).labelsHidden().multilineTextAlignment(.trailing)
                                 .accessibilityIdentifier("tandvard-form-teeth").autocorrectionDisabled()
                                 #if os(iOS)
                                 .keyboardType(.numbersAndPunctuation)

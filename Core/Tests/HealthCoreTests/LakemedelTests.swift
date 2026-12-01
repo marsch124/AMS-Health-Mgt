@@ -21,14 +21,15 @@ final class LakemedelTests: XCTestCase {
 
     // MARK: figure, due today, tiles
 
+    // Every question is asked about the test's own day: asked about the real "today" this failed from 1 Dec 2026 on.
     func testFigureAndWhatIsLeftToday() {
         let a = med("a", "A", slots: ["08:00", "20:00"]), b = med("b", "B", slots: ["Efter frukost"]), c = med("c", "C", inUse: false)
         var d = data([a, b, c])
-        XCTAssertEqual(LakemedelRules.figure(d, person: ""), "2 används nu · 2 kvar idag")
+        XCTAssertEqual(LakemedelRules.figure(d, person: "", today: today), "2 används nu · 2 kvar idag")
         d.intakes = [tick(a, "08:00", "tagit"), tick(a, "20:00", "tagit"), tick(b, "Efter frukost", "hoppat", why: "ont i magen")]
-        XCTAssertEqual(LakemedelRules.figure(d, person: ""), "2 används nu", "nothing left when every moment is ticked or skipped")
+        XCTAssertEqual(LakemedelRules.figure(d, person: "", today: today), "2 används nu", "nothing left when every moment is ticked or skipped")
         d.intakes = [tick(a, "08:00", "tagit"), tick(a, "20:00", "senare")]
-        XCTAssertEqual(LakemedelRules.leftToday(d, person: ""), 2, "'senare' is still to take; two medicines have something left")
+        XCTAssertEqual(LakemedelRules.leftToday(d, person: "", today: today), 2, "'senare' is still to take; two medicines have something left")
     }
 
     func testTheDayIsOrderedTimesFirstThenRoutinesAsWritten() {
