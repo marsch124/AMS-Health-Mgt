@@ -536,11 +536,14 @@ struct RichNoteView: View {
     var body: some View {
         let all = Array(RichNote.parse(text).enumerated())
         let shown = maxLines.map { Array(all.prefix($0)) } ?? all
+        // A shortened note never hides an action line: the ones further down still show under the "…".
+        let later = all.dropFirst(shown.count).filter { $0.element.kind == .action || $0.element.kind == .actionSent }
         VStack(alignment: .leading, spacing: 2) {
             ForEach(shown, id: \.offset) { i, line in row(i, line) }
-            if shown.count < all.count {
+            if shown.count + later.count < all.count {
                 Text(verbatim: "…").foregroundStyle(.secondary)
             }
+            ForEach(Array(later), id: \.offset) { i, line in row(i, line) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

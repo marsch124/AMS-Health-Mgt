@@ -187,7 +187,7 @@ struct SinneScreen: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain).accessibilityIdentifier("sinne-diary-\(n.id)")
-                            RichNoteView(text: n.text, module: m, context: "Sinne · dagbok \(n.day)", maxLines: wide ? 4 : 6) { new in
+                            RichNoteView(text: n.text, module: m, context: "Sinne · dagbok \(n.day)", maxLines: 6) { new in
                                 var x = n; x.text = new; store.put(x, in: \.mindNotes)
                             }
                             .font(.subheadline).multilineTextAlignment(.leading)
