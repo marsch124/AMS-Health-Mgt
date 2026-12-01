@@ -187,7 +187,7 @@ final class LakemedelTests: XCTestCase {
     func testTheSampleHasWhatTheBriefAsksFor() {
         let d = AppData.sample
         let t = Day.today
-        XCTAssertEqual(LakemedelRules.figure(d, person: Sample.erik), "3 används nu · 2 kvar idag")
+        XCTAssertEqual(LakemedelRules.figure(d, person: Sample.erik), "4 används nu · 2 kvar idag")
         let lines = LakemedelRules.dueToday(d, person: Sample.erik, today: t)
         XCTAssertEqual(lines.map(\.slot), ["08:00", "20:00", "Efter frukost"])
         XCTAssertEqual(lines.map(\.state), [.taken, .open, .open])

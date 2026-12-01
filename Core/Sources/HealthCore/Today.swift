@@ -8,7 +8,9 @@ public struct TodayItem: Identifiable, Equatable {
         // 0.5 — Läkemedel: medicines due today, a prescription about to run out, the list to compare before a visit.
         case medicine, prescription, listCheck
         // 0.7 — Kroppsvård: how the day after a treatment felt.
-        case nextDay }
+        case nextDay
+        // 0.9 — Allergier: an adrenaline pen whose printed date is near or has passed.
+        case penExpiry }
     public var id: String
     public var kind: Kind
     /// Which part it belongs to (a module key) — gives the symbol and the colour.
@@ -47,6 +49,7 @@ public enum Today {
         out += ArendenRules.todayItems(data, person: person, today: today)
         out += LakemedelRules.todayItems(data, person: person, today: today)
         out += KroppsvardRules.todayItems(data, person: person, today: today)
+        out += AllergiRules.todayItems(data, person: person, today: today)
         out += extra.flatMap { $0(data, person, today) }
         return out.sorted { ($0.overdue ? 0 : 1, $0.day) < ($1.overdue ? 0 : 1, $1.day) }
     }

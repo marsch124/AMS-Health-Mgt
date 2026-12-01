@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><title>Nödkortet</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;color:#1d1d1f;padding:28px 32px 28px;width:2040px}
+h1{font-size:26px;font-weight:700;margin-bottom:6px}
+.sub{font-size:14px;color:#6e6e73;margin-bottom:22px}
+.row{display:flex;gap:44px}
+.col{width:620px}
+.opt{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.num{width:64px;height:64px;border-radius:50%;background:#1d1d1f;color:#fff;font-size:40px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.optname{font-size:24px;font-weight:700}
+.optdesc{font-size:13px;color:#6e6e73}
+.nightlabel{font-size:13px;color:#6e6e73;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+.thumb{zoom:.4}.nrow{display:flex;gap:18px;align-items:flex-start}.why{font-size:13px;line-height:1.45;color:#3a3a3c;padding-top:4px}.why b{display:block;margin-bottom:2px}
+
+/* sheet tokens */
+.sheet{--bg:#ffffff;--card:#f5f5f7;--line:#dcdce0;--ink:#1d1d1f;--sec:#6e6e73;--part:#7B5600;--partfill:#7B5600;--onpart:#fff;--soft:#f4ecd9;
+  width:620px;height:760px;background:var(--bg);color:var(--ink);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 40px rgba(0,0,0,.14);
+  display:flex;flex-direction:column;overflow:hidden;font-size:13px;line-height:1.3}
+.sheet.night{--bg:#1e1e1e;--card:#2a2a2c;--line:#3a3a3c;--ink:#f2f2f7;--sec:#98989d;--part:#F8DE68;--partfill:#F8DE68;--onpart:#1d1d1f;--soft:#3a3420;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.3)}
+.body{flex:1;padding:14px 16px 0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.ico{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.h{display:flex;align-items:center;gap:6px;color:var(--part);font-size:11px;font-weight:600;padding-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.r{padding:5px 12px;border-top:1px solid var(--line)}
+.r:first-child{border-top:none}
+.b{font-weight:600}
+.s{color:var(--sec)}
+.fn{font-size:11px}
+.mark{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--sec)}
+.mark .ico{width:12px;height:12px}
+.mark.ok{color:var(--ink)}
+.foot{padding:10px 16px 14px;border-top:1px solid var(--line);margin-top:auto}
+.foot .note{font-size:11px;color:var(--sec);margin-bottom:8px}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;color:var(--part)}
+.btn.main{background:var(--partfill);border-color:var(--partfill);color:var(--onpart);font-weight:600}
+.titlebar{display:flex;align-items:center;gap:8px}
+.big{font-size:20px;font-weight:700}
+
+/* option 2 */
+.band{background:var(--partfill);color:var(--onpart);padding:14px 18px 14px}
+.band .k{font-size:11px;font-weight:700;letter-spacing:.08em;opacity:.85;display:flex;align-items:center;gap:6px}
+.band .n{font-size:24px;font-weight:700;margin-top:4px}
+.band .d{font-size:14px;opacity:.9}
+.allg{padding:4px 2px 2px}
+.allg .a{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:5px 0;font-size:14px}
+.allg .an{font-size:25px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.mini{font-size:14px;line-height:1.4;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px 10px}
+.mini .h{padding:0 0 3px}
+
+/* option 3 */
+.split{display:grid;grid-template-columns:312px 1fr;gap:10px;flex:1;min-height:0}
+.lft{background:var(--soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.lft .h{font-size:13px}
+.lft .L{font-size:23px;font-weight:700;line-height:1.2}
+.lft .Ld{font-size:15px}
+.lft .blk{padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.lft .blk:last-child{border-bottom:none}
+.rgt{display:flex;flex-direction:column;gap:6px}
+</style></head><body>
+<h1>Nödkortet — välj utseende</h1>
+<div class="sub">Påhittad person. Kortet öppnas utan appens lås. Stort = dagsläge, litet = natt.</div>
+<div class="row" id="row"></div>
+
+<script>
+const I={
+ cross:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M12 10.5v6M9 13.5h6"/>',
+ allerg:'<path d="M12 21c-4 0-7-3-7-7 0-3 2-5 2-8 2 1 3 3 3 5 0-3 1-6 4-8 0 3 4 5 4 10 0 4-2 8-6 8z"/><circle cx="10" cy="15" r=".9"/><circle cx="14" cy="13" r=".9"/><circle cx="13" cy="17" r=".9"/>',
+ pen:'<path d="M4 20l3-3M7 17l9-9 3 3-9 9H7v-3zM14 6l2-2 4 4-2 2"/>',
+ pills:'<rect x="3" y="9" width="12" height="6" rx="3" transform="rotate(-35 9 12)"/><path d="M6.5 15.5l5-3.5"/><circle cx="17" cy="16" r="4"/><path d="M14.5 18.5l5-5"/>',
+ drop:'<path d="M12 3.5c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
+ bolt:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8M12 8v8" opacity="0"/><path d="M9 9l6 6M15 9l-6 6" opacity="0"/><path d="M7 12h10"/>',
+ info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/>',
+ phone:'<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
+ printer:'<path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/>',
+ medid:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 9.5v5M5.5 12h5M13.5 10h4.5M13.5 14h4.5"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ q:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.6-2.2 2-2.2 3.4M12 16.8v.2"/>',
+ ear:'<path d="M8 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.5M11 10a2 2 0 0 1 4 0"/>',
+ done:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ moon:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+ implant:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>'
+};
+const ic=(n,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24">${I[n]}</svg>`;
+const h=(n,t)=>`<div class="h">${ic(n)}${t}</div>`;
+const ok='<span class="mark ok">'+ic('check')+'Dokumenterad</span>';
+const think='<span class="mark">'+ic('q')+'Jag tror</span>';
+const foot=`<div class="foot"><div class="note">Ändrat 2026-11-28 · Personlig uppgift, inte en journal</div>
+<div class="btns"><div class="btn">${ic('printer')}Skriv ut</div><div class="btn">${ic('medid')}Medicinskt ID …</div><div class="btn main">${ic('done')}Klar</div></div></div>`;
+
+const A=[
+ ['Penicillin','allergi · nässelutslag, svullna läppar',ok+' <span class="fn s">Allergimottagningen 2019</span>'],
+ ['Getingstick','allergi · svår reaktion, andnöd',ok],
+ ['Jordnötter','klåda i munnen',think]
+];
+
+function opt1(){
+ return `<div class="body">
+ <div class="titlebar" style="color:var(--part)">${ic('cross')}<span class="b" style="font-size:13px">Nödkort</span></div>
+ <div><div class="big">Erik Testsson</div><div class="s">född 1968-04-12 · <span class="b" style="color:var(--ink)">58 år</span></div></div>
+ ${h('allerg','Överkänslighet')}
+ <div class="card">${A.map(a=>`<div class="r"><span class="b">${a[0]}</span> <span class="s">— ${a[1]}</span><div>${a[2]}</div></div>`).join('')}</div>
+ ${h('pen','Adrenalinpenna')}
+ <div class="card"><div class="r"><span class="b">Epipen 300 mikrogram</span> · 2 st · i röda väskan · <span class="s">går ut 2027-03</span></div></div>
+ ${h('pills','Läkemedel just nu')}
+ <div class="card"><div class="r"><span class="b">Atorvastatin</span> 20 mg</div><div class="r"><span class="b">Eliquis</span> 5 mg · Blodförtunnande</div><div class="r"><span class="b">Cetirizin</span> 10 mg · <span class="s">vid behov</span></div></div>
+ ${h('drop','Blodgrupp och implantat')}
+ <div class="card"><div class="r">Blodgrupp <span class="b">A+</span> <span class="s">· enligt blodgivarkort</span></div><div class="r">Implantat <span class="b">Inga</span></div></div>
+ ${h('info','Viktigt att veta')}
+ <div class="card"><div class="r">Bär hörapparat på höger öra.</div></div>
+ ${h('phone','Nödkontakter')}
+ <div class="card"><div class="r"><span class="b">Maria Testsson</span> <span class="s">maka</span> · <span style="color:var(--part)">070-555 01 23</span></div><div class="r"><span class="b">Jonas Testsson</span> <span class="s">son</span> · <span style="color:var(--part)">070-555 01 45</span></div></div>
+ </div>${foot}`;
+}
+
+function opt2(){
+ return `<div class="band"><div class="k">${ic('cross')}NÖDKORT</div><div class="n">Erik Testsson</div><div class="d">född 1968-04-12 · 58 år</div></div>
+ <div class="body" style="padding-top:10px">
+ ${h('allerg','Överkänslighet')}
+ <div class="allg">${A.map(a=>`<div class="a"><span class="an">${a[0]}</span><span>${a[1]}</span>${a[2]}</div>`).join('')}</div>
+ <div class="two">
+  <div style="display:flex;flex-direction:column;gap:8px">
+   <div class="mini">${h('pen','Adrenalinpenna')}<div class="b">Epipen 300 mikrogram · 2 st</div><div>i röda väskan</div><div class="s">går ut 2027-03</div></div>
+   <div class="mini">${h('pills','Läkemedel just nu')}<div><span class="b">Atorvastatin</span> 20 mg</div><div><span class="b">Eliquis</span> 5 mg · Blodförtunnande</div><div><span class="b">Cetirizin</span> 10 mg <span class="s">vid behov</span></div></div>
+   <div class="mini">${h('info','Viktigt att veta')}<div>Bär hörapparat på höger öra.</div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+   <div class="mini">${h('drop','Blodgrupp')}<div><span class="b" style="font-size:17px">A+</span> <span class="s">enligt blodgivarkort</span></div></div>
+   <div class="mini">${h('implant','Implantat')}<div class="b">Inga</div></div>
+   <div class="mini">${h('phone','Nödkontakter')}<div><span class="b">Maria Testsson</span> <span class="s">maka</span></div><div style="color:var(--part)">070-555 01 23</div><div style="margin-top:3px"><span class="b">Jonas Testsson</span> <span class="s">son</span></div><div style="color:var(--part)">070-555 01 45</div></div>
+  </div>
+ </div>
+ </div>${foot}`;
+}
+
+function opt3(){
+ return `<div class="body">
+ <div class="titlebar"><span style="color:var(--part);display:flex">${ic('cross')}</span><span class="big">Erik Testsson</span><span class="s" style="font-size:13px">född 1968-04-12 · 58 år</span></div>
+ <div class="split">
+  <div class="lft">
+   <div class="blk">${h('allerg','Överkänslighet')}
+    ${A.map(a=>`<div style="padding:3px 0"><div class="L">${a[0]}</div><div class="Ld">${a[1]}</div><div>${a[2]}</div></div>`).join('')}
+   </div>
+   <div class="blk">${h('pen','Adrenalinpenna')}<div class="L">Epipen 300 mikrogram</div><div class="Ld">2 st · i röda väskan</div><div class="s fn">går ut 2027-03</div></div>
+   <div class="blk">${h('drop','Blodförtunnande')}<div class="L">Eliquis 5 mg</div></div>
+  </div>
+  <div class="rgt">
+   ${h('pills','Läkemedel just nu')}
+   <div class="card"><div class="r"><span class="b">Atorvastatin</span> 20 mg</div><div class="r"><span class="b">Eliquis</span> 5 mg · Blodförtunnande</div><div class="r"><span class="b">Cetirizin</span> 10 mg <span class="s">vid behov</span></div></div>
+   ${h('drop','Blodgrupp')}
+   <div class="card"><div class="r"><span class="b">A+</span> <span class="s">enligt blodgivarkort</span></div></div>
+   ${h('implant','Implantat')}
+   <div class="card"><div class="r">Inga</div></div>
+   ${h('info','Viktigt att veta')}
+   <div class="card"><div class="r">Bär hörapparat på höger öra.</div></div>
+   ${h('phone','Nödkontakter')}
+   <div class="card"><div class="r"><span class="b">Maria Testsson</span> <span class="s">maka</span><div style="color:var(--part)">070-555 01 23</div></div><div class="r"><span class="b">Jonas Testsson</span> <span class="s">son</span><div style="color:var(--part)">070-555 01 45</div></div></div>
+  </div>
+ </div>
+ </div>${foot}`;
+}
+
+const opts=[['Lista','En lugn spalt som Apples Medicinskt ID',opt1,['Allt i en ordning, uppifrån och ned.','Känns igen från iPhone.','Allergierna lika stora som resten.']],['Kort','Färgat huvud, allergier störst, sedan små kort',opt2,['Ser ut som ett kort i plånboken.','Allergierna syns först och störst.','Resten i två spalter av små kort.']],['Två spalter','Det viktigaste stort till vänster',opt3,['Vänster: det ambulansen behöver först.','Allergier, adrenalinpenna, blodförtunnande.','Höger: allt annat i vanlig storlek.']]];
+document.getElementById('row').innerHTML=opts.map((o,i)=>`<div class="col">
+ <div class="opt"><div class="num">${i+1}</div><div><div class="optname">${o[0]}</div><div class="optdesc">${o[1]}</div></div></div>
+ <div class="sheet">${o[2]()}</div>
+ <div class="nightlabel">${ic('moon')}Natt</div>
+ <div class="nrow"><div class="thumb"><div class="sheet night">${o[2]()}</div></div><div class="why"><b>${i+1} · ${o[0]}</b>${o[3].join('<br>')}</div></div>
+</div>`).join('');
+</script></body></html>

@@ -24,7 +24,7 @@ public enum Modules {
         Module(key: "lakemedel", name: "Läkemedel", symbol: "pills.fill", dayHex: "8527F5", nightHex: "A77EC5", built: true, small: false),
         Module(key: "sinne", name: "Sinne", symbol: "brain.head.profile", dayHex: "2C3E9F", nightHex: "A39DFF", built: true, small: false),
         Module(key: "tandvard", name: "Tandvård", symbol: "mouth.fill", dayHex: "BB2773", nightHex: "DD86A2", built: true, small: false),
-        Module(key: "allergier", name: "Allergier", symbol: "allergens.fill", dayHex: "7B5600", nightHex: "F8DE68", built: false, small: false),
+        Module(key: "allergier", name: "Allergier", symbol: "allergens.fill", dayHex: "7B5600", nightHex: "F8DE68", built: true, small: false),
         Module(key: "livslangd", name: "Livslängd", symbol: "tree.fill", dayHex: "74296E", nightHex: "DBA0CC", built: true, small: false),
         Module(key: "dokument", name: "Dokument", symbol: "doc.text.fill", dayHex: "596D80", nightHex: "D6DFEC", built: true, small: true),
         Module(key: "tidslinje", name: "Tidslinje", symbol: "calendar.day.timeline.left", dayHex: "4C3110", nightHex: "DEC0B1", built: true, small: true),
@@ -64,6 +64,8 @@ public enum Mark: String, CaseIterable {
     case zoneLow, zoneMid, zoneHigh, zoneHistory, zoneSelected, nextBetter, nextSame, nextWorse
     // 0.8.1 Rich notes: an action line in a note — not sent yet, or put in PARAGON.
     case noteAction, noteActionSent
+    // 0.9 Allergier: an entry that is shown on the emergency card.
+    case onCard
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -105,6 +107,7 @@ public enum Mark: String, CaseIterable {
         case .nextWorse: return "arrow.down.circle"
         case .noteAction: return "paperplane"
         case .noteActionSent: return "paperplane.fill"
+        case .onCard: return "cross.case"
         }
     }
     /// The word shown beside the mark.
@@ -149,6 +152,7 @@ public enum Mark: String, CaseIterable {
         case .nextWorse: return "Sämre"
         case .noteAction: return "Åtgärd"
         case .noteActionSent: return "Lagd i PARAGON"
+        case .onCard: return "På nödkortet"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -193,6 +197,7 @@ public enum Mark: String, CaseIterable {
         case .nextWorse: return "Du sa att dagen efter behandlingen kändes sämre."
         case .noteAction: return "En rad i en anteckning som du kan lägga i PARAGON. Den är inte lagd där än."
         case .noteActionSent: return "Raden är lagd i PARAGON:s inkorg. Appen ändrar den inte där."
+        case .onCard: return "Uppgiften står på nödkortet, som kan öppnas utan att låsa upp appen."
         }
     }
 }

@@ -61,7 +61,7 @@ final class VisaTests: XCTestCase {
         XCTAssertEqual(Summary.pageLabel(1, of: 2), "sida 1 (2)")
         XCTAssertEqual(s.headerLine, "Erik Testsson · 19680412-XXXX")
         XCTAssertEqual(s.ageLine, "Född 1968-04-12 (58 år)")
-        XCTAssertTrue(s.sections[0].lines[0].text.contains("Penicillin"))
+        XCTAssertTrue(s.sections[0].lines.contains { $0.text.contains("Penicillin") })
         for sec in s.sections { for l in sec.lines { XCTAssertFalse(l.detail.isEmpty, "every line has its day and source") } }
     }
 
@@ -86,7 +86,8 @@ final class VisaTests: XCTestCase {
     func testSummaryForPersonWithoutPersonnummerAndEmptyLines() {
         var d = AppData.sample
         let i = d.people.firstIndex { $0.id == Sample.maria }!
-        d.people[i].personnummer = ""; d.people[i].hypersensitivity = "  "
+        d.people[i].personnummer = ""; d.people[i].hypersensitivity = "  "; d.people[i].noKnownDrugAllergies = false
+        d.allergies.removeAll { $0.meta.personID == Sample.maria }
         let s = Summary.build(d, person: Sample.maria, today: "2026-11-30")
         XCTAssertFalse(s.hasPersonnummer)
         XCTAssertEqual(s.headerLine, "Maria Testsson · personnummer ____________-____", "a blank to fill in by hand")

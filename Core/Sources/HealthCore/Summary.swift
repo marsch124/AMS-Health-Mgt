@@ -51,7 +51,7 @@ public struct Summary: Equatable {
         let p = data.person(id)
         var s = Summary(fullName: p?.name ?? "", born: p?.born ?? "", personnummer: (p?.personnummer ?? "").trimmingCharacters(in: .whitespaces),
                         printedOn: today, sections: [])
-        s.sections = [attention(p), medicines(data, p), vaccinations(data, id), labs(data, id)]
+        s.sections = [attention(data, p), medicines(data, p), vaccinations(data, id), labs(data, id)]
         return s
     }
 
@@ -71,8 +71,12 @@ public struct Summary: Equatable {
         return [SummaryLine(text: t, detail: "Uppgift från \(day) · \(sourceWord(fallback))" + (who.isEmpty ? "" : " · ändrad av \(who)"))]
     }
 
-    static func attention(_ p: Person?) -> SummarySection {
-        let lines = p.map { personLine($0.hypersensitivity, at: $0.hypersensitivityAt, by: $0.hypersensitivityBy, fallback: $0.meta) } ?? []
+    static func attention(_ data: AppData, _ p: Person?) -> SummarySection {
+        // From the list in Allergier (0.9); the person's old typed line stays right under it, labelled — never dropped silently.
+        var lines = p.map { AllergiRules.summaryLines(data, person: $0.id) } ?? []
+        let old = p.map { personLine($0.hypersensitivity, at: $0.hypersensitivityAt, by: $0.hypersensitivityBy, fallback: $0.meta) } ?? []
+        lines += lines.isEmpty ? old : old.map { SummaryLine(text: $0.text, detail: oldLineLabel + " · " + $0.detail) }
+        if p?.noKnownDrugAllergies == true, !lines.contains(where: { $0.text == EmergencyCard.noDrugAllergies }) { lines.append(SummaryLine(text: EmergencyCard.noDrugAllergies, detail: "egen uppgift")) }
         return SummarySection(title: "Överkänslighet", lines: lines, emptyNote: nothingEntered)
     }
 

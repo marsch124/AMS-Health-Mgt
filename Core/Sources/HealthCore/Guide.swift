@@ -238,6 +238,7 @@ public enum Guide {
         .selected: "En rad du har kryssat för i ett formulär. En tom ruta är inte vald; ☐ och ☑ i en anteckning betyder inte Vald, se Åtgärd.",
         .noteAction: "En rad i en anteckning som du kan lägga i PARAGON; i skrivrutan börjar den med ☐. Den är inte lagd där än.",
         .noteActionSent: "Raden är lagd i PARAGON:s inkorg; i skrivrutan börjar den med ☑. Appen ändrar den inte där.",
+        .onCard: "Uppgiften står på nödkortet, som kan öppnas utan att låsa upp appen.",
     ]
 
     public static func meaning(of mark: Mark) -> String { meaningOverrides[mark] ?? mark.meaning }

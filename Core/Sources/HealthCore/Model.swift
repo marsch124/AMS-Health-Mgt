@@ -127,6 +127,30 @@ public struct Person: Record {
     public var dentalSubscription: Bool
     /// Kroppsvård (0.7): the time of the one daily reminder for home exercises, "HH:MM"; "" = off.
     public var exerciseReminder: String
+    // Allergier + nödkort (0.9). All typed by the person; the app never works any of it out.
+    /// Blood type exactly as the person states it ("A RhD positiv"), and where that comes from ("blodgivarkort"). "" = not said.
+    public var bloodType: String = ""
+    public var bloodTypeSource: String = ""
+    /// Pacemaker, implants and the like, as written. "" = not said.
+    public var implants: String = ""
+    /// "Viktigt att veta" on the emergency card, as written.
+    public var importantToKnow: String = ""
+    /// "Tillstånd och diagnoser" on the emergency card (diabetes, epilepsy …), as written; and the language the person speaks.
+    public var cardConditions: String = ""
+    public var language: String = ""
+    /// The person states "Inga kända läkemedelsallergier". Without it and without any entry the card says "Ej ifyllt" — never "none".
+    public var noKnownDrugAllergies: Bool = false
+    public var emergencyContacts: [EmergencyContact] = []
+    /// The doctor's written plan for an allergic reaction, typed off the paper (a rich note), and the paper itself.
+    public var allergyPlan: String = ""
+    public var allergyPlanPaperIDs: [String] = []
+    /// The emergency card may be opened without unlocking the app (the owner's choice; on by default).
+    public var cardOpen: Bool = true
+    /// The card also shows the personnummer (off by default: the card can be read without the lock).
+    public var cardPersonnummer: Bool = false
+    /// The day the person last brought Apple's Medical ID in line with the card, and the card's print that day (`AllergiRules.print`). "" = never.
+    public var medicalIDDay: String = ""
+    public var medicalIDPrint: String = ""
     public init(id: String = newID("person"), meta: Meta = Meta(), name: String = "", born: String = "", sex: String = "", personnummer: String = "",
                 hypersensitivity: String = "", medicinesNow: String = "", listedAtID: String = "", order: Int = 0, doctorTargets: [String: String] = [:],
                 hypersensitivityAt: Date? = nil, hypersensitivityBy: String = "", medicinesNowAt: Date? = nil, medicinesNowBy: String = "", medicineListCheckedDay: String = "",
@@ -136,7 +160,7 @@ public struct Person: Record {
         self.hypersensitivity = hypersensitivity; self.medicinesNow = medicinesNow; self.listedAtID = listedAtID; self.order = order; self.doctorTargets = doctorTargets
         self.hypersensitivityAt = hypersensitivityAt; self.hypersensitivityBy = hypersensitivityBy; self.medicinesNowAt = medicinesNowAt; self.medicinesNowBy = medicinesNowBy
     }
-    enum CodingKeys: String, CodingKey { case id, meta, name, born, sex, personnummer, hypersensitivity, medicinesNow, listedAtID, order, doctorTargets, hypersensitivityAt, hypersensitivityBy, medicinesNowAt, medicinesNowBy, medicineListCheckedDay, dentalPeriodStart, dentalSubscription, exerciseReminder }
+    enum CodingKeys: String, CodingKey { case id, meta, name, born, sex, personnummer, hypersensitivity, medicinesNow, listedAtID, order, doctorTargets, hypersensitivityAt, hypersensitivityBy, medicinesNowAt, medicinesNowBy, medicineListCheckedDay, dentalPeriodStart, dentalSubscription, exerciseReminder, bloodType, bloodTypeSource, implants, importantToKnow, emergencyContacts, cardConditions, language, noKnownDrugAllergies, allergyPlan, allergyPlanPaperIDs, cardOpen, cardPersonnummer, medicalIDDay, medicalIDPrint }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); name = try c.get(.name, ""); born = try c.get(.born, ""); sex = try c.get(.sex, "")
@@ -147,6 +171,12 @@ public struct Person: Record {
         medicineListCheckedDay = try c.get(.medicineListCheckedDay, "")
         dentalPeriodStart = try c.get(.dentalPeriodStart, ""); dentalSubscription = try c.get(.dentalSubscription, false)
         exerciseReminder = try c.get(.exerciseReminder, "")
+        bloodType = try c.get(.bloodType, ""); bloodTypeSource = try c.get(.bloodTypeSource, ""); implants = try c.get(.implants, "")
+        importantToKnow = try c.get(.importantToKnow, ""); emergencyContacts = try c.get(.emergencyContacts, [])
+        cardConditions = try c.get(.cardConditions, ""); language = try c.get(.language, ""); noKnownDrugAllergies = try c.get(.noKnownDrugAllergies, false)
+        allergyPlan = try c.get(.allergyPlan, ""); allergyPlanPaperIDs = try c.get(.allergyPlanPaperIDs, [])
+        cardOpen = try c.get(.cardOpen, true); cardPersonnummer = try c.get(.cardPersonnummer, false)
+        medicalIDDay = try c.get(.medicalIDDay, ""); medicalIDPrint = try c.get(.medicalIDPrint, "")
     }
 }
 
@@ -888,6 +918,97 @@ public struct FormScore: Record {
 
 // MARK: - The whole file
 
+/// Allergier (0.9): one person on the emergency card to call. Lives inside `Person`.
+public struct EmergencyContact: Codable, Equatable, Identifiable {
+    public var id: String
+    public var name: String
+    /// "maka", "son", "granne" — as written.
+    public var relation: String
+    public var phone: String
+    public init(id: String = newID("ice"), name: String = "", relation: String = "", phone: String = "") {
+        self.id = id; self.name = name; self.relation = relation; self.phone = phone
+    }
+    enum CodingKeys: String, CodingKey { case id, name, relation, phone }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.get(.id, newID("ice")); name = try c.get(.name, ""); relation = try c.get(.relation, ""); phone = try c.get(.phone, "")
+    }
+}
+
+/// Allergier (0.9): one hypersensitivity of one person — an allergy, an intolerance or a side effect, kept clearly apart.
+/// Everything is "as stated": by care (`certainty` "dokumenterad") or by the person ("tror"). The app never judges it.
+public struct Allergy: Record {
+    public static let kindName = "Överkänslighet"
+    public var id: String
+    public var meta: Meta
+    /// What it is against, as written ("Penicillin", "Björkpollen").
+    public var substance: String
+    /// An `AllergyCategory` key: mat, lakemedel, pollen, djur, insekt, hud, annat.
+    public var category: String
+    /// An `AllergyType` key: allergi, overkanslighet (other, non-allergic), intolerans, biverkning, okant.
+    public var type: String
+    /// The reaction as seen, in the person's or the doctor's words.
+    public var reaction: String
+    /// Care has called a reaction anaphylaxis (the person ticks it; the app never works it out). Shown first on the card.
+    public var anaphylaxis: Bool
+    /// The substance group exactly as care wrote it ("penicilliner"). The app never widens or infers a group itself.
+    public var group: String
+    /// "bekraftad" (confirmed by care) or "misstankt" (suspected; the person's own statement).
+    public var certainty: String
+    /// Who confirmed it and when, as written / "ÅÅÅÅ" or a day.
+    public var confirmedBy: String
+    public var confirmedDay: String
+    /// First noticed and latest reaction: "ÅÅÅÅ", "ÅÅÅÅ-MM" or a day; "" = not said.
+    public var firstDay: String
+    public var lastReactionDay: String
+    /// "Gäller inte längre": the day it was taken off the list, and why, as written. "" = it applies.
+    public var endedDay: String
+    public var endedWhy: String
+    /// Shown on the emergency card.
+    public var onCard: Bool
+    public var note: String
+    public var paperIDs: [String]
+    public init(id: String = newID("allergy"), meta: Meta = Meta(), substance: String = "", category: String = "annat", type: String = "okant", reaction: String = "",
+                anaphylaxis: Bool = false, group: String = "", certainty: String = "misstankt", confirmedBy: String = "", confirmedDay: String = "", firstDay: String = "", lastReactionDay: String = "",
+                endedDay: String = "", endedWhy: String = "", onCard: Bool = true, note: String = "", paperIDs: [String] = []) {
+        self.id = id; self.meta = meta; self.substance = substance; self.category = category; self.type = type; self.reaction = reaction
+        self.anaphylaxis = anaphylaxis; self.group = group; self.certainty = certainty; self.confirmedBy = confirmedBy; self.confirmedDay = confirmedDay; self.firstDay = firstDay
+        self.lastReactionDay = lastReactionDay; self.endedDay = endedDay; self.endedWhy = endedWhy; self.onCard = onCard; self.note = note; self.paperIDs = paperIDs
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, substance, category, type, reaction, anaphylaxis, group, certainty, confirmedBy, confirmedDay, firstDay, lastReactionDay, endedDay, endedWhy, onCard, note, paperIDs }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); substance = try c.get(.substance, ""); category = try c.get(.category, "annat")
+        type = try c.get(.type, "okant"); reaction = try c.get(.reaction, ""); anaphylaxis = try c.get(.anaphylaxis, false); group = try c.get(.group, ""); certainty = try c.get(.certainty, "misstankt")
+        confirmedBy = try c.get(.confirmedBy, ""); confirmedDay = try c.get(.confirmedDay, ""); firstDay = try c.get(.firstDay, ""); lastReactionDay = try c.get(.lastReactionDay, "")
+        endedDay = try c.get(.endedDay, ""); endedWhy = try c.get(.endedWhy, ""); onCard = try c.get(.onCard, true); note = try c.get(.note, ""); paperIDs = try c.get(.paperIDs, [])
+    }
+}
+
+/// Allergier (0.9): an adrenaline pen (or other emergency medicine the person carries), with the date printed on it.
+public struct RescuePen: Record {
+    public static let kindName = "Adrenalinpenna"
+    public var id: String
+    public var meta: Meta
+    /// Name and strength as printed ("Epipen 300 mikrogram").
+    public var name: String
+    /// "ÅÅÅÅ-MM" as pens print it (good to the end of that month) or a full day.
+    public var expiry: String
+    public var count: Int
+    /// Where it is kept, as written.
+    public var place: String
+    public var note: String
+    public init(id: String = newID("pen"), meta: Meta = Meta(), name: String = "", expiry: String = "", count: Int = 1, place: String = "", note: String = "") {
+        self.id = id; self.meta = meta; self.name = name; self.expiry = expiry; self.count = count; self.place = place; self.note = note
+    }
+    enum CodingKeys: String, CodingKey { case id, meta, name, expiry, count, place, note }
+    public init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id); meta = try c.get(.meta, Meta.unknown); name = try c.get(.name, ""); expiry = try c.get(.expiry, "")
+        count = try c.get(.count, 1); place = try c.get(.place, ""); note = try c.get(.note, "")
+    }
+}
+
 public struct AppData: Codable, Equatable {
     public var people: [Person] = []
     public var papers: [Paper] = []
@@ -913,6 +1034,9 @@ public struct AppData: Codable, Equatable {
     /// 0.8 Sinne: feelings, diary, stress and calm lines; questionnaire totals.
     public var mindNotes: [MindNote] = []
     public var formScores: [FormScore] = []
+    /// 0.9 Allergier: hypersensitivities and adrenaline pens.
+    public var allergies: [Allergy] = []
+    public var pens: [RescuePen] = []
     public var settings = AppSettings()
     /// People whose data was erased on purpose ("Radera en persons uppgifter"). Every device checks this list:
     /// a record for one of these ids is never accepted again, so an old device cannot bring the data back.
@@ -922,13 +1046,13 @@ public struct AppData: Codable, Equatable {
     /// field to anything in here: a device still on an older version then says "Uppdatera den här enheten först"
     /// and does not write the file — it would save it without the fields it does not know.
     public var format = AppData.currentFormat
-    public static let currentFormat = 5   // 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
+    public static let currentFormat = 6   // 0.9: 6 (allergies, pens, the person's emergency-card fields and Medical ID day) · 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
     public init() {}
     /// Entries of the file this version could not read, per list — kept exactly and written back exactly.
     /// (A hand edit, a repair tool, a newer version's change: whatever it was, it is never thrown away.)
     public var unreadable: [String: [JSONValue]] = [:]
     public var unreadableCount: Int { unreadable.values.reduce(0) { $0 + $1.count } }
-    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, painNotes, exercises, mindNotes, formScores, settings, erasedPersonIDs, savedAt, format }
+    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, painNotes, exercises, mindNotes, formScores, allergies, pens, settings, erasedPersonIDs, savedAt, format }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         func list<T: Decodable>(_ key: CodingKeys) throws -> [T] {
@@ -943,6 +1067,7 @@ public struct AppData: Codable, Equatable {
         teeth = try list(.teeth); dentalWorks = try list(.dentalWorks)
         painNotes = try list(.painNotes); exercises = try list(.exercises)
         mindNotes = try list(.mindNotes); formScores = try list(.formScores)
+        allergies = try list(.allergies); pens = try list(.pens)
         // Only the format number can make the whole file unreadable (without it nobody knows which version wrote it).
         settings = (try? c.get(.settings, AppSettings())) ?? AppSettings()
         savedAt = (try? c.get(.savedAt, .distantPast)) ?? .distantPast
@@ -962,6 +1087,7 @@ public struct AppData: Codable, Equatable {
         try list(intakes, .intakes); try list(caseNotes, .caseNotes)
         try list(teeth, .teeth); try list(dentalWorks, .dentalWorks); try list(painNotes, .painNotes); try list(exercises, .exercises)
         try list(mindNotes, .mindNotes); try list(formScores, .formScores)
+        try list(allergies, .allergies); try list(pens, .pens)
         try c.encode(settings, forKey: .settings); try c.encode(erasedPersonIDs, forKey: .erasedPersonIDs)
         try c.encode(savedAt, forKey: .savedAt); try c.encode(format, forKey: .format)
     }
@@ -989,6 +1115,8 @@ public struct AppData: Codable, Equatable {
         out.exercises = mergeRecords(a.exercises, b.exercises)
         out.mindNotes = mergeRecords(a.mindNotes, b.mindNotes)
         out.formScores = mergeRecords(a.formScores, b.formScores)
+        out.allergies = mergeRecords(a.allergies, b.allergies)
+        out.pens = mergeRecords(a.pens, b.pens)
         out.settings = b.settings.modifiedAt > a.settings.modifiedAt ? b.settings : a.settings
         out.erasedPersonIDs = Array(Set(a.erasedPersonIDs).union(b.erasedPersonIDs)).sorted()
         for key in Set(a.unreadable.keys).union(b.unreadable.keys) {
@@ -1008,13 +1136,14 @@ public struct AppData: Codable, Equatable {
                 "timeline": live(timeline), "conditions": live(conditions), "medicines": live(medicines), "ownCare": live(ownCare),
                 "contacts": live(contacts), "letters": live(letters), "forms": live(forms), "intakes": live(intakes), "caseNotes": live(caseNotes),
                 "teeth": live(teeth), "dentalWorks": live(dentalWorks),
-                "painNotes": live(painNotes), "exercises": live(exercises), "mindNotes": live(mindNotes), "formScores": live(formScores)]
+                "painNotes": live(painNotes), "exercises": live(exercises), "mindNotes": live(mindNotes), "formScores": live(formScores),
+                "allergies": live(allergies), "pens": live(pens)]
     }
     public var isEmpty: Bool { counts.values.allSatisfy { $0 == 0 } }
     /// Truly nothing: no record of any kind (not even a removed one), nothing unreadable, nobody erased.
     public var holdsNothing: Bool {
         people.isEmpty && papers.isEmpty && doses.isEmpty && labs.isEmpty && measurements.isEmpty && timeline.isEmpty && conditions.isEmpty
-            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && painNotes.isEmpty && exercises.isEmpty && mindNotes.isEmpty && formScores.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
+            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && painNotes.isEmpty && exercises.isEmpty && mindNotes.isEmpty && formScores.isEmpty && allergies.isEmpty && pens.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
     }
 }
 

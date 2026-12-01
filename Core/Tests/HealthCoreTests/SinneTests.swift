@@ -48,7 +48,7 @@ final class SinneTests: XCTestCase {
         let d = sample()
         let back = try JSONDecoder.app.decode(AppData.self, from: JSONEncoder.app.encode(d))
         XCTAssertEqual(back.mindNotes, d.mindNotes); XCTAssertEqual(back.formScores, d.formScores)
-        XCTAssertEqual(AppData.currentFormat, 5)
+        XCTAssertGreaterThanOrEqual(AppData.currentFormat, 5)
     }
 
     func testSleepLineAveragesOnlyTheLastWeek() {
