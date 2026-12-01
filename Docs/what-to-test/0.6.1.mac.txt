@@ -1,0 +1,8 @@
+AMS Health Mgt 0.6.1 for Mac - what to test (Tandvård fixes)
+1. In the cards Besök and Alla åtgärder, does every date such as 2023-03-20 stand on one line, never broken in two?
+2. Top of Tandvård: are "Lägg till åtgärd" and "Lägg till besök" two full-colour buttons of the same size, side by side under the tiles? Is the small button in the card Besök gone? Does Cmd+N still open "Ny åtgärd"?
+3. In the card Besök click "Lägg till åtgärd" on a visit row: does "Ny åtgärd" open with that visit chosen and "Dag" set to the visit's day?
+4. In "Ny åtgärd" click teeth 14, 15 and 16 on the little chart, then 15 again: does the line say "Gäller: Tänder 14, 16"? Does "Rensa" empty it and say "Gäller: Hela munnen"?
+5. Click the day in "Dag" (it reads like 2026-12-01): does a calendar open right under it?
+6. Does Escape close "Ny åtgärd" the way Avbryt does?
+7. Read Settings > Så fungerar det (Tandvård) and Nyheter 0.6.1: is every sentence true to what you see?
