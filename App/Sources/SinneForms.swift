@@ -87,6 +87,17 @@ struct SinneNoteForm: View {
         }
     }
 
+    /// Mac: the sheet as tall as its rows, so a short form leaves no empty white field under it.
+    private var sheetHeight: CGFloat {
+        let base: CGFloat
+        switch k {
+        case "kansla": base = 470
+        case "dagbok": base = 300
+        default: base = 200
+        }
+        return base + (existing != nil ? 50 : 0) + (isNew && store.data.livePeople.count > 1 ? 50 : 0)
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -132,7 +143,7 @@ struct SinneNoteForm: View {
             .onAppear(perform: load)
         }
         .tint(m.ink(scheme))
-        .macSheetFrame(minWidth: 480, minHeight: k == "dagbok" ? 400 : 320)
+        .macSheetFrame(minWidth: 480, minHeight: sheetHeight)
         .accessibilityIdentifier("sinne-note")
     }
 
@@ -219,9 +230,9 @@ struct SinneFormScoreForm: View {
                                 #endif
                                 .accessibilityIdentifier("sinne-score-total")
                             Stepper("Summa", value: Binding(get: { typedTotal ?? 0 }, set: { totalText = String($0) }), in: 0...(known?.maxTotal ?? 999)).labelsHidden()
+                            if let k = known { Text(verbatim: "av \(k.maxTotal)").foregroundStyle(.secondary).monospacedDigit().fixedSize() }
                         }
                     }
-                    if let k = known { Text(verbatim: "av \(k.maxTotal)").font(.footnote).foregroundStyle(.secondary) }
                     if let t = typedTotal, !SinneRules.totalIsValid(form: formName, total: t) {
                         Text("Summan ryms inte i formuläret.").font(.footnote).foregroundStyle(.secondary)
                     } else if typedTotal == nil {
@@ -248,7 +259,7 @@ struct SinneFormScoreForm: View {
             .onAppear(perform: load)
         }
         .tint(m.ink(scheme))
-        .macSheetFrame(minWidth: 500, minHeight: 520)
+        .macSheetFrame(minWidth: 500, minHeight: (isNew ? 470 : 520) + (isNew && store.data.livePeople.count > 1 ? 50 : 0))
         .accessibilityIdentifier("sinne-score")
     }
 
@@ -403,17 +414,20 @@ struct SinnePrepView: View {
         NavigationStack {
             Form {
                 Section {
-                    Text(verbatim: store.name(of: personID)).foregroundStyle(.secondary)
-                    Text(verbatim: since.lastTalk == nil ? "Senaste 30 dagarna" : "Sedan förra samtalet \(since.fromDay)").font(.headline)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: store.name(of: personID)).font(.headline)
+                        Text(verbatim: since.lastTalk == nil ? "Senaste 30 dagarna" : "Sedan förra samtalet \(since.fromDay)").font(.subheadline).foregroundStyle(.secondary)
+                    }
                     if let n = next {
                         Label { Text(verbatim: "Nästa samtal \(n.day)" + (n.contact.isEmpty ? "" : " · \(n.contact)")) } icon: { Image(systemName: "calendar") }
+                            .font(.subheadline)
                     }
                 }
                 if since.feelings.isEmpty && since.diary.isEmpty {
                     Section { Text("Inget skrivet sedan dess.").foregroundStyle(.secondary) }
                 }
                 if !since.feelings.isEmpty {
-                    Section("Känslor") {
+                    Section {
                         ForEach(since.feelings) { n in
                             VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 8) {
@@ -423,17 +437,17 @@ struct SinnePrepView: View {
                                 if !n.text.isEmpty { Text(verbatim: n.text).font(.subheadline) }
                             }.accessibilityElement(children: .combine)
                         }
-                    }
+                    } header: { sinneHeader("Känslor", "cloud.sun", m.ink(scheme)) }
                 }
                 if !since.diary.isEmpty {
-                    Section("Dagbok") {
+                    Section {
                         ForEach(since.diary) { n in
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(verbatim: n.day).font(.footnote).foregroundStyle(.secondary).monospacedDigit()
                                 Text(verbatim: n.text).font(.subheadline)
                             }.accessibilityElement(children: .combine)
                         }
-                    }
+                    } header: { sinneHeader("Dagbok", "book.closed", m.ink(scheme)) }
                 }
             }
             .formStyle(.grouped).navigationTitle("Inför samtalet")
@@ -467,17 +481,25 @@ struct SinneForCareView: View {
         let groups = SinneRules.scores(store.data, person: personID)
         NavigationStack {
             Form {
-                Section { Text(verbatim: store.name(of: personID)).font(.headline) }
+                Section {
+                    Text(verbatim: store.name(of: personID)).font(.headline)
+                }
                 if groups.isEmpty {
                     Section { Text("Inga formulärsvar inskrivna.").foregroundStyle(.secondary) }
                 }
                 ForEach(groups, id: \.form) { g in
                     Section {
                         ForEach(g.scores) { s in
-                            Text(verbatim: [s.day, SinneRules.totalText(s), s.place].filter { !$0.isEmpty }.joined(separator: " · ")).monospacedDigit()
+                            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                DayText(day: s.day)
+                                Text(verbatim: SinneRules.totalText(s)).monospacedDigit().frame(minWidth: 64, alignment: .leading)
+                                Text(verbatim: s.place).foregroundStyle(.secondary).lineLimit(1)
+                                Spacer(minLength: 0)
+                            }
+                            .accessibilityElement(children: .combine)
                         }
                     } header: {
-                        Text(verbatim: g.form + (KnownForm.of(g.form).map { " · " + $0.about } ?? ""))
+                        sinneHeader(g.form + (KnownForm.of(g.form).map { " · " + $0.about } ?? ""), "list.clipboard", m.ink(scheme))
                     }
                 }
                 Section { } footer: { Text("Summorna står som på pappret. Appen bedömer dem inte.") }
@@ -494,9 +516,15 @@ struct SinneForCareView: View {
             }
         }
         .tint(m.ink(scheme))
-        .macSheetFrame(minWidth: 480, minHeight: 480)
+        .macSheetFrame(minWidth: 480, minHeight: min(640, 190 + CGFloat(max(groups.count, 1)) * 62 + CGFloat(groups.reduce(0) { $0 + $1.scores.count }) * 40))
         .accessibilityIdentifier("sinne-forcare")
     }
+}
+
+/// A section heading in the read-only sheets: Sinne's colour and a symbol, like the card headings on the page.
+private func sinneHeader(_ word: String, _ symbol: String, _ ink: Color) -> some View {
+    Label { Text(verbatim: word) } icon: { Image(systemName: symbol) }
+        .font(.subheadline.weight(.semibold)).foregroundStyle(ink).textCase(nil)
 }
 
 /// What a sheet of the Sinne page shows. One `sheet(item:)` for all of them.
