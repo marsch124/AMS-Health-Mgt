@@ -79,6 +79,48 @@ enum ReadingClient {
         catch { return (.failure(Problem(text: "Svaret gick inte att läsa.")), usage) }
     }
 
+    /// Two photos of one mark (older first) and the fixed comparison form. Built without sending.
+    static func makeCompareRequest(old: Data, new: Data, oldDay: String, newDay: String, key: String) throws -> URLRequest {
+        func block(_ d: Data) -> [String: Any] { ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": d.base64EncodedString()]] }
+        let content: [[String: Any]] = [
+            ["type": "text", "text": "Foto 1:"], block(old),
+            ["type": "text", "text": "Foto 2:"], block(new),
+            ["type": "text", "text": SkinComparePrompt.ask(oldDay: oldDay, newDay: newDay)],
+        ]
+        let body: [String: Any] = [
+            "model": ReadingPrompt.model,
+            "max_tokens": 4_000,
+            "system": SkinComparePrompt.system,
+            "output_config": ["format": ["type": "json_schema", "schema": SkinComparePrompt.schema]],
+            "messages": [["role": "user", "content": content]],
+        ]
+        return try request(body: body, key: key, timeout: 120)
+    }
+
+    /// Sends two skin photos; the reply is checked again on the device (`SkinCompareReply.parse`). Usage is returned even on failure.
+    static func compareSkin(old: Data, new: Data, oldDay: String, newDay: String) async -> (result: Result<SkinCompareReply, Problem>, usage: Usage) {
+        let k = key
+        guard !k.isEmpty else { return (.failure(Problem(text: "Ingen nyckel på den här enheten.")), Usage()) }
+        let data: Data, resp: URLResponse
+        do { (data, resp) = try await URLSession.shared.data(for: try makeCompareRequest(old: old, new: new, oldDay: oldDay, newDay: newDay, key: k)) }
+        catch let e as URLError where e.code == .timedOut { return (.failure(Problem(text: "Det tog för lång tid. Försök igen.")), Usage()) }
+        catch { return (.failure(Problem(text: "Ingen kontakt med tjänsten. Kontrollera internet.")), Usage()) }
+        let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let u = o["usage"] as? [String: Any] ?? [:]
+        let usage = Usage(input: (u["input_tokens"] as? Int ?? 0) + (u["cache_creation_input_tokens"] as? Int ?? 0) + (u["cache_read_input_tokens"] as? Int ?? 0),
+                          output: u["output_tokens"] as? Int ?? 0)
+        let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(status) else { return (.failure(Problem(text: sentence(status: status, body: o))), usage) }
+        switch o["stop_reason"] as? String {
+        case "max_tokens": return (.failure(Problem(text: "Svaret blev för långt och användes inte.")), usage)
+        case "refusal": return (.failure(Problem(text: "Läsaren avböjde att jämföra bilderna.")), usage)
+        default: break
+        }
+        let text = (o["content"] as? [[String: Any]] ?? []).filter { $0["type"] as? String == "text" }.compactMap { $0["text"] as? String }.joined()
+        guard let reply = SkinCompareReply.parse(text) else { return (.failure(Problem(text: "Svaret gick inte att läsa.")), usage) }
+        return (.success(reply), usage)
+    }
+
     private static func request(body: [String: Any], key: String, timeout: TimeInterval) throws -> URLRequest {
         var req = URLRequest(url: endpoint)
         req.httpMethod = "POST"

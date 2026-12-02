@@ -71,6 +71,8 @@
 	<string>Appen läser vikt, blodtryck, vilopuls, HRV, VO2max och sömn från Apple Hälsa för att visa dem över tid. Inget skrivs tillbaka.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Appen skriver ingenting till Apple Hälsa.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Appen använder platsen för att visa dagens UV-index där du är.</string>
 	<key>NSUbiquitousContainers</key>
 	<dict>
 		<key>iCloud.com.schabbauer.AMSHealthMgt</key>

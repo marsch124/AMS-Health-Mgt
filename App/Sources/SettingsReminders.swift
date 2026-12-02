@@ -31,6 +31,14 @@ struct SettingsRemindersSection: View {
                     Text("Påminnelser är avstängda för appen i enhetens inställningar.").font(.footnote).foregroundStyle(.secondary)
                 }
             }
+            Toggle("Stark sol på morgonen", isOn: Binding(get: { store.device.uvMorning }, set: { v in
+                store.device.uvMorning = v
+                Task {
+                    if v && status == .notDetermined { _ = await SummaryNotifier.askPermission(); await load() }
+                    await UVNotifier.reschedule(store)
+                }
+            })).accessibilityIdentifier("reminders-uv")
+            Text("Klockan 08:00 en kort påminnelse när UV-prognosen för din plats är stark. Gäller bara den här enheten.").font(.footnote).foregroundStyle(.secondary)
             Stepper(value: Binding(get: { store.data.settings.boosterNoticeDays }, set: { v in change { $0.boosterNoticeDays = v } }), in: 1...180) {
                 Text("Säg till \(String(store.data.settings.boosterNoticeDays)) dagar innan en påfyllnadsdos")
             }.accessibilityIdentifier("reminders-booster")
