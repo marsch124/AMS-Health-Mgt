@@ -172,7 +172,7 @@ struct SettingsPart: View {
             case "reading": ReadingSettingsSection(); DevicesSettingsSection()
             case "about": SettingsAboutSection()
             // The two guide pictures: the same sections as the real Settings sheet, one after the other.
-            case "trygg": SettingsLockSection(); SettingsCloudSection(); SettingsBackupsSection()
+            case "trygg": SettingsBackupsSection(); SettingsLockSection(); SettingsCloudSection()   // the copies first: the picture must show "Årligt bevis"
             case "paminnelser": SettingsRemindersSection()
             default: Text("Okänd del")
             }
