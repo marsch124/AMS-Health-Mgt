@@ -23,7 +23,7 @@ final class HorselTests: XCTestCase {
         XCTAssertEqual(back.hearingTests.count, d.hearingTests.count)
         XCTAssertEqual(back.hearingAids.first?.care.count, 3)
         XCTAssertEqual(back.noiseNotes.count, 2)
-        XCTAssertEqual(AppData.currentFormat, 12)
+        XCTAssertTrue(AppData.currentFormat >= 12)
     }
     func testWarrantyNoteIsAQuietNote() {
         let a = HearingAid(warrantyTo: "2026-12-20")

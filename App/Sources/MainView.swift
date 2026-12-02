@@ -339,6 +339,7 @@ enum Figures {
             let n = SleepRules.problems(data, person: person, on: true).count
             return n == 0 ? "inga problem inskrivna" : "\(n) problem som pågår"   // the nights are read from Garmin on the page, never here
         case "horsel": let f = HearingRules.figure(data, person: person); return f.isEmpty ? "inget hörseltest än" : f
+        case "ogon": let f = EyeRules.figure(data, person: person); return f.isEmpty ? "inget synprov än" : f
         case "allergier": return AllergiRules.figure(data, person: person)
         case "kostnader": let f = KostnaderRules.figure(data, person: person); return f.isEmpty ? "inga kostnader än" : f
         case "tidslinje": return "\(data.of(data.timeline, person).count) besök"
@@ -366,6 +367,7 @@ struct PartScreen: View {
         case "kost": KostScreen()
         case "somn": SomnScreen()
         case "horsel": HorselScreen()
+        case "ogon": OgonScreen()
         case "allergier": AllergierScreen()
         case "kostnader": KostnaderScreen()
         case "vaccin": VaccinScreen()

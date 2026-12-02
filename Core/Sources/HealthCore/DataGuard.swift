@@ -37,7 +37,7 @@ public enum DataGuard {
             }
         }
         go(&d.people); go(&d.papers); go(&d.doses); go(&d.labs); go(&d.measurements); go(&d.timeline); go(&d.conditions)
-        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes); go(&d.teeth); go(&d.dentalWorks); go(&d.painNotes); go(&d.exercises); go(&d.mindNotes); go(&d.formScores); go(&d.allergies); go(&d.pens); go(&d.payments); go(&d.skinMarks); go(&d.skinPhotos); go(&d.skinFlares); go(&d.sunburns); go(&d.sunscreens); go(&d.meals); go(&d.foodPlans); go(&d.diets); go(&d.sleepProblems); go(&d.snoreNotes); go(&d.sleepAids); go(&d.hearingTests); go(&d.hearingAids); go(&d.earProblems); go(&d.noiseNotes)
+        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes); go(&d.teeth); go(&d.dentalWorks); go(&d.painNotes); go(&d.exercises); go(&d.mindNotes); go(&d.formScores); go(&d.allergies); go(&d.pens); go(&d.payments); go(&d.skinMarks); go(&d.skinPhotos); go(&d.skinFlares); go(&d.sunburns); go(&d.sunscreens); go(&d.meals); go(&d.foodPlans); go(&d.diets); go(&d.sleepProblems); go(&d.snoreNotes); go(&d.sleepAids); go(&d.hearingTests); go(&d.hearingAids); go(&d.earProblems); go(&d.noiseNotes); go(&d.eyeTests); go(&d.glasses); go(&d.eyeProblems); go(&d.screenNotes)
         return (d, changed)
     }
 
@@ -61,7 +61,7 @@ public enum DataGuard {
             }
         }
         go(&d.people); go(&d.papers); go(&d.doses); go(&d.labs); go(&d.measurements); go(&d.timeline); go(&d.conditions)
-        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes); go(&d.teeth); go(&d.dentalWorks); go(&d.painNotes); go(&d.exercises); go(&d.mindNotes); go(&d.formScores); go(&d.allergies); go(&d.pens); go(&d.payments); go(&d.skinMarks); go(&d.skinPhotos); go(&d.skinFlares); go(&d.sunburns); go(&d.sunscreens); go(&d.meals); go(&d.foodPlans); go(&d.diets); go(&d.sleepProblems); go(&d.snoreNotes); go(&d.sleepAids); go(&d.hearingTests); go(&d.hearingAids); go(&d.earProblems); go(&d.noiseNotes)
+        go(&d.medicines); go(&d.ownCare); go(&d.contacts); go(&d.letters); go(&d.forms); go(&d.intakes); go(&d.caseNotes); go(&d.teeth); go(&d.dentalWorks); go(&d.painNotes); go(&d.exercises); go(&d.mindNotes); go(&d.formScores); go(&d.allergies); go(&d.pens); go(&d.payments); go(&d.skinMarks); go(&d.skinPhotos); go(&d.skinFlares); go(&d.sunburns); go(&d.sunscreens); go(&d.meals); go(&d.foodPlans); go(&d.diets); go(&d.sleepProblems); go(&d.snoreNotes); go(&d.sleepAids); go(&d.hearingTests); go(&d.hearingAids); go(&d.earProblems); go(&d.noiseNotes); go(&d.eyeTests); go(&d.glasses); go(&d.eyeProblems); go(&d.screenNotes)
         // Entries this version could not read are checked as raw text: an erased person's are dropped altogether.
         for (key, raws) in d.unreadable {
             let kept = raws.filter { raw in
@@ -104,7 +104,7 @@ public enum DataGuard {
             out[keyPath: path] = list
         }
         go(\.people); go(\.papers); go(\.doses); go(\.labs); go(\.measurements); go(\.timeline); go(\.conditions)
-        go(\.medicines); go(\.ownCare); go(\.contacts); go(\.letters); go(\.forms); go(\.intakes); go(\.caseNotes); go(\.teeth); go(\.dentalWorks); go(\.painNotes); go(\.exercises); go(\.mindNotes); go(\.formScores); go(\.allergies); go(\.pens); go(\.payments); go(\.skinMarks); go(\.skinPhotos); go(\.skinFlares); go(\.sunburns); go(\.sunscreens); go(\.meals); go(\.foodPlans); go(\.diets); go(\.sleepProblems); go(\.snoreNotes); go(\.sleepAids); go(\.hearingTests); go(\.hearingAids); go(\.earProblems); go(\.noiseNotes)
+        go(\.medicines); go(\.ownCare); go(\.contacts); go(\.letters); go(\.forms); go(\.intakes); go(\.caseNotes); go(\.teeth); go(\.dentalWorks); go(\.painNotes); go(\.exercises); go(\.mindNotes); go(\.formScores); go(\.allergies); go(\.pens); go(\.payments); go(\.skinMarks); go(\.skinPhotos); go(\.skinFlares); go(\.sunburns); go(\.sunscreens); go(\.meals); go(\.foodPlans); go(\.diets); go(\.sleepProblems); go(\.snoreNotes); go(\.sleepAids); go(\.hearingTests); go(\.hearingAids); go(\.earProblems); go(\.noiseNotes); go(\.eyeTests); go(\.glasses); go(\.eyeProblems); go(\.screenNotes)
         out.settings.modifiedAt = now
         out.erasedPersonIDs = Array(Set(copy.erasedPersonIDs).union(current.erasedPersonIDs)).sorted()
         out.unreadable = AppData.merged(current, copy).unreadable
