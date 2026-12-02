@@ -108,4 +108,12 @@ final class KvittoTests: XCTestCase {
         let p = try JSONDecoder().decode(Payment.self, from: Data(json.utf8))
         XCTAssertTrue(p.lines.isEmpty); XCTAssertEqual(p.readBy, ""); XCTAssertEqual(AppData.currentFormat, 8)
     }
+
+    func testSplitOfferAndCountsFooter() {
+        XCTAssertFalse(KvittoRules.splitOffer(pages: 1)); XCTAssertTrue(KvittoRules.splitOffer(pages: 3))
+        XCTAssertEqual(KvittoRules.splitLine(pages: 3), "PDF med 3 sidor — läst som ett kvitto.")
+        XCTAssertEqual(KvittoRules.splitButton(pages: 3), "Dela upp i 3 kvitton")
+        XCTAssertTrue(KvittoRules.countsFooter(kind: "apotek", counts: "").hasPrefix("Enligt typ räknas ett apoteksköp"))
+        XCTAssertTrue(KvittoRules.countsFooter(kind: "apotek", counts: "ja").hasPrefix("Appen räknar ungefär."))
+    }
 }

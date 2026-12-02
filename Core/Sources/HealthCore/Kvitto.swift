@@ -227,6 +227,17 @@ public enum KvittoRules {
     }
     public static let duplicateLine = "Det här kvittot finns redan"
 
+    /// A PDF file is read as ONE receipt; with more than one page the review offers to split it into one receipt per page.
+    public static func splitOffer(pages: Int) -> Bool { pages > 1 }
+    public static func splitLine(pages: Int) -> String { "PDF med \(pages) sidor — läst som ett kvitto." }
+    public static func splitButton(pages: Int) -> String { "Dela upp i \(pages) kvitton" }
+
+    /// The line under the "Räknas mot högkostnadsskyddet" picker (purchase form and receipt review share it).
+    public static func countsFooter(kind: String, counts: String) -> String {
+        let byType = counts.isEmpty ? (kind == "apotek" ? "Enligt typ räknas ett apoteksköp mot högkostnadsskyddet för läkemedel." : "Enligt typ räknas en annan kostnad inte.") : ""
+        return [byType, "Appen räknar ungefär. " + KostnaderRules.regionCounts].filter { !$0.isEmpty }.joined(separator: " ")
+    }
+
     /// The receipt photo's name in the papers folder: "2026-12-01 Apotek Hjärtat 245 kr".
     public static func fileTitle(day: String, place: String, amount: Double?) -> String {
         [day, place.trimmingCharacters(in: .whitespaces), amount.map { Sv.kronor($0).replacingOccurrences(of: "\u{00A0}", with: " ") } ?? ""]

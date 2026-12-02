@@ -159,10 +159,7 @@ struct PaymentForm: View {
     }
 
     /// What "Enligt typ" means for the chosen type, and the one sentence that the region has the last word.
-    private var countsFooter: String {
-        let byType = counts.isEmpty ? (kind == "apotek" ? "Enligt typ räknas ett apoteksköp mot högkostnadsskyddet för läkemedel." : "Enligt typ räknas en annan kostnad inte.") : ""
-        return [byType, "Appen räknar ungefär. " + KostnaderRules.regionCounts].filter { !$0.isEmpty }.joined(separator: " ")
-    }
+    private var countsFooter: String { KvittoRules.countsFooter(kind: kind, counts: counts) }
 
     private func load() {
         guard !loaded else { return }
