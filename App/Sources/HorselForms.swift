@@ -85,15 +85,16 @@ private struct EarValuesSection: View {
                     if missing {
                         Text("ej mätt").font(.subheadline).foregroundStyle(.secondary)
                     } else {
-                        Stepper(value: Binding(get: { values[i] }, set: { values[i] = $0 }), in: -10...120, step: 5) {
-                            Text(verbatim: "\(values[i]) dB").monospacedDigit()
-                        }
-                        .accessibilityIdentifier("\(prefix)-\(HearingFrequencies.hz[i])")
+                        Text(verbatim: "\(values[i]) dB").monospacedDigit()
+                        Stepper("", value: Binding(get: { values[i] }, set: { values[i] = $0 }), in: -10...120, step: 5)
+                            .labelsHidden().fixedSize()
+                            .accessibilityIdentifier("\(prefix)-\(HearingFrequencies.hz[i])")
                     }
+                    Text("ej mätt").font(.caption).foregroundStyle(.secondary)
                     Toggle("ej mätt", isOn: Binding(
                         get: { values[i] == HearingTest.missing },
                         set: { values[i] = $0 ? HearingTest.missing : Self.start }))
-                        .fixedSize().accessibilityIdentifier("\(prefix)-missing-\(HearingFrequencies.hz[i])")
+                        .labelsHidden().fixedSize().accessibilityIdentifier("\(prefix)-missing-\(HearingFrequencies.hz[i])")
                 }
             }
         } header: { Text(title) }
