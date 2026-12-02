@@ -1,0 +1,5 @@
+AMS Health Mgt 1.5.4 for iPhone - what to test (småfixar i sömnraden, nya bilder i guiden)
+Dataformatet är oförändrat (13).
+1. Idag: väljer du en person högst upp, handlar sömnraden om just den personen?
+2. Har du inte öppnat Sömn på två dagar: är sömnraden borta i stället för att visa ett gammalt antal?
+3. Inställningar > Hur det fungerar > Sömn: visar bilden kortet "Från Morgonrutinen", och stämmer siffrorna med raderna?
