@@ -44,12 +44,17 @@ struct SightCheckSheet: View {
     @StateObject private var run = SightRun()
     private let m = Modules.module("ogon")
 
-    /// Rough size of one millimetre in points at arm's length: about 153/25.4 on an iPhone Pro (460 pixels per inch, 3x), about 127/25.4 on a MacBook (254 pixels per inch, 2x; an external screen differs).
+    /// Points per millimetre of THIS screen. Mac: the screen's own size in millimetres (it follows the display mode, which changes the points per inch; the built-in 16-inch screen is 127 at the default mode, 96 at the larger-text mode). iPhone: no way to ask the glass, so by pixel density: 460 pixels per inch at 3x = 153 points per inch, 326 at 2x = 163 (an old iPhone SE).
     private var pointsPerMM: CGFloat {
         #if os(iOS)
-        153.0 / 25.4
+        (UIScreen.main.nativeScale >= 3 ? 153.0 : 163.0) / 25.4
         #else
-        127.0 / 25.4
+        if let s = NSScreen.main,
+           let id = s.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID {
+            let mm = CGDisplayScreenSize(id).width
+            if mm > 100 { return s.frame.width / CGFloat(mm) }
+        }
+        return 127.0 / 25.4
         #endif
     }
     private let distanceCM = 40.0

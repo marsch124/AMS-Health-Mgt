@@ -1,0 +1,5 @@
+AMS Health Mgt 1.5.1 for iPhone - what to test (putsrunda efter Ögon)
+Dataformatet är oförändrat (13).
+1. Inställningar > Så fungerar det: har Kost, Hörsel och Ögon nu en riktig bild (dag och natt) med numrerade cirklar, inte en ram med "Bilden kommer"?
+2. Ögon i nattläge: öppna "Ändra synprov" på ett prov. Står Sfär, Cylinder och Axel var och en på en rad, med "ej mätt" och "ingen" läsbara?
+3. Egen synkoll: håll telefonen cirka 40 cm bort. Är den största raden lätt att läsa, och blir raderna rimligt mindre? Håll helst en riktig synprovstavla bredvid och säg hur det stämmer (för stora, för små eller lagom).

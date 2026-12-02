@@ -980,7 +980,12 @@ His answers (2 Dec): all four contents (eye tests with values per eye, glasses a
 - Result screen: visus per eye and `ownCheckNote`; "Spara" stores `SightCheck.test(...)` (source "egen", place "Egen synkoll i appen") through `Store`; Avbryt (Escape) saves nothing. Own checks are marked "Egen synkoll" and are not part of "Ändring sedan första provet".
 
 ### 1.5-D Words and signs
-- What's new 1.5, the part "Ögon" in How it works (its picture `guide-ogon-light/dark` is for the picture round), three signs (Ögonmärke, Egen synkoll, Grå notering i Ögon), colour word "olivgul". No Guide line said that eyes come later, so none was replaced.
+- What's new 1.5, the part "Ögon" in How it works (its picture `guide-ogon-light/dark` came in 1.5.1), three signs (Ögonmärke, Egen synkoll, Grå notering i Ögon), colour word "olivgul". No Guide line said that eyes come later, so none was replaced.
 
 ### 1.5-E Not tried when written
 The letter sizes against a real eye chart at 40 cm on a real iPhone and Mac, printing, the PDF on paper, a real clinic paper.
+
+## 1.5.1 Pictures, night fix, sight-check scale (2026-12-02)
+- Guide pictures `guide-kost`, `guide-horsel`, `guide-ogon` (light + dark) are in the asset catalog, with circles 1–6 in `GuideMarks.json`. Taken from the Mac build (`-uiTesting -sample -person:erik -open:<part> -size:1312x820`, content column only, stitched from `-scroll:0/600/…`, 922 pt wide). Sömn already had its pictures (1.3).
+- `OgonNumberRow` / `OgonAxisRow` (Ögon test form): on iPhone in night mode the value and the "ej mätt"/"ingen" text wrapped one character per line; now tighter spacing, one-line labels, values may shrink (`OgonForms.swift`). The four parts were looked at in night mode on an iPhone 17 Pro: nothing else was broken.
+- Sight-check scale (`SightCheckSheet.pointsPerMM`): Mac = screen width in points / the screen's own width in mm (`CGDisplayScreenSize`), fallback 127/25.4; iPhone = 153 points per inch at 3x (460 ppi), 163 at 2x (326 ppi). Why: points per inch on a Mac follow the display mode (built-in 16-inch: 127 at the default mode, 96.5 at the larger-text mode), so a fixed number was wrong there. iPhone physical size cannot be read, so the 460 ppi figure of the 3x iPhones stands. Not compared with a printed eye chart yet; the sheet still says the size is approximate.

@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5"
+    public static let appVersion = "1.5.1"
     public static let date = "2 december 2026"
 
     // MARK: - How it works
@@ -174,7 +174,7 @@ public enum Guide {
             "Under står ändringen sedan första provet, och en grå notering när nästa kontroll närmar sig.",
             "”Alla synprov” visar optikerns prov först; dina egna har märket ”Egen synkoll”.",
             "”Glasögon och linser”, ”Ögonbesvär” och ”Skärm och vila” är dina egna anteckningar; 20-20-20 är bara en grå rad.",
-            "”Egen synkoll” är en grov bokstavskoll på skärmen; ”Visa för optikern” gör en A4-sida att skriva ut.",
+            "”Egen synkoll” är en grov bokstavskoll på skärmen, med storlek efter din skärm; ”Visa för optikern” gör en A4-sida att skriva ut.",
         ]),
         part("allergier", "Allergier", "allergens.fill", "allergier", [
             "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”, den sista i bärnsten när något saknas.",
@@ -399,6 +399,20 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.1", date: "2 december 2026", intro: "En putsrunda efter Ögon: bilder i guiden för Kost, Hörsel och Ögon, ett trasigt formulär rättat på iPhone i nattläge och en egen synkoll som räknar bokstävernas storlek efter just din skärm. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Bilder i Så fungerar det", [
+                "Före: delarna Kost, Hörsel och Ögon visade bara en ram med ”Bilden kommer”. Nu: en riktig bild av skärmen i dag och natt för var och en, med påhittade värden (Erik och Maria Testsson), och numrerade cirklar som hör till raderna.",
+                "Sömn hade redan sina bilder sedan 1.3.",
+            ]),
+            ReleaseGroup("Ändrat", [
+                "Före: bokstävernas storlek i ”Egen synkoll” räknades med fasta tal, 153 punkter per tum på iPhone och 127 på Mac. Nu: på Mac läser appen skärmens verkliga storlek och räknar efter den, så rätt storlek hålls även om du ändrar skärmens läge (på den här Macen är det 127 i standardläget men 96 i läget med större text). På iPhone är det 153 för skärmar med 460 pixlar per tum och 163 för äldre med 326.",
+                "Storleken är fortfarande ungefärlig och gäller 40 cm; jämförelse med en riktig synprovstavla har ännu inte gjorts.",
+            ]),
+            ReleaseGroup("Rättat", [
+                "Före: i formuläret ”Ändra synprov” på iPhone (nattläge) bröts värdena i raderna Sfär, Cylinder och Axel ett tecken per rad, och ”ej mätt” och ”ingen” likaså. Nu: varje rad står på en rad, med tätare avstånd och värden som kan krympa.",
+                "Kontrollerat i nattläge på iPhone: Ögon, Hörsel, Sömn och Kost (överst och nederst), samt formuläret för synprov och sidan Egen synkoll. Inget annat var trasigt.",
+            ]),
+        ]),
         Release(version: "1.5", date: "2 december 2026", intro: "En ny del: Ögon. Dina synprov med värden per öga, glasögon och linser med skötsel, ögonbesvär, skärmdagar och vila, en egen synkoll med bokstäver på skärmen och en sida för optikern. Dataformatet är nu 13, så uppdatera BÅDA enheterna till 1.5 innan du skriver något i Ögon.", groups: [
             ReleaseGroup("Ny del: Ögon", [
                 "Före: Ögon fanns bara i planen för senare delar. Nu: ett eget band i olivgul som öppnar en egen sida.",

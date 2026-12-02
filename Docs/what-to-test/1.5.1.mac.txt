@@ -1,0 +1,5 @@
+AMS Health Mgt 1.5.1 for Mac - what to test (putsrunda efter Ögon)
+Dataformatet är oförändrat (13).
+1. Inställningar > Så fungerar det: har Kost, Hörsel och Ögon nu en riktig bild (dag och natt) med numrerade cirklar, inte en ram med "Bilden kommer"? Öppnar ett klick på bilden den större?
+2. Egen synkoll: bokstävernas storlek räknas nu efter skärmens verkliga storlek. Byt skärmläge i Systeminställningar > Skärmar och öppna kollen igen: är bokstäverna ungefär lika stora i millimeter (mät med linjal)?
+3. Jämför första raden med en riktig synprovstavla eller en linjal på 40 cm avstånd och säg hur det stämmer.
