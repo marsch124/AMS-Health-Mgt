@@ -136,3 +136,8 @@ All are sheets for Erik with the sample data; combine with `-open:hud`. `-zone:s
 | `-show:kostPlan` | "Ny version av planen", starting from Erik's plan in force |
 | `-show:kostDiet` | "Ändra ordination" (Lågfodmap, dietist) |
 | `-show:kostDoctor` | "Visa för dietisten" for Erik; with `-kostPDF:/path/file.pdf` the PDF is also written there |
+| `-show:somnProblem` | "Ändra problem" (Erik: Vaknar på natten, since 150 days) |
+| `-show:somnSnore` | "Ändra anteckning" (Erik's loud snoring, noticed by Maria) |
+| `-show:somnAid` | "Ändra hjälpmedel" (Erik's mouthguard, helped a little) |
+| `-show:somnDoctor` | "Visa för läkaren" for Erik with the eight invented nights; with `-somnPDF:/path/file.pdf` the PDF is also written there |
+| `-show:somnGoal` | "Mitt mål" (7 tim, 15-minute steps) |
