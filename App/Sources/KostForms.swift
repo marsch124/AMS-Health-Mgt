@@ -90,6 +90,10 @@ struct MealForm: View {
     @State private var text = ""
     @State private var plan = ""
     @State private var symptoms = Set<String>()
+    @ObservedObject private var engine = ImportEngine.shared
+    @State private var askRead = false
+    @State private var reading = false
+    @State private var readProblem: String?
     @State private var note = ""
 
     private var isNew: Bool { existing == nil }
@@ -147,6 +151,24 @@ struct MealForm: View {
                         KostPhotoButton(person: e.meta.personID, mealID: e.id) { saved in
                             var m = live ?? e; m.file = saved.file; m.sha256 = saved.sha256
                             store.put(m, in: \.meals)
+                        }
+                        if let m = live, !m.file.isEmpty, KostPhotos.canRead(engine) {
+                            Button {
+                                askRead = true
+                            } label: { Label(reading ? "Claude läser …" : "Läs fotot med Claude", systemImage: "text.viewfinder") }
+                                .disabled(reading).accessibilityIdentifier("kost-mealform-read")
+                                .confirmationDialog("Läs fotot med Claude?", isPresented: $askRead, titleVisibility: .visible) {
+                                    Button("Läs fotot") {
+                                        reading = true; readProblem = nil
+                                        Task {
+                                            let r = await KostPhotos.read(m, store: store)
+                                            reading = false
+                                            if case .failure(let p) = r { readProblem = p.text }
+                                        }
+                                    }
+                                    Button("Avbryt", role: .cancel) {}
+                                } message: { Text(KostPhotos.costLine + " Fotot och dina matplansrader skickas till Claude.") }
+                            if let readProblem { Text(readProblem).font(.footnote).foregroundStyle(.secondary) }
                         }
                     } header: { Text("Foto") } footer: {
                         Text("Fotot stannar i appen. Claude kan lista vad som syns och jämföra med din plan, om du ber om det; du ser kostnaden först.")

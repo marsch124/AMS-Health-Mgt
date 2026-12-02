@@ -1,0 +1,16 @@
+AMS Health Mgt 1.2 for iPhone - what to test (ny del: Kost)
+Först: dataformatet är nytt (10). Uppdatera BÅDA enheterna till 1.2 innan du skriver något i Kost. En enhet med 1.1 visar allt men sparar inget.
+1. Står ett nytt band "Kost" i himmelsblått på första skärmen? Tryck på det. Står tre rutor överst och knapparna "Ny måltid" och "Min matplan" lika stora?
+2. "Min matplan": skriv två eller tre egna rader och Spara. Står de på kortet "Min matplan" med "Gäller sedan"?
+3. "Ändra planen", ändra en rad, Spara. Står "Tidigare planer · 1" och öppnar den gamla versionen?
+4. "Ny måltid": välj frukost, skriv några ord, välj "Enligt min plan" och en eller två symtomknappar (till exempel "Sug efter socker"). Spara. Står måltiden i Dagbok, och raden "Det jag skrivit efter maten"?
+5. Skriv en måltid med "Utanför min plan". Har den INGEN färg och står ingen räkning av dagar någonstans?
+6. Öppna måltiden och tryck "Ta foto". Öppnas kameran? Ta ett foto av en tallrik, "Använd foto". Står en liten bild på raden?
+7. Om en nyckel för Claude är inlagd: be Claude läsa fotot. Står kostnaden innan något skickas? Står sedan vad som syns, och "stämmer", "stämmer inte" eller "kan inte ses" vid varje planrad, med raden om att det inte är en bedömning?
+8. Öppna appen Bilder. Finns fotona INTE där?
+9. Kortet "Big 12S": tryck på de tre knapparna. Öppnas din Big 12S-app? Utan appen: står "Big 12S är inte installerad på den här enheten"?
+10. "Ny ordination" (till exempel Lågfodmap, dietist) och "Ny vikt". Står de på sina kort? Står kosttillskott och näringsvärden som du skrivit in i Läkemedel och Blodvärden?
+11. Under Vikt: står en rad "Vatten idag" om Garmin är inlagd? (Den är inte prövad mot Garmin än; står ingenting är det också rätt.)
+12. "Visa för dietisten": står planen, ordinationen, tillskott, värden, vikt och de senaste 14 dagarna? Ger "Skriv ut" en sida och "Dela som PDF" en fil?
+13. Står Kost INTE på raden Idag på första skärmen, vad du än skrivit?
+14. Läs Så fungerar det (Kost), Tecken i appen och Nyheter 1.2: är varje mening sann mot det du ser?

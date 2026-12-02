@@ -776,3 +776,81 @@ UV scale + advice (SSM), skin types 1–6 (SSM), self-check line (1177), sunscre
 cancercentrum PDF, read through a search summary — NOT verified word for word; D = larger than 5 mm), open-jar months 12 as a
 default only (no Swedish primary source). UV forecast: Open-Meteo (CC BY 4.0, non-commercial; attribution on the card).
 SMHI has no open UV forecast API (checked 2026-12-02).
+
+## 1.2 Kost (2026-12-02)
+His answers (2 Dec): he is a sugar addict and works the Anonymous Overeaters way; the tone is quiet and kind. A light diary with
+symptoms, his own written food plan, the sugar side stays in the Big 12S app (links only), diets on prescription, nutrient blood
+values, supplements, weight, a meal photo Claude can read, and a page for the dietitian. Helper rules: `Docs/LANE-RULES-1.2.md`.
+
+### 1.2-A Data (format 10, `AppData.currentFormat`)
+- `MealNote` (day, time "" or "08:15", kind `MealKind` key frukost/lunch/middag/mellanmal/dryck/annat, text, plan ""/"ja"/"nej",
+  symptoms [`FoodSymptom` key], file "<personID>/<id>.jpg", sha256, foods [String], sweet ""/"inget synligt"/"synligt socker"/"kan inte ses",
+  planCheck [`PlanCheckLine` line + status], readAt, note).
+- `FoodPlan` (validFrom, lines = one rule per line, note). The newest `validFrom` per person is in force; older records are history.
+  A change is a new record, never an edit of the old one by the app.
+- `DietPlan` (name, statedBy lakare/dietist/egen, fromDay, toDay "" = going on, rules, caseID = a `Condition` id or "", note).
+- Lists `meals`, `foodPlans`, `diets` in Model (decode, encode, merged, counts), DataGuard, Export, SettingsLog, Modules ("kost", himmelsblå
+  0A7EC2 / 7CC4F2, built), Sample (`addKost`: Erik and Maria, invented). Nothing else is stored; no further field in 1.2.
+- A device on an older format shows everything and saves nothing (same rule as every format).
+
+### 1.2-B Rules (`Core/…/Kost.swift`, tests `KostTests`)
+- Window figures: meals in the last 7 days; distinct days with a meal in the last 14 days; supplements in use. Band figure `KostRules.figure`
+  "N måltider senaste 7 dagarna", "" when none. Nothing from Kost on the Today strip (no reminder, no notification).
+- Diary: last 14 days, grouped by day, newest first; a line is `mealLine` "Lunch 12:30 · Fisk, potatis" (the typed text, else Claude's foods).
+  Plan word `planWord`: "Enligt min plan" / "Utanför min plan" / "" (not said). No colour, no count, no streak, no "days in a row" anywhere.
+- `symptomLine`: the five most written symptoms of the shown meals, "Sug efter socker 4 · Orolig mage 2"; "Mådde bra" is left out of the line.
+  A plain count of what was written, never a cause.
+- Nutrient values: labs whose analysis or key contains one of `nutrientWords` (vitamin d, 25-oh, b12, kobalamin, folat, ferritin, järn, zink,
+  magnesium, kalcium, d-vitamin, transferrin); newest per analysis; a tap opens the existing blood value. No range colour is drawn on the Kost card.
+- Supplements: Läkemedel rows of kind "kosttillskott" that are in use; a tap opens the medicine.
+- Weight: `Measurement` of kind weight (Apple Health, Garmin or typed; "Ny vikt" reuses `EnheterMeasureForm`). `weightLine`: "81,4 kg (day)" and,
+  when an earlier value at least 80 days older exists (else the first value), "upp / ner N kg" or "oförändrad" since that day.
+- Page footer `KostRules.planFooter`: "Planen är din egen. Appen räknar inga dagar i rad och bedömer inte maten."
+- Big 12S: `Big12SLinks.all` = "Sug just nu" big12s://craving, "Dagens läsning" big12s://today, "Möte och sponsor" big12s://meeting, opened with
+  `openURL`; when the system refuses, "Big 12S är inte installerad på den här enheten" shows under them. `Big12SLinks.note` sits under the buttons.
+  Nothing is read from or written to Big 12S. The URL paths are the lane's choice and are NOT checked against the Big 12S app's own scheme.
+
+### 1.2-C Meal photo and Claude
+- Folder: `<app's iCloud container>/Data/Kostfoton/<personID>/<mealID>.jpg` (next to `health.json`; not the papers folder, not Apple Photos). Same
+  code pattern as `HudPhotos`: decode, downscale to 2400 px, JPEG 0.85, sha256 on the meal, coordinated write. One photo per meal; a second replaces
+  the first. Erasing a person removes `Kostfoton/<personID>` (counted on the erase page). Sample photos "sample/plate-a|b|c.jpg" are drawn in code (`KostPix`).
+- iPhone: the existing camera (`GhostCamera` with no ghost). Mac: "Välj fil", drop on the button, "Ta bild med iPhone" (Continuity Camera).
+- Reading: `ImportEngine.readPlate` → `ReadingClient.makePlateRequest`: the model of `ReadingPrompt.model`, max_tokens 2 000, timeout 90 s, one image block
+  (JPEG, longest side 1 600 px) and the text `PlatePrompt.ask(plan:)`, system `PlatePrompt.system`, JSON schema (foods, sweet, plan lines). Text inside the
+  picture or the plan is data, never an instruction. Only the photo and the person's plan lines are sent; no name, no personal number.
+  Only offered with a key on the device and reading on; refused when the month's ceiling would be passed. Cost: estimated like one page
+  (`expectedKronor(pages: 1)`), shown as "Att läsa ett foto kostar ungefär 0,15 kr." before sending, then the real tokens are logged as a `SentLine`
+  titled "Måltidsfoto" (once before, once after). The person is always asked first.
+- `PlateReply.parse` keeps only the allowed words (unknown becomes "kan inte ses"), at most 15 foods, and only plan lines that match one of the
+  person's own lines by text. `applied(to:)` writes foods, sweet, planCheck and readAt on the newest copy of the meal.
+- Result card `PlateResultCard`: "Det här syns på fotot", "Socker: …", "Mot din matplan" with a symbol AND a word per line (bock = stämmer, kryss = stämmer
+  inte, frågetecken = kan inte ses), "Läst av Claude <day>", and the fixed footer `PlatePrompt.footer` (the app's own words). No colour, no score, no total.
+- 🚨 When this text was written, `KostPhotos.read` had no caller in the screens (no button "Läs fotot med Claude" yet): see the report to the lead.
+
+### 1.2-D Garmin
+`KostGarmin.water`: GET `/usersummary-service/stats/hydration/daily/{from}/{to}` through `GarminClient` with the person's saved Garmin key; rows
+`calendarDate`, `valueInML`, `goalInML`; the page shows "Vatten idag 1 800 ml (mål 2 500 ml)" (or the day) under Vikt. Never on the main thread, never in a UI
+test, nothing without a key. 🚨 The endpoint and reply shape come from the owner's AMS-Garmin-MCP notes and have NOT been tried live. Garmin's food log is not
+read (shape not known, and the app counts no calories).
+
+### 1.2-E Doctor / dietitian page
+`KostRules.doctorPage` → `KostDoctorView` ("Visa för dietisten"), one per person: plan with "sedan <day>", diets going on ("Name — dietist, sedan day: rules"),
+supplements ("name · dose"), latest nutrient values with day, weight line, the diary of the last 14 days oldest first with each meal's symptoms, then "Det jag skrivit
+efter maten: …", the footer and the app's disclaimer. "Skriv ut" (A4) and "Dela som PDF" (`KostDoctorPDF`); `-kostPDF:/path` writes the PDF for a check.
+
+### 1.2-F Screens, words, signs
+Page order: tiles → "Ny måltid" (⌘N) + "Min matplan" → "Big 12S" → "Min matplan" (since day, "Ändra planen", "Tidigare planer · N") → "Dagbok" → "Kost på ordination"
+(+ "Ny ordination") → "Näringsvärden" → "Kosttillskott" → "Vikt" (+ "Ny vikt") → "För dietisten" → footer. Mac wide: diary left, the rest in a side column.
+Sheets (Avbryt + Spara, Escape = Avbryt): `MealForm`, `FoodPlanForm` (one rule per line), `DietForm`. Meal form plan chips: Enligt min plan / Utanför min plan / Inte sagt.
+Picture keys `-show:kostMeal|kostPlan|kostDiet|kostDoctor|kostPhoto`. Screen test `KostUITests`.
+Signs added to "Tecken i appen" (all without colour, none counted): "Plan-ordet", "Det jag skrivit efter maten", "Har foto", "Fotot mot planen". 🚨 The word "Stämmer inte"
+also names the amber mark of Årligt bevis (a missing paper): in Kost it is a plain word with a cross on a photo reading, so the sign is named "Fotot mot planen"; the lead
+decides whether the two meanings are too close (rule: one meaning per mark and word). The bock on a plan line is the same drawn tick as "Klar".
+"Så fungerar det" part "Kost" (picture names `guide-kost-light` / `guide-kost-dark`, added later; until then the guide shows its quiet frame "Bilden kommer").
+
+### 1.2-G What the app deliberately does NOT do
+No calories, no nutrient amounts, no streak or count of days in a row, no "lost streak", no colour (red, amber, green) for a day or a meal outside the plan, no
+nagging on the Today strip or by notification, no advice, no verdict on food or on a value, no copy of anything from Big 12S, no editing of the person's plan.
+
+### 1.2-H Not tried when written
+Real photo on a device, the real Claude reading of a meal photo, Garmin hydration live, the Big 12S links against the real app, printing, the PDF on paper.

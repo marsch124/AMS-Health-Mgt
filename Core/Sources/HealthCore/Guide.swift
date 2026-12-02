@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.1"
+    public static let appVersion = "1.2"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -143,6 +143,14 @@ public enum Guide {
             "Tryck på ett märke för fotona sida vid sida; ”Ta nytt foto” på iPhone visar förra fotot svagt över kameran.",
             "”Jämför med Claude” beskriver vad som skiljer två foton och går igenom A till E; det är aldrig en bedömning.",
             "”Sol” har din hudtyp, solbrännor och solskydd; ”Visa för hudläkaren” samlar allt på en sida att skriva ut.",
+        ]),
+        part("kost", "Kost", "fork.knife", "kost", [
+            "Tre rutor överst: ”måltider, 7 dagar”, ”dagar skrivna, 14 dagar” och ”kosttillskott”; på Idag står aldrig något från Kost.",
+            "Två knappar: ”Ny måltid” med dag, tid, slag, några ord, plan, symtom och foto, och ”Min matplan” med dina egna rader.",
+            "Kortet ”Big 12S” har tre länkar som öppnar din egen Big 12S-app; inget kopieras hit.",
+            "”Dagbok” visar de senaste 14 dagarna, och raden ”Det jag skrivit efter maten” räknar bara det du själv skrev.",
+            "Ett foto läser Claude bara när du ber om det: vad som syns, och ”stämmer”, ”stämmer inte” eller ”kan inte ses” per planrad.",
+            "Längre ner: ”Kost på ordination”, ”Näringsvärden”, ”Kosttillskott”, ”Vikt” och ”Visa för dietisten” att skriva ut.",
         ]),
         part("allergier", "Allergier", "allergens.fill", "allergier", [
             "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”, den sista i bärnsten när något saknas.",
@@ -324,6 +332,11 @@ public enum Guide {
         out.append(Sign(kind: .mark, symbol: "square", dayHex: nil, nightHex: nil, name: "Valt ställe (hudkartan)", meaning: "På hudkartan: ställe med tjock ram. Dess märken står under kartan.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "camera.filters", dayHex: nil, nightHex: nil, name: "Spöke", meaning: "I kameran på iPhone: förra fotot av märket, svagt ovanpå, så att du tar det nya från samma håll.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "printer", dayHex: nil, nightHex: nil, name: "Skriv ut", meaning: "Skriver ut sidan på A4; på Mac kan du också spara den som PDF.", mark: nil))
+        // 1.2 Kost: quiet signs. Nothing here has a colour, and none is counted.
+        out.append(Sign(kind: .mark, symbol: "list.bullet.clipboard", dayHex: nil, nightHex: nil, name: "Plan-ordet", meaning: "På en måltid: ”Enligt min plan” eller ”Utanför min plan”, som du själv valde. Det har ingen färg och räknas aldrig.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "tag", dayHex: nil, nightHex: nil, name: "Det jag skrivit efter maten", meaning: "Små knappar med ord för det du själv kände, som ”Orolig mage” och ”Mådde bra”. Appen säger aldrig att maten orsakade något.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "photo", dayHex: nil, nightHex: nil, name: "Har foto", meaning: "En liten bild på en måltid i dagboken: den har ett foto, som bara ligger i appen.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "checkmark", dayHex: nil, nightHex: nil, name: "Fotot mot planen", meaning: "Efter att Claude läst ett foto: en bock, ett kryss eller ett frågetecken med sitt ord (stämmer, stämmer inte, kan inte ses) vid varje planrad. Ingen färg, ingen poäng.", mark: nil))
         out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
         return out
@@ -350,6 +363,75 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.2", date: "2 december 2026", intro: "En ny del: Kost. En lätt matdagbok, din egen matplan, länkar till din Big 12S-app, kost på ordination, näringsvärden, kosttillskott och vikt, och en sida för dietisten. Dataformatet är nu 10, så uppdatera BÅDA enheterna till 1.2 innan du skriver något i Kost.", groups: [
+            ReleaseGroup("Ny del: Kost", [
+                "Före: Kost fanns bara i planen för senare delar. Nu: ett eget band i himmelsblått som öppnar en egen sida.",
+                "Sidan har tre rutor överst: måltider de senaste 7 dagarna, dagar skrivna de senaste 14 och antal kosttillskott.",
+                "Två knappar i full färg: ”Ny måltid” (⌘N på Mac) och ”Min matplan”.",
+                "Allt i Kost hör till en person; med ”Vi två” visas båda, med namnet vid varje kort.",
+                "Bandet visar bara ”N måltider senaste 7 dagarna”, och inget alls när du inte skrivit något.",
+            ]),
+            ReleaseGroup("Dagbok", [
+                "En måltid har dag, klockslag (valfritt), slag (frukost, lunch, middag, mellanmål, dryck eller annat) och några ord om vad det var.",
+                "Du kan välja ”Enligt min plan” eller ”Utanför min plan”, eller låta bli. Valet är bara ord, utan färg och utan räkning.",
+                "Symtom väljs med knappar: sug efter socker, orolig mage, uppsvälld, trött efteråt, huvudvärk, hudbesvär, stressad och mådde bra.",
+                "Dagboken visar de senaste 14 dagarna, grupperade per dag, med en liten bild när måltiden har foto; tryck på en rad för att ändra den.",
+                "Under rubriken står ”Det jag skrivit efter maten”: en rad som räknar de symtom du skrev, till exempel ”Sug efter socker 4”. ”Mådde bra” räknas inte med där.",
+                "Appen säger aldrig att en måltid orsakade ett symtom, och bedömer aldrig maten.",
+            ]),
+            ReleaseGroup("Min matplan", [
+                "Du skriver din egen matplan med dina egna ord, en regel på varje rad, och dagen den gäller från.",
+                "”Ändra planen” sparar en ny version; den gamla finns kvar under ”Tidigare planer” och kan öppnas.",
+                "Den nyaste versionen är den som gäller. Appen ändrar, bedömer eller ”förbättrar” aldrig planen.",
+            ]),
+            ReleaseGroup("Big 12S", [
+                "Kortet ”Big 12S” har tre knappar: ”Sug just nu”, ”Dagens läsning” och ”Möte och sponsor”.",
+                "De öppnar din egen app Big 12S. Finns den inte på enheten står ”Big 12S är inte installerad på den här enheten”.",
+                "Inget kopieras från Big 12S till Hälsa. Läsning, möten, sponsor och sug bor kvar där.",
+            ]),
+            ReleaseGroup("Kost på ordination", [
+                "En kost som en läkare eller dietist har sagt, till exempel lågfodmap eller glutenfritt: namn, vem som sagt det (läkare, dietist eller egen anteckning), från dag och till dag.",
+                "Du skriver vad det betyder i praktiken, med läkarens eller dietistens ord, och kan koppla det till ett hälsoärende.",
+                "En kost utan slutdag står som pågående.",
+            ]),
+            ReleaseGroup("Näringsvärden, kosttillskott och vikt", [
+                "Näringsvärden är de blodvärden som gäller näring, som D-vitamin, B12, folat, ferritin, järn, zink, magnesium och kalcium; senaste värdet per analys.",
+                "Tryck på ett värde för att öppna det vanliga blodvärdet. Inget värde får färg här, och appen säger inte om det är bra eller dåligt.",
+                "Kosttillskott är läkemedlen du själv skrivit in som ”Kosttillskott” och som används nu; tryck för att öppna läkemedlet.",
+                "Vikt visar senaste vikten med dag och hur den ändrats sedan ungefär tre månader, eller sedan första värdet. Vikten kommer från Apple Hälsa, Garmin eller det du skriver in.",
+                "”Ny vikt” öppnar samma formulär som under Kondition och kropp.",
+                "Om en Garmin-nyckel är inlagd kan en rad ”Vatten idag … ml” visas under Vikt. Den är byggd efter Garmins beskrivning men inte prövad mot Garmin än; utan nyckel eller svar står ingenting.",
+            ]),
+            ReleaseGroup("Foto på måltiden", [
+                "En sparad måltid kan få ett foto: på iPhone tar du det med kameran, på Mac väljer du en bildfil, drar en bild till knappen eller tar bilden med iPhone.",
+                "Fotot sparas bara i appen, i appens egen iCloud-mapp bakom låset; det hamnar aldrig i Bilder och aldrig i pappersmappen.",
+                "Du kan be Claude läsa fotot. Appen säger vad det ungefär kostar (cirka 0,15 kr) och frågar innan något skickas.",
+                "Då skickas bara fotot och raderna i din matplan, aldrig namn eller personnummer.",
+                "Svaret är en kort lista över vad som syns, ett ord om synligt socker (inget synligt, synligt socker eller kan inte ses) och, per rad i din plan, ”stämmer”, ”stämmer inte” eller ”kan inte ses”.",
+                "Claude säger ”kan inte ses” när det inte går att veta, till exempel vad som finns i en sås. Orden har ingen färg, ingen poäng och ingen dom över dig.",
+                "Under varje läsning står alltid appens egna rad: Claude säger bara vad som syns på fotot, det är ingen bedömning av dig eller maten, och inget kostråd.",
+                "Läsningen finns bara när en nyckel för Claude är inlagd och läsning med Claude är på. Den räknas mot månadens tak som all annan läsning och loggas som ”Måltidsfoto”.",
+            ]),
+            ReleaseGroup("Visa för dietisten", [
+                "En sida per person: din matplan med dagen den gäller från, kost på ordination som pågår, kosttillskott, näringsvärden, vikt och dagboken de senaste 14 dagarna.",
+                "Sist på sidan står raden med symtomen du själv skrev.",
+                "”Skriv ut” gör en A4-sida, och ”Dela som PDF” ger en fil.",
+            ]),
+            ReleaseGroup("Det här gör appen medvetet inte", [
+                "Den räknar inga kalorier och visar inga näringsmängder.",
+                "Den räknar inga dagar i rad och visar aldrig ”bruten serie”.",
+                "En dag utanför planen får ingen färg och ingen räkning; det står bara ett vanligt ord på måltiden.",
+                "Inget i Kost är rött eller bärnstensfärgat. Bärnsten betyder fortfarande bara ”något saknas” och rött bara ”Försenad”.",
+                "Idag-raden på första skärmen påminner aldrig om Kost: ingen påminnelse och ingen notis.",
+                "Den ger inga kostråd och säger aldrig om en måltid var bra eller dålig.",
+            ]),
+            ReleaseGroup("Övrigt", [
+                "Fyra nya tecken under Tecken i appen: ”Plan-ordet”, ”Det jag skrivit efter maten”, ”Har foto” och ”Fotot mot planen”.",
+                "Ett nytt avsnitt ”Kost” i Så fungerar det.",
+                "Dina måltidsfoton tas bort när du raderar personen.",
+                "Dataformatet är nu 10. En enhet med en äldre version visar allt men sparar inget förrän den är uppdaterad.",
+            ]),
+        ]),
         Release(version: "1.1", date: "2 december 2026", intro: "En ny del: Hud. Följ födelsemärken med foton över tid, skriv in hudbesvär, och håll koll på solen: UV-index idag, solbrännor, hudtyp och solskydd. Dataformatet är nu 9, så uppdatera BÅDA enheterna till 1.1 innan du skriver något i Hud.", groups: [
             ReleaseGroup("Ny del: Hud", [
                 "Före: Hud fanns bara i planen för senare delar. Nu: ett eget band i terrakotta, före Dokument, som öppnar en egen sida.",

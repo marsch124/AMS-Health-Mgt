@@ -14,6 +14,7 @@ struct KostScreen: View {
     @State private var showHistory = false
     @State private var width: CGFloat = 390
     @State private var bigMissing = false
+    @State private var waterLine: String?
     private let m = Modules.module("kost")
 
     private var macWide: Bool { MacColumns<EmptyView, EmptyView>.sideBySide(width) }
@@ -46,6 +47,12 @@ struct KostScreen: View {
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .pictureScroll()
+        .task {
+            if let first = shownPeople.first {
+                let days = await KostGarmin.water(person: first.id, days: 3)
+                waterLine = KostGarmin.line(days)
+            }
+        }
         .navigationTitle("Kost")
         .sheet(item: $sheet) { sheetView($0) }
         .accessibilityIdentifier("kost-screen")
@@ -242,7 +249,7 @@ struct KostScreen: View {
                         if !sub.isEmpty { Text(verbatim: sub).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading) }
                     }
                     Spacer(minLength: 0)
-                    if !meal.file.isEmpty { Image(systemName: "camera").font(.footnote).foregroundStyle(.secondary).accessibilityLabel("Har foto") }
+                    if !meal.file.isEmpty { KostPhotoView(meal: meal).frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: 6)).accessibilityLabel("Har foto") }
                     Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary).accessibilityHidden(true)
                 }
                 .frame(minHeight: 44).contentShape(Rectangle())
@@ -331,6 +338,7 @@ struct KostScreen: View {
         VaccinCard(module: m, symbol: "scalemass", title: titled("Vikt", p), titleID: "kost-weight-\(p.id)") {
             VStack(alignment: .leading, spacing: 8) {
                 Text(verbatim: KostRules.weightLine(store.data, person: p.id)).font(.subheadline).accessibilityIdentifier("kost-weightline-\(p.id)")
+                if let waterLine { Text(verbatim: waterLine).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("kost-water-\(p.id)") }
                 HStack { SmallButton(word: "Ny vikt", module: m, symbol: "plus") { sheet = .weight(p.id) }.accessibilityIdentifier("kost-add-weight-\(p.id)"); Spacer(minLength: 0) }
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(12)

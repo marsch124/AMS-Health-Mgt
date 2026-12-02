@@ -1,0 +1,15 @@
+AMS Health Mgt 1.2 for Mac - what to test (ny del: Kost)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (10): uppdatera BÅDA enheterna till 1.2 innan du skriver något i Kost. En enhet med 1.1 visar allt men sparar inget.
+1. Står ett nytt band "Kost" i himmelsblått på första skärmen? Öppna det. Står tre rutor överst och två lika stora knappar, "Ny måltid" och "Min matplan"? Är dagboken till vänster och planen med Big 12S i en kolumn till höger?
+2. "Min matplan": skriv två eller tre egna rader och Spara. Står de på kortet "Min matplan" med "Gäller sedan"?
+3. "Ändra planen", ändra en rad, Spara. Står "Tidigare planer · 1" och öppnar den gamla versionen?
+4. Välj "Ny måltid" (eller ⌘N). Välj frukost, skriv några ord, välj "Enligt min plan" och en symtomknapp. Spara. Står måltiden i Dagbok, och raden "Det jag skrivit efter maten"? Stänger Escape formuläret utan att spara?
+5. Skriv en måltid med "Utanför min plan". Har den INGEN färg och står ingen räkning av dagar någonstans?
+6. Öppna måltiden och välj "Ta foto": välj en bildfil, dra en bild till knappen eller välj kameraalternativet i menyn. Står en liten bild på raden?
+7. Om en nyckel för Claude är inlagd: be Claude läsa fotot. Säger appen vad det kostar innan den skickar? Står sedan vad som syns, och "stämmer", "stämmer inte" eller "kan inte ses" vid varje planrad, med raden om att det inte är en bedömning?
+8. Kortet "Big 12S": klicka på de tre knapparna. Öppnas din Big 12S-app? Utan appen: står "Big 12S är inte installerad på den här enheten"?
+9. "Ny ordination" (till exempel Lågfodmap, dietist) och "Ny vikt". Står de på sina kort? Står kosttillskott och näringsvärden som du skrivit in i Läkemedel och Blodvärden?
+10. Under Vikt: står en rad "Vatten idag" om Garmin är inlagd? (Den är inte prövad mot Garmin än; står ingenting är det också rätt.)
+11. "Visa för dietisten": står planen, ordinationen, tillskott, värden, vikt och de senaste 14 dagarna? Ger "Skriv ut" en A4-sida och "Dela som PDF" en fil?
+12. Står Kost INTE på raden Idag på första skärmen, vad du än skrivit?
+13. Läs Så fungerar det (Kost), Tecken i appen och Nyheter 1.2: är varje mening sann mot det du ser?
