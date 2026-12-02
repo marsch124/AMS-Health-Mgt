@@ -40,9 +40,10 @@ enum SomnNotes {
         guard let fire = nextFire(after: Date()) else { return }
         let nights = await SomnNights.load(person: who)          // [] without a key: then there is nothing to say
         let sunday = Day.text(fire)
-        guard let text = SleepRules.weekNote(nights, today: sunday) else { return }
+        guard SleepRules.weekNote(nights, today: sunday) != nil else { return }   // enough nights: then the note only points to the page (no figures on the lock screen)
         let content = UNMutableNotificationContent()
-        content.title = text
+        content.title = "Veckans sömn"
+        content.body = "Öppna Sömn för veckans siffror."
         content.sound = .default
         let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
         try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: identifier, content: content,

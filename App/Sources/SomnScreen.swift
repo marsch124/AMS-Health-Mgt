@@ -365,7 +365,7 @@ struct SomnScreen: View {
                 .buttonStyle(.plain).accessibilityIdentifier("somn-morning-open")
                 if morningMissing { Text("Morgonrutinen är inte installerad på den här enheten.").font(.footnote).accessibilityIdentifier("somn-morning-missing") }
                 Text(MorningAppLink.note).font(.footnote).foregroundStyle(.secondary)
-                // TODO(merge): the data lane's `SleepWeeklyNoteSwitch()` (the switch "Veckonotis om sömn") goes here.
+                SleepWeeklyNoteSwitch()
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(12)
         }
@@ -395,8 +395,7 @@ struct SomnScreen: View {
 enum SomnNightsFeed {
     static func load(person: String) async -> [SleepNight] {
         if RunMode.isUITest || ProcessInfo.processInfo.arguments.contains("-sample") { return Sample.nights() }
-        // TODO(merge): SomnNights.load
-        return []
+        return await SomnNights.load(person: person)
     }
 }
 
