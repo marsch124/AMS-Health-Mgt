@@ -24,7 +24,7 @@ enum SomnNotes {
     }
 
     /// The person the note is about: the one shown on this device; with "Vi två" the operator, else the first.
-    @MainActor private static func person(_ store: Store) -> String? {
+    @MainActor static func person(_ store: Store) -> String? {
         if !store.showsBoth, store.data.person(store.activePersonID) != nil { return store.activePersonID }
         if store.data.person(store.device.operatorID) != nil { return store.device.operatorID }
         return store.data.livePeople.first?.id

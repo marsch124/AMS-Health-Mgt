@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.2"
+    public static let appVersion = "1.5.3"
     public static let date = "2 december 2026"
 
     // MARK: - How it works
@@ -153,12 +153,12 @@ public enum Guide {
             "Längre ner: ”Kost på ordination”, ”Näringsvärden”, ”Kosttillskott”, ”Vikt” och ”Visa för dietisten” att skriva ut.",
         ]),
         part("somn", "Sömn", "moon.zzz.fill", "somn", [
-            "Tre rutor överst och två knappar: ”Nytt problem” i full färg och ”Ny anteckning om snarkning” med ram; på Idag står aldrig något från Sömn.",
+            "Tre rutor och två knappar: ”Nytt problem” i full färg, ”Ny anteckning om snarkning” med ram; en grå sömnrad kan stå på Idag.",
             "”Senaste natten” visar timmarna mot ditt mål som ett streck, stadierna och Garmins små siffror; ”Ändra målet” börjar på 7 timmar.",
             "”Senaste 7 nätterna” är en stapel per natt, bara i grått; en kort natt får ingen färg.",
-            "”Sömnproblem” har vad du har, sedan när, och ”Det jag provat” med om det hjälpte.",
-            "”Snarkning och andning” samlar anteckningar och hjälpmedel som CPAP, bettskena och sömnutredning.",
-            "Bara hos den första personen: ”Från Morgonrutinen” visar nätterna din egen Morgonrutin-app skrev, med drömmar bakom en pil. Längst ner: länkar, veckonotisen och ”Visa för läkaren”.",
+            "”Sömnproblem” och ”Snarkning och andning” samlar problem, det du provat och hjälpmedel som CPAP och bettskena.",
+            "Bara hos första personen: ”Från Morgonrutinen” visar nätterna din Morgonrutin-app skrev, drömmar bakom en pil.",
+            "Längst ner: veckonotisen, reglaget ”Visa sömnraden på Idag” och ”Visa för läkaren”; raden på Idag kommer vid minst 3 korta nätter.",
         ]),
         part("horsel", "Hörsel", "ear.fill", "horsel", [
             "Tre rutor överst och två knappar: ”Nytt hörseltest” i full färg och ”Ny anteckning” med ram; på Idag står aldrig något från Hörsel.",
@@ -400,6 +400,22 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.3", date: "2 december 2026", intro: "Sömn delar nu dina Garmin-nätter med Morgonrutinen och kan visa en lugn rad om sömnen på Idag. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Nytt: nätterna till Morgonrutinen", [
+                "Före: Morgonrutinen kunde inte se dina Garmin-nätter. Nu: när Sömn har hämtat nätterna för den första personen i appen (den som Morgonrutinen är gjord för) skrivs de senaste 30 nätterna till filen Health-nights/garmin-nights.json i mappen för originalen som du valt under Inställningar.",
+                "Filen har bara siffror och tider: sömntid, djup, lätt, REM, vaken, när du gick till sängs och vaknade, HRV och vilopuls. Inga anteckningar, inga problem, ingen snarkning och inget annat från Sömn.",
+                "Har du inte valt någon mapp händer ingenting, och inget felmeddelande kommer. Filen skrivs i ett steg så att ingen hinner läsa en halv fil. En fil från en nyare version skrivs aldrig över, och en fil med nätter ersätts aldrig av en tom lista.",
+            ]),
+            ReleaseGroup("Nytt: en lugn sömnrad på Idag", [
+                "Före: på Idag stod aldrig något från Sömn. Nu: en enda grå rad, till exempel ”Sömn: 3 av senaste 7 nätterna under 7 h”, med målet från din egen Sömn-sida (7 timmar om du inte ändrat det).",
+                "Raden kommer bara när minst 3 av de senaste 7 nätterna var under målet, bara från nätter som appen redan har hämtat (Idag hämtar aldrig något från Garmin), och inte alls om inga nätter är hämtade. Den har ingen poäng, ingen färg och ingen räkning av rader i rad.",
+                "Idag viker sig fortfarande bort när inget är att göra, och sömnraden håller den aldrig öppen: den visas bara när Idag redan visas av andra skäl. Ett tryck på raden öppnar Sömn.",
+                "Nytt reglage på Sömn-sidan, ”Visa sömnraden på Idag”. Det är på från början och gäller bara den här enheten.",
+            ]),
+            ReleaseGroup("Så fungerar det", [
+                "Sömn har en ny rad om sömnraden på Idag och reglaget. Raden på Idag har ingen egen färg och inget nytt tecken.",
+            ]),
+        ]),
         Release(version: "1.5.2", date: "2 december 2026", intro: "Sömn visar nu också nätterna som din egen app Morgonrutinen skriver: hur natten kändes, när du gick och steg upp och dina drömmar. Dataformatet är oförändrat, 13; appen bara läser och skriver aldrig i den filen.", groups: [
             ReleaseGroup("Nytt i Sömn", [
                 "Före: Sömn visade bara Garmins nätter, och Morgonrutinen fanns bara som en knapp. Nu: ett nytt kort ”Från Morgonrutinen” med de senaste 14 nätterna: dagen, hur natten kändes med ett av fem lugna ord (Tungt, Lite tungt, Okej, Bra, Riktigt bra), tid till sängs och när du vaknade, hur lång tid det tog att somna och hur många gånger du vaknade, om du skrev det.",

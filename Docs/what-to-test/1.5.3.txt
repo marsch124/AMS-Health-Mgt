@@ -1,0 +1,6 @@
+AMS Health Mgt 1.5.3 for iPhone - what to test (nätter till Morgonrutinen, lugn sömnrad på Idag)
+Dataformatet är oförändrat (13).
+1. Sömn > nederst: finns reglaget "Visa sömnraden på Idag", och är det på från början?
+2. Har du minst 3 nätter av de 7 senaste under ditt mål och något annat att göra på Idag: står en grå rad "Sömn: N av senaste 7 nätterna under X h" på Idag, och öppnar ett tryck Sömn? Ingen färg, ingen poäng.
+3. Stäng av reglaget: försvinner raden? Är Idag tomt av andra skäl: syns inte Idag alls, inte ens med sömnraden?
+4. Har du valt mapp för originalen: öppna Sömn, finns filen Health-nights/garmin-nights.json i mappen (bara siffror och tider)?

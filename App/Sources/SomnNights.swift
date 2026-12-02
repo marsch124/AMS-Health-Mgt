@@ -13,6 +13,23 @@ enum SomnNights {
     static func hasKey(person: String) -> Bool { !offline && GarminKeys.isSaved(person: person) }
     static var offline: Bool { RunMode.isUITest || RunMode.value("look") != nil || ProcessInfo.processInfo.arguments.contains("-sample") }
 
+    /// 1.5.3: the nights the app already holds in memory (from the last time Sömn or the Sunday note asked Garmin), without any age limit and
+    /// without ever asking Garmin. For the quiet sleep line on Idag. Never written to disk; gone when the app closes.
+    private final class Held: @unchecked Sendable {
+        let lock = NSLock()
+        var byPerson: [String: [SleepNight]] = [:]
+    }
+    private static let held = Held()
+    static let loadedNote = Notification.Name("somnNightsLoaded")
+    static func alreadyLoaded(person: String) -> [SleepNight] {
+        held.lock.lock(); defer { held.lock.unlock() }
+        return held.byPerson[person] ?? []
+    }
+    private static func remember(_ nights: [SleepNight], person: String) {
+        held.lock.lock(); held.byPerson[person] = nights; held.lock.unlock()
+        NotificationCenter.default.post(name: loadedNote, object: nil)
+    }
+
     private actor Cache {
         static let shared = Cache()
         static let keepFor: TimeInterval = 10 * 60
@@ -32,14 +49,17 @@ enum SomnNights {
         let to = Day.today
         guard let from = Day.adding(to, days: -(days - 1)) else { return [] }
         let key = "\(person)|\(from)|\(to)"
-        if let hit = await Cache.shared.get(key) { return hit }
+        if let hit = await Cache.shared.get(key) { remember(hit, person: person); return hit }
         let nights = await Task.detached(priority: .utility) { await fetch(person: person, from: from, to: to) }.value
-        if !nights.isEmpty { await Cache.shared.put(key, nights) }
+        if !nights.isEmpty { await Cache.shared.put(key, nights); remember(nights, person: person) }
         return nights
     }
 
     /// Forget what is held (the key was changed or removed, or the person's data was erased).
-    static func forget(person: String) async { await Cache.shared.forget(person: person) }
+    static func forget(person: String) async {
+        await Cache.shared.forget(person: person)
+        held.lock.lock(); held.byPerson[person] = nil; held.lock.unlock()
+    }
 
     private static func fetch(person: String, from: String, to: String) async -> [SleepNight] {
         let g = GarminClient.shared

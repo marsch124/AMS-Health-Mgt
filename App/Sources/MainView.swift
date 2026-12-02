@@ -249,6 +249,8 @@ struct TodayStrip: View {
     @Environment(\.colorScheme) private var scheme
     @Binding var open: String?
     @State private var showProof = false
+    /// 1.5.3: the quiet sleep line. Only from nights already loaded; never starts a fetch.
+    @State private var sleepLine: String?
     var body: some View {
         let items = Today.items(store.data, person: store.personFilter)
         if !items.isEmpty {
@@ -277,11 +279,22 @@ struct TodayStrip: View {
                     .accessibilityIdentifier("today-\(item.kind.rawValue)")
                 }
                 if items.count > 3 { Text("och \(items.count - 3) till").font(.footnote).foregroundStyle(.secondary).padding(.bottom, 4) }
+                // No colour, no mark of its own: plain grey words. It never opens the strip by itself (the strip folds away with nothing due).
+                if let sleepLine {
+                    Button { open = "somn" } label: {
+                        Label(sleepLine, systemImage: "moon.zzz").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, minHeight: 28, alignment: .leading).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain).padding(.bottom, 4)
+                    .accessibilityIdentifier("today-sleep")
+                }
             }
             .padding(.horizontal, 12).padding(.bottom, 4)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Look.corner))
             .accessibilityIdentifier("today-strip")
+            .onAppear { sleepLine = SomnIdag.line(store) }
+            .onReceive(NotificationCenter.default.publisher(for: SomnNights.loadedNote)) { _ in sleepLine = SomnIdag.line(store) }
             .sheet(isPresented: $showProof) { ArligtBevisView() }
         }
     }

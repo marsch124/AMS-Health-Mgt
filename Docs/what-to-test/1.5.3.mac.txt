@@ -1,0 +1,5 @@
+AMS Health Mgt 1.5.3 for Mac - what to test (nätter till Morgonrutinen, lugn sömnrad på Idag)
+Dataformatet är oförändrat (13).
+1. Sömn: finns reglaget "Visa sömnraden på Idag" längst ner i kortet Morgonrutinen?
+2. Idag: står den grå raden "Sömn: N av senaste 7 nätterna under X h" bara när något annat redan visas, och öppnar ett klick Sömn?
+3. Öppna Sömn med en vald mapp: finns Health-nights/garmin-nights.json, och öppnar Morgonrutinen den?

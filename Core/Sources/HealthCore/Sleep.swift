@@ -178,6 +178,16 @@ public enum SleepRules {
         let g = d.person(person)?.sleepGoalMinutes ?? 0
         return g >= 120 && g <= 840 ? g : defaultGoalMinutes
     }
+    /// 1.5.3 — the quiet line on Idag: "Sömn: 3 av senaste 7 nätterna under 7 h". Only from nights already loaded, only with at least 3 such
+    /// nights, nil otherwise. No score, no colour, no "bör".
+    public static func idagLine(_ all: [SleepNight], goal: Int, today: String) -> String? {
+        guard goal > 0, let from = Day.adding(today, days: -6) else { return nil }
+        let week = Dictionary(grouping: nights(all, from: from, to: today), by: \.day).compactMap { $0.value.max { $0.minutes < $1.minutes } }
+        let under = week.filter { $0.minutes < goal }.count
+        guard under >= 3 else { return nil }
+        let hours = Double(goal) / 60
+        return "Sömn: \(under) av senaste 7 nätterna under \(Sv.text(hours, decimals: goal % 60 == 0 ? 0 : 1)) h"
+    }
     /// The goal bar: how far the night got toward the goal, 0…1 (a night over the goal is a full bar, never "more is better").
     public static func goalFraction(_ night: SleepNight, goal: Int) -> Double { goal <= 0 ? 0 : min(1, Double(night.minutes) / Double(goal)) }
     /// "6 tim 20 min av 7 tim" — the words next to the bar.

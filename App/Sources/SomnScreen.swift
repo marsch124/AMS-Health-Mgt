@@ -57,6 +57,8 @@ struct SomnScreen: View {
         .task(id: people.map(\.id).joined(separator: ",")) {
             for p in shownPeople { nights[p.id] = await SomnNightsFeed.load(person: p.id) }
             loadedNights = true
+            // 1.5.3: hand the first person's Garmin nights to the Morning app (silent without a papers folder).
+            if let first = store.data.livePeople.first, let ns = nights[first.id], !ns.isEmpty { await SomnShare.write(ns, papers: store.papers) }
             morningFile = await MorningNightsReader.load(papers: store.papers)
         }
         .navigationTitle("Sömn")
@@ -373,6 +375,7 @@ struct SomnScreen: View {
                 if morningMissing { Text("Morgonrutinen är inte installerad på den här enheten.").font(.footnote).accessibilityIdentifier("somn-morning-missing") }
                 Text(MorningAppLink.note).font(.footnote).foregroundStyle(.secondary)
                 SleepWeeklyNoteSwitch()
+                SleepIdagSwitch()
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(12)
         }
