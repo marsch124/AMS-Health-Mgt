@@ -1,0 +1,92 @@
+# FHIR R4 IPS export - verified facts (research 2 Dec 2026)
+
+Method: IPS facts read from the published package https://hl7.org/fhir/uv/ips/package.tgz (hl7.fhir.uv.ips 2.0.1, built 2026-06-19; the same files the spec pages are generated from) plus IG pages https://hl7.org/fhir/uv/ips/en/*.html. R4 facts from https://hl7.org/fhir/R4/ (valuesets.json, profiles-types.json, bundle.html, datatypes.html, *.profile.json). "NOT VERIFIED" = could not confirm on a primary page.
+
+## 1. Document shape
+- IPS version: **2.0.1 (STU 2), "current published version"**, built on **FHIR R4 (4.0.1)**. Canonical `http://hl7.org/fhir/uv/ips`. (https://hl7.org/fhir/uv/ips/ ; package.json)
+- Bundle profile `http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips`: `type` = fixed `document`; `identifier` 1..1 with system AND value (R4 bdl-9); `timestamp` 1..1 (instant, needs time zone, e.g. 2026-12-02T10:00:00+01:00); `entry.fullUrl` 1..1 on every entry; Composition = FIRST entry (R4 bdl-11) and the only Composition (IPS bdl-ips-1); Patient entry 1..1.
+- Profile URL strings (all `http://hl7.org/fhir/uv/ips/StructureDefinition/` + name; add `|2.0.1` only if pinning):
+  `Composition-uv-ips`, `Patient-uv-ips`, `AllergyIntolerance-uv-ips`, `Condition-uv-ips`, `MedicationStatement-uv-ips`, `MedicationRequest-uv-ips`, `Medication-uv-ips`, `Immunization-uv-ips`, `Observation-results-laboratory-pathology-uv-ips`, `Procedure-uv-ips`, `Organization-uv-ips`, `Practitioner-uv-ips`, `PractitionerRole-uv-ips`, `DiagnosticReport-uv-ips`, `Specimen-uv-ips`, `CodeableConcept-uv-ips`, `Coding-uv-ips`.
+  Vital signs have NO IPS profile: use R4 `http://hl7.org/fhir/StructureDefinition/vitalsigns` (and `/bp`, `/bodyweight`, `/heartrate`).
+- Composition: `type` = pattern `{system http://loinc.org, code 60591-5}` (display "Patient summary Document", from IPS examples); `status` 1..1 (preliminary|final|amended|entered-in-error); `subject` 1..1 -> Patient-uv-ips, `subject.reference` required; `date` 1..1 dateTime; `author` 1..* (Practitioner, PractitionerRole, Device, Patient, RelatedPerson, Organization); `title` 1..1 string; `section` 3..* (each: title 1..1, code 1..1, **text 1..1 Narrative**); no nested sections (`section.section` 0..0). `meta.profile`, `identifier`, `attester`, `custodian`, `event` are optional (MS).
+- Sections (LOINC, system http://loinc.org; displays copied from IPS example bundles; R/S/O = IG page "Structure of the IPS" https://hl7.org/fhir/uv/ips/en/Structure-of-the-International-Patient-Summary.html):
+
+| Section title | LOINC | Display | Level | Entry may reference |
+|---|---|---|---|---|
+| Problem List | 11450-4 | Problem list - Reported | **R** 1..1 | Condition-uv-ips |
+| Allergies and Intolerances | 48765-2 | Allergies and adverse reactions Document | **R** 1..1 | AllergyIntolerance-uv-ips |
+| Medication Summary | 10160-0 | History of Medication use Narrative | **R** 1..1 | MedicationStatement-uv-ips, MedicationRequest-uv-ips (Medication via reference) |
+| Immunizations | 11369-6 | History of Immunization note | S 0..1 | Immunization-uv-ips |
+| Results | 30954-2 | Relevant diagnostic tests/laboratory data note | S 0..1 | Observation lab/pathology, Observation radiology, DiagnosticReport |
+| History of Procedures | 47519-4 | History of Procedures Document | S 0..1 | Procedure-uv-ips |
+| Medical Devices | 46264-8 | History of medical device use | S 0..1 | DeviceUseStatement-uv-ips |
+| Advance Directives | 42348-3 | Advance healthcare directives | O | Consent |
+| Alerts | 104605-1 | Alert | O | Flag-alert-uv-ips |
+| Functional Status | 47420-5 | Functional status assessment note | O | Condition-uv-ips, ClinicalImpression |
+| History of Past Problems | 11348-0 | History of Past illness note | O | Condition-uv-ips |
+| History of Pregnancy | 10162-6 | History of pregnancies Narrative | O | Observation pregnancy status/outcome |
+| Patient Story | 81338-6 | Patient Goals, preferences, and priorities for care experience | O | any |
+| Plan of Care | 18776-5 | Plan of care note | O | CarePlan, ImmunizationRecommendation |
+| Social History | 29762-2 | Social history note | O | Observation tobacco/alcohol use |
+| Vital Signs | 8716-3 | Vital signs note | O | Observation (R4 vitalsigns) |
+
+  (Vital Signs + Social History are in the Bundle/Composition profile but absent from the IG's R/S list: optional.)
+- Narrative: every section needs `text` (status + xhtml `div`); the IG: "For all sections populated in an IPS, Composition.section.text SHALL be populated" (https://hl7.org/fhir/uv/ips/en/Empty-Sections-and-Missing-Data.html). `text.div` must be one `<div xmlns="http://www.w3.org/1999/xhtml">` with some non-whitespace content (R4 txt-1/txt-2, https://hl7.org/fhir/R4/narrative.html).
+
+## 2. "No information / none known"
+- **IPS 2.0.1 NO LONGER has its own absent/unknown code system** ("this code system has been removed from the guide and is no longer recommended") - Empty-Sections page above. Old `.../CodeSystem/absent-unknown-uv-ips` must NOT be used.
+- Instead the IPS value sets contain SNOMED CT "situation" codes (system `http://snomed.info/sct`): allergies 716186003 "No known allergy (situation)"; medications 787481004 "No known medications (situation)"; problems 160245001 "No current problems or disability (situation)"; procedures 787480003 "No known procedures (situation)"; immunizations 787482006 "No known immunizations (situation)"; general "No information available" 1287211007 (named on the Empty page). Sources: ValueSet-*-uv-ips.json in the package (allergies-intolerances, medication, problems, procedures, vaccines). Displays shown as in the value-set descriptions.
+- **Empty required section (Problems, Allergies, Medications): `Composition.section.emptyReason` SHALL be present when there is no `entry`** (invariant ips-comp-1: entry OR emptyReason). Use system `http://terminology.hl7.org/CodeSystem/list-empty-reason`, codes (R4 valuesets.json): `nilknown` "Nil Known", `notasked` "Not Asked", `withheld` "Information Withheld", `unavailable` "Unavailable", `notstarted` "Not Started", `closed` "Closed". IG recommends `unavailable` or `notasked` when the source has no info. The section still needs `text` (e.g. "No information available").
+  Alternative (explicit statement) = an entry with the SNOMED code above - not usable if we emit no SNOMED. For non-required sections: simply omit the section.
+- So for a no-SNOMED app: allergies/meds/problems with nothing recorded -> section with `emptyReason` (nilknown only if the person really confirmed "none known", else `unavailable`/`notasked`); never invent a coded "no known" entry.
+
+## 3. Code system URIs (FHIR `system`)
+| What | `system` | Status / source |
+|---|---|---|
+| LOINC | `http://loinc.org` | verified, https://hl7.org/fhir/R4/terminologies-systems.html |
+| ATC (WHO) | `http://www.whocc.no/atc` (OID 2.16.840.1.113883.6.73) | verified, same page |
+| ICD-10 (WHO plain) | `http://hl7.org/fhir/sid/icd-10` (national variants `icd-10-[x]`) | verified, https://hl7.org/fhir/R4/icd.html |
+| ICD-10-SE (Socialstyrelsen) | `urn:oid:1.2.752.116.1.1.1` | OID verified on Socialstyrelsen file description (https://www.socialstyrelsen.se/globalassets/sharepoint-dokument/dokument-webb/klassifikationer-och-koder/beskrivning-filinnehall-icd-10-se.pdf: "Identifierare: OID: 1.2.752.116.1.1.1", version 2026-01-01). A `http://` URL form for it: **NOT VERIFIED** (none found; R4 icd.html lists no Swedish variant). |
+| NPU | `http://npu-terminology.org` (OID 1.2.208.176.9.1) | verified, https://terminology.hl7.org/6.5.0/CodeSystem-NPU.html; licence terms linked there (NPU-License-Terms-of-Use.pdf) |
+| UCUM | `http://unitsofmeasure.org` | verified, https://hl7.org/fhir/R4/ucum.html |
+| SNOMED CT | `http://snomed.info/sct` | verified (R4 terminologies-systems) |
+| Personnummer | `http://electronichealth.se/identifier/personnummer` | HL7 Sweden base SEBasePatient slice `identifier:personnummer.system` patternUri - **read in CI-build package** https://build.fhir.org/ig/HL7Sweden/basprofiler-r4/package.tgz (v1.1.0, "notForPublication"); canonical released page https://hl7.se/fhir/ig/base/ shows no version list (package.tgz there = 404). Treat as CI-build only. |
+| Samordningsnummer | `http://electronichealth.se/identifier/samordningsnummer` | same source |
+| Nationellt reservnummer | `http://electronichealth.se/identifier/nationelltReservnummer` | same source |
+| NPL-id / NPL pack id / varunummer | seen only in a search-result summary: `http://electronichealth.se/fhir/NamingSystem/nplpackid`, `.../varunr` (Socialstyrelsen NLLMedication profile); NPL-id is a Coding with extension `.../nllNPLid` | **NOT VERIFIED** - host informationsstruktur.socialstyrelsen.se refused connections (ECONNREFUSED) from here. NPL-id format per e-Halsomyndigheten handbook (search summary): 14 digits YYYYMMDD0NNNNN, NOT VERIFIED on page. |
+- Other Swedish bases in the HL7 Sweden package use OIDs (e.g. urn:oid:1.2.752.129.2.2.1.4, 1.2.752.116.3.1.x) - not needed.
+- SNOMED licence: a licence is required for any use of the Swedish national release; the 2015 Socialstyrelsen affiliate licence (https://www.socialstyrelsen.se/globalassets/sharepoint-dokument/dokument-webb/ovrigt/snomed-ct-swedish-national-release-affiliate-licence.pdf, par. 8) says no fees at commencement, and a separate licence applies to the International Release. Current terms **NOT VERIFIED** (document is 2015). Emitting NONE is the safe choice; IPS value sets are only "preferred" bindings, so no code is mandatory.
+
+## 4. Field-level minimums (IPS 2.0.1 / R4)
+**Text-only CodeableConcept (the key question):** valid. IPS page: "if the source systems has text but no coded data, only the text element is used" (Empty-Sections page, coded-element rules for example/preferred/extensible bindings). All IPS code bindings below are `preferred` (or `extensible` for Condition.category) - text-only never violates them. NO invented codes, no `data-absent-reason` needed when text exists. Exceptions: elements with a *fixed* coding (Composition.type, vital-sign LOINC codes, observation category) and `required` bindings (status/gender codes).
+
+- **AllergyIntolerance**: `patient` 1..1; `code` 1..1 (text-only OK); `clinicalStatus` system `http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical` codes active | inactive | resolved (R4 ait-1: required unless verificationStatus = entered-in-error; ait-2: absent if entered-in-error); `verificationStatus` system `.../allergyintolerance-verification` codes unconfirmed | confirmed | refuted | entered-in-error; `type` (code, required binding) allergy | intolerance; `category` (code[]) food | medication | environment | biologic; `criticality` low | high | unable-to-assess; `reaction.manifestation` 1..* CodeableConcept (text-only OK); `reaction.severity` mild|moderate|severe; `onsetDateTime` optional.
+- **Condition**: `subject` 1..1; `code` 1..1 (text-only OK); `clinicalStatus` system `http://terminology.hl7.org/CodeSystem/condition-clinical` codes active | recurrence | relapse | inactive | remission | resolved (con-3 warning if missing for problem-list-item; con-4: if abatement present then inactive/resolved/remission); `verificationStatus` system `.../condition-ver-status` codes unconfirmed (parent of provisional, differential) | confirmed | refuted | entered-in-error (R4 code system; use confirmed/unconfirmed); `category` system `http://terminology.hl7.org/CodeSystem/condition-category` code `problem-list-item` "Problem List Item" (IPS binds category extensibly to its own problem-type value set, content not read; `problem-list-item` is the HL7 R4 code - acceptance by the IPS validator NOT VERIFIED). `onsetDateTime`, `abatement[x]` optional.
+- **MedicationStatement**: `status` 1..1 required: active | completed | entered-in-error | intended | stopped | on-hold | unknown | not-taken (system `http://hl7.org/fhir/CodeSystem/medication-statement-status`); `medication[x]` 1..1 CodeableConcept (text-only OK; ATC coding optional) or Reference(Medication-uv-ips); `subject` 1..1; **`effective[x]` 1..1 (IPS makes it required)**: effectiveDateTime or effectivePeriod; when start unknown use the data-absent-reason extension on the primitive: `"_effectiveDateTime": {"extension":[{"url":"http://hl7.org/fhir/StructureDefinition/data-absent-reason","valueCode":"unknown"}]}` (IG pattern, Empty page; the page shows it for Patient.birthDate/Procedure.performed, same rule for 1..* elements); `dosage.text` 0..1 (MS). Medication-uv-ips: `code` 1..1 (text-only OK).
+- **Immunization**: `status` 1..1 required: completed | entered-in-error | not-done; `vaccineCode` 1..1 (text-only OK); `patient` 1..1; `occurrence[x]` 1..1 dateTime OR string (occurrenceString allowed; occurrenceDateTime is the MS one); `lotNumber` 0..1 string; `protocolApplied` 0..*, and if present `protocolApplied.doseNumber[x]` 1..1 positiveInt | string.
+- **Observation laboratory (Observation-results-laboratory-pathology-uv-ips)**: `status` required (registered|preliminary|final|amended|cancelled|unknown; entered-in-error excluded); `category` 1..* with slice laboratory = `{system http://terminology.hl7.org/CodeSystem/observation-category, code laboratory}`; `code` MS (preferred LOINC; text-only OK); `subject` 1..1; `effective[x]` 1..1 (dateTime|Period); **`performer` 1..\*** (Practitioner/PractitionerRole/Organization/CareTeam/Patient/RelatedPerson - an Organization with only `name` is enough; IPS also lets Patient be performer); value: one of valueQuantity / valueString / valueCodeableConcept, or dataAbsentReason (ips-2). `valueQuantity`: UCUM `{value, unit, system "http://unitsofmeasure.org", code}`; a unit NOT in UCUM -> give `value` + `unit` (string) and OMIT `system`/`code` (R4 qty-3: code requires system; unit-only is valid; IPS adds no UCUM requirement). "<0,5": prefer `valueQuantity {comparator "<", value 0.5 (decimal point, never comma), unit...}` (comparator values < <= >= >); `valueString "<0,5"` is also valid under IPS. `referenceRange` 0..*: needs low or high or text (obs-3); `referenceRange.text` alone OK. `interpretation` optional.
+- **Vital signs (R4 profiles, https://hl7.org/fhir/R4/vitalsigns.profile.json etc.)**: all: `status`, `category` slice `{observation-category | vital-signs}`, `code`, `subject`, `effective[x]` (vs-1: dateTime precise to the DAY at least, so "2019-06" is NOT valid here), value or dataAbsentReason (vs-2). Blood pressure panel LOINC `85354-9` (no valueQuantity on the panel; components >= 2): systolic `8480-6`, diastolic `8462-4`, each valueQuantity UCUM code `mm[Hg]`, unit string required. Body weight `29463-7`, UCUM code from the R4 value set ucum-bodyweight (contents NOT VERIFIED; `kg` is the expected one). Heart rate `8867-4`, UCUM `/min`, unit e.g. "beats/minute". Text-only is NOT enough here: LOINC coding is fixed by the profile.
+- **Patient-uv-ips**: `name` 1..* (ips-pat-1: family OR given OR text present; `name.text` alone is valid); `birthDate` 1..1 (use data-absent-reason extension if unknown); `gender` required binding male | female | other | unknown (system `http://hl7.org/fhir/administrative-gender`); `identifier` 0..* optional; address/telecom optional.
+- **Organization-uv-ips**: `name` 1..1. **Practitioner-uv-ips**: `name` 1..*.
+
+## 5. Partial dates
+- YES for `date` and `dateTime`: formats YYYY, YYYY-MM, YYYY-MM-DD (and full date-time) - "2019-06" and "2019" are valid (https://hl7.org/fhir/R4/datatypes.html: "A date, date-time or partial date (e.g. just year or year + month)"). `instant` (Bundle.timestamp) must be full with seconds + time zone. Times with hours/minutes need a time zone. Exception: vital-signs `effectiveDateTime` must be at least a full day (vs-1).
+
+## 6. Checking a file
+- Official validator: `validator_cli.jar` from https://github.com/hapifhir/org.hl7.fhir.core/releases/latest/download/validator_cli.jar (latest release 7.0.8, 2026-11-26, ~205 MB; I did NOT download it).
+- Java: validator source targets Java 17 (project README: "minimum version 17"; pom `maven.compiler.release` 17) -> run on Java 17+. (Runtime requirement stated only via the build files - **NOT VERIFIED** on a validator doc page.)
+- Command documented on https://hl7.org/fhir/R4/validation.html (older jar name): `java -jar org.hl7.fhir.validator.jar obs-ex.xml -version 4.0.1 -profile http://hl7.org/fhir/StructureDefinition/heartrate`. Adapted (the `-ig` form is **NOT VERIFIED** on a primary page; confluence "Using the FHIR Validator" returned HTTP 405 to my fetch):
+  `java -jar validator_cli.jar ips.json -version 4.0.1 -ig hl7.fhir.uv.ips#2.0.1 -profile http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips`
+  Needs internet for the package + terminology server (default tx.fhir.org) on first run; `-tx n/a` avoids terminology.
+- Online: https://validator.fhir.org/ (page loads; web form, upload/paste JSON, pick IPS 2.0.1 and R4).
+- Never paste real health data into the online validator.
+
+## 7. Traps
+1. Composition MUST be `entry[0]` (bdl-11); only one Composition.
+2. Every entry needs `fullUrl`; use `urn:uuid:<uuid>` and make every `reference` equal an entry's fullUrl exactly (R4 bundle.html: "if the fullUrl is not a urn:uuid, it shall be a URL consistent with Resource.id"). Don't mix relative `Patient/1` with urn:uuid fullUrls.
+3. Every referenced resource (subject, authors, section entries, performers) must be inside the Bundle; the document may contain only what Composition reaches (R4 documents.html).
+4. `section.text` is required on every section, `text.div` is one xhtml `<div xmlns="http://www.w3.org/1999/xhtml">...</div>` with real text; empty required section needs `emptyReason` AND text.
+5. `Bundle.identifier` needs system AND value; `timestamp` is an instant with time zone; `Composition.date` a dateTime.
+6. Required elements in IPS beyond the R4 base: MedicationStatement.effective[x], Procedure.performed[x], Observation lab `performer`, Patient.birthDate, Condition/Allergy/Procedure/Medication `code` - when unknown use text, or `data-absent-reason` extension; never invent a code or put "unknown" into a coding.
+7. `status`/`gender`/`type`/`category` code values are lower-case, exactly as listed; `clinicalStatus` must be absent when verificationStatus = entered-in-error.
+8. Decimal comma "0,5" is invalid JSON number/decimal; sending the vital-signs / lab quantity with `code` but no `system` fails qty-3; vitals dates need a full day.

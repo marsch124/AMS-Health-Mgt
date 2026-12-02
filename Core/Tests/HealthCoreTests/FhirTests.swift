@@ -50,17 +50,25 @@ final class FhirTests: XCTestCase {
         let comp = try XCTUnwrap(of(b, "Composition").first)
         let codes = (comp["section"] as? [[String: Any]] ?? []).flatMap { codings($0["code"]) }.compactMap { $0["code"] as? String }
         XCTAssertEqual(codes, ["10160-0", "48765-2", "11450-4"], "medicines, allergies, problems — and no empty optional section")
-        let absent = codings(resources(b)).filter { ($0["system"] as? String ?? "").contains("absent-unknown") }.compactMap { $0["code"] as? String }.sorted()
-        XCTAssertEqual(absent, ["no-allergy-info", "no-medication-info", "no-problem-info"])
-        XCTAssertFalse(String(decoding: try XCTUnwrap(Fhir.document(d, person: "p1", now: now)).json, as: UTF8.self).contains("no-known-allergies"))
+        let sections = comp["section"] as? [[String: Any]] ?? []
+        for sec in sections {
+            XCTAssertNil(sec["entry"]); XCTAssertEqual(codings(sec["emptyReason"]).first?["code"] as? String, "unavailable")
+            XCTAssertTrue(String(describing: sec["text"]).contains("Ingen uppgift"))
+        }
+        XCTAssertEqual(resources(b).count, 2, "only the composition and the patient")
+        let text = String(decoding: try XCTUnwrap(Fhir.document(d, person: "p1", now: now)).json, as: UTF8.self)
+        XCTAssertFalse(text.contains("snomed")); XCTAssertFalse(text.contains("nilknown")); XCTAssertFalse(text.contains("absent-unknown"))
     }
 
-    func testNoKnownMedicineAllergiesOnlyOnThePersonsOwnSwitch() throws {
+    func testNoKnownMedicineAllergiesIsPassedOnInWordsOnly() throws {
         var d = AppData()
         var p = Person(id: "p1", name: "Maria Testsson"); p.noKnownDrugAllergies = true
         d.people = [p]
         let b = try bundle(d, "p1")
-        XCTAssertEqual(codings(of(b, "AllergyIntolerance")).filter { ($0["system"] as? String ?? "").contains("absent") }.compactMap { $0["code"] as? String }, ["no-known-medication-allergies"])
+        XCTAssertTrue(of(b, "AllergyIntolerance").isEmpty)
+        let sec = try XCTUnwrap((of(b, "Composition").first?["section"] as? [[String: Any]])?.first { codings($0["code"]).first?["code"] as? String == "48765-2" })
+        XCTAssertTrue(((sec["text"] as? [String: Any])?["div"] as? String ?? "").contains("Inga kända läkemedelsallergier (personens egen uppgift)"))
+        XCTAssertEqual(codings(sec["emptyReason"]).first?["code"] as? String, "unavailable", "the switch is about medicines only — the section is not 'nil known'")
         // One real entry and the switch no longer speaks.
         d.allergies = [Allergy(id: "a1", meta: Meta(personID: "p1"), substance: "Björkpollen", category: "pollen", type: "allergi", reaction: "Rinnande ögon", certainty: "misstankt")]
         let c = try bundle(d, "p1")
@@ -115,8 +123,10 @@ final class FhirTests: XCTestCase {
         XCTAssertEqual(((tsh["referenceRange"] as? [[String: Any]])?.first)?["text"] as? String, "0,4–4,0")
         XCTAssertTrue(String(describing: tsh["note"]).contains("Som tryckt: <0,5 mIE/L"))
         XCTAssertNil(tsh["interpretation"])
+        XCTAssertEqual(((tsh["performer"] as? [[String: Any]])?.first)?["display"] as? String, "Exempellabbet")
         let nit = try XCTUnwrap(obs.first { (($0["code"] as? [String: Any])?["text"] as? String) == "U-Nitrit" })
         XCTAssertEqual(nit["valueString"] as? String, "Negativ")
+        XCTAssertNotNil(((nit["performer"] as? [[String: Any]])?.first)?["extension"], "no lab on the paper = unknown, never a guess")
     }
 
     func testThePersonnummerStaysOutUnlessAskedForAndOnlyTheChosenPersonIsInTheFile() throws {
@@ -126,9 +136,16 @@ final class FhirTests: XCTestCase {
         XCTAssertFalse(plain.contains("197503021234")); XCTAssertFalse(plain.contains("19750302-1234"))
         let with = try bundle(d, Sample.erik, .init(personnummer: true))
         XCTAssertEqual(((of(with, "Patient").first?["identifier"] as? [[String: Any]])?.first)?["value"] as? String, "197503021234")
+        XCTAssertFalse(plain.contains("Fråga om vaccination"), "a free note of my own never travels")
         let maria = try XCTUnwrap(d.person(Sample.maria)).name
         XCTAssertFalse(plain.contains(maria), "the other person is not in the file")
         XCTAssertTrue(Fhir.isSamordningsnummer("19750362-1234")); XCTAssertFalse(Fhir.isSamordningsnummer("19750302-1234"))
+    }
+
+    /// Writes the sample person's file where FHIR_OUT says, so it can be looked at (and fed to a validator) by hand.
+    func testWriteTheSampleFileWhenAsked() throws {
+        guard let out = ProcessInfo.processInfo.environment["FHIR_OUT"] else { return }
+        try XCTUnwrap(Fhir.document(Sample.make(), person: Sample.erik, now: now)).json.write(to: URL(fileURLWithPath: out))
     }
 
     func testThePageListAndTheFileAgreeAndTheSameRecordKeepsItsIdBetweenExports() throws {

@@ -22,7 +22,7 @@ final class GuideTests: XCTestCase {
     }
 
     /// Most parts have 2–6 lines; Sinne and Allergier have a picture with nine circles, Nödkort seven.
-    static func maxLines(_ key: String) -> Int { ["sinne": 9, "allergier": 9, "nodkort": 7][key] ?? 6 }
+    static func maxLines(_ key: String) -> Int { ["sinne": 9, "allergier": 9, "nodkort": 7, "trygg": 8][key] ?? 6 }
 
     func testEveryShownPartHasTwoToSixLinesOfOneShortSentence() {
         // A full stop, ! or ? (maybe inside a quote) followed by a new capital letter would be a second sentence.
@@ -46,7 +46,7 @@ final class GuideTests: XCTestCase {
     }
 
     func testVersionMatchesTheNewestRelease() {
-        XCTAssertEqual(Guide.appVersion, "0.11.1")
+        XCTAssertEqual(Guide.appVersion, "1.0")
         XCTAssertEqual(Guide.releases.first?.version, Guide.appVersion)
         XCTAssertEqual(Set(Guide.releases.map(\.version)).count, Guide.releases.count)
         for r in Guide.releases { for g in r.groups where g.ready { XCTAssertFalse(g.lines.isEmpty, g.title) } }

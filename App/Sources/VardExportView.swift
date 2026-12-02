@@ -58,20 +58,21 @@ struct VardExportView: View {
                         .font(.footnote).foregroundStyle(Look.missing(scheme))
                     if !problem.isEmpty { Text(verbatim: problem).font(.footnote).accessibilityIdentifier("vardexport-problem") }
                 }
-                Section {
-                    HStack(spacing: 8) {
-                        Button { dismiss() } label: { Text("Avbryt").frame(maxWidth: .infinity, minHeight: 28) }
-                            .buttonStyle(.bordered).tint(m.ink(scheme)).keyboardShortcut(.cancelAction)
-                            .accessibilityIdentifier("vardexport-cancel")
-                        Button { make() } label: {
-                            Label("Spara fil", systemImage: "square.and.arrow.down").labelStyle(.titleAndIcon).frame(maxWidth: .infinity, minHeight: 28)
-                        }
-                        .buttonStyle(MainButtonStyle(module: m)).accessibilityIdentifier("vardexport-save")
-                    }
-                    .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
-                }
             }
             .formStyle(.grouped).navigationTitle("Exportera för vården")
+            // The two buttons stay in sight under the list, however long it is.
+            .safeAreaInset(edge: .bottom) {
+                HStack(spacing: 8) {
+                    Button { dismiss() } label: { Text("Avbryt").frame(maxWidth: .infinity, minHeight: 28) }
+                        .buttonStyle(.bordered).tint(m.ink(scheme)).keyboardShortcut(.cancelAction)
+                        .accessibilityIdentifier("vardexport-cancel")
+                    Button { make() } label: {
+                        Label("Spara fil", systemImage: "square.and.arrow.down").labelStyle(.titleAndIcon).frame(maxWidth: .infinity, minHeight: 28)
+                    }
+                    .buttonStyle(MainButtonStyle(module: m)).accessibilityIdentifier("vardexport-save")
+                }
+                .padding(.horizontal, 16).padding(.vertical, 10).background(.bar)
+            }
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

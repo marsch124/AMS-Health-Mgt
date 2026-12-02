@@ -54,7 +54,9 @@ public enum Today {
         out += AllergiRules.todayItems(data, person: person, today: today)
         out += ProofRules.todayItems(data, today: today)
         out += extra.flatMap { $0(data, person, today) }
-        return out.sorted { ($0.overdue ? 0 : 1, $0.day) < ($1.overdue ? 0 : 1, $1.day) }
+        // The yearly proof comes once a year and must be seen: it stands first, never behind "och N till".
+        func rank(_ i: TodayItem) -> Int { i.kind == .restoreProof ? 0 : i.overdue ? 1 : 2 }
+        return out.sorted { (rank($0), $0.day) < (rank($1), $1.day) }
     }
     /// Lines other parts add (boosters by the official rule, the quarterly form, letters).
     public static var extra: [(AppData, String, String) -> [TodayItem]] = []

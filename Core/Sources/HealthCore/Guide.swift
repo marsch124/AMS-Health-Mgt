@@ -337,6 +337,75 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.0", date: "2 december 2026", intro: "Version 1.0: alla nio delar i den ursprungliga planen är byggda. Nytt är Exportera för vården, en patientsammanfattning i vårdens eget format, och Årligt bevis, som läser tillbaka kopian och varje originalpapper en gång om året. Dessutom putsar iPhone-sidorna. Dataformatet är fortfarande 8.", groups: [
+            ReleaseGroup("Exportera för vården", [
+                "Ny: en fil med en persons uppgifter som patientsammanfattning i vårdens internationella format (HL7 FHIR R4, International Patient Summary), en .json-fil.",
+                "Du öppnar den under Inställningar › Exportera › ”Exportera för vården (FHIR)”, och från Profil med knappen ”Exportera för vården”.",
+                "Sidan visar först vad som kommer med, med antal, och vad som inte gör det. Sedan trycker du ”Spara fil”.",
+                "Med i filen: läkemedel som används nu, allergier och överkänslighet, pågående ärenden och diagnoser, givna vaccinationer och provsvar.",
+                "Också med: egna mätvärden du skrivit in (vikt, längd, blodtryck, vilopuls), avslutade ärenden och tandvårdens åtgärder.",
+                "Inte med: egna anteckningar, Sinne, kostnader och kvitton, smärta och övningar, besök och anteckningar, kallelser, originalpapper och mätserier från klocka och våg.",
+                "Varje rad anger sin källa, och inget värde bedöms: appen skriver varken ”högt”, ”lågt” eller ”normalt”.",
+            ]),
+            ReleaseGroup("Exportera för vården: regler", [
+                "En kod skrivs bara där någon har gett en: ICD-10-SE på ett ärende som läkaren har angett, ATC på ett läkemedel och NPU på ett blodvärde. Appen hittar aldrig på en kod.",
+                "Saknas koden står orden precis som du skrev dem.",
+                "En tom lista står som ”ingen uppgift”, aldrig som ”inga”. Din egen ruta ”Inga kända läkemedelsallergier” följer med som en rad i ord.",
+                "Personnumret lämnas utanför, om du inte slår på ”Ta med personnummer” för just den filen.",
+                "Filen är inte krypterad: den som har den kan läsa allt i den. Sidan säger det, så spara den där du har koll på den.",
+                "Varje fil gäller en person. För er båda gör du två filer.",
+            ]),
+            ReleaseGroup("Exportera för vården: ärligt om gränsen", [
+                "Filen är kontrollerad av appens egna tester, men ännu inte av HL7:s officiella kontrollprogram.",
+                "Den har inte heller lästs in i något riktigt vårdsystem. Prova den med vården innan du litar på den.",
+                "Vill du ha något en människa läser finns ”Visa på mottagningen” med Skriv ut och PDF, som förut.",
+            ]),
+            ReleaseGroup("Årligt bevis", [
+                "Före: knappen ”Bevisa att kopian går att läsa” skrev en kopia, läste tillbaka den och jämförde den med allt som finns.",
+                "Nu: knappen heter ”Årligt bevis: läs tillbaka allt” under Säkerhetskopior och öppnar ett blad med knappen ”Kör beviset”.",
+                "Beviset skriver en ny säkerhetskopia och läser tillbaka den post för post.",
+                "Sedan läses varje originalpapper och jämförs med avtrycket som togs när pappret sparades.",
+                "Rapporten säger hur många papper som är exakt lika, och hur många som bara kunde räknas, eftersom gamla papper saknar avtryck.",
+                "Papper som ligger i iCloud men inte är hämtade till enheten står för sig. Det är inget fel, och rapporten säger hur du hämtar dem.",
+                "Papper som har ändrats eller saknas står med titlar och vad du kan göra: leta i ”Senast raderade” i Filer eller hämta dem ur den senaste krypterade exporten.",
+                "Rapporten säger också hur gammal den senaste krypterade exporten är, eftersom den är kopian som finns kvar även om iCloud försvinner.",
+                "Inget i dina uppgifter ändras av beviset.",
+            ]),
+            ReleaseGroup("Årligt bevis: när det är dags", [
+                "En rad på Idag med skölden och en bock säger när det är dags: första gången en månad efter den första posten, sedan en gång om året.",
+                "Ett tryck på raden öppnar beviset. Raden försvinner när beviset körts.",
+                "Under Säkerhetskopior står ”Dags att bevisa” i bärnsten när det är dags.",
+                "Resultatet sparas som en rad under Säkerhetskopior och i ändringsloggen.",
+                "Kvällspåminnelsen säger aldrig något om beviset; raden finns bara i appen.",
+            ]),
+            ReleaseGroup("Putsning på iPhone", [
+                "Orden i rutorna bryts aldrig mitt i ett ord: ”överkänsligheter” står kvar på en rad och blir lite mindre i stället.",
+                "Före: rubriken ”Gäller inte längre” stod två gånger på formuläret för en allergi. Nu heter rubriken ”Status”.",
+                "Raden ”Dela upp i 3 kvitton” i granskningen av ett kvitto bryts nu till flera rader, och knappen står under texten på iPhone.",
+                "Texten på första skärmen och personväljaren i importfacket bryts nu också vid största textstorleken.",
+                "Källänken på Allergier och ”Visa på mottagningen” i Profil har nu färgen på sin del.",
+                "Känsloorden på Sinne står alltid på en rad.",
+            ]),
+            ReleaseGroup("Radera en persons uppgifter", [
+                "Före: stod personen kvar som nödkontakt hos den andra personen sa sidan ingenting om det.",
+                "Nu står det på raderasidan: ”Maria står kvar som nödkontakt hos Erik — ändra det på nödkortet.”",
+                "Appen ändrar aldrig den andras nödkort själv. Den säger det bara.",
+            ]),
+            ReleaseGroup("Guiden", [
+                "”Era uppgifter är säkra” i ”Så fungerar det” har två nya rader: Årligt bevis och Exportera för vården.",
+                "”Tecken i appen” har tre nya tecken: skölden med bock på Idag, den bärnstensfärgade triangeln ”Stämmer inte” och ringen ”Bara räknat”.",
+                "Bocken i rapporten är samma ”Klar” som förut, och bärnsten betyder fortfarande bara att något saknas.",
+            ]),
+            ReleaseGroup("Dataformat", [
+                "Dataformatet är fortfarande 8. Det enda nya som sparas är en kort rad om senaste beviset bland inställningarna.",
+                "En enhet med 0.11.1 kan läsa och spara som förut.",
+            ]),
+            ReleaseGroup("Inte i 1.0", [
+                "Ingen delning med ett andra Apple-konto, till exempel Annas egen iPhone: ni använder fortfarande bådas uppgifter på enheter med samma Apple-konto.",
+                "Ingen körning av HL7:s officiella kontrollprogram på filen från Exportera för vården.",
+                "Ingen inläsning av filen i ett riktigt vårdsystem.",
+            ]),
+        ]),
         Release(version: "0.11.1", date: "2 december 2026", intro: "En liten putsning av Läs kvitto: valet om högkostnadsskyddet finns redan i granskningen, en PDF med flera sidor kan delas upp i ett kvitto per sida, typknapparna får plats och länkarna har sin dels färg. Dataformatet är fortfarande 8 och inget nytt tecken tillkommer.", groups: [
             ReleaseGroup("Räknas mot högkostnadsskyddet i granskningen", [
                 "Före: valet ”Räknas mot högkostnadsskyddet” gick bara att ändra efter att kvittot sparats, i köpets blad.",

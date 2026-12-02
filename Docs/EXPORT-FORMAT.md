@@ -31,3 +31,10 @@ Names must never contain `..` or start with `/` (the readers refuse such names).
 ## Limits in 0.1
 
 The whole archive is sealed in one piece in memory (AES-GCM in CryptoKit has no streaming form). The files are packed entry by entry into one buffer, so memory use is about twice the total size (the packed plaintext plus the sealed copy). A very large papers folder (hundreds of megabytes) is better exported on the Mac; the export page says so.
+
+## The care export (.json) is a different thing
+
+"Exportera för vården" (Settings › Exportera, or Profil) writes a `.json` patient summary in HL7 FHIR R4 (International Patient Summary), made by `Core/Sources/HealthCore/Fhir.swift`.
+It is for handing to health care, not a backup: it holds only some of the records, one person per file, and the app cannot read it back.
+It is NOT encrypted — anyone who has the file can read all of it — and it leaves out the personnummer unless switched on for that file.
+Nothing about it changes the `.amshx` archive above, which stays the only complete copy outside iCloud.

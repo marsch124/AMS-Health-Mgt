@@ -7,10 +7,12 @@ import CryptoKit
 // What this file never does:
 //  · invent a code. A code is written only where the person (or a document) gave one: ICD-10-SE on a case, ATC on a
 //    medicine, NPU on a blood value. Everything else is the Swedish words exactly as stored (`text`).
-//  · say "none". An empty list is written as "no information", never as "no known …" — the one exception is the
-//    person's own switch "Inga kända läkemedelsallergier".
+//  · say "none". An empty list is written as "no information" (emptyReason "unavailable"), never as "no known …".
+//    The person's own switch "Inga kända läkemedelsallergier" is passed on in words only.
 //  · judge a value. No interpretation, no criticality, nothing worked out.
-// The identifiers below were read on HL7's pages; the record of that is Docs/research/facts-fhir.md.
+//  · pass on a free note. The "Anteckning" of a record is the person's own and can hold anything; it stays in the app.
+// Built to IPS 2.0.1 on FHIR R4. The identifiers below were read on HL7's pages on 2026-12-02; the record of
+// that, with what could NOT be verified, is Docs/research/facts-fhir.md.
 
 public enum Fhir {
     public struct Options: Equatable {
@@ -36,7 +38,7 @@ public enum Fhir {
     }
 
     /// Said on the export page: what a patient summary has no place for.
-    public static let leftOut = ["Sinne", "Kostnader och kvitton", "Smärta och övningar", "Besök och anteckningar", "Kallelser", "Originalpapper", "Mätserier från klocka och våg"]
+    public static let leftOut = ["Egna anteckningar", "Sinne", "Kostnader och kvitton", "Smärta och övningar", "Besök och anteckningar", "Kallelser", "Originalpapper", "Mätserier från klocka och våg"]
     public static let statement = Summary.statement
     public static let notEncrypted = "Filen är inte krypterad. Den som har filen kan läsa allt i den."
 
@@ -47,10 +49,11 @@ public enum Fhir {
         static let ucum = "http://unitsofmeasure.org"
         static let atc = "http://www.whocc.no/atc"
         static let icd10se = "urn:oid:1.2.752.116.1.1.1"
-        static let npu = "urn:oid:1.2.208.176.2.1"
-        static let personnummer = "urn:oid:1.2.752.129.2.1.3.1"
-        static let samordningsnummer = "urn:oid:1.2.752.129.2.1.3.3"
-        static let absent = "http://hl7.org/fhir/uv/ips/CodeSystem/absent-unknown-uv-ips"
+        static let npu = "http://npu-terminology.org"
+        static let personnummer = "http://electronichealth.se/identifier/personnummer"
+        static let samordningsnummer = "http://electronichealth.se/identifier/samordningsnummer"
+        static let emptyReason = "http://terminology.hl7.org/CodeSystem/list-empty-reason"
+        static let vitalSigns = "http://hl7.org/fhir/StructureDefinition/vitalsigns"
         static let dataAbsent = "http://hl7.org/fhir/StructureDefinition/data-absent-reason"
         static let allergyClinical = "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"
         static let allergyVerification = "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"
@@ -135,7 +138,6 @@ public enum Fhir {
         if !text.isEmpty { c["text"] = text }
         return c
     }
-    static func absent(_ code: String, _ display: String) -> J { ["coding": [["system": Sys.absent, "code": code, "display": display]]] }
     static func unknownValue() -> J { ["extension": [["url": Sys.dataAbsent, "valueCode": "unknown"]]] }
     static func notes(_ texts: [String]) -> [J] { texts.map(clean).filter { !$0.isEmpty }.map { ["text": $0] } }
 
@@ -181,19 +183,12 @@ public enum Fhir {
             if !dose.isEmpty { r["dosage"] = [["text": dose]] }
             if !clean(m.reason).isEmpty { r["reasonCode"] = [["text": clean(m.reason)]] }
             let extra = [m.substance.isEmpty ? "" : "Substans: " + m.substance, m.prescriber.isEmpty ? "" : "Förskrivet av: " + m.prescriber,
-                         m.productNumber.isEmpty ? "" : "Varunummer: " + m.productNumber, m.note, sourceNote(m.meta)]
+                         m.productNumber.isEmpty ? "" : "Varunummer: " + m.productNumber, sourceNote(m.meta)]
             if !notes(extra).isEmpty { r["note"] = notes(extra) }
             s.resources.append(r)
             s.lines.append([title, dose, date(m.startDay).map { "sedan " + $0 } ?? ""].filter { !$0.isEmpty }.joined(separator: " · "))
         }
         s.count = s.resources.count
-        if s.resources.isEmpty {
-            var r = resource("MedicationStatement", seed: "none-med:" + pid, profile: "MedicationStatement-uv-ips")
-            r["status"] = "unknown"; r["subject"] = subject
-            r["medicationCodeableConcept"] = absent("no-medication-info", "No information about medications")
-            r["effectivePeriod"] = ["_start": unknownValue()]
-            s.resources = [r]
-        }
         return s
     }
 
@@ -227,23 +222,16 @@ public enum Fhir {
             }
             let typeWord = AllergyType.of(a.type).word
             let extra = ["Typ: " + typeWord, a.group.isEmpty ? "" : "Substansgrupp enligt vården: " + a.group, AllergyCertainty.word(a.certainty),
-                         a.confirmedBy.isEmpty ? "" : "Bekräftad av: " + a.confirmedBy, a.note, sourceNote(a.meta)]
+                         a.confirmedBy.isEmpty ? "" : "Bekräftad av: " + a.confirmedBy, sourceNote(a.meta)]
             r["note"] = notes(extra)
             s.resources.append(r)
             s.lines.append([what, typeWord, reaction, a.anaphylaxis ? "vården har kallat det anafylaxi" : "", AllergyCertainty.short(a.certainty)].filter { !$0.isEmpty }.joined(separator: " · "))
         }
         s.count = s.resources.count
-        if s.resources.isEmpty {
-            var r = resource("AllergyIntolerance", seed: "none-allergy:" + p.id, profile: "AllergyIntolerance-uv-ips")
-            r["patient"] = subject
-            r["clinicalStatus"] = ["coding": [["system": Sys.allergyClinical, "code": "active"]]]
-            if p.noKnownDrugAllergies {
-                r["code"] = absent("no-known-medication-allergies", "No known medication allergies")
-                s.emptyLine = "Inga kända läkemedelsallergier (personens egen uppgift)."; s.emptyWord = "Inga kända läkemedelsallergier"
-            } else {
-                r["code"] = absent("no-allergy-info", "No information about allergies")
-            }
-            s.resources = [r]
+        if s.resources.isEmpty, p.noKnownDrugAllergies {
+            // The person's own switch is about medicines only, so the section still says "no information" for the rest.
+            s.emptyLine = "Inga kända läkemedelsallergier (personens egen uppgift). Ingen uppgift om andra allergier."
+            s.emptyWord = "Inga kända läkemedelsallergier"
         }
         return s
     }
@@ -273,19 +261,11 @@ public enum Fhir {
             s.resources.append(condition(c, subject: subject, ongoing: true)); s.lines.append(conditionLine(c))
         }
         s.count = s.resources.count
-        if s.resources.isEmpty {
-            var r = resource("Condition", seed: "none-problem:" + pid, profile: "Condition-uv-ips")
-            r["subject"] = subject
-            r["clinicalStatus"] = ["coding": [["system": Sys.conditionClinical, "code": "active"]]]
-            r["category"] = [["coding": [["system": Sys.conditionCategory, "code": "problem-list-item", "display": "Problem List Item"]]]]
-            r["code"] = absent("no-problem-info", "No information about problems")
-            s.resources = [r]
-        }
         return s
     }
 
     static func pastIllness(_ data: AppData, _ pid: String, subject: J) -> Section {
-        var s = Section(key: "tidigare", title: "Avslutade ärenden", loinc: "11348-0", display: "History of Past illness Narrative")
+        var s = Section(key: "tidigare", title: "Avslutade ärenden", loinc: "11348-0", display: "History of Past illness note")
         for c in ArendenRules.closed(data, person: pid) {
             s.resources.append(condition(c, subject: subject, ongoing: false)); s.lines.append(conditionLine(c))
         }
@@ -294,12 +274,12 @@ public enum Fhir {
     }
 
     static func immunizations(_ data: AppData, _ pid: String, subject: J) -> Section {
-        var s = Section(key: "vaccin", title: "Vaccinationer", loinc: "11369-6", display: "History of Immunization Narrative")
+        var s = Section(key: "vaccin", title: "Vaccinationer", loinc: "11369-6", display: "History of Immunization note")
         for d in data.doses(for: pid) where d.given {
             var r = resource("Immunization", seed: d.id, profile: "Immunization-uv-ips")
             r["status"] = "completed"
             r["patient"] = subject
-            let diseases = d.diseases.map(clean).filter { !$0.isEmpty }
+            let diseases = d.diseases.map(clean).filter { !$0.isEmpty }.map { VaccineFacts.shared.diseaseName($0) }
             let name = clean(d.product).isEmpty ? (diseases.isEmpty ? "Vaccin, namn saknas" : "Vaccin mot " + diseases.joined(separator: ", ")) : clean(d.product)
             r["vaccineCode"] = concept(text: name)
             if let day = date(d.day) { r["occurrenceDateTime"] = day } else { r["occurrenceString"] = d.day.isEmpty ? "Dag saknas" : d.day }
@@ -313,7 +293,7 @@ public enum Fhir {
                 r["protocolApplied"] = [proto]
             }
             let extra = [d.doseLabel, d.place.isEmpty ? "" : "Plats: " + d.place, d.country.isEmpty ? "" : "Land: " + d.country,
-                         d.doseNumber > 0 || diseases.isEmpty ? "" : "Skyddar mot: " + diseases.joined(separator: ", "), d.note, sourceNote(d.meta)]
+                         d.doseNumber > 0 || diseases.isEmpty ? "" : "Skyddar mot: " + diseases.joined(separator: ", "), sourceNote(d.meta)]
             r["note"] = notes(extra)
             s.resources.append(r)
             s.lines.append([date(d.day) ?? d.day, name, clean(d.doseLabel), clean(d.batch).isEmpty ? "" : "batch " + clean(d.batch)].filter { !$0.isEmpty }.joined(separator: " · "))
@@ -343,7 +323,7 @@ public enum Fhir {
     }
 
     static func results(_ data: AppData, _ pid: String, subject: J) -> Section {
-        var s = Section(key: "blodprov", title: "Provsvar", loinc: "30954-2", display: "Relevant diagnostic tests/laboratory data Narrative")
+        var s = Section(key: "blodprov", title: "Provsvar", loinc: "30954-2", display: "Relevant diagnostic tests/laboratory data note")
         for v in data.labs(for: pid) {
             var r = resource("Observation", seed: v.id, profile: "Observation-results-laboratory-pathology-uv-ips")
             r["status"] = "final"
@@ -352,10 +332,11 @@ public enum Fhir {
             let name = v.analysis.trimmingCharacters(in: .whitespaces)
             r["code"] = concept(text: name.isEmpty ? "Analys, namn saknas" : name, system: Sys.npu, code: v.npu)
             if let when = dateTime(day: v.sampleDay, time: v.sampleTime) { r["effectiveDateTime"] = when } else { r["_effectiveDateTime"] = unknownValue() }
-            if !clean(v.lab).isEmpty { r["performer"] = [["display": clean(v.lab)]] }
+            // The summary format asks who did the analysis; when the paper did not say, that is written as unknown.
+            r["performer"] = clean(v.lab).isEmpty ? [unknownValue()] : [["display": clean(v.lab)]]
             labValue(v, &r)
             let printed = [v.printed, v.unit].map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.joined(separator: " ")
-            r["note"] = notes([printed.isEmpty ? "" : "Som tryckt: " + printed, v.note, sourceNote(v.meta)])
+            r["note"] = notes([printed.isEmpty ? "" : "Som tryckt: " + printed, sourceNote(v.meta)])
             s.resources.append(r)
             s.lines.append([date(v.sampleDay) ?? "dag saknas", name, printed, v.rangePrinted.isEmpty ? "" : "ref " + v.rangePrinted, clean(v.lab)].filter { !$0.isEmpty }.joined(separator: " · "))
         }
@@ -364,14 +345,13 @@ public enum Fhir {
     }
 
     static func vital(_ m: Measurement, seed: String, subject: J, loinc: String, display: String, text: String) -> J {
-        var r = resource("Observation", seed: seed, profile: "Observation-results-uv-ips")
-        r["meta"] = nil
+        var r: J = ["resourceType": "Observation", "id": uuid(seed), "meta": ["profile": [Sys.vitalSigns]]]
         r["status"] = "final"
         r["category"] = [["coding": [["system": Sys.observationCategory, "code": "vital-signs"]]]]
         r["subject"] = subject
         r["code"] = concept(text: text, system: Sys.loinc, code: loinc, display: display)
         if let when = dateTime(day: m.day, time: m.time) { r["effectiveDateTime"] = when } else { r["_effectiveDateTime"] = unknownValue() }
-        r["note"] = notes([m.setting, m.note, sourceNote(m.meta)])
+        r["note"] = notes([m.setting, sourceNote(m.meta)])
         return r
     }
     /// "72,5" — a measured number in Swedish form, without a needless ",0".
@@ -379,8 +359,9 @@ public enum Fhir {
     static func quantity(_ v: Double, unit: String, code: String) -> J { ["value": number(v), "unit": unit, "system": Sys.ucum, "code": code] }
 
     static func vitals(_ data: AppData, _ pid: String, subject: J) -> Section {
-        var s = Section(key: "matvarden", title: "Mätvärden (egna, inskrivna)", loinc: "8716-3", display: "Vital signs")
-        let all = data.of(data.measurements, pid).sorted { ($0.day, $0.time, $0.id) > ($1.day, $1.time, $1.id) }
+        var s = Section(key: "matvarden", title: "Mätvärden (egna, inskrivna)", loinc: "8716-3", display: "Vital signs note")
+        // A vital sign needs a whole day; a measurement known only by month or year stays out of the file.
+        let all = data.of(data.measurements, pid).filter { Day.isExact($0.day) }.sorted { ($0.day, $0.time, $0.id) > ($1.day, $1.time, $1.id) }
         func kind(_ k: MeasureKind) -> [Measurement] { all.filter { $0.kind == k.rawValue } }
         for m in kind(.weight) {
             var r = vital(m, seed: m.id, subject: subject, loinc: "29463-7", display: "Body weight", text: "Vikt")
@@ -403,7 +384,7 @@ public enum Fhir {
             s.resources.append(r); s.lines.append("\(m.day) · Blodtryck \(num(m.value))/\(num(d.value)) mmHg")
         }
         for m in kind(.restingPulse) {
-            var r = vital(m, seed: m.id, subject: subject, loinc: "40443-4", display: "Heart rate --resting", text: "Vilopuls")
+            var r = vital(m, seed: m.id, subject: subject, loinc: "8867-4", display: "Heart rate", text: "Vilopuls")
             r["valueQuantity"] = quantity(m.value, unit: "slag/min", code: "/min")
             s.resources.append(r); s.lines.append("\(m.day) · Vilopuls \(num(m.value)) slag/min")
         }
@@ -423,7 +404,7 @@ public enum Fhir {
             let teeth = w.teeth.isEmpty ? "" : "Tand " + w.teeth.map(String.init).joined(separator: ", ") + " (FDI)"
             if !teeth.isEmpty { r["bodySite"] = [["text": teeth]] }
             let extra = [w.surfaces.isEmpty ? "" : "Ytor: " + w.surfaces.joined(separator: " "), w.material.isEmpty ? "" : "Material: " + w.material,
-                         w.code.isEmpty ? "" : "Åtgärdskod från kvittot: " + w.code, w.note, sourceNote(w.meta)]
+                         w.code.isEmpty ? "" : "Åtgärdskod från kvittot: " + w.code, sourceNote(w.meta)]
             r["note"] = notes(extra)
             s.resources.append(r)
             s.lines.append([date(w.day) ?? "dag saknas", word, teeth].filter { !$0.isEmpty }.joined(separator: " · "))
@@ -459,6 +440,9 @@ public enum Fhir {
         let subject = ref(patID)
         let all = sections(data, p, subject: subject)
         let used = all.filter { $0.required || !$0.resources.isEmpty }
+        // An empty required section has no entry: it says why it is empty ("unavailable" = the app holds no
+        // information) and says it in words. It is never written as "none".
+        let empty: J = ["coding": [["system": Sys.emptyReason, "code": "unavailable", "display": "Unavailable"]]]
 
         var comp = resource("Composition", seed: "composition:" + p.id + ":" + bundleID, profile: "Composition-uv-ips")
         let title = "Patientsammanfattning – " + (p.name.isEmpty ? "namn saknas" : p.name)
@@ -471,10 +455,11 @@ public enum Fhir {
         comp["title"] = title
         comp["text"] = narrative([title, statement, "Skapad \(Day.text(now)) i AMS Health Mgt av patienten själv. Varje rad anger sin källa."])
         comp["section"] = used.map { s -> J in
-            ["title": s.title,
-             "code": ["coding": [["system": Sys.loinc, "code": s.loinc, "display": s.display]]],
-             "text": narrative(s.lines.isEmpty ? [s.emptyLine] : s.lines),
-             "entry": s.resources.compactMap { ($0["id"] as? String).map(ref) }] as J
+            var sec: J = ["title": s.title,
+                          "code": ["coding": [["system": Sys.loinc, "code": s.loinc, "display": s.display]]],
+                          "text": narrative(s.lines.isEmpty ? [s.emptyLine] : s.lines)]
+            if s.resources.isEmpty { sec["emptyReason"] = empty } else { sec["entry"] = s.resources.compactMap { ($0["id"] as? String).map(ref) } }
+            return sec
         }
 
         var entries: [J] = [comp, pat].map { ["fullUrl": "urn:uuid:" + ($0["id"] as? String ?? ""), "resource": $0] }
