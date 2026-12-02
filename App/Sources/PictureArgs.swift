@@ -27,6 +27,7 @@ enum PictureArgs {
         "hudMark", "hudMarkForm", "hudFlare", "hudSunburn", "hudSunscreen", "hudSkinType", "hudDoctor", "hudCompare",
         "kostMeal", "kostPlan", "kostDiet", "kostDoctor", "kostPhoto",
         "somnProblem", "somnSnore", "somnAid", "somnDoctor", "somnGoal",
+        "horselTest", "horselAid", "horselEar", "horselNoise", "horselDoctor", "horselTone",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -134,6 +135,12 @@ struct PictureSheet: View {
         case "somnAid": if let x = store.data.sleepAids.first(where: { $0.id == "sleepa_erik_2" && !$0.isRemoved }) { SleepAidForm(existing: x) }
         case "somnDoctor": SomnDoctorView(personID: erik, nights: Sample.nights())
         case "somnGoal": SleepGoalForm(personID: erik)
+        case "horselTest": if let x = store.data.hearingTests.first(where: { $0.id == "hearing_erik_2" && !$0.isRemoved }) { HearingTestForm(existing: x) }
+        case "horselAid": if let x = store.data.hearingAids.first(where: { $0.id == "hearaid_erik_1" && !$0.isRemoved }) { HearingAidForm(existing: x) }
+        case "horselEar": if let x = store.data.earProblems.first(where: { $0.id == "ear_erik_1" && !$0.isRemoved }) { EarProblemForm(existing: x) }
+        case "horselNoise": if let x = store.data.noiseNotes.first(where: { $0.id == "noise_erik_1" && !$0.isRemoved }) { NoiseForm(existing: x) }
+        case "horselDoctor": HorselDoctorView(personID: erik)
+        case "horselTone": ToneCheckSheet(personID: erik)
         case "allergiPlan": AllergiPlanSheet(personID: erik)
         case "allergiCardEdit": AllergiCardEditForm(personID: erik)
         case "nodkort": NodkortView(personID: erik)
