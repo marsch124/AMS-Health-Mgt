@@ -959,3 +959,28 @@ and a doctor page with the audiogram history, aids and problems. Helper rules: `
 
 ### 1.4-E Not tried when written
 Real sound on headphones (both ears, the six pitches, the quietest level), the tone check on a real iPhone, printing, the PDF on paper, the audiogram against a real clinic paper.
+
+## 1.5 Ögon (2026-12-02)
+His answers (2 Dec): all four contents (eye tests with values per eye, glasses and lenses with care, eye problems, screen days and rest), a sight check on the screen for both of us, and a doctor page. Helper rules: `Docs/LANE-RULES-1.5.md`.
+
+### 1.5-A Data (format 13, `AppData.currentFormat`)
+- `EyeTest` (day, source "klinik"/"egen", place, sphere/cylinder in dioptres + axis ° per eye, `EyeTest.missing` = not measured, addition, visus decimal per eye or -1, `corrected`, pressure mmHg or -1, nextCheckDay, paperID, note).
+- `Glasses` (name, kind, lensType, boughtDay, shop, toDay, replaceBy, care [`GlassesCare`: day, kind linsbyte/loesning/reparation/justering/annat, note]). `EyeProblem` (day, kind, side, strength 0–10 or -1, tried, helped, note). `ScreenNote` (day, hours, rests ja/nej, tired 0–10).
+- Lists `eyeTests`, `glasses`, `eyeProblems`, `screenNotes`. Module "ogon" (olivgul 6B7A00 / DCE57A). No stored reminder: the 20-20-20 tip is only the text `EyeRules.restTip`. A device on an older format shows everything and saves nothing.
+
+### 1.5-B The doctor page ("Visa för optikern", `OgonDoctorView`, `OgonDoctorPDF`)
+- Content from `EyeRules.doctorPage`: the latest CLINIC eye test (day, place, prescription, visus, pressure), the first clinic test with the change (`sinceFirst`, only with two or more), glasses and lenses (`glassesLine`), the 12 newest eye problems, and the screen-day sentence (last 30 days). Own sight checks are never on it. An empty block says so in one plain sentence.
+- "Skriv ut" (A4, black and grey on white, sida N) and "Dela som PDF" (file "Ögon för optikern <namn> <dag>.pdf"). Footer `EyeRules.footer` + the app's disclaimer. Nothing is red or amber.
+- Debug only: launch argument `-ogonPDF:/path/file.pdf` writes the PDF.
+
+### 1.5-C The sight check (`SightCheckSheet`, `OgonSightCheck.swift`)
+- A rough check on the screen. The sheet starts with "Det här är en grov koll, inte ett synprov": screen at arm's length (about 40 cm), glasses on if worn, cover one eye, and `EyeRules.ownCheckNote`. It says the letter size is approximate.
+- Left eye first, then right. Each row is five random letters from C D E F H K N P R S Z V O in the plain system sans font, rows from `SightCheck.rows` (0,1 … 1,25) large to small. Letter (capital) height = `SightCheck.letterHeightMM(visus, 40 cm)`, converted to points with 160/25.4 pt per mm on iPhone and 72/25.4 on Mac (rough; the Mac screen is not measured), font size = height / 0.72.
+- "Jag ser dem": the row counts and the next smaller follows; after the last row the eye is done. "Jag ser dem inte": the last row read is the result; nil (shown "Ingen rad lästes", saved as -1) when the first row failed.
+- Result screen: visus per eye and `ownCheckNote`; "Spara" stores `SightCheck.test(...)` (source "egen", place "Egen synkoll i appen") through `Store`; Avbryt (Escape) saves nothing. Own checks are marked "Egen synkoll" and are not part of "Ändring sedan första provet".
+
+### 1.5-D Words and signs
+- What's new 1.5, the part "Ögon" in How it works (its picture `guide-ogon-light/dark` is for the picture round), three signs (Ögonmärke, Egen synkoll, Grå notering i Ögon), colour word "olivgul". No Guide line said that eyes come later, so none was replaced.
+
+### 1.5-E Not tried when written
+The letter sizes against a real eye chart at 40 cm on a real iPhone and Mac, printing, the PDF on paper, a real clinic paper.

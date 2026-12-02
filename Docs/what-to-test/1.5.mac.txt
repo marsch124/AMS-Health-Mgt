@@ -1,0 +1,13 @@
+AMS Health Mgt 1.5 for Mac - what to test (ny del: Ögon)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (13): uppdatera BÅDA enheterna till 1.5 innan du skriver något i Ögon. En enhet med 1.4 visar allt men sparar inget.
+1. Står ett nytt band "Ögon" i olivgult på första skärmen? Öppna det. Står tre rutor överst och två lika stora knappar, "Nytt synprov" och "Ny anteckning"? Är senaste provet och listorna till vänster och resten i en kolumn till höger?
+2. "Nytt synprov" (eller ⌘N): skriv styrka och synskärpa för båda ögonen, Spara. Står kolumnerna Vänster och Höger utan ritning och utan färg? Stänger Escape formuläret utan att spara?
+3. Har du två prov från optikern: står "Ändring sedan första provet" per öga, utan färg och utan ordet "bör"?
+4. "Egen synkoll": står det att kollen är grov och att bokstävernas storlek är ungefärlig, och är första raden stor och läsbar? Blir raderna mindre för varje "Jag ser dem"? (Storleken på Macens skärm är bara en uppskattning.)
+5. Fungerar "Jag ser dem inte"? Kommer sedan "Fortsätt med höger öga", och står resultatet med synskärpa per öga? Sparas det med "Spara" som "Egen synkoll"? Stänger Escape kollen utan att spara?
+6. Syns det egna provet i "Alla synprov" med märket "Egen synkoll", och räknas det INTE in i "Ändring sedan första provet"?
+7. "Nya glasögon": skriv in ett par med "byt senast" inom 90 dagar. Står en grå rad utan rött? "Ny skötsel": lägg till ett linsbyte.
+8. "Ögonbesvär": lägg in ett besvär med styrka. "Skärmdag": lägg in en dag med timmar. Står 20-20-20-tipset som en grå rad, utan påminnelse?
+9. "Visa för optikern": står senaste synprovet, det första och ändringen, glasögon, ögonbesvär och skärmdagar? Ger "Skriv ut" en A4-sida och "Dela som PDF" en fil? Stänger Escape fönstret?
+10. Står Ögon INTE på raden Idag på första skärmen, och är inget i Ögon rött eller bärnstensfärgat?
+11. Läs Så fungerar det (Ögon), Tecken i appen och Nyheter 1.5: är varje mening sann mot det du ser?
