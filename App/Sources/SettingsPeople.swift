@@ -108,6 +108,10 @@ struct EraseConfirmView: View {
                     }
                     Section("Det här kan inte nås") {
                         ForEach(Erase.cannotReach, id: \.self) { Text($0) }
+                        let still = Erase.contactMentions(store.data, personID: person.id)
+                        if !still.isEmpty {
+                            Text("\(person.name) står kvar som nödkontakt hos \(still.joined(separator: " och ")) — ändra det på nödkortet.").font(.footnote).accessibilityIdentifier("erase-contact-note")
+                        }
                         Text("Raderingen kan inte ångras. En kopia med namnet ”Före radering” sparas inte — den skulle behålla uppgifterna.").font(.footnote)
                     }
                     Section("Skriv namnet för att bekräfta") {

@@ -93,7 +93,7 @@ struct AllergiForm: View {
                 } footer: {
                     Text("Nödkortet kan läsas utan att låsa upp appen.")
                 }
-                Section("Gäller inte längre") {
+                Section("Status") {
                     Toggle("Gäller inte längre", isOn: $ended.animation()).accessibilityIdentifier("allergi-form-ended")
                     if ended {
                         if endedPartial.isEmpty {

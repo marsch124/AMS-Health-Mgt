@@ -113,7 +113,7 @@ struct SinneScreen: View {
                         Button { tap(f, person: p.id) } label: {
                             VStack(spacing: 4) {
                                 Image(systemName: f.symbol).font(.title3).frame(height: 24)
-                                Text(f.word).font(.caption).lineLimit(1).minimumScaleFactor(0.7)
+                                Text(f.word).font(.caption).lineLimit(1).minimumScaleFactor(0.75)
                             }
                             .padding(.vertical, 6)
                             .frame(maxWidth: .infinity)

@@ -55,7 +55,7 @@ struct ProfileScreen: View {
                         }
                     }
                     Button { showing = true } label: { Label("Visa på mottagningen", systemImage: "rectangle.on.rectangle") }
-                        .frame(minHeight: 44).accessibilityIdentifier("profil-show")
+                        .tint(module.ink(scheme)).frame(minHeight: 44).accessibilityIdentifier("profil-show")
                     Text("Överkänslighet kommer från delen Allergier och läkemedel från delen Läkemedel; dina gamla rader står kvar under.").font(.footnote).foregroundStyle(.secondary)
                 } else {
                     ContentUnavailableView("Ingen person än", systemImage: "person").frame(maxWidth: .infinity)

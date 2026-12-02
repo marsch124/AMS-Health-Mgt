@@ -177,6 +177,15 @@ public enum Erase {
         "en enhet som är avstängd eller utan nät just nu: den tar bort personen när den synkar nästa gång",
     ]
 
+    /// Names of the OTHER people whose emergency card still lists the erased person as a contact. Erasing never edits
+    /// someone else's record, so the page only says it (matched on the name: trimmed, case-insensitive).
+    public static func contactMentions(_ data: AppData, personID: String) -> [String] {
+        guard let gone = data.people.first(where: { $0.id == personID }) else { return [] }
+        let name = gone.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty else { return [] }
+        return data.people.filter { $0.id != personID && !$0.isRemoved && $0.emergencyContacts.contains { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare(name) == .orderedSame } }.map(\.name)
+    }
+
     public static func recordCount(_ data: AppData, personID: String) -> Int {
         func n<T: Record>(_ r: [T]) -> Int { r.filter { $0.meta.personID == personID || $0.id == personID }.count }
         return n(data.people) + n(data.papers) + n(data.doses) + n(data.labs) + n(data.measurements) + n(data.timeline) + n(data.conditions)

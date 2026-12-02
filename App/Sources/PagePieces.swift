@@ -55,7 +55,9 @@ struct VaccinTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(value).font(.title2.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(tint).accessibilityIdentifier(id)
-            Text(word).font(.footnote).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            // A single long word ("överkänsligheter") must never break mid-word: it stays on one line and shrinks a little.
+            if word.contains(" ") { Text(word).font(.footnote).foregroundStyle(.secondary).lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true) }
+            else { Text(word).font(.footnote).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7) }
         }
         .padding(.horizontal, 12).padding(.vertical, 6)
         .frame(maxWidth: .infinity, minHeight: 56, maxHeight: .infinity, alignment: .topLeading)

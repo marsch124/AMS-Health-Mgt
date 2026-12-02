@@ -359,7 +359,7 @@ struct AllergierScreen: View {
                     CardLine {
                         VStack(alignment: .leading, spacing: 1) {
                             if let url = URL(string: s.url) {
-                                Link(destination: url) { Text(verbatim: s.name).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading) }
+                                PartLink(destination: url) { Text(verbatim: s.name).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading) }
                                     .tint(m.ink(scheme)).accessibilityIdentifier("allergier-source-\(s.key)")
                             } else { Text(verbatim: s.name).font(.subheadline.weight(.semibold)) }
                             let line = [s.what, s.checked.isEmpty ? "" : "kontrollerad " + s.checked].filter { !$0.isEmpty }.joined(separator: " · ")
