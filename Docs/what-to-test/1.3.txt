@@ -1,0 +1,16 @@
+AMS Health Mgt 1.3 for iPhone - what to test (ny del: Sömn)
+Först: dataformatet är nytt (11). Uppdatera BÅDA enheterna till 1.3 innan du skriver något i Sömn. En enhet med 1.2 visar allt men sparar inget.
+1. Står ett nytt band "Sömn" i vinröd på första skärmen? Tryck på det. Står tre rutor överst och knapparna "Nytt problem" och "Ny anteckning om snarkning" lika stora?
+2. Är Garmin inlagd: står "Senaste natten" med timmar mot ditt mål, ett streck, stadierna och små siffror? Utan Garmin: står det tydligt att inga nätter finns?
+3. "Senaste 7 nätterna": en stapel per natt, bara i grått? Har en kort natt INGEN färg, inget betyg och inget "bör"?
+4. "Ändra målet": ändra till 7 tim 30 min och Spara. Står "Mitt mål: 7 tim 30 min" och orden under strecket följer?
+5. "Nytt problem": välj "Vaknar på natten", Spara. Står det under Sömnproblem? Tryck "Det jag provat", skriv några ord, välj "Hjälpte lite", Spara. Står raden under problemet?
+6. Finns ett läkemedel för sömn under Läkemedel? Står det under "Läkemedel för sömn", och öppnar ett tryck läkemedlet? Kan du välja det när du skriver "Det jag provat"?
+7. "Ny anteckning om snarkning": välj "Andningsuppehåll", "Någon annan märkte det", Spara. Står raden? Sedan "Nytt hjälpmedel", välj "Sömnutredning", Spara. Står det under Hjälpmedel?
+8. Har du skrivit en middag efter klockan 19 i Kost: står den under "Kvällsmat de senaste dagarna", och öppnar "Öppna Kost" Kost? Öppnar "Sinne" Sinne?
+9. Kortet "Morgonrutinen": tryck "Öppna Morgonrutinen". Öppnas din andra app? Utan appen: står "Morgonrutinen är inte installerad på den här enheten"?
+10. Står knappen "Veckonotis om sömn" på kortet, påslagen från början? Slå av och på: kommer frågan om notiser (första gången)?
+11. "Visa för läkaren": står nätterna i snitt, problemen med det du provat, snarkning, hjälpmedel och sömnläkemedel? Ger "Skriv ut" en sida och "Dela som PDF" en fil?
+12. Står Sömn INTE på raden Idag på första skärmen, och är inget i Sömn rött eller bärnstensfärgat?
+13. Söndag kväll klockan 19: kommer notisen "Veckans sömn" med bara "Öppna Sömn för veckans siffror", utan siffror på låsskärmen?
+14. Läs Så fungerar det (Sömn), Tecken i appen och Nyheter 1.3: är varje mening sann mot det du ser?

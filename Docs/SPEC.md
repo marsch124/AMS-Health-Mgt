@@ -854,3 +854,76 @@ nagging on the Today strip or by notification, no advice, no verdict on food or 
 
 ### 1.2-H Not tried when written
 Real photo on a device, the real Claude reading of a meal photo, Garmin hydration live, the Big 12S links against the real app, printing, the PDF on paper.
+
+## 1.3 Sömn (2026-12-02)
+His answers (2 Dec): Garmin's nights on one page, a goal bar and nothing else to grade them, a list of sleep problems with what was tried,
+a snoring / breathing section with aids and sleep studies, links to the sleep medicines and the evening meals, a button to the Morning app,
+a page for the doctor, a quiet weekly note. No diary and no evening tracking (he said so). Helper rules: `Docs/LANE-RULES-1.3.md`.
+
+### 1.3-A Data (format 11, `AppData.currentFormat`)
+- `SleepProblem` (kind `SleepProblemKind` key somna/natten/tidigt/orolig/trott/annat, fromDay, toDay "" = still there, tried [`SleepAttempt`], note).
+  `SleepAttempt` (what, medicineID "" or a `Medicine` id, day, helped ""/"ja"/"lite"/"nej").
+- `SnoreNote` (day, kind `SnoreKind` key snarkning/uppehall/kvavning/muntorr/annat, who "jag"/"annan", loud ""/"lite"/"mycket", note).
+- `SleepAid` (kind `SleepAidKind` key cpap/bettskena/nasplaster/sidolage/utredning/annat, name, fromDay, toDay "" = going on, helped, caseID = a `Condition` id or "", note).
+- `Person.sleepGoalMinutes` (0 = not set; `SleepRules.goalMinutes` gives 420 = 7 h when it is 0 or outside 120…840).
+- Lists `sleepProblems`, `snoreNotes`, `sleepAids` in Model (decode, encode, merged, counts), DataGuard, Export, SettingsLog, Modules ("somn", vinröd 8E1B3A / F29AB0, built),
+  Sample (`addSomn`, Erik and Maria, invented), Guide colour word "vinröd". No further stored field in 1.3.
+- The nights are NOT stored: `SleepNight` is read when the page opens and lives in memory only.
+- A device on an older format shows everything and saves nothing (same rule as every format).
+
+### 1.3-B Rules (`Core/…/Sleep.swift`, tests in `Core/Tests`)
+- `duration` "6 tim 20 min" / "7 tim" / "45 min". `goalFraction` = minutes / goal, capped at 1 (a night over the goal is a full bar, never "more is better").
+  `goalLine` "6 tim 20 min av 7 tim". `stagesLine` "Djup … · Lätt … · REM … · Vaken …" (only the stages Garmin gave). `breathingLine` "syresättning 95 % · lägst 90 % · 14 andetag/min".
+- `nights(from:to:)`: oldest first, nights with 0 minutes left out. `summary`: average hours with shortest and longest, average stages, HRV, resting pulse, body battery gain,
+  stress, night oxygen (average, lowest). `figure` (band line) "Sömn i snitt … senaste 7 nätterna" or "" — NOT shown anywhere on Today.
+- `weekNote`: last 7 days, nil when fewer than 3 nights; the line "Veckan: i snitt …, längst <veckodag>, kortast <veckodag>" exists but the note on the lock screen
+  carries no figures (see 1.3-E).
+- `sleepMedicines`: the person's `Medicine` rows whose name, substance, trade name or reason contains a word of `medicineWords` (melatonin, circadin, zopiklon, imovane, zolpidem, stilnoct,
+  propavan, theralen, mirtazapin, atarax, hydroxizin, sömn, insomni, sover, sovmedicin, lavendel, valeriana, magnesium); in use first. A tap opens the medicine in a sheet.
+- `eveningMeals`: Kost meals with a time at or after 19:00 in the last 7 days; a tap opens Kost in a sheet.
+- Page footer `SleepRules.footer`: "Siffrorna kommer från din Garmin. Appen ger inget betyg och inga sömnråd."
+- Nothing is red, amber or scored: a short night has no colour, no "bör", no streak. Amber stays "something is missing", red stays "Försenad".
+
+### 1.3-C Garmin (read only, never on the main thread, never in a UI test or a `-sample` run)
+- `SomnNights.load(person:days:)` (30 days): `[]` without the person's saved Garmin key, offline, or when Garmin answers nothing. In-memory cache 10 minutes per person and period
+  (a failed or empty answer is not remembered). `SomnNights.forget(person:)` clears it. Same `GarminClient` and key as Kost.
+- Calls: GET `/sleep-service/sleep/dailySleepSummariesByDate?startDate&endDate` (nights), GET `/usersummary-service/v2/dailysummaries?startDate&endDate` (stress, body battery, resting-pulse fallback),
+  GET `/hrv-service/hrv/daily/{from}/{to}` (overnight HRV, via `SeriesGarmin.hrvDays`).
+- `SeriesSleep.nights` is forgiving: every field optional, unknown → nil, a wrapper (`dailySleepDTO`, `data`) tolerated, a night without sleep time left out; `sleepScores` is ignored on purpose.
+- 🚨 Field names NOT confirmed against a real Garmin reply: sleepTimeSeconds, deepSleepSeconds, lightSleepSeconds, remSleepSeconds, awakeSleepSeconds, sleepStartTimestampLocal/GMT,
+  sleepEndTimestampLocal/GMT, averageSpO2Value, lowestSpO2Value, averageRespirationValue, avgOvernightHrv, restingHeartRate, bodyBatteryChange; per day stress.avgLevel, bodyBattery.chargedValue/latestValue.
+  They come from the owner's AMS-Garmin-MCP notes and the tests use INVENTED JSON. The page says plainly when no night comes.
+- Sample nights: `Sample.nights(today:)` (public), eight invented nights (298–455 min), used by pictures, UI tests and `-sample` runs.
+
+### 1.3-D Page, sheets, words
+Page order: three tiles (nätter 7 dagar / problem som pågår / hjälpmedel) → "Nytt problem" (⌘N) + "Ny anteckning om snarkning" → "Senaste natten" (goal line, `GoalBar`, stages, bed and wake,
+HRV / vilopuls / body battery / stress, "Nattandning: …", "Mitt mål: 7 tim" + "Ändra målet") → "Senaste 7 nätterna" (one bar per night, the module colour at 25–85 % opacity by length, hours above, day of month below)
+→ "Sömnproblem" (+ "Det jag provat") → "Snarkning och andning" (notes, "Hjälpmedel", "Ny anteckning", "Nytt hjälpmedel") → "Läkemedel för sömn" → "Kvällsmat de senaste dagarna"
+(+ "Öppna Kost", "Sinne") → "Morgonrutinen" (+ the weekly-note switch) → "För läkaren" → footer. Mac wide: nights left, the rest in the side column (`MacColumns`).
+Sheets (Avbryt + Spara, Escape = Avbryt, `macSheetFrame`): `SleepProblemForm`, `SleepAttemptForm` (a medicine from the person's list or free words), `SnoreForm`, `SleepAidForm`, `SleepGoalForm` (15-minute steps, 2–14 h).
+Nothing from Sömn on the Today strip (no reminder). With "Vi två" each card carries the person's name.
+Ids: `somn-screen`, `somn-tile-nights|problems|aids`, `somn-add-problem`, `somn-add-snore`, `somn-last-<p>`, `somn-goalline-<p>`, `somn-stages-<p>`, `somn-breathing-<p>`, `somn-nogarmin`, `somn-goal-edit-<p>`,
+`somn-bars-<p>`, `somn-problem-<id>`, `somn-add-attempt-<id>`, `somn-snorenote-<id>`, `somn-aid-<id>`, `somn-med-<id>`, `somn-meal-<id>`, `somn-open-kost`, `somn-open-sinne`,
+`somn-morning-open`, `somn-morning-missing`, `somn-week-switch`, `somn-doctor-open`, `somn-doctor-print`, `somn-doctor-done`, `somn-footer`. Screen test `UITests/SomnUITests.swift`.
+Picture keys `-show:somnProblem|somnSnore|somnAid|somnDoctor|somnGoal`; guide pictures `guide-somn-light` / `guide-somn-dark` (until they exist the guide shows its quiet frame "Bilden kommer").
+Signs added to "Tecken i appen" (no colour of their own beyond the part's, none counted): "Målstrecket", "Stapel per natt". 🚨 Not given a sign: the small filled dot before each "Det jag provat" line
+(it is a list bullet; the existing "Pollenprick" sign also uses `circle.fill`, so the lead decides whether the two are too close) and the chevron (the same plain "opens" mark as everywhere).
+
+### 1.3-E The Morning app and the weekly note
+- `MorningAppLink`: url `amsmorning://open` (NOT checked against the Morning app's own scheme), word "Öppna Morgonrutinen", note "… Här öppnas den bara — inget kopieras hit än."; opened with `openURL`;
+  when the system refuses, "Morgonrutinen är inte installerad på den här enheten." shows. Nothing is read from or written to the Morning app; copying its nights in is a later release of that app.
+- Weekly note (`SomnNotes`): Sunday 19:00 local, one local notification (id `somn-week-note`), planned again at app start, when the switch changes and when the page opens; the old one is removed first.
+  Text: title "Veckans sömn", body "Öppna Sömn för veckans siffror." — no figures on the lock screen. Planned only when at least 3 nights were known when it was made, the device shows summaries
+  ("Visa på den här enheten"), the app is not waiting for an update and the switch is on. Switch "Veckonotis om sömn": UserDefaults key `somnWeeklyNote`, this device only, default ON; permission is asked only when
+  the switch is turned on and the system has not been asked yet. Never in a test run or offline.
+
+### 1.3-F Doctor page
+`SleepRules.doctorPage` → `SomnDoctorView` ("Visa för läkaren"), one per person: summary of the last 30 nights, sleep problems with "Provat: …" lines, snoring notes (12 newest), aids and sleep studies,
+sleep medicines in use ("name · dose"), the footer and the app's disclaimer. "Skriv ut" (A4) and "Dela som PDF" (`SomnDoctorPDF`).
+
+### 1.3-G What the app deliberately does NOT do
+No Garmin sleep score, no score of its own, no colour or "bör" for a short night, no streak, no diary, no evening tracking, no sleep advice, no figures in the notification, no copy of anything from the Morning app,
+no stored nights.
+
+### 1.3-H Not tried when written
+Real Garmin nights (every field name above), the Morning app link against the real app, the Sunday note on a real device, printing, the PDF on paper, a night with only some figures.

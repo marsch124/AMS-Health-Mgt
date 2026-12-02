@@ -6,8 +6,8 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.2"
-    public static let date = "1 december 2026"
+    public static let appVersion = "1.3"
+    public static let date = "2 december 2026"
 
     // MARK: - How it works
 
@@ -151,6 +151,14 @@ public enum Guide {
             "”Dagbok” visar de senaste 14 dagarna, och raden ”Det jag skrivit efter maten” räknar bara det du själv skrev.",
             "Ett foto läser Claude bara när du ber om det: vad som syns, och ”stämmer”, ”stämmer inte” eller ”kan inte ses” per planrad.",
             "Längre ner: ”Kost på ordination”, ”Näringsvärden”, ”Kosttillskott”, ”Vikt” och ”Visa för dietisten” att skriva ut.",
+        ]),
+        part("somn", "Sömn", "moon.zzz.fill", "somn", [
+            "Tre rutor överst och två knappar: ”Nytt problem” i full färg och ”Ny anteckning om snarkning” med ram; på Idag står aldrig något från Sömn.",
+            "”Senaste natten” visar timmarna mot ditt mål som ett streck, stadierna och Garmins små siffror; ”Ändra målet” börjar på 7 timmar.",
+            "”Senaste 7 nätterna” är en stapel per natt, bara i grått; en kort natt får ingen färg.",
+            "”Sömnproblem” har vad du har, sedan när, och ”Det jag provat” med om det hjälpte.",
+            "”Snarkning och andning” samlar anteckningar och hjälpmedel som CPAP, bettskena och sömnutredning.",
+            "Längst ner: länkar till Läkemedel och Kost, ”Öppna Morgonrutinen”, veckonotisen och ”Visa för läkaren” som PDF.",
         ]),
         part("allergier", "Allergier", "allergens.fill", "allergier", [
             "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”, den sista i bärnsten när något saknas.",
@@ -337,6 +345,9 @@ public enum Guide {
         out.append(Sign(kind: .mark, symbol: "tag", dayHex: nil, nightHex: nil, name: "Det jag skrivit efter maten", meaning: "Små knappar med ord för det du själv kände, som ”Orolig mage” och ”Mådde bra”. Appen säger aldrig att maten orsakade något.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "photo", dayHex: nil, nightHex: nil, name: "Har foto", meaning: "En liten bild på en måltid i dagboken: den har ett foto, som bara ligger i appen.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "checkmark", dayHex: nil, nightHex: nil, name: "Fotot mot planen", meaning: "Efter att Claude läst ett foto: en bock, ett kryss eller ett frågetecken med sitt ord (stämmer, stämmer inte, kan inte ses) vid varje planrad. Ingen färg, ingen poäng.", mark: nil))
+        // 1.3 Sömn: quiet signs. Nothing here is red or amber, and no night is scored.
+        out.append(Sign(kind: .mark, symbol: "target", dayHex: nil, nightHex: nil, name: "Målstrecket", meaning: "Timmarna du sov mot ditt eget mål, i Sömns egen färg. Strecket ändrar aldrig färg, och mer än målet är bara fullt.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "chart.bar", dayHex: nil, nightHex: nil, name: "Stapel per natt", meaning: "Timmar en natt, i grått mot Sömns färg. Talet under är dagen du vaknade. En kort natt får ingen färg.", mark: nil))
         out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
         return out
@@ -363,6 +374,62 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.3", date: "2 december 2026", intro: "En ny del: Sömn. Dina nätter från Garmin på en sida, ett mål för timmar, sömnproblem och vad du provat, snarkning och andning, läkemedel för sömn, en länk till Morgonrutinen och en sida för läkaren. Dataformatet är nu 11, så uppdatera BÅDA enheterna till 1.3 innan du skriver något i Sömn.", groups: [
+            ReleaseGroup("Ny del: Sömn", [
+                "Före: Sömn fanns bara i planen för senare delar. Nu: ett eget band i vinröd som öppnar en egen sida.",
+                "Sidan har tre rutor överst: nätter de senaste 7 dagarna, sömnproblem som pågår och antal hjälpmedel.",
+                "Två knappar: ”Nytt problem” i full färg (⌘N på Mac) och ”Ny anteckning om snarkning” med ram.",
+                "Allt i Sömn hör till en person; med ”Vi två” visas båda, med namnet vid varje kort.",
+                "Idag-raden på första skärmen påminner aldrig om Sömn.",
+            ]),
+            ReleaseGroup("Nätterna från Garmin", [
+                "Kortet ”Senaste natten” visar timmar mot ditt mål, stadierna djup, lätt, REM och vaken, när du gick till sängs och vaknade.",
+                "Små siffror under: HRV på natten, vilopuls, body battery och stress, och en rad om nattandningen (syresättning, lägst och andetag per minut).",
+                "Kortet ”Senaste 7 nätterna” har en stapel per natt, bara i grått; talet under är dagen du vaknade.",
+                "Nätterna läses från Garmin när sidan öppnas och sparas aldrig i appen. De hämtas högst en gång på 10 minuter.",
+                "Utan Garmin-nyckel står det tydligt att inga nätter finns; Garmin kopplas under Inställningar.",
+                "Appen är byggd efter Garmins beskrivning men inte prövad mot en riktig Garmin än; står något fel eller saknas en siffra är det bra att veta.",
+            ]),
+            ReleaseGroup("Ditt mål", [
+                "Före: inget mål för sömn. Nu: ett eget mål, 7 timmar från början, som du ändrar med ”Ändra målet” i steg om 15 minuter.",
+                "Målet syns som ett streck och orden ”6 tim 20 min av 7 tim”. Strecket ändrar aldrig färg; en natt över målet är bara fullt.",
+            ]),
+            ReleaseGroup("Sömnproblem och det du provat", [
+                "Ett problem har slag (svårt att somna, vaknar på natten, vaknar för tidigt, orolig sömn, trött trots sömn eller annat), från dag, till dag och en anteckning. Utan slutdag står det som pågående.",
+                "Under varje problem står ”Det jag provat”: egna ord eller ett läkemedel du valt ur din egen lista, med dag och om det hjälpte (hjälpte, hjälpte lite, hjälpte inte eller inte sagt).",
+            ]),
+            ReleaseGroup("Snarkning och andning", [
+                "Anteckningar om snarkning, andningsuppehåll, att vakna kvävd eller torr i munnen, med dag, om du själv eller någon annan märkte det, och hur högt.",
+                "Hjälpmedel: CPAP, bettskena, nässtrips eller nässpray, att sova på sidan och sömnutredning, med från dag, till dag och om det hjälpte.",
+            ]),
+            ReleaseGroup("Läkemedel, kvällsmat och Morgonrutinen", [
+                "”Läkemedel för sömn” visar de läkemedel i din egen lista som handlar om sömn; tryck för att öppna läkemedlet.",
+                "”Kvällsmat de senaste dagarna” visar måltider från Kost som skrivits efter klockan 19:00 de senaste 7 dagarna; tryck för att öppna Kost.",
+                "En liten knapp ”Sinne” öppnar Sinne. Hörsel och tinnitus kommer i en senare version.",
+                "Knappen ”Öppna Morgonrutinen” öppnar din egen app. Inget kopieras hit; att hämta in nätter därifrån kommer i en senare version av den appen.",
+                "Finns appen inte på enheten står ”Morgonrutinen är inte installerad på den här enheten”.",
+            ]),
+            ReleaseGroup("Veckonotis", [
+                "Söndag klockan 19:00 kommer en notis, ”Veckans sömn”, som bara säger ”Öppna Sömn för veckans siffror”. Inga siffror står på låsskärmen.",
+                "Notisen kommer bara när minst 3 nätter är kända, och bara på enheter där ”Visa på den här enheten” är på.",
+                "Den har en egen knapp, ”Veckonotis om sömn”, längst ner på sidan. Den är på från början och gäller bara den enheten.",
+            ]),
+            ReleaseGroup("Visa för läkaren", [
+                "En sida per person: de senaste 30 nätterna i snitt, sömnproblem med det du provat, snarkning och andning, hjälpmedel och utredningar, och läkemedel för sömn som används nu.",
+                "”Skriv ut” gör en A4-sida, och ”Dela som PDF” ger en fil.",
+            ]),
+            ReleaseGroup("Det här gör appen medvetet inte", [
+                "Den visar inget betyg från Garmin, ingen poäng och inga dagar i rad.",
+                "En kort natt får ingen färg och inget ”bör”. Inget i Sömn är rött eller bärnstensfärgat; bärnsten betyder fortfarande bara ”något saknas” och rött bara ”Försenad”.",
+                "Den har ingen dagbok och ingen kvällsregistrering.",
+                "Den ger inga sömnråd.",
+            ]),
+            ReleaseGroup("Övrigt", [
+                "Två nya tecken under Tecken i appen: ”Målstrecket” och ”Stapel per natt”.",
+                "Ett nytt avsnitt ”Sömn” i Så fungerar det.",
+                "Dataformatet är nu 11 (förut 10). En enhet med en äldre version visar allt men sparar inget förrän den är uppdaterad. Uppdatera BÅDA enheterna till 1.3 först.",
+            ]),
+        ]),
         Release(version: "1.2", date: "2 december 2026", intro: "En ny del: Kost. En lätt matdagbok, din egen matplan, länkar till din Big 12S-app, kost på ordination, näringsvärden, kosttillskott och vikt, och en sida för dietisten. Dataformatet är nu 10, så uppdatera BÅDA enheterna till 1.2 innan du skriver något i Kost.", groups: [
             ReleaseGroup("Ny del: Kost", [
                 "Före: Kost fanns bara i planen för senare delar. Nu: ett eget band i himmelsblått som öppnar en egen sida.",

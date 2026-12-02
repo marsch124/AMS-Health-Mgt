@@ -1,0 +1,15 @@
+AMS Health Mgt 1.3 for Mac - what to test (ny del: Sömn)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (11): uppdatera BÅDA enheterna till 1.3 innan du skriver något i Sömn. En enhet med 1.2 visar allt men sparar inget.
+1. Står ett nytt band "Sömn" i vinröd på första skärmen? Öppna det. Står tre rutor överst och två lika stora knappar, "Nytt problem" och "Ny anteckning om snarkning"? Är nätterna till vänster och resten i en kolumn till höger?
+2. Är Garmin inlagd: står "Senaste natten" med timmar mot ditt mål, ett streck, stadierna och små siffror? Utan Garmin: står det tydligt att inga nätter finns?
+3. "Senaste 7 nätterna": en stapel per natt, bara i grått? Har en kort natt INGEN färg, inget betyg och inget "bör"?
+4. "Ändra målet": ändra till 7 tim 30 min och Spara. Står "Mitt mål: 7 tim 30 min"? Stänger Escape formuläret utan att spara?
+5. Välj "Nytt problem" (eller ⌘N), välj "Vaknar på natten", Spara. Står det under Sömnproblem? Tryck "Det jag provat", skriv några ord, välj "Hjälpte lite", Spara. Står raden under problemet?
+6. Står ett läkemedel för sömn från Läkemedel under "Läkemedel för sömn", och öppnar ett klick läkemedlet i ett eget fönster med "Klar"?
+7. "Ny anteckning om snarkning": välj "Andningsuppehåll", "Någon annan märkte det", Spara. Sedan "Nytt hjälpmedel", välj "Sömnutredning", Spara. Står båda på sina ställen?
+8. "Kvällsmat de senaste dagarna": öppnar "Öppna Kost" Kost och "Sinne" Sinne, var och en med "Klar"?
+9. Kortet "Morgonrutinen": klicka "Öppna Morgonrutinen". Öppnas din andra app? Utan appen: står "Morgonrutinen är inte installerad på den här enheten"?
+10. Står knappen "Veckonotis om sömn" på kortet, påslagen från början? Slå av och på.
+11. "Visa för läkaren": står nätterna i snitt, problemen med det du provat, snarkning, hjälpmedel och sömnläkemedel? Ger "Skriv ut" en A4-sida och "Dela som PDF" en fil?
+12. Står Sömn INTE på raden Idag på första skärmen, och är inget i Sömn rött eller bärnstensfärgat?
+13. Läs Så fungerar det (Sömn), Tecken i appen och Nyheter 1.3: är varje mening sann mot det du ser?
