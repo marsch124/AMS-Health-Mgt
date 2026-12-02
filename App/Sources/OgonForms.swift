@@ -89,13 +89,12 @@ private struct OgonNumberRow: View {
         HStack(spacing: 10) {
             Text(label).frame(minWidth: 84, alignment: .leading)
             Spacer(minLength: 0)
-            if off {
-                Text("ej mätt").font(.subheadline).foregroundStyle(.secondary)
-            } else {
+            if !off {
                 Text(verbatim: shown).monospacedDigit()
                 Stepper("", value: Binding(get: { value }, set: { value = ($0 / step).rounded() * step }), in: range, step: step)
                     .labelsHidden().fixedSize().accessibilityIdentifier(id)
             }
+            Text("ej mätt").font(.subheadline).foregroundStyle(.secondary)
             Toggle("ej mätt", isOn: Binding(get: { off }, set: { value = $0 ? missing : start }))
                 .labelsHidden().fixedSize().accessibilityIdentifier("\(id)-missing")
         }
@@ -110,12 +109,11 @@ private struct OgonAxisRow: View {
         HStack(spacing: 10) {
             Text("Axel").frame(minWidth: 84, alignment: .leading)
             Spacer(minLength: 0)
-            if value < 0 {
-                Text("ingen").font(.subheadline).foregroundStyle(.secondary)
-            } else {
+            if value >= 0 {
                 Text(verbatim: "\(value)°").monospacedDigit()
                 Stepper("", value: $value, in: 0...180, step: 5).labelsHidden().fixedSize().accessibilityIdentifier(id)
             }
+            Text("ingen").font(.subheadline).foregroundStyle(.secondary)
             Toggle("ingen", isOn: Binding(get: { value < 0 }, set: { value = $0 ? -1 : 90 }))
                 .labelsHidden().fixedSize().accessibilityIdentifier("\(id)-missing")
         }
