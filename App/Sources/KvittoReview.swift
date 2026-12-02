@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreText
+import PDFKit
 import HealthCore
 
 /// "Läs kvitto": one or several receipts (a queue "Kvitto 1 av 4") read and laid out beside their photo. Nothing is saved
@@ -21,6 +22,8 @@ struct KvittoReview: View {
         var payment = Payment()
         var date = Date()
         var skip = false
+        /// Pages when the file is a PDF (0 for a picture); more than one offers "Dela upp".
+        var pdfPages = 0
     }
 
     @EnvironmentObject private var store: Store
@@ -100,6 +103,7 @@ struct KvittoReview: View {
                     Section { Label(note, systemImage: Mark.fromReceipt.symbol).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("kvitto-review-note") }
                 }
                 duplicateSection(it, item)
+                splitSection(it)
                 Section {
                     HStack {
                         AllergiCalendarDay(label: "Dag", date: item.date, fieldID: "kvitto-review-day", module: m)
@@ -127,6 +131,13 @@ struct KvittoReview: View {
                         KvittoPharmacyLine(printed: p.pharmacyTotal, appFigure: KvittoSave.appFigure(for: p, store: store))
                     }
                 } header: { PartHeading(text: "Köpet", module: m) }
+                Section {
+                    Picker("Räknas mot högkostnadsskyddet", selection: item.payment.counts) {
+                        Text("Enligt typ").tag("")
+                        Text("Ja").tag("ja")
+                        Text("Nej").tag("nej")
+                    }.accessibilityIdentifier("kvitto-review-counts")
+                } footer: { Text(KvittoRules.countsFooter(kind: p.kind, counts: p.counts)) }
                 if p.kind == "apotek" {
                     Section {
                         KvittoLinesEditor(lines: item.payment.lines, original: reading.lines, spots: p.spots, highlight: $highlight, medicines: medicines, idPrefix: "kvitto-review")
@@ -144,6 +155,52 @@ struct KvittoReview: View {
             }
         }
         .formStyle(.grouped)
+    }
+
+    @ViewBuilder private func splitSection(_ it: Item) -> some View {
+        if KvittoRules.splitOffer(pages: it.pdfPages) {
+            Section {
+                HStack {
+                    Text(KvittoRules.splitLine(pages: it.pdfPages)).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("kvitto-review-pdf-line")
+                    Spacer()
+                    Button { splitCurrent() } label: { Label(KvittoRules.splitButton(pages: it.pdfPages), systemImage: "rectangle.split.3x1") }
+                        .buttonStyle(.bordered).controlSize(.small).frame(minHeight: 44).accessibilityIdentifier("kvitto-review-split")
+                }
+            }
+        }
+    }
+
+    /// One single-page PDF per page (PDFKit keeps the page as it was, no re-rendering); nil when the file cannot be cut.
+    private static func pagePDFs(_ data: Data) -> [KvittoFile]? {
+        guard let doc = PDFDocument(data: data), doc.pageCount > 1 else { return nil }
+        var out: [KvittoFile] = []
+        for i in 0..<doc.pageCount {
+            guard let page = doc.page(at: i)?.copy() as? PDFPage else { return nil }
+            let one = PDFDocument(); one.insert(page, at: 0)
+            guard let d = one.dataRepresentation() else { return nil }
+            out.append(KvittoFile(bytes: d, ext: "pdf"))
+        }
+        return out
+    }
+
+    /// The current PDF item becomes one item per page, each read again like a fresh file. Nothing is saved here.
+    private func splitCurrent() {
+        guard items.indices.contains(index), let files = Self.pagePDFs(items[index].file.bytes) else {
+            store.showToast("PDF-filen kunde inte delas upp.")
+            return
+        }
+        let fresh = files.map { Item(file: $0) }
+        items.replaceSubrange(index...index, with: fresh)
+        highlight = nil
+        Task { await read(fresh) }
+    }
+
+    /// Reads each item and finds it again by id, so a split while others still load cannot mix them up.
+    private func read(_ list: [Item]) async {
+        for it in list {
+            let o = await KvittoReader.read(it.file.bytes)
+            if let i = items.firstIndex(where: { $0.id == it.id }) { apply(o, at: i) }
+        }
     }
 
     private func rowsFooter(_ p: Payment) -> String {
@@ -217,11 +274,8 @@ struct KvittoReview: View {
             highlight = startHighlight
             return
         }
-        items = batch.files.map { Item(file: $0) }
-        for i in items.indices {
-            let o = await KvittoReader.read(items[i].file.bytes)
-            apply(o, at: i)
-        }
+        items = batch.files.map { Item(file: $0, pdfPages: ImportPages.isPDF($0.bytes) ? ImportPages.pageCount($0.bytes) : 0) }
+        await read(items)
     }
 
     /// The reading becomes a draft purchase. Spots are filed under the names a saved purchase uses ("amount", not "total").
