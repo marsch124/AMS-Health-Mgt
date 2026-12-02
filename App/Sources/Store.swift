@@ -113,6 +113,11 @@ final class Store: ObservableObject {
         load()
         // Tests and guide pictures: invented people and values (HealthCore's Sample).
         if isTestRun && args.contains("-sample") { data = AppData.sample }
+        // Pictures and tests: the yearly proof is "just done" in the sample, so the Today strip stays as it was;
+        // "-proofDue" makes the line show (last proved 400 days ago).
+        if isTestRun && args.contains("-sample") {
+            data.settings.lastRestoreProofAt = args.contains("-proofDue") ? Date().addingTimeInterval(-400 * 86_400) : Date()
+        }
         // Pictures: "-vaccinTodo" blanks the product of the four newest sample doses, so "Att göra klart" has rows.
         if isTestRun && args.contains("-vaccinTodo") {
             for id in data.doses.filter(\.given).sorted(by: { $0.day > $1.day }).prefix(4).map(\.id) {
