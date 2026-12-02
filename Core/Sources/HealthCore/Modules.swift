@@ -28,6 +28,7 @@ public enum Modules {
         Module(key: "livslangd", name: "Livslängd", symbol: "tree.fill", dayHex: "74296E", nightHex: "DBA0CC", built: true, small: false),
         Module(key: "hud", name: "Hud", symbol: "hand.raised.fill", dayHex: "A34A36", nightHex: "F2A58E", built: true, small: false),
         Module(key: "kost", name: "Kost", symbol: "fork.knife", dayHex: "0A7EC2", nightHex: "7CC4F2", built: true, small: false),
+        Module(key: "somn", name: "Sömn", symbol: "moon.zzz.fill", dayHex: "8E1B3A", nightHex: "F29AB0", built: true, small: false),
         Module(key: "dokument", name: "Dokument", symbol: "doc.text.fill", dayHex: "596D80", nightHex: "D6DFEC", built: true, small: true),
         Module(key: "tidslinje", name: "Tidslinje", symbol: "calendar.day.timeline.left", dayHex: "4C3110", nightHex: "DEC0B1", built: true, small: true),
         Module(key: "kontakter", name: "Kontakter", symbol: "person.crop.rectangle.stack.fill", dayHex: "556930", nightHex: "C6CD89", built: true, small: true),
