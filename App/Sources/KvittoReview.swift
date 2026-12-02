@@ -212,11 +212,11 @@ struct KvittoReview: View {
     private var queueRow: some View {
         Section {
             HStack {
-                Button { index = max(0, index - 1) } label: { Label("Föregående", systemImage: "chevron.left") }.disabled(index == 0).accessibilityIdentifier("kvitto-review-prev")
+                Button { index = max(0, index - 1) } label: { Label("Föregående", systemImage: "chevron.left").labelStyle(.titleAndIcon).lineLimit(1).fixedSize() }.disabled(index == 0).accessibilityIdentifier("kvitto-review-prev")
                 Spacer()
-                Text("Kvitto \(index + 1) av \(items.count)").font(.headline).accessibilityIdentifier("kvitto-review-queue")
+                Text("Kvitto \(index + 1) av \(items.count)").font(.headline).lineLimit(1).minimumScaleFactor(0.8).accessibilityIdentifier("kvitto-review-queue")
                 Spacer()
-                Button { index = min(items.count - 1, index + 1) } label: { Label("Nästa", systemImage: "chevron.right").labelStyle(.titleAndIcon) }
+                Button { index = min(items.count - 1, index + 1) } label: { Label("Nästa", systemImage: "chevron.right").labelStyle(.titleAndIcon).lineLimit(1).fixedSize() }
                     .disabled(index >= items.count - 1).accessibilityIdentifier("kvitto-review-next")
             }.frame(minHeight: 44)
         }

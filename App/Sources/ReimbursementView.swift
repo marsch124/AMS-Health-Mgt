@@ -126,14 +126,14 @@ struct ReimbursementView: View {
     private func chip(_ c: CostCategory) -> some View {
         let on = chosen.contains(c.key)
         return Button { if on { chosen.remove(c.key) } else { chosen.insert(c.key) } } label: {
-            Label(c.word, systemImage: on ? "checkmark" : c.symbol).font(.footnote.weight(.semibold))
+            Label(c.word, systemImage: on ? "checkmark" : c.symbol).labelStyle(.titleAndIcon).font(.footnote.weight(.semibold)).lineLimit(1)
                 .foregroundStyle(on ? Color.white : m.ink(scheme))
                 .padding(.horizontal, 10).padding(.vertical, 4)
                 .background(on ? m.fill : Color.clear, in: Capsule())
                 .overlay(Capsule().strokeBorder(m.ink(scheme)))
                 .contentShape(Capsule())
         }
-        .buttonStyle(.plain).frame(minHeight: chipHeight).accessibilityAddTraits(on ? .isSelected : [])
+        .buttonStyle(.plain).fixedSize().frame(minHeight: chipHeight).accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityIdentifier("reimbursement-chip-\(c.key)")
     }
 

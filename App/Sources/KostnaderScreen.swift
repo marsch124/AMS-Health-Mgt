@@ -264,14 +264,14 @@ struct KostnaderScreen: View {
     private func chip(_ c: CostCategory) -> some View {
         let on = chosen.contains(c.key)
         return Button { if on { chosen.remove(c.key) } else { chosen.insert(c.key) } } label: {
-            Label(c.word, systemImage: on ? "checkmark" : c.symbol).font(.footnote.weight(.semibold))
+            Label(c.word, systemImage: on ? "checkmark" : c.symbol).font(.footnote.weight(.semibold)).lineLimit(1)
                 .foregroundStyle(on ? Color.white : m.ink(scheme))
                 .padding(.horizontal, 10).padding(.vertical, 4)
                 .background(on ? m.fill : Color.clear, in: Capsule())
                 .overlay(Capsule().strokeBorder(m.ink(scheme)))
                 .contentShape(Capsule())
         }
-        .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
+        .buttonStyle(.plain).fixedSize().accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityIdentifier("kostnader-chip-\(c.key)")
     }
 
