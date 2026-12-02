@@ -291,13 +291,13 @@ public enum SleepRules {
     }
     public static let footer = "Siffrorna kommer från din Garmin. Appen ger inget betyg och inga sömnråd."
 
-    public static func doctorPage(_ d: AppData, person: String, nights all: [SleepNight], today: String) -> SleepDoctorPage {
+    public static func doctorPage(_ d: AppData, person: String, nights all: [SleepNight], today: String, morning: [MorningNight] = []) -> SleepDoctorPage {
         let ns = nights(all, from: Day.adding(today, days: -29) ?? today, to: today)
         let probs = problems(d, person: person).map { p in
             ([problemLine(p) + (p.note.isEmpty ? "" : ": " + p.note)] + p.tried.map { "   Provat: " + attemptLine($0) }).joined(separator: "\n")
         }
         return SleepDoctorPage(
-            nights: ns.count, summary: summary(ns), problems: probs,
+            nights: ns.count, summary: summary(ns) + [MorningNights.doctorLine(morning, today: today)].filter { !$0.isEmpty }, problems: probs,
             snoring: snores(d, person: person).prefix(12).map(snoreLine),
             aids: aids(d, person: person).map(aidLine),
             medicines: sleepMedicines(d, person: person).filter(\.inUse).map { [$0.name, $0.dosage].filter { !$0.isEmpty }.joined(separator: " · ") })
@@ -306,9 +306,9 @@ public enum SleepRules {
 
 // MARK: - The Morning app
 
-/// Magic Morning Routine is the owner's own app. Sömn only opens it; nothing is copied (copying nights in waits for a release of that app).
+/// Magic Morning Routine is the owner's own app. Sömn opens it, and since 1.5.2 also reads the nights it writes (`MorningNights`, read only, its own list).
 public enum MorningAppLink {
     public static let url = "amsmorning://open"
     public static let word = "Öppna Morgonrutinen"
-    public static let note = "Morgonrutinen är din egen app för väckning, kvällsrutin och drömmar. Här öppnas den bara — inget kopieras hit än."
+    public static let note = "Morgonrutinen är din egen app för väckning, kvällsrutin och drömmar. Här öppnas den; nätterna den skriver visas ovanför, och inget kopieras in i Hälsa."
 }

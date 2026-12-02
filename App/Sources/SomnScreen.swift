@@ -15,12 +15,17 @@ struct SomnScreen: View {
     @State private var width: CGFloat = 390
     @State private var nights: [String: [SleepNight]] = [:]
     @State private var loadedNights = false
+    @State private var morningFile = MorningNightsFile()
     @State private var morningMissing = false
     private let m = Modules.module("somn")
 
     private var macWide: Bool { MacColumns<EmptyView, EmptyView>.sideBySide(width) }
     private var shownPeople: [Person] { store.showsBoth ? store.data.livePeople : (store.activePerson.map { [$0] } ?? []) }
     private func titled(_ t: String, _ p: Person) -> String { store.showsBoth ? t + " · " + store.name(of: p.id) : t }
+    /// The Morning app is the owner's: the first person of the app (the one made first). Nobody else gets its nights.
+    private func isMorningPerson(_ p: Person) -> Bool { p.id == store.data.livePeople.first?.id }
+    private func shows(_ f: MorningNightsFile) -> Bool { f.newerFormat || !MorningNights.choose(f.nights, today: Day.today).isEmpty }
+    private func morningOf(_ p: String) -> [MorningNight] { store.data.livePeople.first?.id == p ? morningFile.nights : [] }
     private func nightsOf(_ p: String) -> [SleepNight] { nights[p] ?? [] }
 
     var body: some View {
@@ -37,6 +42,7 @@ struct SomnScreen: View {
                 MacColumns(sideWidth: 340) {
                     ForEach(people) { lastNightCard($0, today: today) }
                     ForEach(people) { weekCard($0, today: today) }
+                    if people.contains(where: isMorningPerson), shows(morningFile) { MorningNightsCard(file: morningFile, today: today) }
                     if !macWide { rest(people, today: today) }
                 } side: {
                     if macWide { rest(people, today: today) }
@@ -51,6 +57,7 @@ struct SomnScreen: View {
         .task(id: people.map(\.id).joined(separator: ",")) {
             for p in shownPeople { nights[p.id] = await SomnNightsFeed.load(person: p.id) }
             loadedNights = true
+            morningFile = await MorningNightsReader.load(papers: store.papers)
         }
         .navigationTitle("Sömn")
         .sheet(item: $sheet) { sheetView($0) }
@@ -75,7 +82,7 @@ struct SomnScreen: View {
         case .snore(let e, let p): SnoreForm(existing: e, personID: p)
         case .aid(let e, let p): SleepAidForm(existing: e, personID: p)
         case .goal(let p): SleepGoalForm(personID: p)
-        case .doctor(let p): SomnDoctorView(personID: p, nights: nightsOf(p))
+        case .doctor(let p): SomnDoctorView(personID: p, nights: nightsOf(p), morning: morningOf(p))
         case .medicine(let id): SomnDetailSheet(title: "Läkemedel") { LakemedelDetailView(medicineID: id) }
         case .kost: SomnDetailSheet(title: "Kost") { KostScreen() }
         case .sinne: SomnDetailSheet(title: "Sinne") { SinneScreen() }

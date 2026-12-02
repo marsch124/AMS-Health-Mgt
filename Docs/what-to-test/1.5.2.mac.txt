@@ -1,0 +1,6 @@
+AMS Health Mgt 1.5.2 for Mac - what to test (Sömn visar Morgonrutinens nätter)
+Dataformatet är oförändrat (13). Appen bara läser filen; den skriver aldrig i den.
+1. Sömn: finns kortet "Från Morgonrutinen" under "Senaste 7 nätterna" med de senaste 14 nätterna? Ingen mapp vald eller ingen fil = inget kort och inget fel.
+2. Fäll upp en dröm med pilen: visas texten, och fälls den ihop igen?
+3. Sömn > Visa för läkaren > Skriv ut: står bara raden "Drömmar i appen: N av 30 nätter" om drömmar, ingen dröm-text?
+4. Lägg en ny natt i Morgonrutinen, öppna Sömn igen: kommer den med?

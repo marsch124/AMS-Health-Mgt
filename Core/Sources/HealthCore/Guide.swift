@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.1"
+    public static let appVersion = "1.5.2"
     public static let date = "2 december 2026"
 
     // MARK: - How it works
@@ -158,7 +158,7 @@ public enum Guide {
             "”Senaste 7 nätterna” är en stapel per natt, bara i grått; en kort natt får ingen färg.",
             "”Sömnproblem” har vad du har, sedan när, och ”Det jag provat” med om det hjälpte.",
             "”Snarkning och andning” samlar anteckningar och hjälpmedel som CPAP, bettskena och sömnutredning.",
-            "Längst ner: länkar till Läkemedel och Kost, ”Öppna Morgonrutinen”, veckonotisen och ”Visa för läkaren” som PDF.",
+            "Bara hos den första personen: ”Från Morgonrutinen” visar nätterna din egen Morgonrutin-app skrev, med drömmar bakom en pil. Längst ner: länkar, veckonotisen och ”Visa för läkaren”.",
         ]),
         part("horsel", "Hörsel", "ear.fill", "horsel", [
             "Tre rutor överst och två knappar: ”Nytt hörseltest” i full färg och ”Ny anteckning” med ram; på Idag står aldrig något från Hörsel.",
@@ -364,6 +364,7 @@ public enum Guide {
         // 1.3 Sömn: quiet signs. Nothing here is red or amber, and no night is scored.
         out.append(Sign(kind: .mark, symbol: "target", dayHex: nil, nightHex: nil, name: "Målstrecket", meaning: "Timmarna du sov mot ditt eget mål, i Sömns egen färg. Strecket ändrar aldrig färg, och mer än målet är bara fullt.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "chart.bar", dayHex: nil, nightHex: nil, name: "Stapel per natt", meaning: "Timmar en natt, i grått mot Sömns färg. Talet under är dagen du vaknade. En kort natt får ingen färg.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "sunrise", dayHex: nil, nightHex: nil, name: "Från Morgonrutinen", meaning: "Nätter som din egen Morgonrutin-app skrev: hur natten kändes i ord, tider och drömmar bakom en pil. Ingen färg och inget betyg, och Garmins siffror blandas inte in.", mark: nil))
         // 1.4 Hörsel: quiet signs. Nothing here is red or amber, and no test is scored.
         out.append(Sign(kind: .mark, symbol: "xmark", dayHex: nil, nightHex: nil, name: "Vänster öra (✕)", meaning: "På audiogrammet: vänster öras värden som ett kryss på en linje, i Hörsels färg. Inget betyg, ingen färg efter hur värdena ser ut.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "circle", dayHex: nil, nightHex: nil, name: "Höger öra (○)", meaning: "På audiogrammet: höger öras värden som en ring på en linje, i en ljusare ton av Hörsels färg. Ringen och krysset skiljer öronen åt, inte bra och dåligt.", mark: nil))
@@ -399,6 +400,26 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.2", date: "2 december 2026", intro: "Sömn visar nu också nätterna som din egen app Morgonrutinen skriver: hur natten kändes, när du gick och steg upp och dina drömmar. Dataformatet är oförändrat, 13; appen bara läser och skriver aldrig i den filen.", groups: [
+            ReleaseGroup("Nytt i Sömn", [
+                "Före: Sömn visade bara Garmins nätter, och Morgonrutinen fanns bara som en knapp. Nu: ett nytt kort ”Från Morgonrutinen” med de senaste 14 nätterna: dagen, hur natten kändes med ett av fem lugna ord (Tungt, Lite tungt, Okej, Bra, Riktigt bra), tid till sängs och när du vaknade, hur lång tid det tog att somna och hur många gånger du vaknade, om du skrev det.",
+                "Drömmarna du skrev ligger hopfällda bakom en liten pil under varje natt, och bakom appens lås som allt annat. Står det att du inte mindes någon dröm, säger kortet det.",
+                "Kortet är en egen lista. Garmins siffror (stadier, HRV, puls) blandas aldrig in i det, och Morgonrutinens ord blandas aldrig in i Garmins nätter.",
+                "Ingen natt får poäng eller färg, inte heller en tung natt. Det är samma ord för alla nätter.",
+                "Kortet visas bara för den första personen i appen, den som Morgonrutinen är gjord för. Den andra personen får inget kort.",
+            ]),
+            ReleaseGroup("Var filen läses", [
+                "Appen läser filen Morning-nights/nights.json i mappen för originalen som du valt under Inställningar (”AMS Health Mgt”-mappen i iCloud Drive). Har du inte valt någon mapp, eller finns ingen fil än, visas inget kort och inget felmeddelande.",
+                "Är filen från en nyare version av Morgonrutinen står det en lugn rad, ”Nights file is from a newer Morning app”, och inga nätter visas. Är filen trasig visas inget alls.",
+                "Appen skriver, flyttar och tar aldrig bort något i filen eller mappen.",
+            ]),
+            ReleaseGroup("Visa för läkaren", [
+                "Före: läkarsidan nämnde inga drömmar. Nu: en enda rad, ”Drömmar i appen: N av 30 nätter”, som räknar nätter där du skrivit en dröm. Ingen dröm och inget om hur natten kändes kommer på papperet.",
+            ]),
+            ReleaseGroup("Ändrat", [
+                "Texten under knappen ”Öppna Morgonrutinen” sa att inget kopieras hit än. Nu säger den att nätterna visas ovanför och att inget kopieras in i Hälsa.",
+            ]),
+        ]),
         Release(version: "1.5.1", date: "2 december 2026", intro: "En putsrunda efter Ögon: bilder i guiden för Kost, Hörsel och Ögon, ett trasigt formulär rättat på iPhone i nattläge och en egen synkoll som räknar bokstävernas storlek efter just din skärm. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Bilder i Så fungerar det", [
                 "Före: delarna Kost, Hörsel och Ögon visade bara en ram med ”Bilden kommer”. Nu: en riktig bild av skärmen i dag och natt för var och en, med påhittade värden (Erik och Maria Testsson), och numrerade cirklar som hör till raderna.",

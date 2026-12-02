@@ -8,6 +8,8 @@ struct SomnDoctorView: View {
     let personID: String
     /// The nights read from Garmin when the page opened (never stored).
     let nights: [SleepNight]
+    /// Nights from the Morning app (Martin only): only their dream count reaches the page.
+    var morning: [MorningNight] = []
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
@@ -15,7 +17,7 @@ struct SomnDoctorView: View {
     private let m = Modules.module("somn")
 
     var body: some View {
-        let page = SleepRules.doctorPage(store.data, person: personID, nights: nights, today: Day.today)
+        let page = SleepRules.doctorPage(store.data, person: personID, nights: nights, today: Day.today, morning: morning)
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {

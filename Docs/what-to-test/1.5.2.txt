@@ -1,0 +1,7 @@
+AMS Health Mgt 1.5.2 for iPhone - what to test (Sömn visar Morgonrutinens nätter)
+Dataformatet är oförändrat (13). Appen bara läser filen; den skriver aldrig i den.
+1. Sömn: finns kortet "Från Morgonrutinen" med dina senaste nätter (hur natten kändes, tid till sängs och när du vaknade)? Om du inte valt mapp eller ingen fil finns ska inget kort synas och inget felmeddelande.
+2. Öppna en natt med dröm: ligger drömmen hopfälld bakom en pil och visas när du trycker?
+3. Har en tung natt samma färg och samma ord-stil som en bra natt (ingen färg, inget betyg)?
+4. Sömn > Visa för läkaren: står raden "Drömmar i appen: N av 30 nätter", och inga drömmar eller ord om hur natten kändes?
+5. Inställningar > Så fungerar det > Sömn: stämmer den nya raden om Morgonrutinen?
