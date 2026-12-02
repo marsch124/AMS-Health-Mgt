@@ -28,6 +28,7 @@ enum PictureArgs {
         "kostMeal", "kostPlan", "kostDiet", "kostDoctor", "kostPhoto",
         "somnProblem", "somnSnore", "somnAid", "somnDoctor", "somnGoal",
         "horselTest", "horselAid", "horselEar", "horselNoise", "horselDoctor", "horselTone",
+        "ogonTest", "ogonGlasses", "ogonProblem", "ogonScreen", "ogonDoctor", "ogonSight",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -141,6 +142,12 @@ struct PictureSheet: View {
         case "horselNoise": if let x = store.data.noiseNotes.first(where: { $0.id == "noise_erik_1" && !$0.isRemoved }) { NoiseForm(existing: x) }
         case "horselDoctor": HorselDoctorView(personID: erik)
         case "horselTone": ToneCheckSheet(personID: erik)
+        case "ogonTest": if let x = store.data.eyeTests.first(where: { $0.id == "eyetest_erik_2" && !$0.isRemoved }) { EyeTestForm(existing: x) }
+        case "ogonGlasses": if let x = store.data.glasses.first(where: { $0.id == "glasses_erik_1" && !$0.isRemoved }) { GlassesForm(existing: x) }
+        case "ogonProblem": if let x = store.data.eyeProblems.first(where: { $0.id == "eyeprob_erik_1" && !$0.isRemoved }) { EyeProblemForm(existing: x) }
+        case "ogonScreen": if let x = store.data.screenNotes.first(where: { $0.id == "screen_erik_1" && !$0.isRemoved }) { ScreenForm(existing: x) }
+        case "ogonDoctor": OgonDoctorView(personID: erik)
+        case "ogonSight": SightCheckSheet(personID: erik)
         case "allergiPlan": AllergiPlanSheet(personID: erik)
         case "allergiCardEdit": AllergiCardEditForm(personID: erik)
         case "nodkort": NodkortView(personID: erik)
