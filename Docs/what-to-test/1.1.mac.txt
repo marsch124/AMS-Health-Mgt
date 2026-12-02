@@ -1,0 +1,13 @@
+AMS Health Mgt 1.1 for Mac - what to test (ny del: Hud)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (9): uppdatera BÅDA enheterna till 1.1 innan du skriver något i Hud. En enhet med 1.0.1 visar allt men sparar inget.
+1. Står ett nytt band "Hud" i terrakotta på första skärmen? Öppna det. Står tre rutor överst och två knappar, "Nytt märke" och "Nytt besvär"?
+2. Står kortet "UV idag" med dagens UV-index och en rad om var prognosen gäller? (Nu i december är UV lågt.)
+3. Tryck "Nytt märke" (eller ⌘N). Välj ett ställe på kartan, skriv ett namn, Spara. Står en siffra på stället på kartan?
+4. Öppna märket och välj "Ta nytt foto": välj en bildfil, eller dra en bild till knappen. Står fotot under märket?
+5. Lägg till ett andra foto. Visas de två sida vid sida? Klicka på ett foto för att byta vilket som står till vänster och höger.
+6. Om en nyckel för Claude är inlagd: "Jämför med Claude". Säger appen vad det kostar innan den skickar? Kommer en lista med skillnader, A till E, och raden om att det inte är en bedömning?
+7. "Nytt besvär": välj typ, ställen, hur illa, läkemedel och möjliga utlösare. Spara. Får stället starkare färg på kartan?
+8. Under "Sol": välj hudtyp, lägg till en solbränna och ett solskydd. Står de i listan? Escape stänger varje formulär utan att spara.
+9. "Visa för hudläkaren": står märkena med första och senaste fotot, solbrännor per år och besvären? Ger "Skriv ut" en A4-sida?
+10. Inställningar > Påminnelser: finns "Stark sol på morgonen"?
+11. Läs Så fungerar det (Hud), Tecken i appen ("Jämförd", "Stark sol") och Nyheter 1.1: är varje mening sann mot det du ser?

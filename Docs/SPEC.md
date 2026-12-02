@@ -740,3 +740,39 @@ Release 1.0 ("2 december 2026"), `Guide.appVersion` "1.0". "Era uppgifter är s�
 **Free notes stay in the app (1.0).** No record's free "Anteckning" (`note`) is written into the care file — it is the person's own and can hold anything; "Egna anteckningar" stands first in `Fhir.leftOut`. Vaccine diseases are written with their Swedish names (`VaccineFacts.diseaseName`). The yearly-proof line stands FIRST on the Idag strip (`Today.items` rank), never behind "och N till".
 
 **1.0.1 (build 19), after the official validator.** Every resource carries its own one-line narrative (`text`, the same line the section shows; the Patient's is name + born), and every narrative `div` has `lang="sv" xml:lang="sv"` (dom-6 and the language advice). Vital signs carry their own R4 profile beside `vitalsigns` (`bodyweight`, `bodyheight`, `bp`, `heartrate`) and the Patient as `performer` (the person typed them in). How to run the check again: `FHIR_OUT=<dir>/x.json swift test --package-path Core --filter FhirTests/testWriteTheSampleFileWhenAsked` writes the invented full file and `x-tom.json`; then `java -jar validator_cli.jar x.json -version 4.0.1 -ig hl7.fhir.uv.ips#2.0.1 -profile http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips` (Java 17+; never a file with real data on the online validator).
+
+## 1.1 Hud (2026-12-02)
+His twelve interview answers (2 Dec): moles/marks + skin troubles + sun (no skin-care routine); marks on the Kroppsvård body map;
+Claude compares two photos with ABCDE; photos only inside the app; reminders: own check every 3 months, yearly doctor check,
+strong-sun morning note; a doctor page with photos, sunburns, skin type, flare-ups, print + PDF; nothing old to import.
+Helper rules with every screen and identifier: `Docs/LANE-RULES-1.1.md`. Facts and sources: `Docs/research/facts-hud.md`.
+
+### 1.1-A Data (format 9)
+- `SkinMark` (name, zone = `BodyZone` key, view framsida/baksida, spot words, firstDay, status ""/"borttaget"/"slutat", endDay, note).
+- `SkinPhoto` (day; exactly one of markID / flareID / sunburnID; file "<personID>/<id>.jpg" under `Hudfoton/` in the app's own
+  iCloud folder next to `health.json` — NOT the papers folder, NOT Apple Photos; sha256, width, height, ghost; Claude's comparison:
+  comparedTo, changes [String], abcde {a…e: "ja"|"nej"|"kan inte ses"}, comparedAt).
+- `SkinFlare` (day, endDay "" = going on, kind `SkinTrouble`, zones, score 0–10?, medicineIDs, used, helped ""/ja/delvis/nej,
+  triggers `SkinTrigger` keys, note). `Sunburn` (day, zones, level rodnad/sveda/blasor, place, note).
+  `Sunscreen` (brand, spf?, openedDay, monthsAfterOpening default 12, finishedDay, note; person "" = shared).
+- `Person.skinType` "1"–"6", `Person.skinCheckDay`. Visit kind `hudlakare` "Hudläkare" (cost category "vård").
+- Lists named in Model (keys, decode, encode, merged, counts, holdsNothing), DataGuard ×3, Export ×3, SettingsLog.
+
+### 1.1-B Rules (`Core/…/Hud.swift`, tests `HudTests` 8)
+- Map: a zone shows the number of followed marks; a zone with an ongoing flare-up is filled stronger. Ended marks are not on the map.
+- Own check: due 3 months after the later of "Klar med hudkollen" (`skinCheckDay`) and the newest photo of a followed mark
+  (first time: 3 months after the first mark). Today line "Dags för hudkollen · N märken att fotografera" (marks whose newest
+  photo is older than 3 months). Only for a person who follows a mark.
+- Doctor: due 12 months after the last done "hudlakare" visit, or after the first mark; gone while such a visit is booked/planned.
+- Sunscreen: "öppnad för mer än N månader sedan" after opened + open-jar months, while not finished.
+- Triggers are only counted, never linked to a cause. Flare "used" line: medicine names, typed text, helped word.
+- UV: `UVRules.line` "UV 7 · Hög" (SSM's scale), protection advice from 3 (SSM), "Stark sol" from 6 (app's choice: SSM's "Hög").
+  Morning note text names no person or illness.
+- Claude: `SkinComparePrompt` (system, ask, json schema); `SkinCompareReply.parse` keeps only the five letters and three words,
+  at most 12 change lines; the fixed footer is the app's own text, shown under every comparison.
+
+### 1.1-C Facts (`Resources/hud-facts.json`)
+UV scale + advice (SSM), skin types 1–6 (SSM), self-check line (1177), sunscreen advice (SSM), ABCDE words (Regionala
+cancercentrum PDF, read through a search summary — NOT verified word for word; D = larger than 5 mm), open-jar months 12 as a
+default only (no Swedish primary source). UV forecast: Open-Meteo (CC BY 4.0, non-commercial; attribution on the card).
+SMHI has no open UV forecast API (checked 2026-12-02).

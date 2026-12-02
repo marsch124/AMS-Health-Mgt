@@ -1,0 +1,13 @@
+AMS Health Mgt 1.1 for iPhone - what to test (ny del: Hud)
+Först: dataformatet är nytt (9). Uppdatera BÅDA enheterna till 1.1 innan du skriver något i Hud. En enhet med 1.0.1 visar allt men sparar inget.
+1. Står ett nytt band "Hud" i terrakotta på första skärmen? Tryck på det. Står tre rutor överst och knapparna "Nytt märke" och "Nytt besvär"?
+2. Står kortet "UV idag"? Appen frågar en gång om platsen; tillåt eller neka, båda ska fungera (utan plats visas Norrköping).
+3. "Nytt märke": tryck på ett ställe på kartan, skriv ett namn, Spara. Står en siffra på stället?
+4. Öppna märket och tryck "Ta nytt foto". Öppnas kameran? Ta ett foto av en liten fläck (till exempel en prick med penna på handen), "Använd foto".
+5. Tryck "Ta nytt foto" igen. Syns förra fotot svagt över kameran? Ändra reglaget och prova "Spöke på/av". Ta det andra fotot.
+6. Står de två fotona sida vid sida? Tryck på ett foto för att byta vilket som står till vänster och höger.
+7. Om en nyckel för Claude är inlagd: "Jämför med Claude". Står kostnaden innan något skickas, och sedan skillnader, A till E och raden om att det inte är en bedömning?
+8. Öppna appen Bilder. Finns fotona INTE där?
+9. "Nytt besvär" med ett foto, och under "Sol" hudtyp, en solbränna och ett solskydd. Står allt på Mac efter en stund?
+10. "Visa för hudläkaren": står märkena med foton? Ger "Dela som PDF" en fil?
+11. Läs Så fungerar det (Hud) och Nyheter 1.1: är varje mening sann mot det du ser?

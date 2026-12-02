@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.0.1"
+    public static let appVersion = "1.1"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -40,7 +40,7 @@ public enum Guide {
         part("forsta", "Första skärmen", "square.stack.fill", "vaccin", [
             "Varje del av appen är ett färgat band; tryck på bandet för att öppna den.",
             "Bredvid namnet står en siffra, till exempel ”7 doser”.",
-            "Dra ett band upp eller ner för att ändra ordningen; alla tolv delar har nu sin egen färg.",
+            "Dra ett band upp eller ner för att ändra ordningen; alla tretton delar har nu sin egen färg.",
             "Raden ”Idag” visar högst tre saker och är helt borta när inget ska göras.",
             "Knappen ”Importera” tar in papper; kugghjulet uppe till höger öppnar Inställningar.",
             "”Profil” och ”Visa på mottagningen” är två smala band under de färgade.",
@@ -135,6 +135,14 @@ public enum Guide {
             "Färgen är senaste smärtan 0–10, och grått är ”Har historik”; tryck på ett ställe för dess smärta över tid.",
             "”Hemövningar” har ”Bocka av” eller ”Gjord idag”, ”4 av 7 dagar senaste veckan” och ”Påminnelse” en gång om dagen.",
             "”Behandlingar” är samma besök som i Tidslinje, med ställen, smärta före och efter, dagen efter och kostnad.",
+        ]),
+        part("hud", "Hud", "hand.raised.fill", "hud", [
+            "Tre rutor överst: ”märken följs”, ”besvär pågår” och ”solbrännor i år”; ”Dags för hudkollen” står överst när det är dags.",
+            "Två knappar: ”Nytt märke” och ”Nytt besvär”; kortet ”UV idag” visar dagens UV-index där du är och nästa dag med stark sol.",
+            "”Hudkarta” är samma ställen som i Kroppsvård; siffran på ett ställe är antalet märken, starkare färg är ”Besvär nu”.",
+            "Tryck på ett märke för fotona sida vid sida; ”Ta nytt foto” på iPhone visar förra fotot svagt över kameran.",
+            "”Jämför med Claude” beskriver vad som skiljer två foton och går igenom A till E; det är aldrig en bedömning.",
+            "”Sol” har din hudtyp, solbrännor och solskydd; ”Visa för hudläkaren” samlar allt på en sida att skriva ut.",
         ]),
         part("allergier", "Allergier", "allergens.fill", "allergier", [
             "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”, den sista i bärnsten när något saknas.",
@@ -337,6 +345,67 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.1", date: "2 december 2026", intro: "En ny del: Hud. Följ födelsemärken med foton över tid, skriv in hudbesvär, och håll koll på solen: UV-index idag, solbrännor, hudtyp och solskydd. Dataformatet är nu 9, så uppdatera BÅDA enheterna till 1.1 innan du skriver något i Hud.", groups: [
+            ReleaseGroup("Ny del: Hud", [
+                "Före: Hud fanns bara i planen för senare delar. Nu: ett eget band i terrakotta, före Dokument, som öppnar en egen sida.",
+                "Sidan har tre rutor överst: märken som följs, besvär som pågår och solbrännor i år.",
+                "Två knappar i full färg: ”Nytt märke” (⌘N på Mac) och ”Nytt besvär”.",
+                "Allt i Hud hör till en person; med ”Vi två” visas båda, med namnet vid varje rad.",
+            ]),
+            ReleaseGroup("Födelsemärken", [
+                "Ett märke sätts på samma kroppskarta som i Kroppsvård, framsida eller baksida, med ett eget namn och några ord om var det sitter.",
+                "På kartan står antalet märken på varje ställe; tryck på stället för att se dess märken.",
+                "Varje märke har sina foton i ordning från äldst till nyast, och två av dem visas sida vid sida, först och senast från början.",
+                "Tryck på ett foto för att välja vilket som står till vänster och till höger.",
+                "”Sluta följa” och ”Borttaget av vården” flyttar märket till ”Avslutade märken”; fotona finns kvar.",
+            ]),
+            ReleaseGroup("Foton med spöke", [
+                "På iPhone visar ”Ta nytt foto” kameran med förra fotot svagt ovanpå, så att det nya tas på samma avstånd och från samma håll.",
+                "Hur starkt spöket syns ställer du med reglaget, och ”Spöke på/av” tar bort det helt.",
+                "Efter bilden väljer du ”Använd foto” eller ”Ta om”.",
+                "På Mac väljer du en bildfil, drar en bild till knappen eller tar bilden med iPhone via ”Ta bild med iPhone”.",
+                "Fotona sparas bara i appen, i appens egen iCloud-mapp bakom låset; de hamnar aldrig i Bilder och aldrig i pappersmappen.",
+            ]),
+            ReleaseGroup("Jämför med Claude", [
+                "Ny knapp vid två foton av samma märke: ”Jämför med Claude”. Appen säger vad det ungefär kostar och frågar innan något skickas.",
+                "Bara de två fotona skickas, aldrig namn eller personnummer.",
+                "Svaret är en kort lista över vad som skiljer bilderna, och A till E: asymmetri, kant, färg, diameter och förändring, var och en ”ja”, ”nej” eller ”kan inte ses”.",
+                "Under svaret står alltid: det är ingen bedömning, och förändringar är värda att visa för en läkare.",
+                "Ett jämfört foto får tecknet ”Jämförd”.",
+                "Knappen finns bara när en nyckel för Claude är inlagd och läsning med Claude är på.",
+            ]),
+            ReleaseGroup("Hudbesvär", [
+                "Ett besvär har typ (eksem, utslag, torr hud, akne, psoriasis, klåda eller annat), dag, ställen på kartan och hur illa, 0–10.",
+                "Du kan lägga till foton, läkemedel från Läkemedel, annat du använt och om det hjälpte.",
+                "Möjliga utlösare väljs med knappar, till exempel stress, kyla, ny produkt; appen räknar dem men säger aldrig att något orsakade besväret.",
+                "Pågående besvär syns med starkare färg på kartan.",
+            ]),
+            ReleaseGroup("Sol", [
+                "Kortet ”UV idag” visar dagens högsta UV-index där du är, med Strålsäkerhetsmyndighetens ord för nivån.",
+                "Från UV 3 står deras råd om solskydd; från UV 6 står ”Stark sol”, också på raden Idag.",
+                "Prognosen kommer från Open-Meteo och gäller där enheten är; utan plats visas Norrköping.",
+                "Solbrännor skrivs in med dag, ställen, hur illa och var det hände.",
+                "Hudtyp 1–6 väljs en gång per person, med Strålsäkerhetsmyndighetens beskrivning.",
+                "Solskydd har märke, SPF och dagen det öppnades; efter månaderna på tubens symbol står att det är öppnat länge.",
+            ]),
+            ReleaseGroup("Påminnelser", [
+                "Var tredje månad: ”Dags för hudkollen” på raden Idag, med de märken som behöver ett nytt foto. ”Klar med hudkollen” bockar av den.",
+                "En gång om året: ”Boka hudkoll hos läkare”, borta så fort ett besök hos hudläkare är bokat i Tidslinje.",
+                "På morgonen en dag med stark sol: en kort notis klockan 08.00. Den kan slås av under Inställningar › Påminnelser.",
+                "Notiserna på låsskärmen nämner aldrig namn eller besvär.",
+            ]),
+            ReleaseGroup("Visa för hudläkaren", [
+                "En sida per person: varje märke med första och senaste fotot och Claudes anteckningar, solbrännor per år och hudtyp.",
+                "Besvär de senaste 12 månaderna, med vad som användes och om det hjälpte.",
+                "”Skriv ut” och ”Dela som PDF”.",
+            ]),
+            ReleaseGroup("Övrigt", [
+                "Ny besökstyp i Tidslinje: Hudläkare. Den räknas som vård under Kostnader.",
+                "Två nya tecken: ”Jämförd” och ”Stark sol”, beskrivna under Tecken i appen.",
+                "Fakta om UV, hudtyper och A till E har källa och datum; de står under ”Källor” i Hud.",
+                "Dataformatet är nu 9. En enhet med en äldre version visar allt men sparar inget förrän den är uppdaterad.",
+            ]),
+        ]),
         Release(version: "1.0.1", date: "2 december 2026", intro: "Filen från Exportera för vården är nu kontrollerad av vårdens officiella kontrollprogram, och klarade det utan fel.", groups: [
             ReleaseGroup("Kontrollerad", [
                 "Före: filen var bara kontrollerad av appens egna tester. Nu: HL7:s officiella kontrollprogram har läst två påhittade filer, en full och en tom.",
