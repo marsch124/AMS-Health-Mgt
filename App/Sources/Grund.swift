@@ -207,3 +207,41 @@ struct SettingsHeader: View {
     let part: String
     var body: some View { PartHeading(text: text, module: Modules.module(part)) }
 }
+
+// MARK: - Årligt bevis (1.0)
+
+extension Store {
+    /// The yearly proof: a fresh safety copy read back post for post (`proveRestore`), then every original paper read
+    /// from the folder and compared with the fingerprint taken when it was filed. Reading happens off the main thread.
+    /// A paper iCloud has not fetched to this device is asked for, and counted as "not fetched" — never as missing.
+    func runYearlyProof() async -> ProofReport {
+        let copyOK = proveRestore()
+        let records = data.counts.values.reduce(0, +)
+        let list = data.papers.filter { !$0.isRemoved && !$0.file.isEmpty }
+            .map { (title: $0.title.isEmpty ? $0.originalName : $0.title, sha: $0.sha256, url: papers.url(of: $0) ?? papers.root.appendingPathComponent($0.file)) }
+        let day = Day.today
+        let report = await Task.detached { () -> ProofReport in
+            var r = ProofReport(day: day, copyReadBack: copyOK, records: records, papers: list.count)
+            let fm = FileManager.default
+            for p in list {
+                let stand = p.url.deletingLastPathComponent().appendingPathComponent("." + p.url.lastPathComponent + ".icloud")
+                let here = fm.fileExists(atPath: p.url.path)
+                let inCloudOnly = !here && fm.fileExists(atPath: stand.path)
+                if inCloudOnly { try? fm.startDownloadingUbiquitousItem(at: p.url) }
+                let actual = here ? GrundFiles.read(p.url).map(PapersFolder.sha256) : nil
+                switch ProofRules.paperState(expected: p.sha, actual: actual, notDownloaded: inCloudOnly) {
+                case .same: r.same += 1
+                case .present: r.present += 1
+                case .notDownloaded: r.notDownloaded.append(p.title)
+                case .changed: r.changed.append(p.title)
+                case .missing: r.missing.append(p.title)
+                }
+            }
+            return r
+        }.value
+        updateSettings { $0.lastRestoreProofNote = ProofRules.note(report) }
+        log(ChangeLine(by: operatorName, device: deviceName, kind: "Säkerhetskopia", recordID: "bevis-" + day, personID: "", action: report.passed ? "bevisad" : "bevis misslyckades",
+                       changes: ProofRules.lines(report).map(\.text)))
+        return report
+    }
+}
