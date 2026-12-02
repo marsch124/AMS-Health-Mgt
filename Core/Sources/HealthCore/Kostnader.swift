@@ -24,7 +24,7 @@ public struct CostCategory: Equatable, Identifiable, Hashable {
         case "kiropraktor", "massage", "fysioterapi", "naprapat": return of("kroppsvard")
         case "samtal": return of("sinne")
         case "vaccination": return of("vaccin")
-        case "lakarbesok", "halsokontroll", "blodprov", "webbmote", "fystest": return of("vard")
+        case "lakarbesok", "hudlakare", "halsokontroll", "blodprov", "webbmote", "fystest": return of("vard")
         default: return of("annat")
         }
     }

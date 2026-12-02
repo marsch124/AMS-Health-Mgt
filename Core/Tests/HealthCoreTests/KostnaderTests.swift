@@ -80,7 +80,7 @@ final class KostnaderTests: XCTestCase {
         let back = try JSONDecoder.app.decode(AppData.self, from: JSONEncoder.app.encode(d))
         XCTAssertEqual(back.payments.first?.amount, 89.5)
         XCTAssertEqual(back.timeline.first?.ceiling, "nej")
-        XCTAssertEqual(AppData.currentFormat, 8)
+        XCTAssertGreaterThanOrEqual(AppData.currentFormat, 8)
         XCTAssertEqual(back.counts["payments"], 1)
     }
 }

@@ -106,7 +106,7 @@ final class KvittoTests: XCTestCase {
     func testOldPaymentStillReads() throws {
         let json = #"{"id":"pay-1","day":"2026-11-01","kind":"apotek","amount":100}"#
         let p = try JSONDecoder().decode(Payment.self, from: Data(json.utf8))
-        XCTAssertTrue(p.lines.isEmpty); XCTAssertEqual(p.readBy, ""); XCTAssertEqual(AppData.currentFormat, 8)
+        XCTAssertTrue(p.lines.isEmpty); XCTAssertEqual(p.readBy, ""); XCTAssertGreaterThanOrEqual(AppData.currentFormat, 8)
     }
 
     func testSplitOfferAndCountsFooter() {

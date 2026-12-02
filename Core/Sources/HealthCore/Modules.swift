@@ -26,6 +26,7 @@ public enum Modules {
         Module(key: "tandvard", name: "Tandvård", symbol: "mouth.fill", dayHex: "BB2773", nightHex: "DD86A2", built: true, small: false),
         Module(key: "allergier", name: "Allergier", symbol: "allergens.fill", dayHex: "7B5600", nightHex: "F8DE68", built: true, small: false),
         Module(key: "livslangd", name: "Livslängd", symbol: "tree.fill", dayHex: "74296E", nightHex: "DBA0CC", built: true, small: false),
+        Module(key: "hud", name: "Hud", symbol: "hand.raised.fill", dayHex: "A34A36", nightHex: "F2A58E", built: true, small: false),
         Module(key: "dokument", name: "Dokument", symbol: "doc.text.fill", dayHex: "596D80", nightHex: "D6DFEC", built: true, small: true),
         Module(key: "tidslinje", name: "Tidslinje", symbol: "calendar.day.timeline.left", dayHex: "4C3110", nightHex: "DEC0B1", built: true, small: true),
         Module(key: "kontakter", name: "Kontakter", symbol: "person.crop.rectangle.stack.fill", dayHex: "556930", nightHex: "C6CD89", built: true, small: true),
@@ -70,6 +71,8 @@ public enum Mark: String, CaseIterable {
     case counts
     /// 0.11 Kvitto: a value read off a receipt photo, not yet changed by the person.
     case fromReceipt
+    /// 1.1 Hud: a photo pair Claude has compared; a strong-sun day.
+    case compared, strongSun
     public var symbol: String {
         switch self {
         case .confirmed: return "checkmark.seal.fill"
@@ -114,6 +117,8 @@ public enum Mark: String, CaseIterable {
         case .onCard: return "cross.case"
         case .counts: return "checkmark.seal"
         case .fromReceipt: return "receipt"
+        case .compared: return "rectangle.split.2x1"
+        case .strongSun: return "sun.max.fill"
         }
     }
     /// The word shown beside the mark.
@@ -161,6 +166,8 @@ public enum Mark: String, CaseIterable {
         case .onCard: return "På nödkortet"
         case .counts: return "Räknas"
         case .fromReceipt: return "Från kvittot"
+        case .compared: return "Jämförd"
+        case .strongSun: return "Stark sol"
         }
     }
     /// What it means, in a few plain words — for "Tecken i appen".
@@ -208,6 +215,8 @@ public enum Mark: String, CaseIterable {
         case .onCard: return "Uppgiften står på nödkortet, som kan öppnas utan att låsa upp appen."
         case .counts: return "Kostnaden räknas mot ett högkostnadsskydd, ungefär så som appen räknar; regionen räknar det som gäller."
         case .fromReceipt: return "Värdet lästes av kvittots foto. Kontrollera det mot kvittot innan du sparar; tryck för att se var det stod."
+        case .compared: return "Två foton av samma märke har jämförts av Claude. Det är en beskrivning av skillnader, ingen bedömning."
+        case .strongSun: return "UV-index är högt idag där du är, enligt prognosen. Tänk på solskyddet."
         }
     }
 }

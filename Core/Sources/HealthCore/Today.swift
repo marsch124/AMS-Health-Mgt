@@ -12,7 +12,9 @@ public struct TodayItem: Identifiable, Equatable {
         // 0.9 — Allergier: an adrenaline pen whose printed date is near or has passed.
         case penExpiry
         // 1.0 — the yearly proof that the safety copy and the original papers read back.
-        case restoreProof }
+        case restoreProof
+        // 1.1 — Hud: the own skin check every three months, the yearly doctor check, a strong-sun day.
+        case skinCheck, skinDoctor, strongSun }
     public var id: String
     public var kind: Kind
     /// Which part it belongs to (a module key) — gives the symbol and the colour.
@@ -52,6 +54,7 @@ public enum Today {
         out += LakemedelRules.todayItems(data, person: person, today: today)
         out += KroppsvardRules.todayItems(data, person: person, today: today)
         out += AllergiRules.todayItems(data, person: person, today: today)
+        out += HudRules.todayItems(data, person: person, today: today)
         out += ProofRules.todayItems(data, today: today)
         out += extra.flatMap { $0(data, person, today) }
         // The yearly proof comes once a year and must be seen: it stands first, never behind "och N till".

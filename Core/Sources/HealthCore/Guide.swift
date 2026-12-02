@@ -281,7 +281,7 @@ public enum Guide {
     /// The Swedish word for each part's colour.
     static let colourWords: [String: String] = [
         "arenden": "blå", "vaccin": "grön", "kroppsvard": "orange", "lakemedel": "violett", "sinne": "indigo", "tandvard": "rosa",
-        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun",
+        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun", "hud": "terrakotta",
     ]
 
     /// The amber of the chip that says something is missing (Vaccin "Att göra klart"): the one meaning of this colour.

@@ -1,0 +1,160 @@
+{
+ "uvLevels": [
+  {
+   "from": 1,
+   "to": 2,
+   "word": "Låg",
+   "advice": ""
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "word": "Måttlig",
+   "advice": "Det finns goda skäl för de flesta att skydda sig i solen när UV-index är 3 eller högre."
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "word": "Hög",
+   "advice": ""
+  },
+  {
+   "from": 8,
+   "to": 10,
+   "word": "Mycket hög",
+   "advice": ""
+  },
+  {
+   "from": 11,
+   "to": null,
+   "word": "Extrem",
+   "advice": ""
+  }
+ ],
+ "protectFrom": 3,
+ "strongFrom": 6,
+ "abcde": [
+  {
+   "letter": "A",
+   "word": "Asymmetri",
+   "meaning": "De två halvorna ser olika ut."
+  },
+  {
+   "letter": "B",
+   "word": "Kant",
+   "meaning": "Ojämn eller oskarp kant mot huden runt omkring."
+  },
+  {
+   "letter": "C",
+   "word": "Färg",
+   "meaning": "Flera färger, spräckligt, bruna och svarta nyanser."
+  },
+  {
+   "letter": "D",
+   "word": "Diameter",
+   "meaning": "Större än 5 millimeter."
+  },
+  {
+   "letter": "E",
+   "word": "Förändring",
+   "meaning": "Ändrar storlek, färg eller tjocklek, eller börjar klia."
+  }
+ ],
+ "selfCheck": "Det är bra om du undersöker huden på det här sättet några gånger varje år. Kontakta en vårdcentral om du har ett födelsemärke med ojämn färg eller form, en ny eller växande fläck eller ett sår som inte läker inom tre veckor.",
+ "skinTypes": [
+  {
+   "type": "1",
+   "word": "Personer med mycket ljus och ibland fräknig hud. Ofta rödhåriga eller blonda personer med blå eller gröna ögon."
+  },
+  {
+   "type": "2",
+   "word": "Personer med ljus hy som bränner sig lätt men som ibland kan bli bruna."
+  },
+  {
+   "type": "3",
+   "word": "Personer med ljus till ljusbrun hy som bränner sig ibland men lätt blir bruna."
+  },
+  {
+   "type": "4",
+   "word": "Personer med brunare hy som bränner sig sällan och lätt blir bruna."
+  },
+  {
+   "type": "5",
+   "word": "Personer med mycket mörk hud. Tål solen väl, bränner sig mycket sällan och blir väldigt bruna i solen."
+  },
+  {
+   "type": "6",
+   "word": "Personer med mycket mörk eller svart hud. Tål solen väl och bränner sig aldrig."
+  }
+ ],
+ "sunscreenAdvice": "Använd solskyddsmedel med medelhög solskyddsfaktor (SPF 15–25) eller hög solskyddsfaktor (minst SPF 30).",
+ "monthsAfterOpeningDefault": 12,
+ "uvSource": {
+  "name": "Open-Meteo",
+  "url": "https://open-meteo.com/",
+  "licence": "CC BY 4.0; free API only for non-commercial use",
+  "attribution": "Väderdata från Open-Meteo.com (CC BY 4.0)"
+ },
+ "sources": [
+  {
+   "name": "SSM Fakta om UV-index",
+   "url": "https://www.stralsakerhetsmyndigheten.se/omraden/sol-och-solarier/om-uv-stralning/fakta-om-uv-index/",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "SSM Råd och rekommendationer",
+   "url": "https://www.stralsakerhetsmyndigheten.se/omraden/sol-och-solarier/rad-och-rekommendationer/",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "SSM Skydda dig i solen",
+   "url": "https://www.stralsakerhetsmyndigheten.se/omraden/sol-och-solarier/rad-och-rekommendationer/skydda-dig-i-solen/",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "1177 Så undersöker du huden själv",
+   "url": "https://www.1177.se/undersokning-behandling/undersokningar-och-provtagning/undersokningar-du-kan-gora-sjalv/sa-undersoker-du-huden-sjalv/",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "1177 Födelsemärken och hudförändringar",
+   "url": "https://www.1177.se/sjukdomar--besvar/hud-har-och-naglar/fodelsemarken-och-hudforandringar/fodelsemarken-leverflackar/",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "1177 Solskador på huden",
+   "url": "https://www.1177.se/olyckor--skador/brannskador-och-koldskador/solskador-pa-huden/",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "1177 Sol och värme",
+   "url": "https://www.1177.se/Gavleborg/liv--halsa/sunda-vanor/sa-skyddar-du-dig-mot-solen/",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Open-Meteo docs",
+   "url": "https://open-meteo.com/en/docs",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Open-Meteo terms",
+   "url": "https://open-meteo.com/en/terms",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Open-Meteo licence",
+   "url": "https://open-meteo.com/en/licence",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "SMHI UV-index",
+   "url": "https://www.smhi.se/kunskapsbanken/meteorologi/uv-stralning/uv-index",
+   "checked": "2026-12-02"
+  },
+  {
+   "name": "Regionala cancercentrum: Kontrollera födelsemärken enligt ABCDE (PDF, 2023-06-09)",
+   "url": "https://cancercentrum.se/download/18.4b2c14a019545e36ca7a82f/1740757608804/kontrollera-fodelsemarken-enligt-abcde.pdf",
+   "checked": "2026-12-02"
+  }
+ ]
+}

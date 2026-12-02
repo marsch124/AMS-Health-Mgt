@@ -333,6 +333,7 @@ enum Figures {
         case "tandvard": return TandvardRules.figure(data, person: person)
         case "kroppsvard": return KroppsvardRules.figure(data, person: person)
         case "sinne": return SinneRules.figure(data, person: person)
+        case "hud": return HudRules.figure(data, person: person)
         case "allergier": return AllergiRules.figure(data, person: person)
         case "kostnader": let f = KostnaderRules.figure(data, person: person); return f.isEmpty ? "inga kostnader än" : f
         case "tidslinje": return "\(data.of(data.timeline, person).count) besök"
@@ -356,6 +357,7 @@ struct PartScreen: View {
         case "tandvard": TandvardScreen()
         case "kroppsvard": KroppsvardScreen()
         case "sinne": SinneScreen()
+        case "hud": HudScreen()
         case "allergier": AllergierScreen()
         case "kostnader": KostnaderScreen()
         case "vaccin": VaccinScreen()
