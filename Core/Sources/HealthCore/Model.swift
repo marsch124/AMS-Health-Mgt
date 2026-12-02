@@ -1133,6 +1133,10 @@ public struct AppData: Codable, Equatable {
     public var sleepProblems: [SleepProblem] = []
     public var snoreNotes: [SnoreNote] = []
     public var sleepAids: [SleepAid] = []
+    public var hearingTests: [HearingTest] = []
+    public var hearingAids: [HearingAid] = []
+    public var earProblems: [EarProblem] = []
+    public var noiseNotes: [NoiseNote] = []
     public var settings = AppSettings()
     /// People whose data was erased on purpose ("Radera en persons uppgifter"). Every device checks this list:
     /// a record for one of these ids is never accepted again, so an old device cannot bring the data back.
@@ -1142,13 +1146,13 @@ public struct AppData: Codable, Equatable {
     /// field to anything in here: a device still on an older version then says "Uppdatera den här enheten först"
     /// and does not write the file — it would save it without the fields it does not know.
     public var format = AppData.currentFormat
-    public static let currentFormat = 11   // 1.3: 11 (sleep problems, snoring notes, sleep aids; the person's sleep goal) · 1.2: 10 (meals, food plans, diets) · 1.1: 9 (skin marks, skin photos, flare-ups, sunburns, sunscreens; the person's skin type and last own skin check) · 0.11: 8 (a payment's receipt: lines, pharmacy total, read by, spots, withdrawals taken) · 0.10: 7 (payments, a visit's ceiling switch) · 0.9: 6 (allergies, pens, the person's emergency-card fields and Medical ID day) · 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
+    public static let currentFormat = 12   // 1.4: 12 (hearing tests, hearing aids, ear problems, noise notes) · 1.3: 11 (sleep problems, snoring notes, sleep aids; the person's sleep goal) · 1.2: 10 (meals, food plans, diets) · 1.1: 9 (skin marks, skin photos, flare-ups, sunburns, sunscreens; the person's skin type and last own skin check) · 0.11: 8 (a payment's receipt: lines, pharmacy total, read by, spots, withdrawals taken) · 0.10: 7 (payments, a visit's ceiling switch) · 0.9: 6 (allergies, pens, the person's emergency-card fields and Medical ID day) · 0.8: 5 (mind notes, form scores) · 0.7: 4 (pain notes, exercises, a visit's body zones / pain before-after / next day, the person's exercise reminder) · 0.1: 1 · 0.5: 2 (medicine fields, intakes, case notes, the after-visit note, medicineListCheckedDay) · 0.6: 3 (teeth, dental works, the person's dental period and subscription)
     public init() {}
     /// Entries of the file this version could not read, per list — kept exactly and written back exactly.
     /// (A hand edit, a repair tool, a newer version's change: whatever it was, it is never thrown away.)
     public var unreadable: [String: [JSONValue]] = [:]
     public var unreadableCount: Int { unreadable.values.reduce(0) { $0 + $1.count } }
-    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, painNotes, exercises, mindNotes, formScores, allergies, pens, payments, skinMarks, skinPhotos, skinFlares, sunburns, sunscreens, meals, foodPlans, diets, sleepProblems, snoreNotes, sleepAids, settings, erasedPersonIDs, savedAt, format }
+    enum CodingKeys: String, CodingKey { case people, papers, doses, labs, measurements, timeline, conditions, medicines, ownCare, contacts, letters, forms, intakes, caseNotes, teeth, dentalWorks, painNotes, exercises, mindNotes, formScores, allergies, pens, payments, skinMarks, skinPhotos, skinFlares, sunburns, sunscreens, meals, foodPlans, diets, sleepProblems, snoreNotes, sleepAids, hearingTests, hearingAids, earProblems, noiseNotes, settings, erasedPersonIDs, savedAt, format }
     public init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
         func list<T: Decodable>(_ key: CodingKeys) throws -> [T] {
@@ -1164,7 +1168,7 @@ public struct AppData: Codable, Equatable {
         painNotes = try list(.painNotes); exercises = try list(.exercises)
         mindNotes = try list(.mindNotes); formScores = try list(.formScores)
         allergies = try list(.allergies); pens = try list(.pens); payments = try list(.payments)
-        skinMarks = try list(.skinMarks); skinPhotos = try list(.skinPhotos); skinFlares = try list(.skinFlares); sunburns = try list(.sunburns); sunscreens = try list(.sunscreens); meals = try list(.meals); foodPlans = try list(.foodPlans); diets = try list(.diets); sleepProblems = try list(.sleepProblems); snoreNotes = try list(.snoreNotes); sleepAids = try list(.sleepAids)
+        skinMarks = try list(.skinMarks); skinPhotos = try list(.skinPhotos); skinFlares = try list(.skinFlares); sunburns = try list(.sunburns); sunscreens = try list(.sunscreens); meals = try list(.meals); foodPlans = try list(.foodPlans); diets = try list(.diets); sleepProblems = try list(.sleepProblems); snoreNotes = try list(.snoreNotes); sleepAids = try list(.sleepAids); hearingTests = try list(.hearingTests); hearingAids = try list(.hearingAids); earProblems = try list(.earProblems); noiseNotes = try list(.noiseNotes)
         // Only the format number can make the whole file unreadable (without it nobody knows which version wrote it).
         settings = (try? c.get(.settings, AppSettings())) ?? AppSettings()
         savedAt = (try? c.get(.savedAt, .distantPast)) ?? .distantPast
@@ -1185,7 +1189,7 @@ public struct AppData: Codable, Equatable {
         try list(teeth, .teeth); try list(dentalWorks, .dentalWorks); try list(painNotes, .painNotes); try list(exercises, .exercises)
         try list(mindNotes, .mindNotes); try list(formScores, .formScores)
         try list(allergies, .allergies); try list(pens, .pens); try list(payments, .payments)
-        try list(skinMarks, .skinMarks); try list(skinPhotos, .skinPhotos); try list(skinFlares, .skinFlares); try list(sunburns, .sunburns); try list(sunscreens, .sunscreens); try list(meals, .meals); try list(foodPlans, .foodPlans); try list(diets, .diets); try list(sleepProblems, .sleepProblems); try list(snoreNotes, .snoreNotes); try list(sleepAids, .sleepAids)
+        try list(skinMarks, .skinMarks); try list(skinPhotos, .skinPhotos); try list(skinFlares, .skinFlares); try list(sunburns, .sunburns); try list(sunscreens, .sunscreens); try list(meals, .meals); try list(foodPlans, .foodPlans); try list(diets, .diets); try list(sleepProblems, .sleepProblems); try list(snoreNotes, .snoreNotes); try list(sleepAids, .sleepAids); try list(hearingTests, .hearingTests); try list(hearingAids, .hearingAids); try list(earProblems, .earProblems); try list(noiseNotes, .noiseNotes)
         try c.encode(settings, forKey: .settings); try c.encode(erasedPersonIDs, forKey: .erasedPersonIDs)
         try c.encode(savedAt, forKey: .savedAt); try c.encode(format, forKey: .format)
     }
@@ -1227,6 +1231,10 @@ public struct AppData: Codable, Equatable {
         out.sleepProblems = mergeRecords(a.sleepProblems, b.sleepProblems)
         out.snoreNotes = mergeRecords(a.snoreNotes, b.snoreNotes)
         out.sleepAids = mergeRecords(a.sleepAids, b.sleepAids)
+        out.hearingTests = mergeRecords(a.hearingTests, b.hearingTests)
+        out.hearingAids = mergeRecords(a.hearingAids, b.hearingAids)
+        out.earProblems = mergeRecords(a.earProblems, b.earProblems)
+        out.noiseNotes = mergeRecords(a.noiseNotes, b.noiseNotes)
         out.settings = b.settings.modifiedAt > a.settings.modifiedAt ? b.settings : a.settings
         out.erasedPersonIDs = Array(Set(a.erasedPersonIDs).union(b.erasedPersonIDs)).sorted()
         for key in Set(a.unreadable.keys).union(b.unreadable.keys) {
@@ -1248,13 +1256,13 @@ public struct AppData: Codable, Equatable {
                 "teeth": live(teeth), "dentalWorks": live(dentalWorks),
                 "painNotes": live(painNotes), "exercises": live(exercises), "mindNotes": live(mindNotes), "formScores": live(formScores),
                 "allergies": live(allergies), "pens": live(pens), "payments": live(payments),
-                "skinMarks": live(skinMarks), "skinPhotos": live(skinPhotos), "skinFlares": live(skinFlares), "sunburns": live(sunburns), "sunscreens": live(sunscreens), "meals": live(meals), "foodPlans": live(foodPlans), "diets": live(diets), "sleepProblems": live(sleepProblems), "snoreNotes": live(snoreNotes), "sleepAids": live(sleepAids)]
+                "skinMarks": live(skinMarks), "skinPhotos": live(skinPhotos), "skinFlares": live(skinFlares), "sunburns": live(sunburns), "sunscreens": live(sunscreens), "meals": live(meals), "foodPlans": live(foodPlans), "diets": live(diets), "sleepProblems": live(sleepProblems), "snoreNotes": live(snoreNotes), "sleepAids": live(sleepAids), "hearingTests": live(hearingTests), "hearingAids": live(hearingAids), "earProblems": live(earProblems), "noiseNotes": live(noiseNotes)]
     }
     public var isEmpty: Bool { counts.values.allSatisfy { $0 == 0 } }
     /// Truly nothing: no record of any kind (not even a removed one), nothing unreadable, nobody erased.
     public var holdsNothing: Bool {
         people.isEmpty && papers.isEmpty && doses.isEmpty && labs.isEmpty && measurements.isEmpty && timeline.isEmpty && conditions.isEmpty
-            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && painNotes.isEmpty && exercises.isEmpty && mindNotes.isEmpty && formScores.isEmpty && allergies.isEmpty && pens.isEmpty && payments.isEmpty && skinMarks.isEmpty && skinPhotos.isEmpty && skinFlares.isEmpty && sunburns.isEmpty && sunscreens.isEmpty && meals.isEmpty && foodPlans.isEmpty && diets.isEmpty && sleepProblems.isEmpty && snoreNotes.isEmpty && sleepAids.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
+            && medicines.isEmpty && ownCare.isEmpty && contacts.isEmpty && letters.isEmpty && forms.isEmpty && intakes.isEmpty && caseNotes.isEmpty && teeth.isEmpty && dentalWorks.isEmpty && painNotes.isEmpty && exercises.isEmpty && mindNotes.isEmpty && formScores.isEmpty && allergies.isEmpty && pens.isEmpty && payments.isEmpty && skinMarks.isEmpty && skinPhotos.isEmpty && skinFlares.isEmpty && sunburns.isEmpty && sunscreens.isEmpty && meals.isEmpty && foodPlans.isEmpty && diets.isEmpty && sleepProblems.isEmpty && snoreNotes.isEmpty && sleepAids.isEmpty && hearingTests.isEmpty && hearingAids.isEmpty && earProblems.isEmpty && noiseNotes.isEmpty && unreadableCount == 0 && erasedPersonIDs.isEmpty
     }
 }
 
