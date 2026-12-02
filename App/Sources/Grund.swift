@@ -240,8 +240,7 @@ extension Store {
             return r
         }.value
         updateSettings { $0.lastRestoreProofNote = ProofRules.note(report) }
-        log(ChangeLine(by: operatorName, device: deviceName, kind: "Säkerhetskopia", recordID: "bevis-" + day, personID: "", action: report.passed ? "bevisad" : "bevis misslyckades",
-                       changes: ProofRules.lines(report).map(\.text)))
+        logProof(report)
         return report
     }
 }

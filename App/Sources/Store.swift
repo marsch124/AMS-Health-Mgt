@@ -625,6 +625,11 @@ final class Store: ObservableObject {
     /// Lines that could not be written yet (the file was out of reach); they go out with the next ones.
     private var heldLogLines: [ChangeLine] = []
 
+    /// The yearly proof leaves one line in the change log (1.0).
+    func logProof(_ report: ProofReport) {
+        log(ChangeLine(by: operatorName, device: deviceName, kind: "Säkerhetskopia", recordID: "bevis-" + report.day, personID: "", action: report.passed ? "bevisad" : "bevis misslyckades",
+                       changes: ProofRules.lines(report).map(\.text)))
+    }
     private func log(_ line: ChangeLine?) { if let line { log([line]) } }
     private func log(_ newLines: [ChangeLine]) {
         let lines = heldLogLines + newLines
