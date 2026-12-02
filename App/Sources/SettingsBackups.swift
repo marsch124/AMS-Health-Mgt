@@ -73,6 +73,7 @@ struct SettingsExportSection: View {
     @State private var note = ""
     @State private var showSheet = false
     @State private var opening = false
+    @State private var vard = false
 
     private var problem: String? { pass.isEmpty && again.isEmpty ? nil : Export.problem(with: pass, again: again) }
 
@@ -92,6 +93,7 @@ struct SettingsExportSection: View {
                 Button { showSheet = true } label: { Label("Återställningsblad att skriva ut", systemImage: "printer") }.accessibilityIdentifier("export-sheet")
             }
             Button { opening = true } label: { Label("Öppna ett exportarkiv", systemImage: "lock.open") }.accessibilityIdentifier("export-open")
+            Button { vard = true } label: { Label("Exportera för vården (FHIR)", systemImage: "cross.case") }.accessibilityIdentifier("export-vard")
         } header: { SettingsHeader(text: "Exportera", part: "lakemedel") }
         .fileExporter(isPresented: $saving, document: SealedDocument(data: sealed ?? Data()), contentType: .data, defaultFilename: Export.fileName(on: Day.today)) { result in
             switch result {
@@ -104,6 +106,7 @@ struct SettingsExportSection: View {
         }
         .sheet(isPresented: $showSheet) { RecoverySheetView() }
         .sheet(isPresented: $opening) { ExportOpenView() }
+        .sheet(isPresented: $vard) { VardExportView(personID: store.device.operatorID) }
     }
 
     private func make() {

@@ -102,6 +102,7 @@ Open the page with `-open:allergier`.
 | `-show:allergiFormEdit` (sheet) | "Ändra överkänslighet" for Erik's bee sting, anaphylaxis (`al_geting`) |
 | `-show:allergiPen` (sheet) | "Ändra adrenalinpenna" for Erik's pen (`pen_e1`) |
 | `-show:reimbursement` (sheet) | "Kvitton för ersättning" for Erik, this year, all types |
+| `-show:vardExport` (sheet) | "Exportera för vården" for Erik |
 | `-show:allergiPlan` (sheet) | "Läkarens plan" for Erik |
 | `-show:allergiCardEdit` (sheet) | "Nödkortet för Erik" |
 | `-show:nodkort` (sheet) | the emergency card of Erik |

@@ -11,6 +11,7 @@ struct ProfileScreen: View {
     @State private var picked = ""
     @State private var editing: Person?
     @State private var showing = false
+    @State private var vardFor: Person?
     @State private var width: CGFloat = 700
 
     private var wide: Bool { width >= 560 && !typeSize.isAccessibilitySize }
@@ -56,6 +57,8 @@ struct ProfileScreen: View {
                     }
                     Button { showing = true } label: { Label("Visa på mottagningen", systemImage: "rectangle.on.rectangle") }
                         .tint(module.ink(scheme)).frame(minHeight: 44).accessibilityIdentifier("profil-show")
+                    SmallButton(word: "Exportera för vården", module: module, symbol: "cross.case") { vardFor = p }
+                        .frame(minHeight: 44).accessibilityIdentifier("profile-vardexport")
                     Text("Överkänslighet kommer från delen Allergier och läkemedel från delen Läkemedel; dina gamla rader står kvar under.").font(.footnote).foregroundStyle(.secondary)
                 } else {
                     ContentUnavailableView("Ingen person än", systemImage: "person").frame(maxWidth: .infinity)
@@ -67,6 +70,7 @@ struct ProfileScreen: View {
         .pictureScroll()
         .navigationTitle("Profil")
         .sheet(item: $editing) { p in ProfilEditView(person: p, module: module).visaSheetFrame() }
+        .sheet(item: $vardFor) { p in VardExportView(personID: p.id) }
         .sheet(isPresented: $showing) {
             NavigationStack {
                 ShowScreen()
