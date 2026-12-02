@@ -179,9 +179,11 @@ public enum SleepRules {
         return g >= 120 && g <= 840 ? g : defaultGoalMinutes
     }
     /// 1.5.3 — the quiet line on Idag: "Sömn: 3 av senaste 7 nätterna under 7 h". Only from nights already loaded, only with at least 3 such
-    /// nights, nil otherwise. No score, no colour, no "bör".
+    /// nights (counted from TODAY back 7 days), nil when the newest held night is more than a day old, nil otherwise. No score, no colour, no "bör".
     public static func idagLine(_ all: [SleepNight], goal: Int, today: String) -> String? {
-        guard goal > 0, let from = Day.adding(today, days: -6) else { return nil }
+        guard goal > 0, let from = Day.adding(today, days: -6), let yesterday = Day.adding(today, days: -1) else { return nil }
+        // 1.5.4: held nights are never refreshed on Idag. Nothing newer than yesterday = the count is stale = show nothing.
+        guard let newest = all.map(\.day).max(), newest >= yesterday else { return nil }
         let week = Dictionary(grouping: nights(all, from: from, to: today), by: \.day).compactMap { $0.value.max { $0.minutes < $1.minutes } }
         let under = week.filter { $0.minutes < goal }.count
         guard under >= 3 else { return nil }

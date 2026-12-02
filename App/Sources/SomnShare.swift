@@ -40,7 +40,9 @@ enum SomnIdag {
 
     /// The line for the person shown on this device, from nights already in memory; nil = show nothing.
     @MainActor static func line(_ store: Store) -> String? {
-        guard isOn(store.defaults), let who = SomnNotes.person(store) else { return nil }
+        // 1.5.4: the same person as the rest of the Idag strip (the shown one); "Vi två" keeps the old choice.
+        let who = store.personFilter.isEmpty ? SomnNotes.person(store) : store.personFilter
+        guard isOn(store.defaults), let who, store.data.person(who) != nil else { return nil }
         // A sample run (pictures, Mac look) has no Garmin: it shows the invented nights, as the Sömn page does.
         let held = ProcessInfo.processInfo.arguments.contains("-sample") ? Sample.nights() : SomnNights.alreadyLoaded(person: who)
         if held.isEmpty { return nil }

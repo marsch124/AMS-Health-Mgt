@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.3"
+    public static let appVersion = "1.5.4"
     public static let date = "2 december 2026"
 
     // MARK: - How it works
@@ -156,8 +156,8 @@ public enum Guide {
             "Tre rutor och två knappar: ”Nytt problem” i full färg, ”Ny anteckning om snarkning” med ram; en grå sömnrad kan stå på Idag.",
             "”Senaste natten” visar timmarna mot ditt mål som ett streck, stadierna och Garmins små siffror; ”Ändra målet” börjar på 7 timmar.",
             "”Senaste 7 nätterna” är en stapel per natt, bara i grått; en kort natt får ingen färg.",
-            "”Sömnproblem” och ”Snarkning och andning” samlar problem, det du provat och hjälpmedel som CPAP och bettskena.",
             "Bara hos första personen: ”Från Morgonrutinen” visar nätterna din Morgonrutin-app skrev, drömmar bakom en pil.",
+            "”Sömnproblem” och ”Snarkning och andning” samlar problem, det du provat och hjälpmedel som CPAP och bettskena.",
             "Längst ner: veckonotisen, reglaget ”Visa sömnraden på Idag” och ”Visa för läkaren”; raden på Idag kommer vid minst 3 korta nätter.",
         ]),
         part("horsel", "Hörsel", "ear.fill", "horsel", [
@@ -400,6 +400,15 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.4", date: "2 december 2026", intro: "Två små rättelser av sömnraden på Idag, och nya bilder i guiden för Sömn. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Rättat: sömnraden på Idag", [
+                "Före: sömnraden valde person på sitt eget sätt och kunde visa en annan person än resten av Idag. Nu: den visar samma person som resten av Idag. Med ”Vi två” är det som förut.",
+                "Före: nätterna som appen hållit i minnet uppdaterades aldrig efter midnatt, så raden kunde visa ett gammalt antal. Nu räknas bara nätter från de senaste 7 dagarna, räknat från idag, och är den nyaste hämtade natten äldre än ett dygn visas ingen rad alls. Idag hämtar fortfarande aldrig något från Garmin.",
+            ]),
+            ReleaseGroup("Så fungerar det", [
+                "Bilderna för Sömn är tagna på nytt och visar kortet ”Från Morgonrutinen”.",
+            ]),
+        ]),
         Release(version: "1.5.3", date: "2 december 2026", intro: "Sömn delar nu dina Garmin-nätter med Morgonrutinen och kan visa en lugn rad om sömnen på Idag. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Nytt: nätterna till Morgonrutinen", [
                 "Före: Morgonrutinen kunde inte se dina Garmin-nätter. Nu: när Sömn har hämtat nätterna för den första personen i appen (den som Morgonrutinen är gjord för) skrivs de senaste 30 nätterna till filen Health-nights/garmin-nights.json i mappen för originalen som du valt under Inställningar.",

@@ -49,4 +49,15 @@ final class GarminNightsShareTests: XCTestCase {
         XCTAssertNil(SleepRules.idagLine(short.map { night($0.day, 480) }, goal: 420, today: today))
         XCTAssertNil(SleepRules.idagLine([], goal: 420, today: today))
     }
+
+    func testIdagLineIsCountedFromTodayAndNeverStale() {
+        let held = ["2026-12-02", "2026-12-01", "2026-11-30"].map { night($0, 360) }
+        // Held since 2 Dec: on 3 Dec the newest night is one day old, still shown; the window moves with today.
+        XCTAssertNotNil(SleepRules.idagLine(held, goal: 420, today: "2026-12-03"))
+        // On 4 Dec the newest night is two days old: nothing instead of a stale count.
+        XCTAssertNil(SleepRules.idagLine(held, goal: 420, today: "2026-12-04"))
+        // Nights that fell out of the 7 days (counted from today) do not count.
+        let old = ["2026-12-02", "2026-11-25", "2026-11-24"].map { night($0, 360) }
+        XCTAssertNil(SleepRules.idagLine(old, goal: 420, today: "2026-12-03"))
+    }
 }
