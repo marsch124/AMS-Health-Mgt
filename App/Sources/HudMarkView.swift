@@ -174,7 +174,7 @@ struct HudMarkView: View {
     }
 
     private func sideBySide(_ pair: (old: SkinPhoto, new: SkinPhoto)?, photos: [SkinPhoto]) -> some View {
-        VaccinCard(module: m, symbol: "rectangle.split.2x1", title: "Bredvid varandra", titleID: "hud-mark-pair") {
+        VaccinCard(module: m, symbol: "photo.on.rectangle.angled", title: "Bredvid varandra", titleID: "hud-mark-pair") {
             Group {
                 if let pair {
                     let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
