@@ -9,6 +9,7 @@ struct SettingsBackupsSection: View {
     @State private var summaries: [URL: String] = [:]
     @State private var showAll = false
     @State private var asking: URL?
+    @State private var showProof = false
 
     private var rows: [URL] { showAll ? store.safetyCopies : Array(store.safetyCopies.prefix(6)) }
 
@@ -30,12 +31,15 @@ struct SettingsBackupsSection: View {
             Button {
                 store.showToast(store.writeCopy(named: "Kopia") ? "Kopia sparad och kontrollläst." : "Kopian kunde inte sparas.")
             } label: { Label("Gör en kopia nu", systemImage: "doc.on.doc") }.accessibilityIdentifier("backup-now")
-            Button {
-                store.showToast(store.proveRestore() ? "Beviset lyckades: kopian gick att läsa tillbaka, post för post." : "Beviset misslyckades. Gör en ny kopia och försök igen.")
-            } label: { Label("Bevisa att kopian går att läsa", systemImage: "checkmark.shield") }.accessibilityIdentifier("backup-prove")
+            Button { showProof = true } label: { Label("Årligt bevis: läs tillbaka allt", systemImage: "checkmark.shield") }.accessibilityIdentifier("backup-prove")
             Text(Safety.proofLine(last: store.data.settings.lastRestoreProofAt)).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("backup-proof-line")
+            if !store.data.settings.lastRestoreProofNote.isEmpty {
+                Text(verbatim: store.data.settings.lastRestoreProofNote).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("backup-proof-note")
+            }
+            if ProofRules.due(store.data) { MissingChip(word: "Dags att bevisa") }
         } header: { SettingsHeader(text: "Säkerhetskopior", part: "vaccin") }
         .task(id: store.safetyCopies) { await loadSummaries() }
+        .sheet(isPresented: $showProof) { ArligtBevisView() }
         .alert("Återställa den här kopian?", isPresented: Binding(get: { asking != nil }, set: { if !$0 { asking = nil } }), presenting: asking) { url in
             Button("Återställ") { restore(url) }
             Button("Avbryt", role: .cancel) {}

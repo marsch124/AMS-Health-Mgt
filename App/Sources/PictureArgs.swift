@@ -23,7 +23,11 @@ enum PictureArgs {
         "kroppTreatment", "kroppTreatmentEdit", "kroppPain", "kroppExercise", "kroppReminder", "kroppTherapist",
         "sinneNote", "sinneScore", "sinneTalk", "sinnePrep", "sinneForCare",
         "allergiForm", "allergiFormEdit", "allergiPen", "allergiPlan", "allergiCardEdit", "nodkort", "nodkortLocked", "medicalID",
+<<<<<<< HEAD
         "kostnadPayment", "kostnadPaymentEdit", "reimbursement", "kvittoReview", "vardExport",
+=======
+        "kostnadPayment", "kostnadPaymentEdit", "reimbursement", "kvittoReview", "arligtBevis", "arligtBevisKlar",
+>>>>>>> wt-bevis
     ]
 
     /// Applies "-person:" once the store exists.
@@ -107,7 +111,12 @@ struct PictureSheet: View {
         case "allergiFormEdit": if let a = store.data.allergies.first(where: { $0.id == "al_geting" && !$0.isRemoved }) { AllergiForm(existing: a) }
         case "allergiPen": if let pen = store.data.pens.first(where: { $0.id == "pen_e1" && !$0.isRemoved }) { AllergiPenForm(existing: pen) }
         case "reimbursement": ReimbursementView()
+<<<<<<< HEAD
         case "vardExport": VardExportView(personID: erik)
+=======
+        case "arligtBevis": ArligtBevisView()
+        case "arligtBevisKlar": ArligtBevisView(preset: ProofReport(day: Day.today, copyReadBack: true, records: 412, papers: 141, same: 128, present: 11, notDownloaded: ["Labbsvar 2019-06-12", "Kvitto Exempelapoteket"]))
+>>>>>>> wt-bevis
         case "kvittoReview": KvittoReview(batch: KvittoBatch(files: [KvittoFile(bytes: Data(), ext: "jpg"), KvittoFile(bytes: Data(), ext: "jpg")]), preview: KvittoSample.outcomes(), startHighlight: "amount")
         case "kostnadPayment": PaymentForm(personID: erik)
         case "kostnadPaymentEdit": if let p = store.data.payments.first(where: { $0.id == "pay_e1" && !$0.isRemoved }) { PaymentForm(existing: p) }

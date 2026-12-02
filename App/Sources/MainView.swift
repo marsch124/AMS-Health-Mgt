@@ -248,6 +248,7 @@ struct TodayStrip: View {
     @EnvironmentObject private var store: Store
     @Environment(\.colorScheme) private var scheme
     @Binding var open: String?
+    @State private var showProof = false
     var body: some View {
         let items = Today.items(store.data, person: store.personFilter)
         if !items.isEmpty {
@@ -255,16 +256,18 @@ struct TodayStrip: View {
                 Text("Idag").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.vertical, 4)
                 ForEach(items.prefix(3)) { item in
                     let m = Modules.module(item.module)
-                    Button { open = item.module } label: {
+                    Button { if item.kind == .restoreProof { showProof = true } else { open = item.module } } label: {
                         HStack(spacing: 8) {
-                            Image(systemName: m.symbol).foregroundStyle(m.ink(scheme)).frame(minWidth: 24)
+                            Image(systemName: item.kind == .restoreProof ? "checkmark.shield" : m.symbol).foregroundStyle(m.ink(scheme)).frame(minWidth: 24)
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(item.text).font(.subheadline).foregroundStyle(.primary).multilineTextAlignment(.leading)
-                                AdaptiveRow(spacing: 6) {
+                                if item.kind == .restoreProof {
+                                    Text("En gång om året").font(.footnote).foregroundStyle(.secondary)
+                                } else { AdaptiveRow(spacing: 6) {
                                     if store.showsBoth { Text(store.name(of: item.personID)).font(.footnote).foregroundStyle(.secondary) }
                                     if item.overdue { MarkLabel(mark: .overdue) }
                                     Text(Day.shown(item.day)).font(.footnote).foregroundStyle(.secondary)
-                                }
+                                } }
                             }
                             Spacer(minLength: 0)
                         }
@@ -279,6 +282,7 @@ struct TodayStrip: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Look.corner))
             .accessibilityIdentifier("today-strip")
+            .sheet(isPresented: $showProof) { ArligtBevisView() }
         }
     }
 }

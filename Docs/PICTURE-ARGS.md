@@ -103,6 +103,8 @@ Open the page with `-open:allergier`.
 | `-show:allergiPen` (sheet) | "Ändra adrenalinpenna" for Erik's pen (`pen_e1`) |
 | `-show:reimbursement` (sheet) | "Kvitton för ersättning" for Erik, this year, all types |
 | `-show:vardExport` (sheet) | "Exportera för vården" for Erik |
+| `-show:arligtBevis` (sheet) | "Årligt bevis" before running: three lines, last-proof line, "Kör beviset" |
+| `-show:arligtBevisKlar` (sheet) | "Årligt bevis" with a ready-made invented report (412 poster, 141 papper, 2 not fetched) |
 | `-show:allergiPlan` (sheet) | "Läkarens plan" for Erik |
 | `-show:allergiCardEdit` (sheet) | "Nödkortet för Erik" |
 | `-show:nodkort` (sheet) | the emergency card of Erik |
