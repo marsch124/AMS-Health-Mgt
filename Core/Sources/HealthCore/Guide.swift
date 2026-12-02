@@ -318,6 +318,11 @@ public enum Guide {
         out.append(Sign(kind: .mark, symbol: "checkmark.shield", dayHex: nil, nightHex: nil, name: "Dags för årligt bevis", meaning: "Raden på Idag när det är dags att läsa tillbaka kopian och originalpappren. Den tas bort när beviset körts.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "exclamationmark.triangle.fill", dayHex: nil, nightHex: nil, name: "Stämmer inte", meaning: "Bara i beviset, i bärnsten: ett originalpapper saknas eller har ändrats. Titlarna står under raden.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "info.circle", dayHex: nil, nightHex: nil, name: "Bara räknat", meaning: "Bara i beviset: pappret finns men kunde inte läsas här, eller kunde bara räknas. Det är inget fel.", mark: nil))
+        // 1.1 Hud: the looks of the skin map and the photo ghost.
+        out.append(Sign(kind: .mark, symbol: "number.square.fill", dayHex: nil, nightHex: nil, name: "Har märken", meaning: "På hudkartan: ljus terrakotta med en siffra. Siffran är antalet märken du följer på stället.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "square.fill", dayHex: nil, nightHex: nil, name: "Besvär nu", meaning: "På hudkartan: stark terrakotta. Ett hudbesvär pågår på stället. Säger inget om hur illa det är.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "square", dayHex: nil, nightHex: nil, name: "Valt ställe (hudkartan)", meaning: "På hudkartan: ställe med tjock ram. Dess märken står under kartan.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "camera.filters", dayHex: nil, nightHex: nil, name: "Spöke", meaning: "I kameran på iPhone: förra fotot av märket, svagt ovanpå, så att du tar det nya från samma håll.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "printer", dayHex: nil, nightHex: nil, name: "Skriv ut", meaning: "Skriver ut sidan på A4; på Mac kan du också spara den som PDF.", mark: nil))
         out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
