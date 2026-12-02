@@ -78,6 +78,7 @@ struct RootGate: View {
                 store.syncNow()
                 Task { await SummaryNotifier.reschedule(store) }
                 Task { await LakemedelNotifier.reschedule(store); await KroppsvardNotifier.reschedule(store) }
+                UVStart.begin(store)
             @unknown default: break
             }
         }

@@ -76,6 +76,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         NSFaceIDUsageDescription: Face ID låser upp AMS Health Mgt så att bara ni kan se era hälsouppgifter.
         NSCameraUsageDescription: Kameran skannar papper och vaccinationskort som du vill ta in.
+        NSLocationWhenInUseUsageDescription: Appen använder platsen för att visa dagens UV-index där du är.
         NSHealthShareUsageDescription: Appen läser vikt, blodtryck, vilopuls, HRV, VO2max och sömn från Apple Hälsa för att visa dem över tid. Inget skrivs tillbaka.
         NSHealthUpdateUsageDescription: Appen skriver ingenting till Apple Hälsa.
         # The original papers folder in iCloud Drive is visible in Files under the app's name.

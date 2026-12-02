@@ -759,6 +759,8 @@ struct DeviceSettings: Codable, Equatable {
     var operatorID = ""
     /// The evening summary is shown on this device.
     var summaryHere = true
+    /// 1.1 Hud: the 08:00 note on a strong-sun morning, on this device (default on).
+    var uvMorning = true
 
     private static let key = "deviceSettings"
     static func load(from defaults: UserDefaults = .standard) -> DeviceSettings {
@@ -769,9 +771,9 @@ struct DeviceSettings: Codable, Equatable {
         if let raw = try? JSONEncoder().encode(self) { defaults.set(raw, forKey: DeviceSettings.key) }
     }
     init() {}
-    enum CodingKeys: String, CodingKey { case appearance, activePersonID, operatorID, summaryHere }
+    enum CodingKeys: String, CodingKey { case appearance, activePersonID, operatorID, summaryHere, uvMorning }
     init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
-        appearance = try c.get(.appearance, .system); activePersonID = try c.get(.activePersonID, ""); operatorID = try c.get(.operatorID, ""); summaryHere = try c.get(.summaryHere, true)
+        appearance = try c.get(.appearance, .system); activePersonID = try c.get(.activePersonID, ""); operatorID = try c.get(.operatorID, ""); summaryHere = try c.get(.summaryHere, true); uvMorning = try c.get(.uvMorning, true)
     }
 }
