@@ -144,7 +144,10 @@ struct MealForm: View {
                 if let e = existing {
                     Section {
                         if let m = live, !m.file.isEmpty || !m.foods.isEmpty { PlateResultCard(meal: m) }
-                        KostPhotoButton(person: e.meta.personID, mealID: e.id) { _ in }
+                        KostPhotoButton(person: e.meta.personID, mealID: e.id) { saved in
+                            var m = live ?? e; m.file = saved.file; m.sha256 = saved.sha256
+                            store.put(m, in: \.meals)
+                        }
                     } header: { Text("Foto") } footer: {
                         Text("Fotot stannar i appen. Claude kan lista vad som syns och jämföra med din plan, om du ber om det; du ser kostnaden först.")
                     }
