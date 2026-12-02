@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.11"
+    public static let appVersion = "0.11.1"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -158,7 +158,7 @@ public enum Guide {
         ]),
         part("kostnader", "Kostnader", "banknote.fill", "kostnader", [
             "Tre rutor överst: ”kr senaste 12 månaderna” och ”kvar till frikort” för vård och för läkemedel; ”Vi två” ger ett block per person.",
-            "Två knappar: ”Nytt apoteksköp” och ”Läs kvitto”, som fyller i köpet från ett foto av kvittot.",
+            "Två lika stora knappar: ”Nytt apoteksköp” och ”Läs kvitto”; under dem de små ”Ny kostnad” och ”Kvitton för ersättning”.",
             "Det som lästs har märket ”Från kvittot”; ett tryck visar var på fotot det stod, och inget sparas före Spara.",
             "Korten ”Högkostnadsskydd, vård” och ”läkemedel” säger ”ungefär” hur mycket som är betalt, med en list och periodens dagar.",
             "”Alla kostnader” har dag, vad, typ, ”Räknas” och belopp; chips väljer typ, och ett tryck öppnar raden.",
@@ -331,6 +331,35 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "0.11.1", date: "2 december 2026", intro: "En liten putsning av Läs kvitto: valet om högkostnadsskyddet finns redan i granskningen, en PDF med flera sidor kan delas upp i ett kvitto per sida, typknapparna får plats och länkarna har sin dels färg. Dataformatet är fortfarande 8 och inget nytt tecken tillkommer.", groups: [
+            ReleaseGroup("Räknas mot högkostnadsskyddet i granskningen", [
+                "Före: valet ”Räknas mot högkostnadsskyddet” gick bara att ändra efter att kvittot sparats, i köpets blad.",
+                "Nu: varje kvitto i granskningen (”Läs kvitto”) har valet direkt, med samma ord som köpets blad: ”Enligt typ”, ”Ja” och ”Nej”.",
+                "Valet står på ”Enligt typ” tills du ändrar det, och det du väljer sparas med köpet när du trycker Spara.",
+            ]),
+            ReleaseGroup("PDF med flera sidor", [
+                "Före: en PDF-fil med flera sidor lästes alltid som ETT kvitto.",
+                "Nu står det i granskningen: ”PDF med 3 sidor — läst som ett kvitto.” (siffran är filens sidantal).",
+                "Under meningen finns knappen ”Dela upp i 3 kvitton”, som gör ett kvitto per sida; de visas sedan ett i taget, ”Kvitto 1 av 3”.",
+                "Inget sparas förrän du trycker Spara, så du kan pröva uppdelningen utan risk.",
+            ]),
+            ReleaseGroup("Typknapparna får plats", [
+                "Före: i ”Kvitton för ersättning” och i ”Alla kostnader” på Kostnader gled typknapparna ut över kanten; den sista, ”Annat”, kunde hamna utanför och gick bara att nå genom att bläddra åt sidan.",
+                "Nu: typknapparna bryts till en andra rad, så att alla syns på en gång och ingen bläddring åt sidan behövs.",
+            ]),
+            ReleaseGroup("Länkar i delens färg", [
+                "Före: länken ”pollenrapporten.se” på Allergier och gemlänken ”Öppna” / ”Original” i alla delar var appens rosa.",
+                "Nu: de har färgen på den del de står i, till exempel senapsbrun på Allergier och gråbrun på Kostnader.",
+            ]),
+            ReleaseGroup("Guiden", [
+                "Bilden i ”Så fungerar det” för Kostnader är tagen på nytt: den visar nu knapparna ”Nytt apoteksköp” och ”Läs kvitto”, förut ”Nytt apoteksköp” och ”Ny kostnad”.",
+                "Raden om knapparna säger nu att de två lika stora är ”Nytt apoteksköp” och ”Läs kvitto”, och att ”Ny kostnad” och ”Kvitton för ersättning” är de små under dem.",
+                "”Tecken i appen” är oförändrat: inget nytt tecken och ingen ny färgbetydelse i 0.11.1.",
+            ]),
+            ReleaseGroup("Dataformat", [
+                "Dataformatet är fortfarande 8. Köp du redan sparat är orörda, och en enhet med 0.11 kan läsa och spara som förut.",
+            ]),
+        ]),
         Release(version: "0.11", date: date, intro: "Kvitto: ett foto av kvittot fyller i köpet åt dig. Appen läser kvittot på enheten först, gratis och utan att något skickas, och frågar Claude bara när den är osäker. Dessutom Läs kvitto på besök och tandvård, och en PDF med kvitton för ersättning. Dataformatet är nu 8, så uppdatera BÅDA enheterna till 0.11 innan du sparar ett kvitto.", groups: [
             ReleaseGroup("Läs kvitto", [
                 "Före: du skrev av beloppet från kvittot för hand. Nu: knappen ”Läs kvitto” på Kostnader fyller i dag, apotek, belopp och kvittots rader åt dig.",

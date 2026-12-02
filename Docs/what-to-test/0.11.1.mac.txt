@@ -1,0 +1,14 @@
+AMS Health Mgt 0.11.1 for Mac - what to test (Läs kvitto putsat)
+Först: installera macOS-versionen i TestFlight. Dataformatet är oförändrat (8).
+1. Läs kvitto > granskningen: finns valet "Räknas mot högkostnadsskyddet" (Enligt typ / Ja / Nej)? Välj Ja, spara: står köpet som valt i köpets blad?
+2. Läs en PDF med flera sidor. Står "PDF med N sidor — läst som ett kvitto." och knappen "Dela upp i N kvitton"?
+3. Klicka "Dela upp i N kvitton": står "Kvitto 1 av N"? Escape: är inget sparat?
+4. "Kvitton för ersättning" och "Alla kostnader": ligger typknapparna på två rader, så att "Annat" syns utan att bläddra åt sidan?
+5. Allergier: har länken "pollenrapporten.se" delens färg (senapsbrun), och har gemlänken "Öppna" / "Original" färgen på sin del?
+6. Inställningar > Så fungerar det > Kostnader: visar bilden "Nytt apoteksköp" och "Läs kvitto"?
+Kvar från 0.11, ännu inte provat med riktiga papper:
+7. Läs ett riktigt apotekskvitto (släpp filen på Kostnader): fylls dag, apotek, belopp och rader i? Spara.
+8. Läs ett riktigt tandläkarkvitto på en åtgärd i Tandvård. Spara.
+9. "Kvitton för ersättning" > "Skapa PDF": kommer en A4-sida med listan och sedan ett kvitto per sida?
+10. Menyvalet "Ta bild med iPhone" under Läs kvitto: tar telefonen bilden, och kommer den in i granskningen?
+11. Öppna en PDF med ett kvitto från Mail i AMS Health Mgt: frågar appen "Kvitto eller dokument?"
