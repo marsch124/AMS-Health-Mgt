@@ -86,15 +86,15 @@ private struct OgonNumberRow: View {
         return unit.isEmpty ? s : s + " " + unit
     }
     var body: some View {
-        HStack(spacing: 10) {
-            Text(label).frame(minWidth: 84, alignment: .leading)
+        HStack(spacing: 6) {
+            Text(label).lineLimit(1).fixedSize().layoutPriority(2)
             Spacer(minLength: 0)
             if !off {
-                Text(verbatim: shown).monospacedDigit()
+                Text(verbatim: shown).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                 Stepper("", value: Binding(get: { value }, set: { value = ($0 / step).rounded() * step }), in: range, step: step)
                     .labelsHidden().fixedSize().accessibilityIdentifier(id)
             }
-            Text("ej mätt").font(.subheadline).foregroundStyle(.secondary)
+            Text("ej mätt").font(.subheadline).foregroundStyle(.secondary).lineLimit(1).fixedSize()
             Toggle("ej mätt", isOn: Binding(get: { off }, set: { value = $0 ? missing : start }))
                 .labelsHidden().fixedSize().accessibilityIdentifier("\(id)-missing")
         }
@@ -106,14 +106,14 @@ private struct OgonAxisRow: View {
     @Binding var value: Int
     let id: String
     var body: some View {
-        HStack(spacing: 10) {
-            Text("Axel").frame(minWidth: 84, alignment: .leading)
+        HStack(spacing: 6) {
+            Text("Axel").lineLimit(1).frame(minWidth: 0, alignment: .leading)
             Spacer(minLength: 0)
             if value >= 0 {
-                Text(verbatim: "\(value)°").monospacedDigit()
+                Text(verbatim: "\(value)°").monospacedDigit().lineLimit(1).fixedSize()
                 Stepper("", value: $value, in: 0...180, step: 5).labelsHidden().fixedSize().accessibilityIdentifier(id)
             }
-            Text("ingen").font(.subheadline).foregroundStyle(.secondary)
+            Text("ingen").font(.subheadline).foregroundStyle(.secondary).lineLimit(1).fixedSize()
             Toggle("ingen", isOn: Binding(get: { value < 0 }, set: { value = $0 ? -1 : 90 }))
                 .labelsHidden().fixedSize().accessibilityIdentifier("\(id)-missing")
         }
