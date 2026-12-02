@@ -121,6 +121,46 @@ enum ReadingClient {
         return (.success(reply), usage)
     }
 
+    /// One meal photo and the fixed plate form (plan lines are the person's own, sent as plain text). Built without sending.
+    static func makePlateRequest(jpeg: Data, plan: [String], key: String) throws -> URLRequest {
+        let content: [[String: Any]] = [
+            ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": jpeg.base64EncodedString()]],
+            ["type": "text", "text": PlatePrompt.ask(plan: plan)],
+        ]
+        let body: [String: Any] = [
+            "model": ReadingPrompt.model,
+            "max_tokens": 2_000,
+            "system": PlatePrompt.system,
+            "output_config": ["format": ["type": "json_schema", "schema": PlatePrompt.schema]],
+            "messages": [["role": "user", "content": content]],
+        ]
+        return try request(body: body, key: key, timeout: 90)
+    }
+
+    /// Sends one meal photo; the reply is checked again on the device (`PlateReply.parse`). Usage is returned even on failure.
+    static func readPlate(jpeg: Data, plan: [String]) async -> (result: Result<PlateReply, Problem>, usage: Usage) {
+        let k = key
+        guard !k.isEmpty else { return (.failure(Problem(text: "Ingen nyckel på den här enheten.")), Usage()) }
+        let data: Data, resp: URLResponse
+        do { (data, resp) = try await URLSession.shared.data(for: try makePlateRequest(jpeg: jpeg, plan: plan, key: k)) }
+        catch let e as URLError where e.code == .timedOut { return (.failure(Problem(text: "Det tog för lång tid. Försök igen.")), Usage()) }
+        catch { return (.failure(Problem(text: "Ingen kontakt med tjänsten. Kontrollera internet.")), Usage()) }
+        let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        let u = o["usage"] as? [String: Any] ?? [:]
+        let usage = Usage(input: (u["input_tokens"] as? Int ?? 0) + (u["cache_creation_input_tokens"] as? Int ?? 0) + (u["cache_read_input_tokens"] as? Int ?? 0),
+                          output: u["output_tokens"] as? Int ?? 0)
+        let status = (resp as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(status) else { return (.failure(Problem(text: sentence(status: status, body: o))), usage) }
+        switch o["stop_reason"] as? String {
+        case "max_tokens": return (.failure(Problem(text: "Svaret blev för långt och användes inte.")), usage)
+        case "refusal": return (.failure(Problem(text: "Läsaren avböjde att läsa fotot.")), usage)
+        default: break
+        }
+        let text = (o["content"] as? [[String: Any]] ?? []).filter { $0["type"] as? String == "text" }.compactMap { $0["text"] as? String }.joined()
+        guard let reply = PlateReply.parse(text, plan: plan) else { return (.failure(Problem(text: "Svaret gick inte att läsa.")), usage) }
+        return (.success(reply), usage)
+    }
+
     private static func request(body: [String: Any], key: String, timeout: TimeInterval) throws -> URLRequest {
         var req = URLRequest(url: endpoint)
         req.httpMethod = "POST"

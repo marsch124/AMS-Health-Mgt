@@ -92,6 +92,7 @@ extension Store {
     func eraseCounts(for personID: String) async -> Erase.Places {
         let dir = copiesURL, sentDir = sentURL, folders = eraseFolders(personID), before = data.papers
         let hudDir = home.appendingPathComponent("Hudfoton").appendingPathComponent(personID)
+        let kostDir = home.appendingPathComponent("Kostfoton").appendingPathComponent(personID)
         let series = SeriesFolder(home: home).files(of: personID).count
         let garmin = GarminKeys.isSaved(person: personID)
         let lines = await Task.detached { [self] in Erase.logLines(self.readLog(limit: .max), personID: personID) }.value
@@ -104,7 +105,7 @@ extension Store {
                 guard let text = try? String(contentsOf: f, encoding: .utf8) else { continue }
                 sent += SentLine.without(personID, papers: before, in: text)?.removed ?? 0
             }
-            let files = folders.reduce(0) { $0 + GrundFiles.countFiles($1) } + GrundFiles.countFiles(hudDir)   // skin photos count inside folderFiles
+            let files = folders.reduce(0) { $0 + GrundFiles.countFiles($1) } + GrundFiles.countFiles(hudDir) + GrundFiles.countFiles(kostDir)   // skin photos count inside folderFiles
             return Erase.Places(logLines: lines, safetyCopies: copies, folderFiles: files, seriesFiles: series, sentLines: sent, garminKey: garmin)
         }.value
     }
@@ -120,6 +121,7 @@ extension Store {
         let fileURLs = Erase.paperFiles(data, personID: id).flatMap { rel in papers.roots.map { $0.appendingPathComponent(rel) } }
         let sentDir = sentURL
         let hudDir = home.appendingPathComponent("Hudfoton").appendingPathComponent(id)
+        let kostDir = home.appendingPathComponent("Kostfoton").appendingPathComponent(id)
         r.sentLines = await Task.detached { () -> Int in
             GrundFiles.list(sentDir).filter { $0.pathExtension == "jsonl" }.reduce(0) { n, f in n + GrundFiles.rewrite(f) { SentLine.without(id, papers: before, in: $0) } }
         }.value
@@ -169,6 +171,14 @@ extension Store {
                 let n = GrundFiles.countFiles(hudDir)
                 var err: NSError?
                 NSFileCoordinator().coordinate(writingItemAt: hudDir, options: .forDeleting, error: &err) { url in
+                    if (try? fm.removeItem(at: url)) != nil { r.filesRemoved += n }
+                }
+            }
+            // 1.2 Kost: the person's meal photos (Kostfoton/<personID>).
+            if fm.fileExists(atPath: kostDir.path) {
+                let n = GrundFiles.countFiles(kostDir)
+                var err: NSError?
+                NSFileCoordinator().coordinate(writingItemAt: kostDir, options: .forDeleting, error: &err) { url in
                     if (try? fm.removeItem(at: url)) != nil { r.filesRemoved += n }
                 }
             }

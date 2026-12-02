@@ -270,6 +270,29 @@ final class ImportEngine: ObservableObject {
         return reply.result
     }
 
+    /// One meal photo to Claude, logged in "Vad har lämnat enheten" (1 picture, nothing masked). `plan` = the person's own plan lines (may be empty).
+    func readPlate(jpeg: Data, plan: [String], person: String) async -> Result<PlateReply, ReadingClient.Problem> {
+        guard let store else { return .failure(.init(text: "Läsningen är inte klar än.")) }
+        guard ReadingClient.hasKey else { return .failure(.init(text: "Ingen nyckel på den här enheten.")) }
+        guard readingOn else { return .failure(.init(text: "Läsningen är avstängd.")) }
+        if !sentLoaded { await reloadSent() }
+        let facts = ReadingFacts.bundled
+        let ceiling = store.data.settings.readingCeilingSEK
+        let estimate = facts.expectedKronor(pages: 1)
+        if SentLine.wouldPass(spent: SentLine.monthKronor(sent, now: Date()), adding: estimate, ceiling: ceiling) {
+            return .failure(.init(text: "Månadens tak på \(Sv.kronor(ceiling)) är nått."))
+        }
+        var line = SentLine(at: Date(), paperTitle: "Måltidsfoto", pages: 1, model: ReadingPrompt.model, bytes: jpeg.count, masked: 0, inputTokens: 0, outputTokens: 0,
+                            kronor: estimate, device: store.deviceName, personID: person, paperID: "", done: false, sentAnyway: false)
+        logSent(line)
+        let reply = await ReadingClient.readPlate(jpeg: jpeg, plan: plan)
+        line.inputTokens = reply.usage.input; line.outputTokens = reply.usage.output
+        line.kronor = facts.kronor(input: reply.usage.input, output: reply.usage.output)
+        line.done = true
+        logSent(line)
+        return reply.result
+    }
+
     private func wait(_ p: Paper, _ why: String) {
         var w = p; w.status = .waiting; w.failure = why
         store?.put(w, in: \.papers, action: "väntar")
