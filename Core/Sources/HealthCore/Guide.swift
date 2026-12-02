@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.3"
+    public static let appVersion = "1.4"
     public static let date = "2 december 2026"
 
     // MARK: - How it works
@@ -160,6 +160,14 @@ public enum Guide {
             "”Snarkning och andning” samlar anteckningar och hjälpmedel som CPAP, bettskena och sömnutredning.",
             "Längst ner: länkar till Läkemedel och Kost, ”Öppna Morgonrutinen”, veckonotisen och ”Visa för läkaren” som PDF.",
         ]),
+        part("horsel", "Hörsel", "ear.fill", "horsel", [
+            "Tre rutor överst och två knappar: ”Nytt hörseltest” i full färg och ”Ny anteckning” med ram; på Idag står aldrig något från Hörsel.",
+            "”Senaste hörseltest” ritar ett audiogram: vänster öra som ett ✕ med linje, höger öra som en ring med linje, 0 dB överst.",
+            "Under ritningen står värdena i siffror, snittet per öra, taluppfattningen och ändringen sedan det första provet.",
+            "”Alla hörseltest” och ”Hörapparater” visar proven, apparaterna, skötseln och garantin som en grå notering.",
+            "”Tinnitus och öronbesvär” och ”Buller och hörselskydd” är dina egna anteckningar, med vad du provat.",
+            "”Egen tonkoll” är en grov koll med dina hörlurar på iPhone; ”Visa för audionomen” gör en A4-sida att skriva ut.",
+        ]),
         part("allergier", "Allergier", "allergens.fill", "allergier", [
             "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”, den sista i bärnsten när något saknas.",
             "Två lika stora knappar: ”Lägg till överkänslighet” i full färg och ”Visa nödkortet” med ram.",
@@ -305,7 +313,7 @@ public enum Guide {
     /// The Swedish word for each part's colour.
     static let colourWords: [String: String] = [
         "arenden": "blå", "vaccin": "grön", "kroppsvard": "orange", "lakemedel": "violett", "sinne": "indigo", "tandvard": "rosa",
-        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun", "hud": "terrakotta", "kost": "himmelsblå", "somn": "vinröd",
+        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun", "hud": "terrakotta", "kost": "himmelsblå", "somn": "vinröd", "horsel": "skogsgrön",
     ]
 
     /// The amber of the chip that says something is missing (Vaccin "Att göra klart"): the one meaning of this colour.
@@ -348,6 +356,11 @@ public enum Guide {
         // 1.3 Sömn: quiet signs. Nothing here is red or amber, and no night is scored.
         out.append(Sign(kind: .mark, symbol: "target", dayHex: nil, nightHex: nil, name: "Målstrecket", meaning: "Timmarna du sov mot ditt eget mål, i Sömns egen färg. Strecket ändrar aldrig färg, och mer än målet är bara fullt.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "chart.bar", dayHex: nil, nightHex: nil, name: "Stapel per natt", meaning: "Timmar en natt, i grått mot Sömns färg. Talet under är dagen du vaknade. En kort natt får ingen färg.", mark: nil))
+        // 1.4 Hörsel: quiet signs. Nothing here is red or amber, and no test is scored.
+        out.append(Sign(kind: .mark, symbol: "xmark", dayHex: nil, nightHex: nil, name: "Vänster öra (✕)", meaning: "På audiogrammet: vänster öras värden som ett kryss på en linje, i Hörsels färg. Inget betyg, ingen färg efter hur värdena ser ut.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "circle", dayHex: nil, nightHex: nil, name: "Höger öra (○)", meaning: "På audiogrammet: höger öras värden som en ring på en linje, i en ljusare ton av Hörsels färg. Ringen och krysset skiljer öronen åt, inte bra och dåligt.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "headphones", dayHex: nil, nightHex: nil, name: "Egen tonkoll", meaning: "Ett prov du gjort själv i appen med dina egna hörlurar. Det är en grov siffra, inte ett hörseltest, och ger ingen diagnos.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "shield", dayHex: nil, nightHex: nil, name: "Garantinotering", meaning: "En grå rad på en hörapparat, till exempel ”Garantin går ut om 41 dagar”. Bara en notering, aldrig en varning.", mark: nil))
         out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
         return out
@@ -374,6 +387,53 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.4", date: "2 december 2026", intro: "En ny del: Hörsel. Dina hörseltest som audiogram, hörapparater med skötsel och garanti, tinnitus och andra öronbesvär, höga ljud och hörselskydd, en egen tonkoll på iPhone och en sida för audionomen. Dataformatet är nu 12, så uppdatera BÅDA enheterna till 1.4 innan du skriver något i Hörsel.", groups: [
+            ReleaseGroup("Ny del: Hörsel", [
+                "Före: Hörsel fanns bara i planen för senare delar. Nu: ett eget band i skogsgrön som öppnar en egen sida.",
+                "Sidan har tre rutor överst: senaste hörseltest, hörapparater i bruk och öronbesvär.",
+                "Två knappar: ”Nytt hörseltest” i full färg och ”Ny anteckning” med ram; små knappar för ”Ny hörapparat” och ”Hög ljudnivå”.",
+                "Allt i Hörsel hör till en person; med ”Vi två” visas båda, med namnet vid varje kort.",
+                "Idag-raden på första skärmen påminner aldrig om Hörsel.",
+            ]),
+            ReleaseGroup("Hörseltest och audiogram", [
+                "Ett test har dag, plats, sex värden per öra (250, 500, 1 000, 2 000, 4 000 och 8 000 Hz), taluppfattning i procent, en anteckning och, om du vill, en bild av pappret.",
+                "Kortet ”Senaste hörseltest” ritar audiogrammet: frekvenser tvärs över, dB nedåt med 0 överst. Vänster öra är ett ✕ med linje, höger öra en ring med linje i en ljusare ton.",
+                "Under ritningen står värdena i siffror, snittet per öra (500, 1 000, 2 000 och 4 000 Hz) med de vanliga orden för nivån, och taluppfattningen.",
+                "”Ändring sedan första testet” jämför bara med dina egna prov från kliniken, per öra, i dB.",
+                "”Alla hörseltest” visar kliniken först; dina egna tonkoller har märket ”Egen tonkoll” och en rad om att de inte är ett riktigt test.",
+            ]),
+            ReleaseGroup("Egen tonkoll på iPhone", [
+                "Knappen ”Egen tonkoll” spelar rena toner för ett öra i taget, sex frekvenser, som blir tystare steg för steg. Du trycker ”Jag hör den” så länge du hör den.",
+                "Före start står vad som behövs: hörlurar på, ett tyst rum och din egen volym inställd en gång. Det står också att det är en grov koll, inte ett test.",
+                "Resultatet visas med siffror per frekvens och sparas som ett eget prov, märkt ”Egen tonkoll”. Det räknas aldrig med i ändringen sedan första testet.",
+                "På Mac står att tonkollen behöver hörlurar på iPhone; knappen öppnar ändå kollen, som använder Macens ljud.",
+                "Ingen mikrofon och inga tillstånd behövs.",
+            ]),
+            ReleaseGroup("Hörapparater", [
+                "En hörapparat har namn, öra, köpt dag, garanti till och ur bruk dag. Skötsel läggs som rader: nytt batteri, nytt filter eller slang, service, justering hos audionom eller annat.",
+                "Raden på apparaten säger när den köptes, när garantin går ut och när den senast serviceades.",
+                "Närmar sig garantin sitt slut står en grå notering, till exempel ”Garantin går ut om 41 dagar”. Den är aldrig röd och ger ingen notis.",
+            ]),
+            ReleaseGroup("Tinnitus, öronbesvär och buller", [
+                "”Tinnitus och öronbesvär”: dag, slag (tinnitus, öronvax, öroninflammation, yrsel, tryck, öronvärk eller annat), öra, styrka 0 till 10, vad du provat och om det hjälpte.",
+                "Med tre eller fler tinnitusanteckningar ritas styrkan som en enkel linje, utan färg efter nivån.",
+                "”Buller och hörselskydd”: höga dagar med vad, timmar och om du hade hörselskydd. Ovanför står bara ett antal, till exempel hur många höga dagar de senaste 90 dagarna.",
+            ]),
+            ReleaseGroup("Visa för audionomen", [
+                "En sida per person: senaste klinikprovet per öra med värden, det första provet och ändringen, hörapparater, öronbesvär och höga dagar.",
+                "”Skriv ut” gör en A4-sida, och ”Dela som PDF” ger en fil.",
+            ]),
+            ReleaseGroup("Det här gör appen medvetet inte", [
+                "Den ger inget betyg, ingen poäng och inget ”bör” för ett hörseltest. Ett sämre prov har ingen färg.",
+                "Inget i Hörsel är rött eller bärnstensfärgat; bärnsten betyder fortfarande bara ”något saknas” och rött bara ”Försenad”.",
+                "Den ger ingen diagnos och inga råd, inte heller efter en egen tonkoll.",
+            ]),
+            ReleaseGroup("Övrigt", [
+                "Fyra nya tecken under Tecken i appen: ”Vänster öra (✕)”, ”Höger öra (○)”, ”Egen tonkoll” och ”Garantinotering”, och ett nytt avsnitt ”Hörsel” i Så fungerar det.",
+                "Raden i Sömn som sa att hörsel kommer senare pekar nu på Hörsel.",
+                "Dataformatet är nu 12 (förut 11). En enhet med en äldre version visar allt men sparar inget förrän den är uppdaterad. Uppdatera BÅDA enheterna till 1.4 först.",
+            ]),
+        ]),
         Release(version: "1.3", date: "2 december 2026", intro: "En ny del: Sömn. Dina nätter från Garmin på en sida, ett mål för timmar, sömnproblem och vad du provat, snarkning och andning, läkemedel för sömn, en länk till Morgonrutinen och en sida för läkaren. Dataformatet är nu 11, så uppdatera BÅDA enheterna till 1.3 innan du skriver något i Sömn.", groups: [
             ReleaseGroup("Ny del: Sömn", [
                 "Före: Sömn fanns bara i planen för senare delar. Nu: ett eget band i vinröd som öppnar en egen sida.",
@@ -405,7 +465,7 @@ public enum Guide {
             ReleaseGroup("Läkemedel, kvällsmat och Morgonrutinen", [
                 "”Läkemedel för sömn” visar de läkemedel i din egen lista som handlar om sömn; tryck för att öppna läkemedlet.",
                 "”Kvällsmat de senaste dagarna” visar måltider från Kost som skrivits efter klockan 19:00 de senaste 7 dagarna; tryck för att öppna Kost.",
-                "En liten knapp ”Sinne” öppnar Sinne. Hörsel och tinnitus kommer i en senare version.",
+                "En liten knapp ”Sinne” öppnar Sinne. Hörsel och tinnitus har nu en egen del, Hörsel, med ett eget band.",
                 "Knappen ”Öppna Morgonrutinen” öppnar din egen app. Inget kopieras hit; att hämta in nätter därifrån kommer i en senare version av den appen.",
                 "Finns appen inte på enheten står ”Morgonrutinen är inte installerad på den här enheten”.",
             ]),

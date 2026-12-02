@@ -927,3 +927,35 @@ no stored nights.
 
 ### 1.3-H Not tried when written
 Real Garmin nights (every field name above), the Morning app link against the real app, the Sunday note on a real device, printing, the PDF on paper, a night with only some figures.
+
+## 1.4 Hörsel (2026-12-02)
+His answers (2 Dec): all four contents (clinic hearing tests with an audiogram, hearing aids with care, tinnitus and ear problems, noise and protection), a tone check for both of us,
+and a doctor page with the audiogram history, aids and problems. Helper rules: `Docs/LANE-RULES-1.4.md`.
+
+### 1.4-A Data (format 12, `AppData.currentFormat`)
+- `HearingTest` (day, source "klinik"/"egen", place, left/right = six dB HL values at 250/500/1000/2000/4000/8000 Hz with `HearingTest.missing` = not measured, speechLeft/Right %, -1 = none, paperID, note).
+- `HearingAid` (name, side, boughtDay, warrantyTo, toDay "" = in use, care [`HearingCare`: day, kind batteri/filter/service/justering/annat, note], caseID, note).
+- `EarProblem` (day, kind, side, strength 0–10 or -1, tried, helped, note). `NoiseNote` (day, what, hours, protected ""/"ja"/"nej", note).
+- Lists `hearingTests`, `hearingAids`, `earProblems`, `noiseNotes`. Module "horsel" (skogsgrön 2F7A3E / 9AD6A1). No further stored field in 1.4; a device on an older format shows everything and saves nothing.
+
+### 1.4-B The doctor page ("Visa för audionomen", `HorselDoctorView`, `HorselDoctorPDF`)
+- Content from `HearingRules.doctorPage`: the latest CLINIC test per ear (day, place, values per frequency, speech), the first clinic test with the change per ear (`sinceFirst`, only when there are two or more),
+  hearing aids (`aidLine`), the 12 newest ear problems, and the loud-days sentence (last 90 days). Own tone checks are never on it. An empty block says so in one plain sentence.
+- "Skriv ut" (A4, black and grey on white, sida N) and "Dela som PDF" (file "Hörsel för audionomen <namn> <dag>.pdf"). Footer `HearingRules.footer` + the app's disclaimer. Nothing is red or amber.
+- Debug only: launch argument `-horselPDF:/path/file.pdf` writes the PDF.
+
+### 1.4-C The tone check (`ToneCheckSheet`, `HorselTone.swift`)
+- A rough check with the person's own headphones. The sheet starts with the words "Det här är en grov koll, inte ett test", headphones on, a quiet room, the person's own volume set once, and `HearingRules.ownCheckNote`.
+- Per ear (left, then right) and frequency (250 … 8 000 Hz) a pure sine tone in ONE channel (AVAudioEngine, `AVAudioSourceNode`, 15 ms fades), pulsed 0.8 s on / 0.4 s off, steps down through `ToneCheck.levels` (50, 40, 30, 20, 10, 0), each level for about 3 s.
+  Amplitude = 10^(−(60 − level)/20) · 0.5 (level 50 ≈ 0.16, level 0 ≈ 0.0005 of full scale). The absolute loudness depends on the person's own volume and headphones, which is why the result is "grov".
+- "Jag hör den" during a level: that level is heard and the next, quieter level follows. A level that passes without a tap ends the frequency; the result is the last level heard. Nothing heard at 50 (or "Jag hör inget") = not heard = `ToneCheck.notHeard` (55 dB), said so on the result.
+- Result screen: `HearingRules.valueLine` per ear and `ownCheckNote`; "Spara" stores `ToneCheck.test(...)` (source "egen", place "Egen tonkoll i appen") through `Store`. Avbryt (Escape) stops the sound and saves nothing.
+- iOS: audio session category playback while the sheet runs, released at the end. macOS: the same engine, no session. No microphone, no permission prompt. On Mac the sheet says it is meant for headphones on the iPhone.
+- Own checks are marked "Egen tonkoll" in the list and are not part of "Ändring sedan första testet" (clinic tests only).
+
+### 1.4-D Words and signs
+- What's new 1.4, the part "Hörsel" in How it works (its picture `guide-horsel-light/dark` and circles in `GuideMarks.json` are for the picture round), four signs (Vänster öra ✕, Höger öra ○, Egen tonkoll, Garantinotering), colour word "skogsgrön".
+- The line in 1.3's Sömn notes that hearing "comes later" now points to Hörsel.
+
+### 1.4-E Not tried when written
+Real sound on headphones (both ears, the six pitches, the quietest level), the tone check on a real iPhone, printing, the PDF on paper, the audiogram against a real clinic paper.

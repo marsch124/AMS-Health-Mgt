@@ -1,0 +1,13 @@
+AMS Health Mgt 1.4 for iPhone - what to test (ny del: Hörsel)
+Först: dataformatet är nytt (12). Uppdatera BÅDA enheterna till 1.4 innan du skriver något i Hörsel. En enhet med 1.3 visar allt men sparar inget.
+1. Står ett nytt band "Hörsel" i skogsgrönt på första skärmen? Tryck på det. Står tre rutor överst och knapparna "Nytt hörseltest" och "Ny anteckning" lika stora?
+2. "Nytt hörseltest": skriv sex värden per öra, Spara. Ritas audiogrammet med ett kryss (vänster) och en ring (höger), 0 överst? Står värdena och snittet under?
+3. Har du två prov från kliniken: står "Ändring sedan första testet" per öra, utan färg och utan ordet "bör"?
+4. "Egen tonkoll": sätt på hörlurar och tryck "Börja med vänster öra". Hör du tonen bara i vänster öra, och blir den tystare steg för steg? Fungerar "Jag hör den" och "Jag hör inget"?
+5. Kommer sedan "Fortsätt med höger öra", och hörs tonerna då bara i höger? Står resultatet med sex värden per öra och raden att det inte är ett test? Sparas det med "Spara" som "Egen tonkoll"?
+6. Syns det egna provet i "Alla hörseltest" med märket "Egen tonkoll", och räknas det INTE in i "Ändring sedan första testet"?
+7. "Ny hörapparat": skriv in en med garanti som går ut inom 90 dagar. Står en grå rad "Garantin går ut om ... dagar" utan rött? "Ny skötsel": lägg till ett batteribyte.
+8. "Tinnitus och öronbesvär": lägg in tre tinnitusanteckningar med styrka. Ritas en enkel linje utan färg efter nivån? "Hög ljudnivå": står antalet höga dagar?
+9. "Visa för audionomen": står senaste kliniktestet, det första och ändringen, hörapparater, öronbesvär och höga dagar? Ger "Skriv ut" en sida och "Dela som PDF" en fil?
+10. Står Hörsel INTE på raden Idag på första skärmen, och är inget i Hörsel rött eller bärnstensfärgat?
+11. Läs Så fungerar det (Hörsel), Tecken i appen och Nyheter 1.4: är varje mening sann mot det du ser?
