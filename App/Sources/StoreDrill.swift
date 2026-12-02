@@ -143,10 +143,36 @@ enum StoreDrill {
         check("9a a record removed 40 days ago has no content left", first9?.first?.analysis == "" && first9?.first?.isRemoved == true)
         check("9b and later loads and saves change nothing more", onDisk(R5)?.labs == first9)
 
-        lines.append(fails == 0 ? "ALL \(lines.count) CHECKS PASSED" : "\(fails) CHECKS FAILED")
-        try? lines.joined(separator: "\n").appending("\n").write(to: URL(fileURLWithPath: out), atomically: true, encoding: .utf8)
-        try? fm.removeItem(at: base)
-        exit(Int32(fails))
+        // 10. The yearly proof (1.0): real papers in a real folder — it must find the changed one and the missing one.
+        let R6 = dir("shared-6")
+        let h = device(R6, "H")
+        h.putAll([Person(id: "p1", name: "Erik Testsson")], in: \.people, action: "ny")
+        func paper(_ id: String, _ title: String, _ text: String, print: Bool = true) -> URL? {
+            let bytes = Data(text.utf8)
+            guard let rel = h.papers.add(bytes, personName: "Erik Testsson", day: "2026-01-10", title: title, ext: "txt") else { return nil }
+            let p = Paper(id: id, meta: Meta(personID: "p1"), title: title, file: rel, sha256: print ? PapersFolder.sha256(bytes) : "")
+            h.put(p, in: \.papers)
+            return h.papers.url(of: p)
+        }
+        let whole = paper("pa", "Labbsvar", "ett"), old10 = paper("pb", "Gammalt intyg", "två", print: false)
+        let altered = paper("pc", "Remiss", "tre"), gone = paper("pd", "Kvitto", "fyra")
+        h.saveNow()
+        Task { @MainActor in
+            let r1 = await h.runYearlyProof()
+            check("10a four papers filed and all four read back", whole != nil && old10 != nil && r1.passed && r1.whole && r1.papers == 4 && r1.same == 3 && r1.present == 1, ProofRules.note(r1))
+            check("10b the proof leaves its date and its line", h.data.settings.lastRestoreProofAt != nil && h.data.settings.lastRestoreProofNote == ProofRules.note(r1))
+            if let altered { try? Data("tre, ändrad".utf8).write(to: altered) }
+            if let gone { try? fm.removeItem(at: gone) }
+            let before10 = h.data.papers
+            let r2 = await h.runYearlyProof()
+            check("10c a changed paper and a missing paper are named", !r2.passed && r2.changed == ["Remiss"] && r2.missing == ["Kvitto"] && r2.same == 1 && r2.present == 1, ProofRules.note(r2))
+            check("10d the proof changes no record", h.data.papers == before10)
+
+            lines.append(fails == 0 ? "ALL \(lines.count) CHECKS PASSED" : "\(fails) CHECKS FAILED")
+            try? lines.joined(separator: "\n").appending("\n").write(to: URL(fileURLWithPath: out), atomically: true, encoding: .utf8)
+            try? fm.removeItem(at: base)
+            exit(Int32(fails))
+        }
     }
 }
 

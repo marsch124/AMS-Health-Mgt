@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "0.11.1"
+    public static let appVersion = "1.0"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -210,6 +210,8 @@ public enum Guide {
             "Är filen skadad väljer du ”Visa säkerhetskopior” eller ”Börja om på den här enheten”; den skadade filen sparas.",
             "En säkerhetskopia görs varje dag och läses tillbaka, och ändringsloggen visar vem, när, före och efter.",
             "Kan enheten inte läsa en sida, och alltså inte dölja personnumret, skickas inget förrän du sett den.",
+            "”Årligt bevis” under Säkerhetskopior läser en gång om året tillbaka en ny kopia och varje originalpapper, och säger vad som inte stämmer.",
+            "”Exportera för vården” gör en patientsammanfattning för en person som en .json-fil i vårdens format; filen är inte krypterad.",
             "Låset gäller appen och dess bild i appväxlaren, inte originalmappen: papper kan öppnas i Filer.",
         ]),
         part("paminnelser", "Påminnelser", "bell.fill", "tandvard", [
@@ -304,6 +306,10 @@ public enum Guide {
         out.append(Sign(kind: .mark, symbol: "bold", dayHex: nil, nightHex: nil, name: "Anafylaxi", meaning: "Ett ord i fet stil som du själv ställer in när vården har använt det om en reaktion. Appen avgör det aldrig, och det är aldrig rött.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "calendar", dayHex: nil, nightHex: nil, name: "Pennan går ut …", meaning: "Grå rad med månaden som står tryckt på pennan, mer än 30 dagar bort. Det är ett datum, ingen uppmaning.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "circle.fill", dayHex: nil, nightHex: nil, name: "Pollenprick", meaning: "En prick för nivån i Norrköpings pollenprognos, alltid med nivåns eget ord, till exempel ”Höga”. Den säger inget om dig.", mark: nil))
+        // 1.0 Årligt bevis: signs of the proof's own screens. The tick in the report is the existing "Klar"; amber is still only "something is missing".
+        out.append(Sign(kind: .mark, symbol: "checkmark.shield", dayHex: nil, nightHex: nil, name: "Dags för årligt bevis", meaning: "Raden på Idag när det är dags att läsa tillbaka kopian och originalpappren. Den tas bort när beviset körts.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "exclamationmark.triangle.fill", dayHex: nil, nightHex: nil, name: "Stämmer inte", meaning: "Bara i beviset, i bärnsten: ett originalpapper saknas eller har ändrats. Titlarna står under raden.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "info.circle", dayHex: nil, nightHex: nil, name: "Bara räknat", meaning: "Bara i beviset: pappret finns men kunde inte läsas här, eller kunde bara räknas. Det är inget fel.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "printer", dayHex: nil, nightHex: nil, name: "Skriv ut", meaning: "Skriver ut sidan på A4; på Mac kan du också spara den som PDF.", mark: nil))
         out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
