@@ -116,6 +116,7 @@ public enum Sample {
         addTandvard(to: &d)
         addKroppsvard(to: &d)
         addHud(to: &d)
+        addKost(to: &d)
         addSinne(to: &d)
         addAllergier(to: &d)
         addKostnader(to: &d)

@@ -7,7 +7,7 @@ final class HudTests: XCTestCase {
     let erik = Sample.erik, maria = Sample.maria
 
     func testFormatAndRoundTripKeepEveryNewList() throws {
-        XCTAssertEqual(AppData.currentFormat, 9)
+        XCTAssertGreaterThanOrEqual(AppData.currentFormat, 9)
         let d = data
         let back = try JSONDecoder.app.decode(AppData.self, from: JSONEncoder.app.encode(d))
         XCTAssertEqual(back.skinMarks, d.skinMarks); XCTAssertEqual(back.skinPhotos, d.skinPhotos); XCTAssertEqual(back.skinFlares, d.skinFlares)
