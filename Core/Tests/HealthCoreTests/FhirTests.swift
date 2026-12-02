@@ -36,6 +36,12 @@ final class FhirTests: XCTestCase {
         let all = refs(b)
         XCTAssertFalse(all.isEmpty)
         for r in all { XCTAssertTrue(urls.contains(r), "dangling reference \(r)") }
+        // The official checker's advice (1.0.1): every entry has its own readable text, in Swedish.
+        for r in resources(b) {
+            let div = (r["text"] as? [String: Any])?["div"] as? String ?? ""
+            XCTAssertTrue(div.contains("lang=\"sv\"") && div.contains("xml:lang=\"sv\""), "\(r["resourceType"] ?? "?") has no Swedish text")
+        }
+        for o in of(b, "Observation") { XCTAssertNotNil(o["performer"], "every observation names who measured or analysed it") }
         // Every resource besides the two heads is listed in exactly one section.
         let comp = try XCTUnwrap(of(b, "Composition").first)
         let listed = (comp["section"] as? [[String: Any]] ?? []).flatMap { refs($0["entry"]) }
@@ -146,6 +152,9 @@ final class FhirTests: XCTestCase {
     func testWriteTheSampleFileWhenAsked() throws {
         guard let out = ProcessInfo.processInfo.environment["FHIR_OUT"] else { return }
         try XCTUnwrap(Fhir.document(Sample.make(), person: Sample.erik, now: now)).json.write(to: URL(fileURLWithPath: out))
+        // and a person with nothing recorded: the empty-section path
+        var d = AppData(); d.people = [Person(id: "p1", name: "Maria Testsson", born: "1980-05-01", sex: "kvinna")]
+        try XCTUnwrap(Fhir.document(d, person: "p1", now: now)).json.write(to: URL(fileURLWithPath: out.replacingOccurrences(of: ".json", with: "-tom.json")))
     }
 
     func testThePageListAndTheFileAgreeAndTheSameRecordKeepsItsIdBetweenExports() throws {

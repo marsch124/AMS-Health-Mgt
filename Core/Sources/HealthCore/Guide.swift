@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.0"
+    public static let appVersion = "1.0.1"
     public static let date = "1 december 2026"
 
     // MARK: - How it works
@@ -337,6 +337,18 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.0.1", date: "2 december 2026", intro: "Filen från Exportera för vården är nu kontrollerad av vårdens officiella kontrollprogram, och klarade det utan fel.", groups: [
+            ReleaseGroup("Kontrollerad", [
+                "Före: filen var bara kontrollerad av appens egna tester. Nu: HL7:s officiella kontrollprogram har läst två påhittade filer, en full och en tom.",
+                "Resultat: 0 fel och 0 varningar på båda.",
+                "Den har ännu inte lästs in i något riktigt vårdsystem. Prova gärna med vården.",
+            ]),
+            ReleaseGroup("Ändrat i filen", [
+                "Varje post i filen har nu en egen kort läsbar rad på svenska, samma rad som avsnittet visar.",
+                "Egna mätvärden (vikt, längd, blodtryck, vilopuls) anger nu att du själv har mätt dem.",
+                "Inget nytt eller borttaget innehåll: samma delar kommer med och samma delar lämnas utanför.",
+            ]),
+        ]),
         Release(version: "1.0", date: "2 december 2026", intro: "Version 1.0: alla nio delar i den ursprungliga planen är byggda. Nytt är Exportera för vården, en patientsammanfattning i vårdens eget format, och Årligt bevis, som läser tillbaka kopian och varje originalpapper en gång om året. Dessutom putsar iPhone-sidorna. Dataformatet är fortfarande 8.", groups: [
             ReleaseGroup("Exportera för vården", [
                 "Ny: en fil med en persons uppgifter som patientsammanfattning i vårdens internationella format (HL7 FHIR R4, International Patient Summary), en .json-fil.",

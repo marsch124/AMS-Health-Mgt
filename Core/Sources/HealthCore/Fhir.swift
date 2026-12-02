@@ -98,7 +98,7 @@ public enum Fhir {
     }
     static func narrative(_ lines: [String]) -> J {
         let body = lines.count == 1 ? "<p>\(escape(lines[0]))</p>" : "<ul>" + lines.map { "<li>\(escape($0))</li>" }.joined() + "</ul>"
-        return ["status": "generated", "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">\(body)</div>"]
+        return ["status": "generated", "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"sv\" xml:lang=\"sv\">\(body)</div>"]
     }
 
     static func clean(_ s: String) -> String { RichNote.plain(s).trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -344,8 +344,10 @@ public enum Fhir {
         return s
     }
 
-    static func vital(_ m: Measurement, seed: String, subject: J, loinc: String, display: String, text: String) -> J {
-        var r: J = ["resourceType": "Observation", "id": uuid(seed), "meta": ["profile": [Sys.vitalSigns]]]
+    static func vital(_ m: Measurement, seed: String, subject: J, loinc: String, display: String, text: String, profile: String) -> J {
+        var r: J = ["resourceType": "Observation", "id": uuid(seed), "meta": ["profile": [Sys.vitalSigns, "http://hl7.org/fhir/StructureDefinition/" + profile]]]
+        // The person measured and typed these in themselves, so the person is the one who did it.
+        if !subject.isEmpty { r["performer"] = [subject] }
         r["status"] = "final"
         r["category"] = [["coding": [["system": Sys.observationCategory, "code": "vital-signs"]]]]
         r["subject"] = subject
@@ -364,19 +366,19 @@ public enum Fhir {
         let all = data.of(data.measurements, pid).filter { Day.isExact($0.day) }.sorted { ($0.day, $0.time, $0.id) > ($1.day, $1.time, $1.id) }
         func kind(_ k: MeasureKind) -> [Measurement] { all.filter { $0.kind == k.rawValue } }
         for m in kind(.weight) {
-            var r = vital(m, seed: m.id, subject: subject, loinc: "29463-7", display: "Body weight", text: "Vikt")
+            var r = vital(m, seed: m.id, subject: subject, loinc: "29463-7", display: "Body weight", text: "Vikt", profile: "bodyweight")
             r["valueQuantity"] = quantity(m.value, unit: "kg", code: "kg")
             s.resources.append(r); s.lines.append("\(m.day) · Vikt \(num(m.value)) kg")
         }
         for m in kind(.height) {
-            var r = vital(m, seed: m.id, subject: subject, loinc: "8302-2", display: "Body height", text: "Längd")
+            var r = vital(m, seed: m.id, subject: subject, loinc: "8302-2", display: "Body height", text: "Längd", profile: "bodyheight")
             r["valueQuantity"] = quantity(m.value, unit: "cm", code: "cm")
             s.resources.append(r); s.lines.append("\(m.day) · Längd \(num(m.value)) cm")
         }
         let dia = kind(.diastolic)
         for m in kind(.systolic) {
             guard let d = dia.first(where: { $0.day == m.day && $0.time == m.time && $0.meta.personID == m.meta.personID }) else { continue }
-            var r = vital(m, seed: "bp:" + m.id + ":" + d.id, subject: subject, loinc: "85354-9", display: "Blood pressure panel with all children optional", text: "Blodtryck")
+            var r = vital(m, seed: "bp:" + m.id + ":" + d.id, subject: subject, loinc: "85354-9", display: "Blood pressure panel with all children optional", text: "Blodtryck", profile: "bp")
             r["component"] = [
                 ["code": concept(text: "Övre tryck", system: Sys.loinc, code: "8480-6", display: "Systolic blood pressure"), "valueQuantity": quantity(m.value, unit: "mmHg", code: "mm[Hg]")],
                 ["code": concept(text: "Undre tryck", system: Sys.loinc, code: "8462-4", display: "Diastolic blood pressure"), "valueQuantity": quantity(d.value, unit: "mmHg", code: "mm[Hg]")],
@@ -384,7 +386,7 @@ public enum Fhir {
             s.resources.append(r); s.lines.append("\(m.day) · Blodtryck \(num(m.value))/\(num(d.value)) mmHg")
         }
         for m in kind(.restingPulse) {
-            var r = vital(m, seed: m.id, subject: subject, loinc: "8867-4", display: "Heart rate", text: "Vilopuls")
+            var r = vital(m, seed: m.id, subject: subject, loinc: "8867-4", display: "Heart rate", text: "Vilopuls", profile: "heartrate")
             r["valueQuantity"] = quantity(m.value, unit: "slag/min", code: "/min")
             s.resources.append(r); s.lines.append("\(m.day) · Vilopuls \(num(m.value)) slag/min")
         }
@@ -435,10 +437,16 @@ public enum Fhir {
     /// The whole document. `bundleID` is new for every file; tests give a fixed one.
     public static func document(_ data: AppData, person: String, now: Date = Date(), options: Options = Options(), bundleID: String = UUID().uuidString.lowercased()) -> Document? {
         guard let p = data.person(person) else { return nil }
-        let pat = patient(p, options: options)
+        var pat = patient(p, options: options)
+        pat["text"] = narrative([[p.name.isEmpty ? "Namn saknas" : p.name, date(p.born).map { "född " + $0 } ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")])
         let patID = pat["id"] as? String ?? ""
         let subject = ref(patID)
-        let all = sections(data, p, subject: subject)
+        // Every entry also carries its own one-line readable text — the same line the section shows.
+        let all = sections(data, p, subject: subject).map { s -> Section in
+            var x = s
+            if x.resources.count == x.lines.count { for i in x.resources.indices { x.resources[i]["text"] = narrative([x.lines[i]]) } }
+            return x
+        }
         let used = all.filter { $0.required || !$0.resources.isEmpty }
         // An empty required section has no entry: it says why it is empty ("unavailable" = the app holds no
         // information) and says it in words. It is never written as "none".

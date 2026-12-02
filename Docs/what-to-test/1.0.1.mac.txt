@@ -1,0 +1,14 @@
+AMS Health Mgt 1.0.1 for Mac - what to test (Exportera för vården, nu kontrollerad; Årligt bevis)
+Först: installera macOS-versionen i TestFlight. Dataformatet är oförändrat (8).
+Nytt i 1.0.1: filen från Exportera för vården klarar vårdens officiella kontrollprogram utan fel; varje post har en egen svensk rad.
+1. Inställningar > Säkerhetskopior > "Årligt bevis: läs tillbaka allt" > "Kör beviset": står en rapport med antal poster och originalpapper? Läs raderna och ikonerna.
+2. Rapporten: står ett papper som "bara räknat" eller "inte hämtat" (ring) utan att beviset misslyckas? Står "Senaste krypterade export" längst ned?
+3. Under Säkerhetskopior: står en rad med dagens datum och antal lästa papper? Står "Dags att bevisa" bort?
+4. Escape i beviset: stängs bladet utan att något ändrats?
+5. Inställningar > Exportera > "Exportera för vården (FHIR)": stämmer listan "Det här kommer med" med det du har skrivit in? Står det att filen inte är krypterad?
+6. Klicka "Spara fil": öppnas sparpanelen med ett filnamn med förnamn och dagens datum? Spara.
+7. Profil > "Exportera för vården": öppnas samma blad för just den personen? Är "Ta med personnummer" avslaget?
+8. Escape i bladet: stängs det utan att någon fil sparats?
+Kvar från 0.11, ännu inte provat med riktiga papper:
+9. Läs ett riktigt apotekskvitto (släpp filen på Kostnader): fylls dag, apotek, belopp och rader i? Spara.
+10. Menyvalet "Ta bild med iPhone" under Läs kvitto: tar telefonen bilden, och kommer den in i granskningen?

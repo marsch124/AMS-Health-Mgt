@@ -1,0 +1,14 @@
+AMS Health Mgt 1.0.1 for iPhone - what to test (Exportera för vården, Årligt bevis, putsning)
+Dataformatet är oförändrat (8). Ingen ny uppdatering av den andra enheten behövs.
+Nytt i 1.0.1: filen från Exportera för vården klarar vårdens officiella kontrollprogram utan fel; varje post har en egen svensk rad.
+1. Inställningar > Säkerhetskopior > "Årligt bevis: läs tillbaka allt" > "Kör beviset": står en rapport med antal poster och originalpapper? Läs raderna och ikonerna.
+2. Rapporten: står ett papper som "bara räknat" eller "inte hämtat" (ring) utan att beviset misslyckas? Står "Senaste krypterade export" längst ned?
+3. Under Säkerhetskopior: står en rad med dagens datum och antal lästa papper? Står "Dags att bevisa" bort?
+4. Inställningar > Exportera > "Exportera för vården (FHIR)": stämmer listan "Det här kommer med" med det du har skrivit in? Står det att filen inte är krypterad?
+5. Tryck "Spara fil" och spara i Filer: kommer en .json-fil med personens förnamn och dagens datum i namnet?
+6. Profil > "Exportera för vården": öppnas samma blad för just den personen? Är "Ta med personnummer" avslaget?
+7. Allergier: står "överkänsligheter" på en rad i rutan? Heter rubriken i en allergi "Status"?
+8. Sinne: står alla fem känsloorden på en rad?
+Kvar från 0.11, ännu inte provat med riktiga papper:
+9. Läs ett riktigt apotekskvitto: fylls dag, apotek, belopp och rader i? Spara.
+10. Läs en PDF med flera sidor: bryts raden "Dela upp i N kvitton" och står knappen under texten?
