@@ -18,6 +18,8 @@ struct HudMarkView: View {
 
     @State private var leftID: String?
     @State private var rightID: String?
+    /// The thumb tapped: which side it goes to, or remove it.
+    @State private var thumbAsked: SkinPhoto?
     @State private var editing = false
     @State private var asking = false
     @State private var busy = false
@@ -42,6 +44,14 @@ struct HudMarkView: View {
             }
         }
         .tint(m.ink(scheme))
+        .confirmationDialog("Foto \(thumbAsked.map { Day.shown($0.day) } ?? "")", isPresented: Binding(get: { thumbAsked != nil }, set: { if !$0 { thumbAsked = nil } }), titleVisibility: .visible) {
+            if let p = thumbAsked {
+                Button("Visa till vänster") { setLeft(p) }
+                Button("Visa till höger") { setRight(p) }
+                Button("Ta bort fotot", role: .destructive) { remove(p) }
+                Button("Avbryt", role: .cancel) {}
+            }
+        }
         .macSheetFrame(minWidth: 560, minHeight: 620)
         .sheet(isPresented: $editing) { if let mark { SkinMarkForm(existing: mark) } }
         .accessibilityIdentifier("hud-mark-screen")
@@ -101,10 +111,9 @@ struct HudMarkView: View {
     }
 
     private func actions(_ mark: SkinMark, photos: [SkinPhoto]) -> some View {
-        AdaptiveRow(spacing: 8) {
-            HudPhotoButton(word: "Ta nytt foto", person: mark.meta.personID, markID: mark.id, ghost: HudRules.ghost(mark: mark.id, store.data), id: "hud-mark-photo")
-            SmallButton(word: "Ändra", module: m, symbol: "pencil") { editing = true }.accessibilityIdentifier("hud-mark-edit")
-            Spacer(minLength: 0)
+        HStack(spacing: 8) {
+            HudPhotoButton(word: "Ta nytt foto", person: mark.meta.personID, markID: mark.id, ghost: HudRules.ghost(mark: mark.id, store.data), id: "hud-mark-photo", prominent: true)
+            SmallButton(word: "Ändra", module: m, symbol: "pencil") { editing = true }.accessibilityIdentifier("hud-mark-edit").fixedSize()
         }
     }
 
@@ -131,20 +140,18 @@ struct HudMarkView: View {
 
     private func thumb(_ p: SkinPhoto) -> some View {
         let isLeft = leftID == p.id, isRight = rightID == p.id
-        return Menu {
-            Button { setLeft(p) } label: { Label("Visa till vänster", systemImage: "rectangle.lefthalf.inset.filled") }
-            Button { setRight(p) } label: { Label("Visa till höger", systemImage: "rectangle.righthalf.inset.filled") }
-            Button(role: .destructive) { remove(p) } label: { Label("Ta bort fotot", systemImage: "minus.circle") }
-        } label: {
+        // A plain button + a dialog: a Mac Menu draws its label image at full size and ignores the frame.
+        return Button { thumbAsked = p } label: {
             VStack(spacing: 3) {
                 HudPhotoView(photo: p, showDay: false).frame(width: 84, height: 84).clipShape(RoundedRectangle(cornerRadius: 8))
                     .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(isLeft || isRight ? m.ink(scheme) : Color.clear, lineWidth: 3))
                 Text(verbatim: Day.shown(p.day)).font(.caption2.weight(.semibold)).monospacedDigit().lineLimit(1).foregroundStyle(.primary)
                 Text(verbatim: isLeft && isRight ? "Båda" : isLeft ? "Vänster" : isRight ? "Höger" : " ").font(.caption2).foregroundStyle(m.ink(scheme))
             }
+            .frame(width: 84)
             .contentShape(Rectangle())
         }
-        .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+        .buttonStyle(.plain)
         .accessibilityLabel("Foto \(p.day)")
         .accessibilityIdentifier("hud-mark-thumb-\(p.id)")
     }

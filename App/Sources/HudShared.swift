@@ -117,6 +117,8 @@ struct HudPhotoButton: View {
     var sunburnID = ""
     var ghost: SkinPhoto? = nil
     var id = "hud-photo"
+    /// true = the page's main button: full colour, full width.
+    var prominent = false
     var onSaved: (SkinPhoto) -> Void = { _ in }
 
     @Environment(\.colorScheme) private var scheme
@@ -168,13 +170,21 @@ struct HudPhotoButton: View {
         }
     }
 
-    private var label: some View {
-        Label(word, systemImage: "camera")
-            .font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
-            .padding(.horizontal, 10).padding(.vertical, 3)
-            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
+    @ViewBuilder private var label: some View {
+        if prominent {
+            Label(word, systemImage: "camera.fill")
+                .font(.headline).foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(module.fill, in: RoundedRectangle(cornerRadius: Look.corner))
+                .contentShape(RoundedRectangle(cornerRadius: Look.corner))
+        } else {
+            Label(word, systemImage: "camera")
+                .font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
+                .padding(.horizontal, 10).padding(.vertical, 3)
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
     }
 
     #if os(iOS)
