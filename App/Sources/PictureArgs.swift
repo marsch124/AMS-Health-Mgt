@@ -26,6 +26,7 @@ enum PictureArgs {
         "kostnadPayment", "kostnadPaymentEdit", "reimbursement", "kvittoReview", "vardExport", "arligtBevis", "arligtBevisKlar",
         "hudMark", "hudMarkForm", "hudFlare", "hudSunburn", "hudSunscreen", "hudSkinType", "hudDoctor", "hudCompare",
         "kostMeal", "kostPlan", "kostDiet", "kostDoctor", "kostPhoto",
+        "somnProblem", "somnSnore", "somnAid", "somnDoctor", "somnGoal",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -128,6 +129,11 @@ struct PictureSheet: View {
         case "kostPlan": FoodPlanForm(personID: erik, startFrom: KostRules.plan(store.data, person: erik)?.lines ?? [])
         case "kostDiet": if let x = store.data.diets.first(where: { $0.id == "diet_erik" && !$0.isRemoved }) { DietForm(existing: x) }
         case "kostDoctor": KostDoctorView(personID: erik)
+        case "somnProblem": if let x = store.data.sleepProblems.first(where: { $0.id == "sleepp_erik_1" && !$0.isRemoved }) { SleepProblemForm(existing: x) }
+        case "somnSnore": if let x = store.data.snoreNotes.first(where: { $0.id == "snore_erik_1" && !$0.isRemoved }) { SnoreForm(existing: x) }
+        case "somnAid": if let x = store.data.sleepAids.first(where: { $0.id == "sleepa_erik_2" && !$0.isRemoved }) { SleepAidForm(existing: x) }
+        case "somnDoctor": SomnDoctorView(personID: erik, nights: Sample.nights())
+        case "somnGoal": SleepGoalForm(personID: erik)
         case "allergiPlan": AllergiPlanSheet(personID: erik)
         case "allergiCardEdit": AllergiCardEditForm(personID: erik)
         case "nodkort": NodkortView(personID: erik)
