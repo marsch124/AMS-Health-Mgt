@@ -789,6 +789,8 @@ public struct AppSettings: Codable, Equatable {
     /// The order of the tiles on the first screen (module keys); empty = the default order.
     public var tileOrder: [String]
     public var lastRestoreProofAt: Date?
+    /// What the latest yearly proof found, in one line (1.0). "" = never run with the full check.
+    public var lastRestoreProofNote: String = ""
     public var lastExportAt: Date?
     /// A ceiling for reading papers, in kronor per month. 0 = no ceiling.
     public var readingCeilingSEK: Double
@@ -797,7 +799,7 @@ public struct AppSettings: Codable, Equatable {
         lockMinutes = 5; summaryTime = "20:00"; boosterNoticeDays = 30; tileOrder = []; lastRestoreProofAt = nil; lastExportAt = nil
         readingCeilingSEK = 0; modifiedAt = .distantPast
     }
-    enum CodingKeys: String, CodingKey { case lockMinutes, summaryTime, boosterNoticeDays, tileOrder, lastRestoreProofAt, lastExportAt, readingCeilingSEK, modifiedAt }
+    enum CodingKeys: String, CodingKey { case lockMinutes, summaryTime, boosterNoticeDays, tileOrder, lastRestoreProofAt, lastRestoreProofNote, lastExportAt, readingCeilingSEK, modifiedAt }
     /// Settings are read leniently, field by field: one odd value falls back to its default and never makes the
     /// whole file unreadable (they are preferences, not health data).
     public init(from d: Decoder) throws {
@@ -807,6 +809,7 @@ public struct AppSettings: Codable, Equatable {
         boosterNoticeDays = (try? c.get(.boosterNoticeDays, 30)) ?? 30
         tileOrder = (try? c.get(.tileOrder, [])) ?? []
         lastRestoreProofAt = (try? c.opt(.lastRestoreProofAt)) ?? nil
+        lastRestoreProofNote = (try? c.get(.lastRestoreProofNote, "")) ?? ""
         lastExportAt = (try? c.opt(.lastExportAt)) ?? nil
         readingCeilingSEK = (try? c.get(.readingCeilingSEK, 0)) ?? 0
         modifiedAt = (try? c.get(.modifiedAt, .distantPast)) ?? .distantPast

@@ -10,7 +10,9 @@ public struct TodayItem: Identifiable, Equatable {
         // 0.7 — Kroppsvård: how the day after a treatment felt.
         case nextDay
         // 0.9 — Allergier: an adrenaline pen whose printed date is near or has passed.
-        case penExpiry }
+        case penExpiry
+        // 1.0 — the yearly proof that the safety copy and the original papers read back.
+        case restoreProof }
     public var id: String
     public var kind: Kind
     /// Which part it belongs to (a module key) — gives the symbol and the colour.
@@ -50,6 +52,7 @@ public enum Today {
         out += LakemedelRules.todayItems(data, person: person, today: today)
         out += KroppsvardRules.todayItems(data, person: person, today: today)
         out += AllergiRules.todayItems(data, person: person, today: today)
+        out += ProofRules.todayItems(data, today: today)
         out += extra.flatMap { $0(data, person, today) }
         return out.sorted { ($0.overdue ? 0 : 1, $0.day) < ($1.overdue ? 0 : 1, $1.day) }
     }

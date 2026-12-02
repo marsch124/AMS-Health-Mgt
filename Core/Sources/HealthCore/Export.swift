@@ -267,7 +267,7 @@ public enum Reminders {
         let day = Day.text(tomorrow)
         // The daily medicine line and a prescription that is going out are on the Today strip every day for a while;
         // they must not make this summary fire every evening ("Du har 1 sak i morgon"). Only real days count.
-        let count = Today.items(data, person: "", today: day).filter { $0.kind != .medicine && $0.kind != .prescription }.count
+        let count = Today.items(data, person: "", today: day).filter { $0.kind != .medicine && $0.kind != .prescription && $0.kind != .restoreProof }.count
         return count > 0 ? (fire, day, count) : nil
     }
 }
