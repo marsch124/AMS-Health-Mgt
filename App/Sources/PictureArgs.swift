@@ -24,6 +24,7 @@ enum PictureArgs {
         "sinneNote", "sinneScore", "sinneTalk", "sinnePrep", "sinneForCare",
         "allergiForm", "allergiFormEdit", "allergiPen", "allergiPlan", "allergiCardEdit", "nodkort", "nodkortLocked", "medicalID",
         "kostnadPayment", "kostnadPaymentEdit", "reimbursement", "kvittoReview", "vardExport", "arligtBevis", "arligtBevisKlar",
+        "hudMark", "hudMarkForm", "hudFlare", "hudSunburn", "hudSunscreen", "hudSkinType", "hudDoctor", "hudCompare",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -113,6 +114,14 @@ struct PictureSheet: View {
         case "kvittoReview": KvittoReview(batch: KvittoBatch(files: [KvittoFile(bytes: Data(), ext: "jpg"), KvittoFile(bytes: Data(), ext: "jpg")]), preview: KvittoSample.outcomes(), startHighlight: "amount")
         case "kostnadPayment": PaymentForm(personID: erik)
         case "kostnadPaymentEdit": if let p = store.data.payments.first(where: { $0.id == "pay_e1" && !$0.isRemoved }) { PaymentForm(existing: p) }
+        case "hudMark": HudMarkView(markID: "mark_skuldra")
+        case "hudCompare": HudMarkView(markID: "mark_skuldra", scrollToCompare: true)
+        case "hudMarkForm": if let mk = store.data.skinMarks.first(where: { $0.id == "mark_skuldra" && !$0.isRemoved }) { SkinMarkForm(existing: mk) }
+        case "hudFlare": if let f = store.data.skinFlares.first(where: { $0.id == "flare_eksem" && !$0.isRemoved }) { SkinFlareForm(existing: f) }
+        case "hudSunburn": if let b = store.data.sunburns.first(where: { $0.id == "burn1" && !$0.isRemoved }) { SunburnForm(existing: b) }
+        case "hudSunscreen": if let s = store.data.sunscreens.first(where: { $0.id == "sun1" && !$0.isRemoved }) { SunscreenForm(existing: s) }
+        case "hudSkinType": SkinTypeSheet(personID: erik)
+        case "hudDoctor": HudDoctorView(personID: erik)
         case "allergiPlan": AllergiPlanSheet(personID: erik)
         case "allergiCardEdit": AllergiCardEditForm(personID: erik)
         case "nodkort": NodkortView(personID: erik)

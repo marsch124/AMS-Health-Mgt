@@ -116,3 +116,18 @@ Open the page with `-open:allergier`.
 | Argument | Meaning |
 |---|---|
 | `-show:kvittoReview` | (sheet) "Läs kvitton": an invented receipt drawn in code (Exempelapoteket, 468 kr, two rows, pharmacy total 1 120 kr), "Kvitto 1 av 2", the amount's mark tapped so the box shows on the photo. Combine with `-open:kostnader` |
+
+## Hud (1.1)
+
+All are sheets for Erik with the sample data; combine with `-open:hud`. `-zone:skuldra-v` on the page starts with that zone picked.
+
+| Argument | Meaning |
+|---|---|
+| `-show:hudMark` | the mark "Den mörka på skulderbladet": photos oldest → newest, the first and the latest side by side, "Jämför med Claude" |
+| `-show:hudCompare` | the same, scrolled to the comparison and Claude's stored notes (changes, ABCDE, the fixed footer) |
+| `-show:hudMarkForm` | "Ändra märke" for that mark (name, day, body map, place words, note) |
+| `-show:hudFlare` | "Ändra besvär": Erik's going eczema (kind chips, days, 0–10, map, medicines, helped, triggers, photos) |
+| `-show:hudSunburn` | "Ändra solbränna" (Exempelstranden) |
+| `-show:hudSunscreen` | "Ändra solskydd" (Exempelsol Sport, SPF 50) |
+| `-show:hudSkinType` | "Hudtyp": six rows with SSM's lines and the source |
+| `-show:hudDoctor` | "Visa för hudläkaren" for Erik; with `-hudPDF:/path/file.pdf` the PDF is also written there |
