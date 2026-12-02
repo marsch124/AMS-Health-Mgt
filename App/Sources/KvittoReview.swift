@@ -160,12 +160,16 @@ struct KvittoReview: View {
     @ViewBuilder private func splitSection(_ it: Item) -> some View {
         if KvittoRules.splitOffer(pages: it.pdfPages) {
             Section {
-                HStack {
-                    Text(KvittoRules.splitLine(pages: it.pdfPages)).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("kvitto-review-pdf-line")
-                    Spacer()
-                    Button { splitCurrent() } label: { Label(KvittoRules.splitButton(pages: it.pdfPages), systemImage: "rectangle.split.3x1") }
-                        .buttonStyle(.bordered).controlSize(.small).frame(minHeight: 44).accessibilityIdentifier("kvitto-review-split")
-                }
+                // Text first, the button BELOW it on iPhone: beside it the line was cut at large text sizes.
+                let line = Text(KvittoRules.splitLine(pages: it.pdfPages)).font(.footnote).foregroundStyle(.secondary).lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("kvitto-review-pdf-line")
+                let split = Button { splitCurrent() } label: { Label(KvittoRules.splitButton(pages: it.pdfPages), systemImage: "rectangle.split.3x1") }
+                    .buttonStyle(.bordered).controlSize(.small).frame(minHeight: 44).accessibilityIdentifier("kvitto-review-split")
+                #if os(iOS)
+                VStack(alignment: .leading, spacing: 6) { line; split }
+                #else
+                HStack { line; Spacer(); split }
+                #endif
             }
         }
     }

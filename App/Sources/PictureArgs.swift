@@ -116,6 +116,7 @@ struct PictureSheet: View {
         case "nodkortLocked": NodkortView(personID: erik, locked: true)
         case "medicalID": MedicalIDGuide(personID: erik)
         case "erase": if let p = store.data.livePeople.first { EraseConfirmView(person: p) { } }
+        case "letterEdit": if let l = store.data.letters.first(where: { !$0.isRemoved }) { LivslangdLetterEditor(letter: l) }
         case let k where k.hasPrefix("arende"): ArendenPictureSheet(key: k)
         default: Text("Okänd bild: \(key)")
         }

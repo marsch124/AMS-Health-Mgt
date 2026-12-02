@@ -16,7 +16,7 @@ struct FirstStartView: View {
             Form {
                 Section {
                     Text("Välkommen. Appen håller era hälsouppgifter på ett ställe: era egna dokument, vacciner och värden — i er iCloud, låst med Face ID eller Touch ID.")
-                        .font(.subheadline)
+                        .font(.subheadline).lineLimit(nil).fixedSize(horizontal: false, vertical: true)
                 }
                 ForEach(people.indices, id: \.self) { i in
                     Section(i == 0 ? "Person 1 (du som använder den här enheten)" : "Person 2 (kan fyllas i senare)") {

@@ -26,8 +26,9 @@ struct ImportTray: View {
             Form {
                 Section {
                     Picker("Vems papper?", selection: $person) {
-                        ForEach(store.data.livePeople) { p in Text(p.name).tag(p.id) }
+                        ForEach(store.data.livePeople) { p in Text(p.name).lineLimit(nil).fixedSize(horizontal: false, vertical: true).tag(p.id) }
                     }
+                    .lineLimit(nil).fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("import-person")
                 } footer: {
                     Text("Papperet hamnar hos den du väljer här. Står någon annans namn på papperet frågar appen innan det flyttas.")

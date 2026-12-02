@@ -78,6 +78,15 @@ final class GrundTests: XCTestCase {
         XCTAssertFalse(Erase.cannotReach.isEmpty)
     }
 
+    func testErasedNameStillListedAsOthersEmergencyContact() {
+        var d = Sample.make()
+        XCTAssertEqual(Erase.contactMentions(d, personID: Sample.erik), d.people.filter { $0.id != Sample.erik && $0.emergencyContacts.contains { $0.name.lowercased() == "erik testsson" } }.map(\.name))
+        guard let i = d.people.firstIndex(where: { $0.id == Sample.maria }), let erik = d.people.first(where: { $0.id == Sample.erik }) else { return XCTFail() }
+        d.people[i].emergencyContacts = [EmergencyContact(name: "  " + erik.name.uppercased() + " ", relation: "make", phone: "")]
+        XCTAssertEqual(Erase.contactMentions(d, personID: Sample.erik), [d.people[i].name])
+        XCTAssertFalse(Erase.contactMentions(d, personID: "nobody").contains("x"))
+    }
+
     func testErasingEmptiesThePersonAndLeavesTheOtherAlone() {
         let d = Sample.make()
         let gone = Erase.blanked(d, personID: Sample.erik)
