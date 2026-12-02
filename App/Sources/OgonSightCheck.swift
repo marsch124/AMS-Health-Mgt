@@ -44,12 +44,12 @@ struct SightCheckSheet: View {
     @StateObject private var run = SightRun()
     private let m = Modules.module("ogon")
 
-    /// Rough size of one millimetre in points at arm's length: about 160/25.4 on an iPhone (163 points per inch), about 72/25.4 on a Mac (72 points per inch).
+    /// Rough size of one millimetre in points at arm's length: about 153/25.4 on an iPhone Pro (460 pixels per inch, 3x), about 127/25.4 on a MacBook (254 pixels per inch, 2x; an external screen differs).
     private var pointsPerMM: CGFloat {
         #if os(iOS)
-        160.0 / 25.4
+        153.0 / 25.4
         #else
-        72.0 / 25.4
+        127.0 / 25.4
         #endif
     }
     private let distanceCM = 40.0
