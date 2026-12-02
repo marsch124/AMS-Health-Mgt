@@ -1,0 +1,13 @@
+AMS Health Mgt 1.4 for Mac - what to test (ny del: Hörsel)
+Först: installera macOS-versionen i TestFlight. Dataformatet är nytt (12): uppdatera BÅDA enheterna till 1.4 innan du skriver något i Hörsel. En enhet med 1.3 visar allt men sparar inget.
+1. Står ett nytt band "Hörsel" i skogsgrönt på första skärmen? Öppna det. Står tre rutor överst och två lika stora knappar, "Nytt hörseltest" och "Ny anteckning"? Är audiogrammet och proven till vänster och resten i en kolumn till höger?
+2. "Nytt hörseltest" (eller ⌘N): skriv sex värden per öra, Spara. Ritas audiogrammet med ett kryss (vänster) och en ring (höger), 0 överst? Stänger Escape formuläret utan att spara?
+3. Har du två prov från kliniken: står "Ändring sedan första testet" per öra, utan färg och utan ordet "bör"?
+4. "Egen tonkoll": står det att kollen är tänkt för hörlurar på iPhone, och öppnas den ändå? Hörs tonerna i Macens ljud med hörlurar, ett öra i taget?
+5. Fungerar "Jag hör den" och "Jag hör inget"? Står resultatet efter höger öra, och sparas det med "Spara" som "Egen tonkoll"?
+6. Syns det egna provet i "Alla hörseltest" med märket "Egen tonkoll", och räknas det INTE in i "Ändring sedan första testet"?
+7. "Ny hörapparat": skriv in en med garanti som går ut inom 90 dagar. Står en grå rad "Garantin går ut om ... dagar" utan rött? "Ny skötsel": lägg till ett batteribyte.
+8. "Tinnitus och öronbesvär": lägg in tre tinnitusanteckningar med styrka. Ritas en enkel linje utan färg efter nivån? "Hög ljudnivå": står antalet höga dagar?
+9. "Visa för audionomen": står senaste kliniktestet, det första och ändringen, hörapparater, öronbesvär och höga dagar? Ger "Skriv ut" en A4-sida och "Dela som PDF" en fil? Stänger Escape fönstret?
+10. Står Hörsel INTE på raden Idag på första skärmen, och är inget i Hörsel rött eller bärnstensfärgat?
+11. Läs Så fungerar det (Hörsel), Tecken i appen och Nyheter 1.4: är varje mening sann mot det du ser?
