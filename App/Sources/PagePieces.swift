@@ -199,7 +199,12 @@ struct PaperCount: View {
         _ = store.papers.read(paper)
         url = store.papers.url(of: paper)
     }
-    private var label: some View { Label(word ?? "\(paperIDs.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon) }
+    @Environment(\.partInk) private var ink
+    /// The part's own colour, said outright: on the Mac a borderless button otherwise takes the app's accent colour.
+    @ViewBuilder private var label: some View {
+        let l = Label(word ?? "\(paperIDs.count)", systemImage: Mark.original.symbol).font(.footnote).labelStyle(.titleAndIcon)
+        if let ink { l.foregroundStyle(ink) } else { l }
+    }
     var body: some View {
         Group {
             if paperIDs.count == 1 {
@@ -225,5 +230,38 @@ struct CardLine<Content: View>: View {
     @ViewBuilder var content: () -> Content
     var body: some View {
         VStack(spacing: 0) { content().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 6); Divider() }
+    }
+}
+
+
+/// Chips that wrap onto the next row when the row is full — never a sideways scroll that hides the last chip.
+struct ChipFlow: Layout {
+    var spacing: CGFloat = 6
+    private func rows(_ subviews: Subviews, width: CGFloat) -> [(y: CGFloat, height: CGFloat, items: [(Int, CGFloat, CGSize)])] {
+        var out: [(y: CGFloat, height: CGFloat, items: [(Int, CGFloat, CGSize)])] = []
+        var x: CGFloat = 0, y: CGFloat = 0, height: CGFloat = 0
+        var items: [(Int, CGFloat, CGSize)] = []
+        for (i, v) in subviews.enumerated() {
+            let size = v.sizeThatFits(.unspecified)
+            if !items.isEmpty, x + size.width > width {
+                out.append((y, height, items)); y += height + spacing; x = 0; height = 0; items = []
+            }
+            items.append((i, x, size)); x += size.width + spacing; height = max(height, size.height)
+        }
+        if !items.isEmpty { out.append((y, height, items)) }
+        return out
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? .infinity
+        let r = rows(subviews, width: width)
+        let used = r.flatMap { $0.items }.map { $0.1 + $0.2.width }.max() ?? 0
+        return CGSize(width: width.isFinite ? width : used, height: (r.last.map { $0.y + $0.height }) ?? 0)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for row in rows(subviews, width: bounds.width) {
+            for (i, x, size) in row.items {
+                subviews[i].place(at: CGPoint(x: bounds.minX + x, y: bounds.minY + row.y + (row.height - size.height) / 2), proposal: ProposedViewSize(size))
+            }
+        }
     }
 }

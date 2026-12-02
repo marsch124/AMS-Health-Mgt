@@ -35,7 +35,7 @@ struct PollenCard: View {
                     Text(PollenRules.noAnswer).font(.body).accessibilityIdentifier("allergier-pollen")
                 }
                 Text(sourceLine).font(.caption).foregroundStyle(.secondary).accessibilityIdentifier("allergier-pollen-source")
-                Link("pollenrapporten.se", destination: PollenRules.publicPage).font(.caption).accessibilityIdentifier("allergier-pollen-link")
+                PartLink(destination: PollenRules.publicPage) { Text(verbatim: "pollenrapporten.se") }.font(.caption).accessibilityIdentifier("allergier-pollen-link")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 12).padding(.vertical, 8)

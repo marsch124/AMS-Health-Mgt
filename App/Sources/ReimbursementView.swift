@@ -44,9 +44,8 @@ struct ReimbursementView: View {
                 let cats = CostCategory.all.filter { c in allInSpan.contains { $0.category == c } }
                 if cats.count > 1 {
                     Section("Typ") {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 6) { ForEach(cats) { chip($0) } }.padding(.vertical, 2)
-                        }
+                        ChipFlow(spacing: 6) { ForEach(cats) { chip($0) } }
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 2)
                         Text("Utan val tas alla typer med.").font(.footnote).foregroundStyle(.secondary)
                     }
                 }
@@ -118,6 +117,12 @@ struct ReimbursementView: View {
         .accessibilityIdentifier("reimbursement-row-\(i.recordID)")
     }
 
+    /// A finger needs 44 pt; a pointer does not, and two rows of chips stay close together on the Mac.
+    #if os(macOS)
+    private let chipHeight: CGFloat = 26
+    #else
+    private let chipHeight: CGFloat = 44
+    #endif
     private func chip(_ c: CostCategory) -> some View {
         let on = chosen.contains(c.key)
         return Button { if on { chosen.remove(c.key) } else { chosen.insert(c.key) } } label: {
@@ -128,7 +133,7 @@ struct ReimbursementView: View {
                 .overlay(Capsule().strokeBorder(m.ink(scheme)))
                 .contentShape(Capsule())
         }
-        .buttonStyle(.plain).frame(minHeight: 44).accessibilityAddTraits(on ? .isSelected : [])
+        .buttonStyle(.plain).frame(minHeight: chipHeight).accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityIdentifier("reimbursement-chip-\(c.key)")
     }
 

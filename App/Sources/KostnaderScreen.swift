@@ -236,9 +236,8 @@ struct KostnaderScreen: View {
         return VaccinCard(module: m, symbol: "list.bullet", title: "Alla kostnader · \(list.count)", titleID: "kostnader-all") {
             VStack(spacing: 0) {
                 if cats.count > 1 {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) { ForEach(cats) { chip($0) } }.padding(.horizontal, 12).padding(.vertical, 6)
-                    }
+                    ChipFlow(spacing: 6) { ForEach(cats) { chip($0) } }
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 6)
                     Divider()
                 }
                 if wide {
