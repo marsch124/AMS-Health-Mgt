@@ -1,0 +1,13 @@
+AMS Health Mgt 1.5 for iPhone - what to test (ny del: Ögon)
+Först: dataformatet är nytt (13). Uppdatera BÅDA enheterna till 1.5 innan du skriver något i Ögon. En enhet med 1.4 visar allt men sparar inget.
+1. Står ett nytt band "Ögon" i olivgult på första skärmen? Tryck på det. Står tre rutor överst och knapparna "Nytt synprov" och "Ny anteckning" lika stora?
+2. "Nytt synprov": skriv styrka och synskärpa för båda ögonen, Spara. Står kolumnerna Vänster och Höger med siffrorna under "Senaste synprov", utan ritning och utan färg?
+3. Har du två prov från optikern: står "Ändring sedan första provet" per öga, utan färg och utan ordet "bör"?
+4. "Egen synkoll": håll telefonen på armlängds avstånd och tryck "Börja med vänster öga". Står det att det är en grov koll, och är första raden stor och läsbar? Blir raderna mindre för varje "Jag ser dem"?
+5. Fungerar "Jag ser dem inte"? Kommer sedan "Fortsätt med höger öga", och står resultatet med synskärpa per öga och raden att det inte är ett synprov? Sparas det med "Spara" som "Egen synkoll"?
+6. Syns det egna provet i "Alla synprov" med märket "Egen synkoll", och räknas det INTE in i "Ändring sedan första provet"?
+7. "Nya glasögon": skriv in ett par med "byt senast" inom 90 dagar. Står en grå rad utan rött? "Ny skötsel": lägg till ett linsbyte.
+8. "Ögonbesvär": lägg in ett besvär med styrka. "Skärmdag": lägg in en dag med timmar. Står 20-20-20-tipset som en grå rad, utan påminnelse?
+9. "Visa för optikern": står senaste synprovet, det första och ändringen, glasögon, ögonbesvär och skärmdagar? Ger "Skriv ut" en sida och "Dela som PDF" en fil?
+10. Står Ögon INTE på raden Idag på första skärmen, och är inget i Ögon rött eller bärnstensfärgat?
+11. Läs Så fungerar det (Ögon), Tecken i appen och Nyheter 1.5: är varje mening sann mot det du ser?

@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.4"
+    public static let appVersion = "1.5"
     public static let date = "2 december 2026"
 
     // MARK: - How it works
@@ -168,6 +168,14 @@ public enum Guide {
             "”Tinnitus och öronbesvär” och ”Buller och hörselskydd” är dina egna anteckningar, med vad du provat.",
             "”Egen tonkoll” är en grov koll med dina hörlurar på iPhone; ”Visa för audionomen” gör en A4-sida att skriva ut.",
         ]),
+        part("ogon", "Ögon", "eye.fill", "ogon", [
+            "Tre rutor överst och två knappar: ”Nytt synprov” i full färg och ”Ny anteckning” med ram; på Idag står aldrig något från Ögon.",
+            "”Senaste synprov” har kolumnerna vänster och höger med vanliga siffror och ett litet ögonmärke; ingen ritning, inget betyg.",
+            "Under står ändringen sedan första provet, och en grå notering när nästa kontroll närmar sig.",
+            "”Alla synprov” visar optikerns prov först; dina egna har märket ”Egen synkoll”.",
+            "”Glasögon och linser”, ”Ögonbesvär” och ”Skärm och vila” är dina egna anteckningar; 20-20-20 är bara en grå rad.",
+            "”Egen synkoll” är en grov bokstavskoll på skärmen; ”Visa för optikern” gör en A4-sida att skriva ut.",
+        ]),
         part("allergier", "Allergier", "allergens.fill", "allergier", [
             "Tre rutor överst: ”överkänsligheter”, ”på nödkortet” och ”ej ifyllt på nödkortet”, den sista i bärnsten när något saknas.",
             "Två lika stora knappar: ”Lägg till överkänslighet” i full färg och ”Visa nödkortet” med ram.",
@@ -313,7 +321,7 @@ public enum Guide {
     /// The Swedish word for each part's colour.
     static let colourWords: [String: String] = [
         "arenden": "blå", "vaccin": "grön", "kroppsvard": "orange", "lakemedel": "violett", "sinne": "indigo", "tandvard": "rosa",
-        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun", "hud": "terrakotta", "kost": "himmelsblå", "somn": "vinröd", "horsel": "skogsgrön",
+        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun", "hud": "terrakotta", "kost": "himmelsblå", "somn": "vinröd", "horsel": "skogsgrön", "ogon": "olivgul",
     ]
 
     /// The amber of the chip that says something is missing (Vaccin "Att göra klart"): the one meaning of this colour.
@@ -361,6 +369,10 @@ public enum Guide {
         out.append(Sign(kind: .mark, symbol: "circle", dayHex: nil, nightHex: nil, name: "Höger öra (○)", meaning: "På audiogrammet: höger öras värden som en ring på en linje, i en ljusare ton av Hörsels färg. Ringen och krysset skiljer öronen åt, inte bra och dåligt.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "headphones", dayHex: nil, nightHex: nil, name: "Egen tonkoll", meaning: "Ett prov du gjort själv i appen med dina egna hörlurar. Det är en grov siffra, inte ett hörseltest, och ger ingen diagnos.", mark: nil))
         out.append(Sign(kind: .mark, symbol: "shield", dayHex: nil, nightHex: nil, name: "Garantinotering", meaning: "En grå rad på en hörapparat, till exempel ”Garantin går ut om 41 dagar”. Bara en notering, aldrig en varning.", mark: nil))
+        // 1.5 Ögon: quiet signs. Nothing here is red or amber, and no test is scored.
+        out.append(Sign(kind: .mark, symbol: "eye", dayHex: nil, nightHex: nil, name: "Ögonmärke (vänster och höger)", meaning: "Över varje kolumn i ”Senaste synprov”: det lilla ögat visar vilket öga siffrorna gäller, i Ögons färg. Inget betyg, ingen färg efter hur siffrorna ser ut.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "textformat.size", dayHex: nil, nightHex: nil, name: "Egen synkoll", meaning: "Ett prov du gjort själv i appen med bokstäver på skärmen. Det är en grov siffra, inte ett synprov, och ger ingen diagnos.", mark: nil))
+        out.append(Sign(kind: .mark, symbol: "text.alignleft", dayHex: nil, nightHex: nil, name: "Grå notering i Ögon", meaning: "En grå rad, till exempel att nästa kontroll är om 40 dagar, att glasögon snart ska bytas eller 20-20-20-tipset. Bara en notering, aldrig en varning och ingen notis.", mark: nil))
         out.append(Sign(kind: .colour, symbol: nil, dayHex: missingDayHex, nightHex: missingNightHex, name: "Bärnsten", meaning: "Något saknas eller är kvar att göra här.", mark: nil))
         out.append(Sign(kind: .colour, symbol: Mark.overdue.symbol, dayHex: Modules.overdueDayHex, nightHex: Modules.overdueNightHex, name: "Röd", meaning: "Betyder bara ”Försenad”, och ingenting annat.", mark: nil))
         return out
@@ -387,6 +399,51 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5", date: "2 december 2026", intro: "En ny del: Ögon. Dina synprov med värden per öga, glasögon och linser med skötsel, ögonbesvär, skärmdagar och vila, en egen synkoll med bokstäver på skärmen och en sida för optikern. Dataformatet är nu 13, så uppdatera BÅDA enheterna till 1.5 innan du skriver något i Ögon.", groups: [
+            ReleaseGroup("Ny del: Ögon", [
+                "Före: Ögon fanns bara i planen för senare delar. Nu: ett eget band i olivgul som öppnar en egen sida.",
+                "Sidan har tre rutor överst: senaste synprov, glasögon i bruk och ögonbesvär.",
+                "Två knappar: ”Nytt synprov” i full färg och ”Ny anteckning” med ram; små knappar för ”Nya glasögon” och ”Skärmdag”.",
+                "Allt i Ögon hör till en person; med ”Vi två” visas båda, med namnet vid varje kort.",
+                "Idag-raden på första skärmen påminner aldrig om Ögon.",
+            ]),
+            ReleaseGroup("Synprov", [
+                "Ett synprov har dag, plats, styrka (sfär och cylinder, i dioptrier) och axel per öga, läsdel, synskärpa per öga, ögontryck, dag för nästa kontroll, en anteckning och, om du vill, en bild av pappret.",
+                "Kortet ”Senaste synprov” har två kolumner, vänster och höger, med styrka, synskärpa och tryck som vanliga siffror. Det finns ingen ritning.",
+                "”Ändring sedan första provet” jämför bara med dina egna prov från optikern, per öga.",
+                "Har du skrivit en dag för nästa kontroll står en grå notering om hur lång tid det är kvar.",
+                "”Alla synprov” visar optikern först; dina egna synkoller har märket ”Egen synkoll” och en rad om att de inte är ett riktigt prov.",
+            ]),
+            ReleaseGroup("Egen synkoll", [
+                "Knappen ”Egen synkoll” visar rader med fem bokstäver, först stora och sedan mindre, ett öga i taget. Du trycker ”Jag ser dem” eller ”Jag ser dem inte”.",
+                "Före start står vad som behövs: skärmen på armlängds avstånd (ungefär 40 cm), glasögon på om du använder dem och att ena ögat täcks. Det står också att det är en grov koll, inte ett synprov.",
+                "Bokstävernas storlek är ungefärlig: den räknas för 40 cm och en vanlig skärm på iPhone eller Mac, så avstånd och skärm påverkar siffran.",
+                "Sista raden du läste blir resultatet per öga som synskärpa. Resultatet sparas som ett eget prov, märkt ”Egen synkoll”, och räknas aldrig med i ändringen sedan första provet.",
+            ]),
+            ReleaseGroup("Glasögon, linser och skötsel", [
+                "Glasögon och linser har namn, slag (avstånd, läs, progressiva, skärm, sol, linser eller annat), glastyp, köpt dag, butik, ur bruk dag och byt senast.",
+                "Skötsel läggs som rader: linsbyte, lösning, reparation, justering eller annat.",
+                "Närmar sig ”byt senast” står en grå notering. Den är aldrig röd och ger ingen notis.",
+            ]),
+            ReleaseGroup("Ögonbesvär, skärm och vila", [
+                "”Ögonbesvär”: dag, slag (torra, trötta, flugor, blixtar, infektion, röda, dimsyn eller annat), öga, styrka 0 till 10, vad du provat och om det hjälpte.",
+                "”Skärm och vila”: skärmdagar med timmar, om du hade pauser och hur trötta ögonen var 0 till 10. Ovanför står bara ett antal och ett snitt, till exempel skärmdagar de senaste 30 dagarna.",
+                "Tipset 20-20-20 (var 20:e minut, titta på något 6 meter bort i 20 sekunder) är bara en grå rad. Det finns ingen påminnelse och inget sparas.",
+            ]),
+            ReleaseGroup("Visa för optikern", [
+                "En sida per person: senaste provet från optikern med värden, det första provet och ändringen, glasögon och linser, ögonbesvär och skärmdagar. Egna synkoller finns aldrig på den.",
+                "”Skriv ut” gör en A4-sida, och ”Dela som PDF” ger en fil.",
+            ]),
+            ReleaseGroup("Det här gör appen medvetet inte", [
+                "Den ger inget betyg, ingen poäng och inget ”bör” för ett synprov. Ett sämre prov har ingen färg.",
+                "Inget i Ögon är rött eller bärnstensfärgat; bärnsten betyder fortfarande bara ”något saknas” och rött bara ”Försenad”.",
+                "Den ger ingen diagnos och inga råd, inte heller efter en egen synkoll.",
+            ]),
+            ReleaseGroup("Övrigt", [
+                "Tre nya tecken under Tecken i appen: ”Ögonmärke (vänster och höger)”, ”Egen synkoll” och ”Grå notering i Ögon”, och ett nytt avsnitt ”Ögon” i Så fungerar det.",
+                "Dataformatet är nu 13 (förut 12). En enhet med en äldre version visar allt men sparar inget förrän den är uppdaterad. Uppdatera BÅDA enheterna till 1.5 först.",
+            ]),
+        ]),
         Release(version: "1.4", date: "2 december 2026", intro: "En ny del: Hörsel. Dina hörseltest som audiogram, hörapparater med skötsel och garanti, tinnitus och andra öronbesvär, höga ljud och hörselskydd, en egen tonkoll på iPhone och en sida för audionomen. Dataformatet är nu 12, så uppdatera BÅDA enheterna till 1.4 innan du skriver något i Hörsel.", groups: [
             ReleaseGroup("Ny del: Hörsel", [
                 "Före: Hörsel fanns bara i planen för senare delar. Nu: ett eget band i skogsgrön som öppnar en egen sida.",
