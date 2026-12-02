@@ -25,6 +25,7 @@ enum PictureArgs {
         "allergiForm", "allergiFormEdit", "allergiPen", "allergiPlan", "allergiCardEdit", "nodkort", "nodkortLocked", "medicalID",
         "kostnadPayment", "kostnadPaymentEdit", "reimbursement", "kvittoReview", "vardExport", "arligtBevis", "arligtBevisKlar",
         "hudMark", "hudMarkForm", "hudFlare", "hudSunburn", "hudSunscreen", "hudSkinType", "hudDoctor", "hudCompare",
+        "kostMeal", "kostPlan", "kostDiet", "kostDoctor", "kostPhoto",
     ]
 
     /// Applies "-person:" once the store exists.
@@ -122,6 +123,11 @@ struct PictureSheet: View {
         case "hudSunscreen": if let s = store.data.sunscreens.first(where: { $0.id == "sun1" && !$0.isRemoved }) { SunscreenForm(existing: s) }
         case "hudSkinType": SkinTypeSheet(personID: erik)
         case "hudDoctor": HudDoctorView(personID: erik)
+        case "kostMeal": if let x = store.data.meals.first(where: { $0.id == "meal_e4" && !$0.isRemoved }) { MealForm(existing: x) }
+        case "kostPhoto": if let x = store.data.meals.first(where: { $0.id == "meal_e2" && !$0.isRemoved }) { MealForm(existing: x) }
+        case "kostPlan": FoodPlanForm(personID: erik, startFrom: KostRules.plan(store.data, person: erik)?.lines ?? [])
+        case "kostDiet": if let x = store.data.diets.first(where: { $0.id == "diet_erik" && !$0.isRemoved }) { DietForm(existing: x) }
+        case "kostDoctor": KostDoctorView(personID: erik)
         case "allergiPlan": AllergiPlanSheet(personID: erik)
         case "allergiCardEdit": AllergiCardEditForm(personID: erik)
         case "nodkort": NodkortView(personID: erik)

@@ -131,3 +131,8 @@ All are sheets for Erik with the sample data; combine with `-open:hud`. `-zone:s
 | `-show:hudSunscreen` | "Ändra solskydd" (Exempelsol Sport, SPF 50) |
 | `-show:hudSkinType` | "Hudtyp": six rows with SSM's lines and the source |
 | `-show:hudDoctor` | "Visa för hudläkaren" for Erik; with `-hudPDF:/path/file.pdf` the PDF is also written there |
+| `-show:kostMeal` | "Ändra måltid" (Erik's two cakes outside the plan, with symptoms) |
+| `-show:kostPhoto` | "Ändra måltid" with the Foto section (Erik's lunch) |
+| `-show:kostPlan` | "Ny version av planen", starting from Erik's plan in force |
+| `-show:kostDiet` | "Ändra ordination" (Lågfodmap, dietist) |
+| `-show:kostDoctor` | "Visa för dietisten" for Erik; with `-kostPDF:/path/file.pdf` the PDF is also written there |
