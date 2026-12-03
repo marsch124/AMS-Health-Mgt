@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.5"
+    public static let appVersion = "1.5.6"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -44,7 +44,7 @@ public enum Guide {
             "Raden ”Idag” visar högst tre saker och är helt borta när inget ska göras.",
             "Knappen ”Importera” tar in papper; kugghjulet uppe till höger öppnar Inställningar.",
             "”Profil” och ”Visa på mottagningen” är två smala band under de färgade.",
-            "På Mac eller iPad med tangentbord visar ⌘? alla tangenter i ett fönster.",
+            "På Mac eller iPad med tangentbord visar ⇧⌘? alla tangenter i ett fönster.",
         ]),
         part("personer", "Ni två och ”Vi två”", "person.2.fill", "kontakter", [
             "Det som visas gäller den du valt överst: förnamnet på någon av er, eller ”Vi två”.",
@@ -401,6 +401,19 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.6", date: "3 december 2026", intro: "Tangenten för alla tangenter är nu ⇧⌘?, samma i alla mina appar. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Ändrat: tangenten", [
+                "Före: fönstret ”Alla tangenter” öppnades med ⌘?, men på Mac hände ingenting, för Mac håller ⇧⌘? åt sin egen Hjälp-meny.",
+                "Nu: tryck ⇧⌘? (Skift, Kommando och ?), så öppnas fönstret på Mac. På iPad med tangentbord är tangenten densamma.",
+                "Menyvalet Hjälp ▸ Visa alla tangenter visar samma tangent.",
+            ]),
+            ReleaseGroup("Ändrat: fönstret", [
+                "Markören står i sökrutan när fönstret öppnas. Tab går till Hjälp, Retur = Klar, Esc stänger.",
+            ]),
+            ReleaseGroup("Så fungerar det", [
+                "Första skärmen nämner ⇧⌘?. Inget tecken ändrar betydelse, och inget i dina uppgifter ändras.",
+            ]),
+        ]),
         Release(version: "1.5.5", date: "3 december 2026", intro: "Ett nytt fönster med alla tangenter. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Nytt: alla tangenter", [
                 "Före: tangenterna stod bara i menyerna och i några rader i guiden. Nu: tryck ⌘? (Hjälp ▸ Visa alla tangenter) på Mac eller iPad med tangentbord, så visar ett fönster alla tangenter i små kort efter ämne, med sökruta överst.",

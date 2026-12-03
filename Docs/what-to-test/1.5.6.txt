@@ -1,0 +1,4 @@
+AMS Health Mgt 1.5.6 för iPhone och iPad - what to test (tangenten för alla tangenter)
+Dataformatet är oförändrat (13). På en iPhone utan tangentbord syns inget nytt.
+1. På iPad med tangentbord: tryck ⇧⌘? (håll Skift och Kommando och skriv ?): öppnas "Alla tangenter"?
+2. Står markören i sökrutan? Tab går till Hjälp, Retur = Klar?

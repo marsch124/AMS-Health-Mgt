@@ -2,7 +2,7 @@ import SwiftUI
 import HealthCore
 import AMSKeys
 
-/// 1.5.5: the shared All keys window (AMS-Keys) in Swedish. ⌘? (Hjälp ▸ Visa alla tangenter) opens it. The keys are
+/// 1.5.5: the shared All keys window (AMS-Keys) in Swedish. ⇧⌘? (Hjälp ▸ Visa alla tangenter) opens it. The keys are
 /// fixed, so there is no settings button. Hjälp opens "Så fungerar det" in a sheet of its own.
 struct AllKeysSheet: View {
     @Binding var isShown: Bool

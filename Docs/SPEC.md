@@ -1013,3 +1013,8 @@ The letter sizes against a real eye chart at 40 cm on a real iPhone and Mac, pri
 - Opens with ⌘? (Hjälp ▸ Visa alla tangenter; Mac and iPad keyboard). Not opened while Inställningar or the import tray is open. Hjälp opens "Så fungerar det" in a sheet; Klar closes.
 - Cards live in `AllKeysSv` (HealthCore): Lägga till, Spara och skriva ut, Titta på en bild, Hjälp. One data test (`AllKeysSvTests`): no key or id twice, 1–5 lines per card, the ⌘? line exists.
 - Picture hook: `-uiTesting -show:keys`. Data format unchanged (13).
+
+## 1.5.6 ⇧⌘? för Alla tangenter (2026-12-03)
+- The key is ⇧⌘? (1.5.5 said ⌘?). macOS keeps ⇧⌘? for its own "open the Help menu" and takes it before a menu item is asked, so on the Mac the key did nothing (the menu pick worked). `AllKeysKeyCatcher.swift` (on `MainView`) adds an `NSEvent` local key-down monitor that catches ⇧⌘? (character "?" or "/", Caps Lock ignored) ahead of the menus and posts `.showKeys` (same guard: not while Inställningar or the import tray is open). The menu item keeps `[.command, .shift]` (iPad keyboard, label).
+- AMS-Keys 1.1.0 (revision 9bbb982): cursor in the search field, Tab → Hjälp (no settings button), Retur = Klar, Esc closes. Swedish words unchanged (`.keysLabels(.swedish)`).
+- Test `AllKeysSvTests` now checks the ⇧⌘? line. Data format unchanged (13).

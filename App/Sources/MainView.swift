@@ -42,6 +42,7 @@ struct MainView: View {
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $showImport) { ImportTray() }
         .sheet(isPresented: $showKeys) { AllKeysSheet(isShown: $showKeys) }
+        .modifier(AllKeysKeyCatcher())   // 1.5.6: ⇧⌘? on the Mac
         .onReceive(NotificationCenter.default.publisher(for: .showKeys)) { _ in if !showSettings && !showImport && pictureSheet == nil && askFile == nil { showKeys = true } }
         .sheet(item: $pictureSheet) { PictureSheet(key: $0.id) }   // test-only picture argument
         .onReceive(NotificationCenter.default.publisher(for: .importPapers)) { _ in showImport = true }

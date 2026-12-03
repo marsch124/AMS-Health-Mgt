@@ -38,13 +38,13 @@ struct HealthApp: App {
             ImportFromDevicesCommands()
             // 1.5.5: the shared All keys window.
             CommandGroup(replacing: .help) {
-                Button("Visa alla tangenter") { NotificationCenter.default.post(name: .showKeys, object: nil) }.keyboardShortcut("?", modifiers: .command)
+                Button("Visa alla tangenter") { NotificationCenter.default.post(name: .showKeys, object: nil) }.keyboardShortcut("?", modifiers: [.command, .shift])
             }
         }
         #else
         .commands {
             CommandGroup(replacing: .help) {
-                Button("Visa alla tangenter") { NotificationCenter.default.post(name: .showKeys, object: nil) }.keyboardShortcut("?", modifiers: .command)
+                Button("Visa alla tangenter") { NotificationCenter.default.post(name: .showKeys, object: nil) }.keyboardShortcut("?", modifiers: [.command, .shift])
             }
         }
         #endif

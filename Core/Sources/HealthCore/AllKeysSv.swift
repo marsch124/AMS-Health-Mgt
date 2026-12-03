@@ -25,7 +25,7 @@ public enum AllKeysSv {
             l("mindre", "minus.magnifyingglass", "Mindre, i bildvisaren vid import", "⌘−"),
         ]),
         Card(title: "Hjälp", lines: [
-            l("tangenter", "keyboard", "Visa alla tangenter", "⌘?"),
+            l("tangenter", "keyboard", "Visa alla tangenter", "⇧⌘?"),
         ]),
     ]
 }

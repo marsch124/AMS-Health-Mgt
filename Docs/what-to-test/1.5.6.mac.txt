@@ -1,0 +1,5 @@
+AMS Health Mgt 1.5.6 för Mac - what to test (tangenten för alla tangenter)
+Dataformatet är oförändrat (13).
+1. Tryck ⇧⌘? (Skift, Kommando och ?): öppnas fönstret "Alla tangenter"? (Förut hände ingenting.)
+2. Står markören i sökrutan? Tryck Tab: hamnar du på Hjälp? Tryck Retur eller Klar: stängs fönstret?
+3. Hjälp ▸ Visa alla tangenter: visar menyn ⇧⌘? och öppnar fönstret?
