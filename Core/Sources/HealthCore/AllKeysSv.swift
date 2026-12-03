@@ -11,7 +11,7 @@ public enum AllKeysSv {
     public static let cards: [Card] = [
         Card(title: "Lägga till", lines: [
             l("ny", "plus.circle", "Ny post, på sidan du är på", "⌘N"),
-            l("importera", "square.and.arrow.down", "Importera dokument", "⌘I"),
+            l("importera", "square.and.arrow.down", "Importera dokument, bara på Mac", "⌘I"),
             l("filer", "doc.badge.plus", "Välj filer, vid import", "⌘O"),
             l("klistra", "doc.on.clipboard", "Klistra in, vid import", "⌘V"),
         ]),
@@ -21,8 +21,8 @@ public enum AllKeysSv {
             l("skriv", "printer", "Skriv ut, i Visa på mottagningen", "⌘P"),
         ]),
         Card(title: "Titta på en bild", lines: [
-            l("storre", "plus.magnifyingglass", "Större", "⌘+"),
-            l("mindre", "minus.magnifyingglass", "Mindre", "⌘−"),
+            l("storre", "plus.magnifyingglass", "Större, i bildvisaren vid import", "⌘+"),
+            l("mindre", "minus.magnifyingglass", "Mindre, i bildvisaren vid import", "⌘−"),
         ]),
         Card(title: "Hjälp", lines: [
             l("tangenter", "keyboard", "Visa alla tangenter", "⌘?"),

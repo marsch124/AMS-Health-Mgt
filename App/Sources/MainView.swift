@@ -42,7 +42,7 @@ struct MainView: View {
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $showImport) { ImportTray() }
         .sheet(isPresented: $showKeys) { AllKeysSheet(isShown: $showKeys) }
-        .onReceive(NotificationCenter.default.publisher(for: .showKeys)) { _ in if !showSettings && !showImport { showKeys = true } }
+        .onReceive(NotificationCenter.default.publisher(for: .showKeys)) { _ in if !showSettings && !showImport && pictureSheet == nil && askFile == nil { showKeys = true } }
         .sheet(item: $pictureSheet) { PictureSheet(key: $0.id) }   // test-only picture argument
         .onReceive(NotificationCenter.default.publisher(for: .importPapers)) { _ in showImport = true }
         // Files opened into the app from Files, Mail or Finder (import lane): filed at once, the tray shows them.
