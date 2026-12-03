@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.4"
+    public static let appVersion = "1.5.5"
     public static let date = "2 december 2026"
 
     // MARK: - How it works
@@ -44,6 +44,7 @@ public enum Guide {
             "Raden ”Idag” visar högst tre saker och är helt borta när inget ska göras.",
             "Knappen ”Importera” tar in papper; kugghjulet uppe till höger öppnar Inställningar.",
             "”Profil” och ”Visa på mottagningen” är två smala band under de färgade.",
+            "På Mac eller iPad med tangentbord visar ⌘? alla tangenter i ett fönster.",
         ]),
         part("personer", "Ni två och ”Vi två”", "person.2.fill", "kontakter", [
             "Det som visas gäller den du valt överst: förnamnet på någon av er, eller ”Vi två”.",
@@ -400,6 +401,16 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.5", date: "3 december 2026", intro: "Ett nytt fönster med alla tangenter. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Nytt: alla tangenter", [
+                "Före: tangenterna stod bara i menyerna och i några rader i guiden. Nu: tryck ⌘? (Hjälp ▸ Visa alla tangenter) på Mac eller iPad med tangentbord, så visar ett fönster alla tangenter i små kort efter ämne, med sökruta överst.",
+                "Varje tangent står direkt efter sina ord. Skriv några bokstäver i rutan, så blir bara de rader kvar som passar.",
+                "Hjälp i fönstret öppnar ”Så fungerar det”, och Klar (eller Esc) stänger det. Tangenterna går inte att ändra, så det finns ingen knapp för inställningar.",
+            ]),
+            ReleaseGroup("Så fungerar det", [
+                "Första skärmen nämner ⌘?. Inget tecken ändrar betydelse, och inget i dina uppgifter ändras.",
+            ]),
+        ]),
         Release(version: "1.5.4", date: "2 december 2026", intro: "Två små rättelser av sömnraden på Idag, och nya bilder i guiden för Sömn. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Rättat: sömnraden på Idag", [
                 "Före: sömnraden valde person på sitt eget sätt och kunde visa en annan person än resten av Idag. Nu: den visar samma person som resten av Idag. Med ”Vi två” är det som förut.",

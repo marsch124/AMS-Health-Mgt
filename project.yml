@@ -14,11 +14,15 @@ settings:
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
     # The version lives here only; the Info.plist reads it from these two.
-    MARKETING_VERSION: "1.5.4"
+    MARKETING_VERSION: "1.5.5"
     CURRENT_PROJECT_VERSION: "1"
 packages:
   HealthCore:
     path: Core
+  # 1.5.5: the shared All keys window, pinned to one commit (with Swedish words).
+  AMSKeys:
+    url: https://github.com/marsch124/AMS-Keys
+    revision: c21b1877fc87cf5efea8483be5d5e5df3f12f7c5
 targets:
   AMSHealthMgt:
     type: application
@@ -28,6 +32,7 @@ targets:
       - path: App/Resources
     dependencies:
       - package: HealthCore
+      - package: AMSKeys
     entitlements:
       path: App/Config/App.entitlements
       properties:

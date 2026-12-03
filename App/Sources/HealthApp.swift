@@ -36,6 +36,16 @@ struct HealthApp: App {
             }
             // Continuity Camera for receipts: "Importera från iPhone eller iPad" (the pick button on Kostnader receives it).
             ImportFromDevicesCommands()
+            // 1.5.5: the shared All keys window.
+            CommandGroup(replacing: .help) {
+                Button("Visa alla tangenter") { NotificationCenter.default.post(name: .showKeys, object: nil) }.keyboardShortcut("?", modifiers: .command)
+            }
+        }
+        #else
+        .commands {
+            CommandGroup(replacing: .help) {
+                Button("Visa alla tangenter") { NotificationCenter.default.post(name: .showKeys, object: nil) }.keyboardShortcut("?", modifiers: .command)
+            }
         }
         #endif
     }

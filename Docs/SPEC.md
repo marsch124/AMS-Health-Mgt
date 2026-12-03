@@ -1007,3 +1007,9 @@ The letter sizes against a real eye chart at 40 cm on a real iPhone and Mac, pri
 - `TodayStrip`: the line is the last row INSIDE the strip, plain grey footnote with the `moon.zzz` symbol, no colour, no score. Choice: the strip's rule stands (it is absent when nothing is due), so the sleep line never opens it alone. Tap → Sömn. Identifier `today-sleep`. Switch "Visa sömnraden på Idag" (`somn-idag-switch`) on the Sömn page, UserDefaults `somnIdagLine`, default on, per device.
 - Data format unchanged (13); nothing new stored. Tests: `GarminNightsShareTests` (round trip, 30 newest first, empty never overwrites, higher version kept), `SomnTests` (idagLine).
 - Not tried when written: a real file read by the Morning app; the line on a real device with real Garmin nights.
+
+## 1.5.5 Alla tangenter (2026-12-03)
+- Shared window from the public package AMS-Keys (pinned: revision c21b187, Swedish words via `.keysLabels(.swedish)`), fixed-keys form: no settings button, no "change a key" note.
+- Opens with ⌘? (Hjälp ▸ Visa alla tangenter; Mac and iPad keyboard). Not opened while Inställningar or the import tray is open. Hjälp opens "Så fungerar det" in a sheet; Klar closes.
+- Cards live in `AllKeysSv` (HealthCore): Lägga till, Spara och skriva ut, Titta på en bild, Hjälp. One data test (`AllKeysSvTests`): no key or id twice, 1–5 lines per card, the ⌘? line exists.
+- Picture hook: `-uiTesting -show:keys`. Data format unchanged (13).

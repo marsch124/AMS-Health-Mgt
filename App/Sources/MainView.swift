@@ -12,6 +12,7 @@ struct MainView: View {
     @State private var path = NavigationPath(MainView.startKey.map { [$0] } ?? [])
     @State private var showSettings = false
     @State private var showImport = false
+    @State private var showKeys = (PictureArgs.show == "keys")
     /// A file opened into the app waits for the answer to "Kvitto eller dokument?".
     @State private var askFile: URL?
     @State private var pictureSheet: PictureTarget? = PictureArgs.show.flatMap { PictureArgs.sheetKeys.contains($0) ? PictureTarget(id: $0) : nil }
@@ -40,6 +41,8 @@ struct MainView: View {
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $showImport) { ImportTray() }
+        .sheet(isPresented: $showKeys) { AllKeysSheet(isShown: $showKeys) }
+        .onReceive(NotificationCenter.default.publisher(for: .showKeys)) { _ in if !showSettings && !showImport { showKeys = true } }
         .sheet(item: $pictureSheet) { PictureSheet(key: $0.id) }   // test-only picture argument
         .onReceive(NotificationCenter.default.publisher(for: .importPapers)) { _ in showImport = true }
         // Files opened into the app from Files, Mail or Finder (import lane): filed at once, the tray shows them.

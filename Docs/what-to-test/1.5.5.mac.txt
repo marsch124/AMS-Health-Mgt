@@ -1,0 +1,6 @@
+AMS Health Mgt 1.5.5 för Mac - what to test (nytt fönster med alla tangenter)
+Dataformatet är oförändrat (13).
+1. Hjälp ▸ Visa alla tangenter (eller ⌘?): öppnas fönstret "Alla tangenter" med fyra små kort?
+2. Skriv "skriv" i sökrutan: blir bara raden om att skriva ut kvar? Tryck Esc: stängs fönstret?
+3. Tryck Hjälp: öppnas "Så fungerar det"? Tryck Klar: kommer du tillbaka till tangentfönstret?
+4. Öppna Inställningar och tryck ⌘?: händer ingenting (fönstret öppnas inte ovanpå)?

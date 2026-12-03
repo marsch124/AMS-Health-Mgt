@@ -1,0 +1,6 @@
+AMS Health Mgt 1.5.5 för iPhone och iPad - what to test (nytt fönster med alla tangenter)
+Dataformatet är oförändrat (13). På en iPhone utan tangentbord syns inget nytt; testa det här på en iPad med tangentbord om du kan.
+1. Tryck ⌘? (håll ⌘ och skriv ?): öppnas ett fönster "Alla tangenter" med små kort?
+2. Skriv "skriv" i sökrutan: blir bara raden om att skriva ut kvar?
+3. Tryck Hjälp: öppnas "Så fungerar det"? Tryck Klar: stängs det och du är kvar i fönstret?
+4. Tryck Klar: stängs fönstret?
