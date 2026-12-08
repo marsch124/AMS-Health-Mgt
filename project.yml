@@ -15,7 +15,7 @@ settings:
     SWIFT_VERSION: "5.0"
     # The version lives here only; the Info.plist reads it from these two.
     MARKETING_VERSION: "1.5.7"
-    CURRENT_PROJECT_VERSION: "32"
+    CURRENT_PROJECT_VERSION: "33"
 packages:
   HealthCore:
     path: Core
