@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.7"
+    public static let appVersion = "1.5.8"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -44,7 +44,7 @@ public enum Guide {
             "Raden ”Idag” visar högst tre saker och är helt borta när inget ska göras.",
             "Knappen ”Importera” tar in papper; kugghjulet uppe till höger öppnar Inställningar.",
             "”Profil” och ”Visa på mottagningen” är två smala band under de färgade.",
-            "På Mac eller iPad med tangentbord visar ⇧⌘? alla tangenter i ett fönster.",
+            "På Mac eller iPad med tangentbord visar ⇧⌘? alla tangenter i ett fönster: i två kolumner när det finns plats, annars under varandra.",
         ]),
         part("personer", "Ni två och ”Vi två”", "person.2.fill", "kontakter", [
             "Det som visas gäller den du valt överst: förnamnet på någon av er, eller ”Vi två”.",
@@ -401,6 +401,13 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.8", date: "8 december 2026", intro: "Fönstret ”Alla tangenter” passar nu på iPhone och på en stående iPad. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Rättat: fönstret Alla tangenter", [
+                "Före: på en iPhone var fönstret avklippt till vänster och höger, och på en stående iPad bredvid sidofältet var det avklippt till höger.",
+                "Nu: på en iPhone står korten under varandra och rullar om de är höga. På en bred iPad står de i två kolumner som förut. Mac-fönstret är oförändrat.",
+                "Inget tecken ändrar betydelse, och inget i dina uppgifter ändras.",
+            ]),
+        ]),
         Release(version: "1.5.7", date: "8 december 2026", intro: "Så fungerar det börjar med en rad som öppnar appens kurs. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Nytt: kursen", [
                 "Före: Så fungerar det började med meningen om bilderna. Nu: första raden är ”Kurs: lär dig appen på en övningsskärm”. Tryck på den, så öppnas appens kurs i webbläsaren: en övningsskärm där du prövar varje del utan att röra dina egna uppgifter.",

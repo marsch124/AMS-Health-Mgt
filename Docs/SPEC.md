@@ -1014,6 +1014,9 @@ The letter sizes against a real eye chart at 40 cm on a real iPhone and Mac, pri
 - Cards live in `AllKeysSv` (HealthCore): Lägga till, Spara och skriva ut, Titta på en bild, Hjälp. One data test (`AllKeysSvTests`): no key or id twice, 1–5 lines per card, the ⌘? line exists.
 - Picture hook: `-uiTesting -show:keys`. Data format unchanged (13).
 
+## 1.5.8 Alla tangenter passar iPhone och stående iPad (2026-12-08)
+- AMS-Keys 1.1.3 (revision 74875a1): the page measures its room. 656 points or more = two columns as on the Mac; 440 up to 656 = two columns only if every line fits whole, else one; under 440 (every iPhone) = one column that scrolls when tall. Before (1.1.0) the page was held 680 points wide, so on an iPhone and an upright iPad it was cut left and right. The Mac window is unchanged. Guide line about ⇧⌘? says two columns or one. Looked at on iPhone and iPad, day and night. No new mark or colour meaning. Data format unchanged (13).
+
 ## 1.5.7 Kurslinje i Så fungerar det (2026-12-08)
 - The first line of "Så fungerar det" is "Kurs: lär dig appen på en övningsskärm" (`guide-course`, accent colour, a `Link`): it opens the app's course in the browser, https://claude.ai/artifact/3ojFo1fqx25Jr979TQY2nK. No new mark or colour meaning. What's new has 1.5.7. No new test (a link). Data format unchanged (13).
 

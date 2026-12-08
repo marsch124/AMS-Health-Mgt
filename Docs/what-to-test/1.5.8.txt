@@ -1,0 +1,2 @@
+AMS Health Mgt 1.5.8 för iPhone och iPad - what to test
+Alla tangenter (⇧⌘? med tangentbord) › fönstret passar skärmen: på iPhone står korten under varandra, på stående iPad ryms allt (All keys window fits the screen).
