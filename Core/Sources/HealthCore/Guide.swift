@@ -403,7 +403,7 @@ public enum Guide {
     public static let releases: [Release] = [
         Release(version: "1.5.7", date: "8 december 2026", intro: "Så fungerar det börjar med en rad som öppnar appens kurs. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Nytt: kursen", [
-                "Före: Så fungerar det började med meningen om bilderna. Nu: första raden är ”Course: learn it with a practice screen”. Tryck på den, så öppnas appens kurs i webbläsaren: en övningsskärm där du prövar varje del utan att röra dina egna uppgifter.",
+                "Före: Så fungerar det började med meningen om bilderna. Nu: första raden är ”Kurs: lär dig appen på en övningsskärm”. Tryck på den, så öppnas appens kurs i webbläsaren: en övningsskärm där du prövar varje del utan att röra dina egna uppgifter.",
                 "Inget tecken ändrar betydelse, och inget i dina uppgifter ändras.",
             ]),
         ]),

@@ -11,7 +11,7 @@ struct GuideView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
                 // 1.5.7: the first line opens the course in the browser.
-                Link("Course: learn it with a practice screen", destination: URL(string: "https://claude.ai/artifact/3ojFo1fqx25Jr979TQY2nK")!)
+                Link("Kurs: lär dig appen på en övningsskärm", destination: URL(string: "https://claude.ai/artifact/3ojFo1fqx25Jr979TQY2nK")!)
                     .font(.headline).foregroundStyle(Color.accentColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityIdentifier("guide-course")
