@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.6"
+    public static let appVersion = "1.5.7"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -401,6 +401,12 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.7", date: "8 december 2026", intro: "Så fungerar det börjar med en rad som öppnar appens kurs. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Nytt: kursen", [
+                "Före: Så fungerar det började med meningen om bilderna. Nu: första raden är ”Course: learn it with a practice screen”. Tryck på den, så öppnas appens kurs i webbläsaren: en övningsskärm där du prövar varje del utan att röra dina egna uppgifter.",
+                "Inget tecken ändrar betydelse, och inget i dina uppgifter ändras.",
+            ]),
+        ]),
         Release(version: "1.5.6", date: "3 december 2026", intro: "Tangenten för alla tangenter är nu ⇧⌘?, samma i alla mina appar. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Ändrat: tangenten", [
                 "Före: fönstret ”Alla tangenter” öppnades med ⌘?, men på Mac hände ingenting, för Mac håller ⇧⌘? åt sin egen Hjälp-meny.",

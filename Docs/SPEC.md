@@ -1014,6 +1014,9 @@ The letter sizes against a real eye chart at 40 cm on a real iPhone and Mac, pri
 - Cards live in `AllKeysSv` (HealthCore): Lägga till, Spara och skriva ut, Titta på en bild, Hjälp. One data test (`AllKeysSvTests`): no key or id twice, 1–5 lines per card, the ⌘? line exists.
 - Picture hook: `-uiTesting -show:keys`. Data format unchanged (13).
 
+## 1.5.7 Kurslinje i Så fungerar det (2026-12-08)
+- The first line of "Så fungerar det" is "Course: learn it with a practice screen" (`guide-course`, accent colour, a `Link`): it opens the app's course in the browser, https://claude.ai/artifact/3ojFo1fqx25Jr979TQY2nK. No new mark or colour meaning. What's new has 1.5.7. No new test (a link). Data format unchanged (13).
+
 ## 1.5.6 ⇧⌘? för Alla tangenter (2026-12-03)
 - The key is ⇧⌘? (1.5.5 said ⌘?). macOS keeps ⇧⌘? for its own "open the Help menu" and takes it before a menu item is asked, so on the Mac the key did nothing (the menu pick worked). `AllKeysKeyCatcher.swift` (on `MainView`) adds an `NSEvent` local key-down monitor that catches ⇧⌘? (character "?" or "/", Caps Lock ignored) ahead of the menus and posts `.showKeys` (same guard: not while Inställningar or the import tray is open). The menu item keeps `[.command, .shift]` (iPad keyboard, label).
 - AMS-Keys 1.1.0 (revision 9bbb982): cursor in the search field, Tab → Hjälp (no settings button), Retur = Klar, Esc closes. Swedish words unchanged (`.keysLabels(.swedish)`).

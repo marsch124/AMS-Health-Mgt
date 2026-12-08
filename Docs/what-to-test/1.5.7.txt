@@ -1,0 +1,2 @@
+AMS Health Mgt 1.5.7 för iPhone och iPad - what to test
+Så fungerar det › första raden öppnar kursen i webbläsaren (How it works › first line opens the course in the browser).

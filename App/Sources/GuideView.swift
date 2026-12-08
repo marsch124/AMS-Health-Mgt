@@ -10,6 +10,11 @@ struct GuideView: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
+                // 1.5.7: the first line opens the course in the browser.
+                Link("Course: learn it with a practice screen", destination: URL(string: "https://claude.ai/artifact/3ojFo1fqx25Jr979TQY2nK")!)
+                    .font(.headline).foregroundStyle(Color.accentColor)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("guide-course")
                 Text("Appen i korthet. Varje del har en bild av den riktiga skärmen och några korta rader.").font(.subheadline).foregroundStyle(.secondary)
                 ForEach(Guide.shownParts) { part in
                     GuidePartCard(part: part) { big = $0 }
