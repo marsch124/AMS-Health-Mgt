@@ -1,0 +1,6 @@
+AMS Health Mgt 1.5.9 for iPhone - what to test (ny: siffra till Walk Through)
+Inget syns i appen. Appen skickar nu dagens läkemedelssiffra (till exempel "2 av 3") till AMS Walk Throughs tavla, utan några namn.
+1. Öppna appen och gå sedan till Walk Through (0.6 eller senare). Finns en ruta för hälsa med dagens doser tagna?
+2. Kryssa en dos i Health Mgt och öppna Walk Through igen. Har siffran gått upp?
+3. Finns en dos med klockslag som passerat utan kryss: lyser rutan upp som "behöver dig"?
+4. Står varken läkemedelsnamn eller personnamn i rutan eller i detaljerna?
