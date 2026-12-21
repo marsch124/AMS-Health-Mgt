@@ -11,6 +11,8 @@ public struct WalkGlanceFile: Codable, Equatable {
     public var doneToday: Bool
     public var needsYou: Bool
     public var details: [String]
+    /// The time the next timed dose not yet taken falls due; Walk Through lights "Needs you" from then on (the clock moves, the file does not).
+    public var needsYouFrom: String?
     public var updated: String
     public var day: String
 
@@ -48,9 +50,10 @@ public struct WalkGlanceFile: Codable, Equatable {
             line = open.isEmpty ? (skipped > 0 ? "All handled, \(skipped) skipped" : "All taken today")
                                 : (late.isEmpty ? "Next \(open.first(where: \.isClock)?.slot ?? "later today")" : "\(late.count) overdue")
         }
+        let next = open.first(where: { $0.isClock && $0.slot > clock }).flatMap { LakemedelRules.moment(day: today, time: $0.slot) }
         let done = open.isEmpty && overdueItems == 0
         return WalkGlanceFile(figure: figure, line: line, dots: lines.isEmpty ? nil : [lines.count, taken], doneToday: done,
-                              needsYou: !late.isEmpty || overdueItems > 0, details: Array(details.prefix(5)),
+                              needsYou: !late.isEmpty || overdueItems > 0, details: Array(details.prefix(5)), needsYouFrom: next.map { ISO8601DateFormatter().string(from: $0) },
                               updated: ISO8601DateFormatter().string(from: now), day: today)
     }
 

@@ -23,6 +23,8 @@ final class WalkGlanceTests: XCTestCase {
         XCTAssertEqual(f2.figure, "1 of 3")
         XCTAssertFalse(f2.needsYou, "the 20:00 dose has not come")
         XCTAssertEqual(f2.line, "Next 20:00")
+        XCTAssertEqual(f2.needsYouFrom, ISO8601DateFormatter().string(from: at("20:00")))
+        XCTAssertEqual(f1.needsYouFrom, f2.needsYouFrom, "the next timed dose still ahead is 20:00")
         XCTAssertTrue(f2.details.contains("Skipped today: 1"))
         let text = String(data: try! JSONEncoder().encode(f2), encoding: .utf8)!
         XCTAssertFalse(text.contains("Exempeltablett") || text.contains("Testspray") || text.contains("Testsson"))

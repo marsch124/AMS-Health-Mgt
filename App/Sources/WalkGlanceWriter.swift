@@ -14,15 +14,19 @@ enum WalkGlance {
         #if os(iOS)
         let f = WalkGlanceFile.make(data)
         if var a = last { a.updated = f.updated; if a == f { return } }
-        last = f
         Task.detached(priority: .utility) {
+            var ok = false
+
             guard let root = FileManager.default.url(forUbiquityContainerIdentifier: container),
                   let raw = try? JSONEncoder().encode(f) else { log.notice("Walk Through container not available; Board file not written"); return }
             let dir = root.appendingPathComponent("Documents/Glance")
             do {
                 try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
                 try raw.write(to: dir.appendingPathComponent("health.json"), options: .atomic)
+                ok = true
             } catch { log.error("Board file not written: \(error.localizedDescription)") }
+            // Remembered only after a good write, so a failed write is tried again next time.
+            if ok { await MainActor.run { last = f } }
         }
         #endif
     }
