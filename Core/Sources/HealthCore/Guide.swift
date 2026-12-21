@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.8"
+    public static let appVersion = "1.5.9"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -401,6 +401,14 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.5.9", date: "21 december 2026", intro: "AMS Walk Through visar nu dagens läkemedel från Health Mgt. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Nytt: siffran till Walk Throughs tavla", [
+                "Före: Walk Throughs tavla visste inget om Health Mgt.",
+                "Nu: på iPhone och iPad skickar appen en liten fil till Walk Through: hur många av dagens läkemedelsdoser som är tagna (till exempel ”2 av 3”), nästa dos, försenade rader på Idag, recept som håller på att ta slut och nästa bokade besök. Båda personerna räknas ihop.",
+                "Rutan lyser upp när en dos med klockslag har passerat utan att vara kryssad, eller när något på Idag är försenat. Walk Throughs steg bockas av när allt för dagen är klart.",
+                "Filen innehåller aldrig namn på läkemedel, besök eller personer, bara antal, klockslag och dagar. Den ligger i din egen iCloud. Inget ändras i dina uppgifter.",
+            ]),
+        ]),
         Release(version: "1.5.8", date: "8 december 2026", intro: "Fönstret ”Alla tangenter” passar nu på iPhone och på en stående iPad. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Rättat: fönstret Alla tangenter", [
                 "Före: på en iPhone var fönstret avklippt till vänster och höger, och på en stående iPad bredvid sidofältet var det avklippt till höger.",
