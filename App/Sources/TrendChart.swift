@@ -17,7 +17,9 @@ struct TrendChart: View {
     private var module: Module { Modules.module("livslangd") }
     private var names: [String] { lines.map(\.name) }
     private var colours: [Color] {
-        let all: [Color] = [module.ink(scheme), .orange, .indigo, .brown, .pink]
+        // The part's colour first, then the paint box (sky, ochre, indigo, brown) — never pink or red, and never the
+        // box's plum or violet: they sit too near Livslängd's own plum to tell two lines apart.
+        let all: [Color] = [module.ink(scheme)] + [4, 7, 6, 8].map { CardHue.box[$0].ink(scheme) }
         return names.indices.map { all[$0 % all.count] }
     }
     private var shapes: [BasicChartSymbolShape] {

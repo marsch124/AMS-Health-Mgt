@@ -220,7 +220,7 @@ struct TandvardWorkForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny åtgärd" : "Ändra åtgärd")
+            .groupedFormLook().navigationTitle(isNew ? "Ny åtgärd" : "Ändra åtgärd")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)   // the number keypad has no "done" key
@@ -327,7 +327,7 @@ struct TandvardToothSheet: View {
                     Text("Utan val räknas tanden som ”Finns”. En tandutdragning eller ett implantat du lagt in som åtgärd visas av sig själv.")
                 }
             }
-            .formStyle(.grouped).navigationTitle(Text(verbatim: "Tand \(fdi)"))
+            .groupedFormLook().navigationTitle(Text(verbatim: "Tand \(fdi)"))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -386,7 +386,7 @@ struct TandvardSupportSheet: View {
                     Text("Perioden är tolv månader. Skriv startdagen om du vet den — fältet kan lämnas tomt.")
                 }
             }
-            .formStyle(.grouped).navigationTitle("Mitt tandvårdsstöd")
+            .groupedFormLook().navigationTitle("Mitt tandvårdsstöd")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

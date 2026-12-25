@@ -107,7 +107,7 @@ struct SleepProblemForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt problem" : "Ändra problem")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt problem" : "Ändra problem")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -203,7 +203,7 @@ struct SleepAttemptForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Det jag provat" : "Ändra det jag provat")
+            .groupedFormLook().navigationTitle(isNew ? "Det jag provat" : "Ändra det jag provat")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -307,7 +307,7 @@ struct SnoreForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny anteckning om snarkning" : "Ändra anteckning")
+            .groupedFormLook().navigationTitle(isNew ? "Ny anteckning om snarkning" : "Ändra anteckning")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -403,7 +403,7 @@ struct SleepAidForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt hjälpmedel" : "Ändra hjälpmedel")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt hjälpmedel" : "Ändra hjälpmedel")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -466,7 +466,7 @@ struct SleepGoalForm: View {
                     Text("Målet är ditt eget. Det syns som ett streck mot nattens timmar och ger varken betyg eller färg. Steg om 15 minuter.")
                 }
             }
-            .formStyle(.grouped).navigationTitle("Mitt mål")
+            .groupedFormLook().navigationTitle("Mitt mål")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

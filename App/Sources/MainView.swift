@@ -32,7 +32,7 @@ struct MainView: View {
                 }
             } else {
                 NavigationSplitView {
-                    Bands(open: $open, showSettings: $showSettings, showImport: $showImport)
+                    Bands(beside: true, open: $open, showSettings: $showSettings, showImport: $showImport)
                         .navigationSplitViewColumnWidth(min: 300, ideal: 340, max: 420)
                 } detail: {
                     NavigationStack { PartScreen(key: open ?? "vaccin") }.id(open ?? "vaccin")
@@ -79,6 +79,10 @@ struct Bands: View {
     @EnvironmentObject private var store: Store
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// True where the part shows beside the bands (Mac, iPad). Told by MainView: the side column's own width class says "narrow" on the iPad.
+    var beside = false
+    /// The band under the pointer (Mac and iPad with a pointer): it brightens a little.
+    @State private var hovered: String?
     @Binding var open: String?
     @Binding var showSettings: Bool
     @Binding var showImport: Bool
@@ -111,7 +115,7 @@ struct Bands: View {
                 if store.fileState == .damaged {
                     // The person's own choice, said in words: go on with what this device holds.
                     Button("Behåll det som finns på den här enheten") { store.keepThisDevice() }
-                        .font(.footnote.weight(.semibold)).frame(minHeight: 44).accessibilityIdentifier("keep-this-device")
+                        .font(.footnote.weight(.semibold)).fontDesign(.rounded).frame(minHeight: 44).accessibilityIdentifier("keep-this-device")
                 }
                 if let p = store.saveProblem { Notice(text: "Kunde inte spara: \(p)", symbol: "exclamationmark.triangle") }
                 ExpiryNotice()   // nothing until 15 days before this test build stops opening
@@ -136,6 +140,7 @@ struct Bands: View {
             .padding(.horizontal, Look.side).padding(.bottom, 12)
         }
         .pictureScroll()
+        .pageGround()
         .navigationTitle("AMS Health Mgt")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -147,43 +152,58 @@ struct Bands: View {
         }
     }
 
+    /// A band is "open" only where the part shows beside the bands (Mac, iPad); on the iPhone no band is.
+    /// With nothing picked yet the page beside shows Vaccin, so that band is the open one.
+    private func isOpen(_ key: String) -> Bool { beside && (open ?? "vaccin") == key }
+
     private func plainBand(_ title: String, symbol: String, key: String) -> some View {
-        Button { open = key } label: {
-            Label(title, systemImage: symbol).font(.subheadline.weight(.medium)).lineLimit(typeSize.isAccessibilitySize ? nil : 2).multilineTextAlignment(.center)
+        let on = isOpen(key), ink = Look.frameInk(scheme)
+        return Button { open = key } label: {
+            Label(title, systemImage: symbol).font(.subheadline.weight(.semibold)).fontDesign(.rounded).lineLimit(typeSize.isAccessibilitySize ? nil : 2).multilineTextAlignment(.center)
+                .foregroundStyle(on ? Color.white : ink)
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .frame(maxWidth: .infinity, maxHeight: .infinity).frame(minHeight: 38)
-                .background(.quaternary.opacity(0.6), in: RoundedRectangle(cornerRadius: Look.corner))
-                .contentShape(RoundedRectangle(cornerRadius: Look.corner))
+                .background(on ? Look.midnight : Ground.card(scheme), in: Look.card())
+                .overlay(Look.card().strokeBorder(on ? Color.white.opacity(scheme == .dark ? 0.35 : 0) : ink.opacity(0.30)))
+                .contentShape(Look.card())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(QuietPress())
         .accessibilityIdentifier("band-\(key)")
     }
 
     @ViewBuilder private func band(_ m: Module) -> some View {
         let figure = Figures.line(for: m, data: store.data, person: store.personFilter)
         let spoken = m.built ? "\(m.name), \(figure)" : "\(m.name), kommer i en senare version"
+        let on = isOpen(m.key)
         let face = HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: 8) {
-            Image(systemName: m.symbol).font(.body).frame(minWidth: 24)
+            // The symbol on a darker tab of its own, so it reads as large as the name.
+            Image(systemName: m.symbol).font(.body.weight(.semibold))
+                .frame(minWidth: m.small ? 26 : 30, minHeight: m.small ? 26 : 30)
+                .background((m.built ? Color.black.opacity(0.18) : m.ink(scheme).opacity(0.16)), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             // At the accessibility sizes the name and the figure stack instead of breaking words in the middle.
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(m.name).font(.headline).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(m.name).font(.headline).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.6)
                     Text(m.built ? figure : "kommer").font(.subheadline)
                 }.padding(.vertical, 6)
             } else {
                 // The name is never broken in two ("Hälsoärende / n" on the iPad-wide sidebar); the figure gives way first.
-                Text(m.name).font(.headline).lineLimit(1).minimumScaleFactor(0.8).layoutPriority(1)
-                Text(m.built ? figure : "kommer").font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
+                Text(m.name).font(.headline).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.8).layoutPriority(1)
+                Text(m.built ? figure : "kommer").font(.subheadline).opacity(m.built ? 0.9 : 1).lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
-            if m.built { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).opacity(0.7) }
+            if m.built { Image(systemName: on ? "chevron.right.circle.fill" : "chevron.right").font(on ? .body.weight(.semibold) : .footnote.weight(.semibold)).opacity(on ? 1 : 0.7) }
         }
         .foregroundStyle(m.built ? Color.white : m.ink(scheme))
-        .padding(.horizontal, 12)
+        .padding(.leading, 7).padding(.trailing, 12)
         .frame(maxWidth: .infinity, minHeight: m.small ? 38 : 44, alignment: .leading)
-        .background(m.built ? m.fill : m.ink(scheme).opacity(0.14), in: RoundedRectangle(cornerRadius: Look.corner))
-        .contentShape(RoundedRectangle(cornerRadius: Look.corner))
-        .overlay { if dropTarget == m.key { RoundedRectangle(cornerRadius: Look.corner).strokeBorder(Color.primary, lineWidth: 2) } }
+        .modifier(BandSurface(module: m, open: on, hovered: hovered == m.key, scheme: scheme))
+        .overlay { if dropTarget == m.key { Look.card().strokeBorder(Color.primary, lineWidth: 2) } }
+        // The open tab reaches the page; the others stand a little back (only where the part shows beside the bands).
+        .padding(.trailing, !beside || on ? 0 : 10)
+        .animation(Look.quick, value: on)
+        .animation(Look.quick, value: hovered)
+        .onHover { over in if over { hovered = m.key } else if hovered == m.key { hovered = nil } }
         #if os(macOS)
         // The Mac: a click opens the part, a drag moves the band. (Apple's drag and drop does not start from a button
         // on the Mac, so the band is a plain view with its own click and its own drag.)
@@ -191,6 +211,7 @@ struct Bands: View {
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("bands")) } action: { bandFrames[m.key] = $0 }
             .offset(y: lifted == m.key ? liftedBy : 0)
             .shadow(color: .black.opacity(lifted == m.key ? 0.3 : 0), radius: 8, y: 3)
+            .scaleEffect(lifted == m.key ? 1.02 : 1)
             .zIndex(lifted == m.key ? 1 : 0)
             .onTapGesture { if m.built { open = m.key } }
             .gesture(DragGesture(minimumDistance: 6, coordinateSpace: .named("bands"))
@@ -211,7 +232,7 @@ struct Bands: View {
             .accessibilityAction { if m.built { open = m.key } }
         #else
         Button { if m.built { open = m.key } } label: { face }
-            .buttonStyle(.plain)
+            .buttonStyle(QuietPress())
             .disabled(!m.built)
             .accessibilityIdentifier("band-\(m.key)")
             .accessibilityLabel(spoken)
@@ -259,12 +280,12 @@ struct TodayStrip: View {
         let items = Today.items(store.data, person: store.personFilter)
         if !items.isEmpty {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Idag").font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.vertical, 4)
+                Text("Idag").font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(Look.frameInk(scheme)).padding(.top, 7).padding(.bottom, 3)
                 ForEach(items.prefix(3)) { item in
                     let m = Modules.module(item.module)
                     Button { if item.kind == .restoreProof { showProof = true } else { open = item.module } } label: {
                         HStack(spacing: 8) {
-                            Image(systemName: item.kind == .restoreProof ? "checkmark.shield" : m.symbol).foregroundStyle(m.ink(scheme)).frame(minWidth: 24)
+                            IconBadge(symbol: item.kind == .restoreProof ? "checkmark.shield" : m.symbol, colour: m.fill, size: 26)
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(item.text).font(.subheadline).foregroundStyle(.primary).multilineTextAlignment(.leading)
                                 if item.kind == .restoreProof {
@@ -279,7 +300,7 @@ struct TodayStrip: View {
                         }
                         .padding(.vertical, 4).contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(QuietPress())
                     .accessibilityIdentifier("today-\(item.kind.rawValue)")
                 }
                 if items.count > 3 { Text("och \(items.count - 3) till").font(.footnote).foregroundStyle(.secondary).padding(.bottom, 4) }
@@ -295,7 +316,9 @@ struct TodayStrip: View {
             }
             .padding(.horizontal, 12).padding(.bottom, 4)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Look.corner))
+            // The one thing on the first screen that stands forward: a white card with a midnight edge on the left.
+            .overlay(alignment: .leading) { Rectangle().fill(Look.frameInk(scheme)).frame(width: 4) }
+            .lifted()
             .accessibilityIdentifier("today-strip")
             .onAppear { sleepLine = SomnIdag.line(store) }
             .onReceive(NotificationCenter.default.publisher(for: SomnNights.loadedNote)) { _ in sleepLine = SomnIdag.line(store) }
@@ -307,9 +330,12 @@ struct TodayStrip: View {
 struct Notice: View {
     let text: String
     let symbol: String
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
-        Label(text, systemImage: symbol).font(.footnote).padding(10).frame(maxWidth: .infinity, alignment: .leading)
-            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Look.corner))
+        Label { Text(text) } icon: { Image(systemName: symbol).foregroundStyle(Look.frameInk(scheme)) }
+            .font(.footnote).padding(10).frame(maxWidth: .infinity, alignment: .leading)
+            .background(Ground.inset(scheme), in: Look.card())
+            .overlay(Look.card().strokeBorder(Ground.line(scheme)))
     }
 }
 
@@ -319,10 +345,12 @@ struct ToastView: View {
         if let t = store.toast {
             HStack(spacing: 12) {
                 Text(t.text).font(.subheadline)
-                if let undo = t.undo { Button("Ångra") { undo(); store.hideToast() }.font(.subheadline.weight(.semibold)) }
+                if let undo = t.undo { Button("Ångra") { undo(); store.hideToast() }.font(.subheadline.weight(.bold)).fontDesign(.rounded) }
             }
             .padding(.horizontal, 14).padding(.vertical, 10)
             .background(.regularMaterial, in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.10)))
+            .shadow(color: .black.opacity(0.18), radius: 10, y: 4)
             .padding(.bottom, 12)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .accessibilityIdentifier("toast")
@@ -371,8 +399,9 @@ struct PartScreen: View {
     let key: String
     @Environment(\.colorScheme) private var scheme
     /// Links and small buttons on a part's page take the PART's colour, not the app's one accent colour.
-    private var partTint: Color? { Modules.all.first { $0.key == key }?.ink(scheme) }
-    var body: some View { page.tint(partTint).environment(\.partInk, partTint) }
+    private var part: Module? { Modules.all.first { $0.key == key } }
+    private var partTint: Color? { part?.ink(scheme) }
+    var body: some View { page.arrives().pageGround().tint(partTint).environment(\.partInk, partTint).environment(\.part, part) }
     @ViewBuilder private var page: some View {
         switch key {
         case "arenden": ArendenScreen()
@@ -406,7 +435,23 @@ struct ComingScreen: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         ContentUnavailableView("\(module.name) kommer", systemImage: module.symbol, description: Text("Den här delen byggs i en senare version."))
+            .fontDesign(.rounded)
             .foregroundStyle(module.ink(scheme))
             .navigationTitle(module.name)
+    }
+}
+
+/// A band's surface: full colour with the sheen; the open one stands forward with a shadow of its own colour.
+private struct BandSurface: ViewModifier {
+    let module: Module
+    let open: Bool
+    let hovered: Bool
+    let scheme: ColorScheme
+    func body(content: Content) -> some View {
+        if module.built {
+            content.filled(module.fill, glow: open).brightness(hovered && !open ? 0.05 : 0)
+        } else {
+            content.background(module.ink(scheme).opacity(0.14), in: Look.card()).contentShape(Look.card())
+        }
     }
 }

@@ -19,7 +19,7 @@ struct ArendeSmallLinkLabel: View {
     var body: some View {
         Label(word, systemImage: "list.clipboard").font(.footnote.weight(.semibold)).foregroundStyle(Modules.module("arenden").ink(scheme))
             .padding(.horizontal, 10).padding(.vertical, 3)
-            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Modules.module("arenden").ink(scheme)))
+            .secondLook(Modules.module("arenden").ink(scheme), radius: 8)
             .contentShape(Rectangle())
     }
 }
@@ -153,7 +153,7 @@ struct ArendenScreen: View {
     @ViewBuilder private func topRow(ongoing: Int, person: String) -> some View {
         let q = ArendenRules.openQuestionCount(store.data, person: person)
         let s = ArendenRules.openStepCount(store.data, person: person)
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(ongoing)", word: "pågående", id: "arenden-tile-ongoing")
             VaccinTile(value: "\(q)", word: "frågor till nästa besök", id: "arenden-tile-questions")
             VaccinTile(value: "\(s)", word: "nästa steg", id: "arenden-tile-steps")

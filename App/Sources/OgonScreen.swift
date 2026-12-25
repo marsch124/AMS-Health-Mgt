@@ -78,7 +78,7 @@ struct OgonScreen: View {
     // MARK: Tiles and the buttons
 
     @ViewBuilder private func topRow(tests: Int, pairs: Int, problems: Int) -> some View {
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(tests)", word: "synprov", id: "ogon-tile-tests")
             VaccinTile(value: "\(pairs)", word: "glasögon i bruk", id: "ogon-tile-glasses")
             VaccinTile(value: "\(problems)", word: "ögonbesvär", id: "ogon-tile-problems")
@@ -88,7 +88,7 @@ struct OgonScreen: View {
             .buttonStyle(MainButtonStyle(module: m)).keyboardShortcut("n", modifiers: .command).accessibilityIdentifier("ogon-new-test")
         let note = Button { sheet = .problem(existing: nil, person: store.personForNew) } label: {
             topLabel("Ny anteckning", "square.and.pencil").foregroundStyle(m.ink(scheme))
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("ogon-new-note")

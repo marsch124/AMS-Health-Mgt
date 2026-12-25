@@ -211,7 +211,7 @@ struct SettingsPart: View {
             case "paminnelser": SettingsRemindersSection()
             default: Text("Okänd del")
             }
-        }.formStyle(.grouped).navigationTitle("Inställningar")
+        }.groupedFormLook().navigationTitle("Inställningar")
     }
 }
 

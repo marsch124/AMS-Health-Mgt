@@ -63,7 +63,7 @@ private struct SheetShell<Content: View>: View {
         NavigationStack {
             Form { content() }
                 .tint(Modules.module("arenden").ink(scheme))
-                .formStyle(.grouped).navigationTitle(title)
+                .groupedFormLook().navigationTitle(title)
                 #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
                 #endif

@@ -81,7 +81,7 @@ struct ReimbursementView: View {
                     Text("PDF:en får listan först och varje kvitto på en egen sida. Rader utan kvitto står med ”Kvitto saknas”.")
                 }
             }
-            .formStyle(.grouped).navigationTitle("Kvitton för ersättning")
+            .groupedFormLook().navigationTitle("Kvitton för ersättning")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

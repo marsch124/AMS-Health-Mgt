@@ -209,12 +209,12 @@ struct KvittoPickButton: View {
             Label(word, systemImage: Mark.fromReceipt.symbol)
                 .font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
                 .padding(.horizontal, 10).padding(.vertical, 3)
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
+                .secondLook(module.ink(scheme), radius: 8)
                 .contentShape(Rectangle())
         case .outlined:
             Label(word, systemImage: Mark.fromReceipt.symbol).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
                 .foregroundStyle(module.ink(scheme)).padding(.horizontal, 6).frame(maxWidth: .infinity, maxHeight: .infinity)
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(module.ink(scheme)))
+                .secondLook(module.ink(scheme))
                 .contentShape(Rectangle())
         }
     }

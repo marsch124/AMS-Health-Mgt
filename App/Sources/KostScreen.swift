@@ -83,7 +83,7 @@ struct KostScreen: View {
     // MARK: Tiles and the two buttons
 
     @ViewBuilder private func topRow(meals7: Int, days14: Int, supps: Int) -> some View {
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(meals7)", word: meals7 == 1 ? "måltid, 7 dagar" : "måltider, 7 dagar", id: "kost-tile-meals")
             VaccinTile(value: "\(days14)", word: days14 == 1 ? "dag skriven, 14 dagar" : "dagar skrivna, 14 dagar", id: "kost-tile-days")
             VaccinTile(value: "\(supps)", word: supps == 1 ? "kosttillskott" : "kosttillskott", id: "kost-tile-supps")
@@ -93,7 +93,7 @@ struct KostScreen: View {
             .buttonStyle(MainButtonStyle(module: m)).keyboardShortcut("n", modifiers: .command).accessibilityIdentifier("kost-add-meal")
         let plan = Button { openPlanForm(store.personForNew) } label: {
             topLabel("Min matplan", "list.bullet.clipboard").foregroundStyle(m.ink(scheme))
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("kost-add-plan")
@@ -148,7 +148,7 @@ struct KostScreen: View {
         } label: {
             Label(l.word, systemImage: l.symbol).font(.subheadline.weight(.semibold)).lineLimit(1).fixedSize(horizontal: true, vertical: false)
                 .foregroundStyle(m.ink(scheme)).padding(.horizontal, 10).frame(maxWidth: .infinity, minHeight: 44)
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme), radius: 8)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain).accessibilityIdentifier("kost-big12s-\(l.url.replacingOccurrences(of: "big12s://", with: ""))")

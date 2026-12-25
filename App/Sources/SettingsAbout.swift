@@ -28,11 +28,7 @@ struct SettingsAboutSection: View {
 struct ExpiryNotice: View {
     var body: some View {
         if let text = BuildExpiry.warning(built: AppBuild.date) {
-            Label(text, systemImage: "clock.badge.exclamationmark")
-                .font(.footnote)
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.quaternary, in: RoundedRectangle(cornerRadius: Look.corner))
+            Notice(text: text, symbol: "clock.badge.exclamationmark")
                 .accessibilityIdentifier("expiry-notice")
         }
     }

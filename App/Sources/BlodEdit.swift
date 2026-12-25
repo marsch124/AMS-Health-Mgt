@@ -73,7 +73,7 @@ struct BlodEditView: View {
                     } footer: { Text("Du kan ångra direkt efteråt.") }
                 }
             }
-            .formStyle(.grouped).navigationTitle(existing == nil ? "Lägg till värde" : "Ändra värde")
+            .groupedFormLook().navigationTitle(existing == nil ? "Lägg till värde" : "Ändra värde")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

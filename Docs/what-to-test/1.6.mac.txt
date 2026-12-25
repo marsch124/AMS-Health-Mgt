@@ -1,0 +1,10 @@
+AMS Health Mgt 1.6 for Mac - what to test (nytt utseende i hela appen, inget annat ändrat)
+Bara utseendet är nytt. Alla uppgifter, knappar och sidor finns kvar där de var.
+1. Titta på banden till vänster. Är den öppna delens band fyllt och når ända fram till sidan, redan när appen startar?
+2. Håll pekaren över ett band och över en knapp. Ljusnar de lite?
+3. Öppna en del, till exempel Sömn. Står de tre siffrorna överst i ett fyllt fält i delens färg, den första störst?
+4. Har varje kort ett eget litet färgmärke, och är sidan inte längre i en enda färg?
+5. Dra ett band till en ny plats. Går det som förut?
+6. Öppna ett formulär, till exempel Lägg till. Stänger Escape, och sparar Spara som förut?
+7. Öppna Inställningar. Har sidan den blåtonade bakgrunden?
+8. Byt till mörkt utseende. Är allt läsbart?

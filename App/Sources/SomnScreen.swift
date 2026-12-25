@@ -94,7 +94,7 @@ struct SomnScreen: View {
     // MARK: Tiles and the two buttons
 
     @ViewBuilder private func topRow(n7: Int, on: Int, aids: Int) -> some View {
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(n7)", word: n7 == 1 ? "natt, 7 dagar" : "nätter, 7 dagar", id: "somn-tile-nights")
             VaccinTile(value: "\(on)", word: "problem som pågår", id: "somn-tile-problems")
             VaccinTile(value: "\(aids)", word: "hjälpmedel", id: "somn-tile-aids")
@@ -104,7 +104,7 @@ struct SomnScreen: View {
             .buttonStyle(MainButtonStyle(module: m)).keyboardShortcut("n", modifiers: .command).accessibilityIdentifier("somn-add-problem")
         let snore = Button { sheet = .snore(existing: nil, person: store.personForNew) } label: {
             topLabel("Ny anteckning om snarkning", "waveform").foregroundStyle(m.ink(scheme))
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("somn-add-snore")
@@ -369,7 +369,7 @@ struct SomnScreen: View {
                 } label: {
                     Label(MorningAppLink.word, systemImage: "sunrise").font(.subheadline.weight(.semibold)).lineLimit(1).foregroundStyle(m.ink(scheme))
                         .padding(.horizontal, 10).frame(maxWidth: .infinity, minHeight: 44)
-                        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(m.ink(scheme))).contentShape(Rectangle())
+                        .secondLook(m.ink(scheme), radius: 8).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain).accessibilityIdentifier("somn-morning-open")
                 if morningMissing { Text("Morgonrutinen är inte installerad på den här enheten.").font(.footnote).accessibilityIdentifier("somn-morning-missing") }

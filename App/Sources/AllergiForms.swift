@@ -117,7 +117,7 @@ struct AllergiForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny överkänslighet" : "Ändra överkänslighet")
+            .groupedFormLook().navigationTitle(isNew ? "Ny överkänslighet" : "Ändra överkänslighet")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -251,7 +251,7 @@ struct AllergiPenForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny adrenalinpenna" : "Ändra adrenalinpenna")
+            .groupedFormLook().navigationTitle(isNew ? "Ny adrenalinpenna" : "Ändra adrenalinpenna")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -318,7 +318,7 @@ struct AllergiPlanSheet: View {
                 AllergiPapers(paperIDs: $paperIDs, personID: personID, idPrefix: "allergi-plan", header: "Pappret med planen",
                               footer: "Appen skriver aldrig en plan själv. Planens text står inte på nödkortet.")
             }
-            .formStyle(.grouped).navigationTitle("Läkarens plan")
+            .groupedFormLook().navigationTitle("Läkarens plan")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -410,7 +410,7 @@ struct AllergiCardEditForm: View {
                     Toggle("Visa personnummer på nödkortet", isOn: $cardPersonnummer).accessibilityIdentifier("card-edit-personnummer")
                 } header: { Text("Utan upplåsning") }
             }
-            .formStyle(.grouped).navigationTitle(Text(verbatim: "Nödkortet för " + afFirst(person?.name ?? "")))
+            .groupedFormLook().navigationTitle(Text(verbatim: "Nödkortet för " + afFirst(person?.name ?? "")))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)

@@ -182,7 +182,7 @@ struct KostPhotoButton: View {
             Label(word, systemImage: "camera")
                 .font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
                 .padding(.horizontal, 10).padding(.vertical, 3)
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
+                .secondLook(module.ink(scheme), radius: 8)
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
         }

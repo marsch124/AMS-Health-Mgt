@@ -20,22 +20,23 @@ extension Module {
 
 enum Look {
     static func overdue(_ scheme: ColorScheme) -> Color { Color(hex: scheme == .dark ? Modules.overdueNightHex : Modules.overdueDayHex) }
-    static let corner: CGFloat = 12
+    static let corner: CGFloat = 14
     static let gap: CGFloat = 6
-    static let side: CGFloat = 16
+    static let side: CGFloat = 12
 }
 
-/// The main button of a page: always full colour in the part's colour, never grey.
+/// The main button of a page: always full colour in the part's colour, never grey. It stands forward (sheen and a
+/// soft shadow of its own colour), dips when pressed, brightens under the pointer and lies flat and pale when it cannot be used.
 struct MainButtonStyle: ButtonStyle {
     let module: Module
     @Environment(\.isEnabled) private var enabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
-            .foregroundStyle(.white)
+            .font(.headline).fontDesign(.rounded)
+            .foregroundStyle(.white.opacity(enabled ? 1 : 0.85))
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(module.fill.opacity(enabled ? (configuration.isPressed ? 0.8 : 1) : 0.45), in: RoundedRectangle(cornerRadius: Look.corner))
-            .contentShape(RoundedRectangle(cornerRadius: Look.corner))
+            .filled(module.fill.opacity(enabled ? 1 : 0.45), glow: enabled)
+            .modifier(Pressable(pressed: configuration.isPressed))
     }
 }
 
@@ -70,8 +71,14 @@ struct PartHeading: View {
     let module: Module
     @Environment(\.colorScheme) private var scheme
     var body: some View {
-        Text(text).font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
-            .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8).accessibilityAddTraits(.isHeader)
+        // Bold words in the part's colour with a short rule: a quiet divider between groups of cards.
+        // Never capitals: a heading can hold a unit ("µg/L") or a name, and those must read as written.
+        HStack(spacing: 8) {
+            Text(text).font(.footnote.weight(.bold)).fontDesign(.rounded).foregroundStyle(module.ink(scheme))
+                .layoutPriority(1).accessibilityAddTraits(.isHeader)
+            Rectangle().fill(module.ink(scheme).opacity(0.28)).frame(minWidth: 12).frame(height: 1).accessibilityHidden(true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
     }
 }
 
@@ -136,7 +143,7 @@ private struct PartColoured: ViewModifier {
     @Environment(\.colorScheme) private var scheme
     func body(content: Content) -> some View {
         let ink = Modules.module(key).ink(scheme)
-        content.tint(ink).environment(\.partInk, ink)
+        content.pageGround().tint(ink).environment(\.partInk, ink).environment(\.part, Modules.module(key))
     }
 }
 extension View {

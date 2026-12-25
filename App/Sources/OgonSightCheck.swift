@@ -133,7 +133,7 @@ struct SightCheckSheet: View {
         Button { run.cannotRead() } label: {
             Label("Jag ser dem inte", systemImage: "eye.slash").font(.headline).foregroundStyle(m.ink(scheme))
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme), radius: 10)
         }
         .buttonStyle(.plain).accessibilityIdentifier("ogon-sight-cannot")
     }

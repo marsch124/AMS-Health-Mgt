@@ -199,7 +199,7 @@ struct EyeTestForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt synprov" : "Ändra synprov")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt synprov" : "Ändra synprov")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -335,7 +335,7 @@ struct GlassesForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nya glasögon" : "Ändra glasögon")
+            .groupedFormLook().navigationTitle(isNew ? "Nya glasögon" : "Ändra glasögon")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -422,7 +422,7 @@ struct GlassesCareForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny skötsel" : "Ändra skötsel")
+            .groupedFormLook().navigationTitle(isNew ? "Ny skötsel" : "Ändra skötsel")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -526,7 +526,7 @@ struct EyeProblemForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt ögonbesvär" : "Ändra ögonbesvär")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt ögonbesvär" : "Ändra ögonbesvär")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -627,7 +627,7 @@ struct ScreenForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Skärmdag" : "Ändra skärmdag")
+            .groupedFormLook().navigationTitle(isNew ? "Skärmdag" : "Ändra skärmdag")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)

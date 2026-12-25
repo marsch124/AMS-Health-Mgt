@@ -1,0 +1,10 @@
+AMS Health Mgt 1.6 for iPhone - what to test (nytt utseende i hela appen, inget annat ändrat)
+Bara utseendet är nytt. Alla uppgifter, knappar och sidor finns kvar där de var.
+1. Öppna en del, till exempel Sömn. Står de tre siffrorna överst i ett fyllt fält i delens färg, den första störst?
+2. Har varje kort ett eget litet färgmärke, och är sidan inte längre i en enda färg?
+3. Öppna Allergier eller Vaccin när något saknas. Står den siffran i bärnsten på vit platta, lätt att läsa dag och natt?
+4. Tryck på en knapp och håll kvar. Blir den lite mörkare och mindre medan du trycker?
+5. Öppna ett formulär, till exempel Lägg till. Går Avbryt och Spara som förut?
+6. Öppna Livslängd, sedan Blodvärden. Har sidan Livslängds färg och ton?
+7. Slå på låset i Inställningar och lås appen. Är låssidan midnattsblå med vit knapp, och går den att låsa upp?
+8. Byt till mörkt utseende. Är allt läsbart?

@@ -82,7 +82,7 @@ struct ImportTray: View {
                 }
             }
             .onDrop(of: [.fileURL, .pdf, .image], isTargeted: $dropping) { providers in drop(providers); return true }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .pictureScroll()
             .navigationTitle("Importera")
             #if os(iOS)

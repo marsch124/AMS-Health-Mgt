@@ -25,7 +25,7 @@ struct SettingsView: View {
                 DevicesSettingsSection()
                 SettingsAboutSection()
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .pictureScroll()
             .navigationTitle("Inställningar")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() }.accessibilityIdentifier("settings-done") } }

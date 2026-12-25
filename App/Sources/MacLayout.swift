@@ -27,12 +27,18 @@ struct PickLink<Value: Hashable, Content: View>: View {
     let value: Value
     @ViewBuilder let label: () -> Content
     @Environment(\.macPick) private var pick
+    @Environment(\.partInk) private var ink
     init(value: Value, @ViewBuilder label: @escaping () -> Content) { self.value = value; self.label = label }
     var body: some View {
         if let pick {
             let on = pick.wrappedValue == AnyHashable(value)
+            // The picked row: a wash of the part's colour with a bar of it on the left; the others answer the pointer.
             Button { pick.wrappedValue = AnyHashable(value) } label: {
-                label().background(on ? Color.primary.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 6))
+                label()
+                    .background((ink ?? Color.primary).opacity(on ? 0.16 : 0), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                    .overlay(alignment: .leading) { if on { Capsule().fill(ink ?? Color.primary).frame(width: 3).padding(.vertical, 3) } }
+                    .hoverWash()
+                    .animation(Look.quick, value: on)
             }
         } else {
             NavigationLink(value: value, label: label)
@@ -73,7 +79,7 @@ struct MacSplit<ListPart: View, Detail: View>: View {
                         else {
                             ScrollView {   // like the list beside it: keeps clear of the title bar
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("Inget valt").font(.headline).foregroundStyle(.secondary)
+                                Text("Inget valt").font(.headline).fontDesign(.rounded).foregroundStyle(.secondary)
                                 Text(hint).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             }
                             .padding(16).frame(maxWidth: .infinity, alignment: .topLeading)

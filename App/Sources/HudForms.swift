@@ -106,7 +106,7 @@ struct SkinMarkForm: View {
                     } footer: { Text("Fotona av märket finns kvar i appen tills du tar bort dem.") }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt märke" : "Ändra märke")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt märke" : "Ändra märke")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -253,7 +253,7 @@ struct SkinFlareForm: View {
                     Section { Text("Foton läggs till när besväret är sparat.").font(.footnote).foregroundStyle(.secondary) }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt besvär" : "Ändra besvär")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt besvär" : "Ändra besvär")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -349,7 +349,7 @@ struct SunburnForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny solbränna" : "Ändra solbränna")
+            .groupedFormLook().navigationTitle(isNew ? "Ny solbränna" : "Ändra solbränna")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -456,7 +456,7 @@ struct SunscreenForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt solskydd" : "Ändra solskydd")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt solskydd" : "Ändra solskydd")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -544,7 +544,7 @@ struct SkinTypeSheet: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle("Hudtyp")
+            .groupedFormLook().navigationTitle("Hudtyp")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

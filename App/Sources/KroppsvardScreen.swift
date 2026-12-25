@@ -100,7 +100,7 @@ struct KroppsvardScreen: View {
 
     @ViewBuilder private func topRow(treatments: Int, exercises: Int, paid: Double) -> some View {
         // Neutral colour: nothing here is missing and nothing is overdue.
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(treatments)", word: "behandlingar", id: "kroppsvard-tile-treatments")
             VaccinTile(value: "\(exercises)", word: "övningar i gång", id: "kroppsvard-tile-exercises")
             VaccinTile(value: Sv.text(paid.rounded(), decimals: 0), word: "kr senaste 12 månaderna", id: "kroppsvard-tile-paid")
@@ -112,7 +112,7 @@ struct KroppsvardScreen: View {
             .accessibilityIdentifier("kroppsvard-add")
         let pain = Button { sheet = .pain(person: store.personForNew, zone: nil, existing: nil) } label: {
             topLabel("Skriv in smärta", "waveform.path.ecg").foregroundStyle(m.ink(scheme))
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("kroppsvard-add-pain")

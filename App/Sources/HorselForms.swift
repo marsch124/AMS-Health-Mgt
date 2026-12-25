@@ -162,7 +162,7 @@ struct HearingTestForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt hörseltest" : "Ändra hörseltest")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt hörseltest" : "Ändra hörseltest")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -273,7 +273,7 @@ struct HearingAidForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny hörapparat" : "Ändra hörapparat")
+            .groupedFormLook().navigationTitle(isNew ? "Ny hörapparat" : "Ändra hörapparat")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -359,7 +359,7 @@ struct HearingCareForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny skötsel" : "Ändra skötsel")
+            .groupedFormLook().navigationTitle(isNew ? "Ny skötsel" : "Ändra skötsel")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -463,7 +463,7 @@ struct EarProblemForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt öronbesvär" : "Ändra öronbesvär")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt öronbesvär" : "Ändra öronbesvär")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -561,7 +561,7 @@ struct NoiseForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Hög ljudnivå" : "Ändra anteckning")
+            .groupedFormLook().navigationTitle(isNew ? "Hög ljudnivå" : "Ändra anteckning")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)

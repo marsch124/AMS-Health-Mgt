@@ -80,7 +80,7 @@ struct DoseBulkForm: View {
                     }
                 } header: { Text("Vaccin för de kryssade doserna").font(.subheadline.weight(.semibold)).foregroundStyle(m.ink(scheme)).textCase(nil) }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .navigationTitle("Fyll i flera doser")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

@@ -183,7 +183,7 @@ struct MealForm: View {
                     Section { Text("Ett foto kan läggas till när måltiden är sparad.").font(.footnote).foregroundStyle(.secondary) }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny måltid" : "Ändra måltid")
+            .groupedFormLook().navigationTitle(isNew ? "Ny måltid" : "Ändra måltid")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -267,7 +267,7 @@ struct FoodPlanForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny version av planen" : "Ändra planen")
+            .groupedFormLook().navigationTitle(isNew ? "Ny version av planen" : "Ändra planen")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -373,7 +373,7 @@ struct DietForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny ordination" : "Ändra ordination")
+            .groupedFormLook().navigationTitle(isNew ? "Ny ordination" : "Ändra ordination")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)

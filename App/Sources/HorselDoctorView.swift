@@ -25,7 +25,7 @@ struct HorselDoctorView: View {
                         if let pdfURL {
                             ShareLink(item: pdfURL) {
                                 Label("Dela som PDF", systemImage: "square.and.arrow.up").font(.footnote.weight(.semibold)).foregroundStyle(m.ink(scheme))
-                                    .padding(.horizontal, 10).padding(.vertical, 3).overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(m.ink(scheme)))
+                                    .padding(.horizontal, 10).padding(.vertical, 3).secondLook(m.ink(scheme), radius: 8)
                             }
                             .buttonStyle(.plain).accessibilityIdentifier("horsel-doctor-share")
                         }

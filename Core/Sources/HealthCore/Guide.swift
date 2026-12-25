@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.5.9"
+    public static let appVersion = "1.6"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -401,6 +401,45 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.6", date: "25 december 2026", intro: "Hela appen har fått ett nytt utseende: den öppna pärmen. Inget innehåll, ingen knapp och ingen funktion har ändrats. Dataformatet är oförändrat, 13.", groups: [
+            ReleaseGroup("Nytt utseende: varje del är en färgad flik", [
+                "Före: varje sida var vita rutor på vit botten. Delens färg fanns bara i rubriker och knappar, och de tre siffrorna överst stod i tre grå rutor.",
+                "Nu: sidan öppnas med ett huvudband fyllt med delens färg. De tre siffrorna står i vitt på bandet, den första ett steg större, och delens symbol syns svagt i hörnet.",
+                "En siffra som ber om något (bärnsten: något saknas) står på en vit platta i bandet, så att den syns direkt.",
+                "Huvudknappen har samma färg som bandet, med en mjuk skugga i sin egen färg.",
+            ]),
+            ReleaseGroup("Nytt: varje kort har sin egen färg", [
+                "Före: alla kort på en sida hade samma färg i rubriken, så en hel sida blev en enda färg.",
+                "Nu: varje kort har ett litet färgmärke med sin symbol, rubriken i samma färg och en ljus ton bakom rubriken.",
+                "Ett kort som handlar om en annan del bär den delens färg: piller är alltid Läkemedels violetta, ett dokument alltid Dokuments skiffergrå. Övriga kort får en av tio starka färger, och samma slags kort har samma färg på alla sidor.",
+                "Kortens färger skiljer bara korten åt. Knappar och länkar på sidan har kvar delens färg. Rött betyder fortfarande bara Försenad och bärnsten bara att något saknas.",
+            ]),
+            ReleaseGroup("Ändrat: första skärmen", [
+                "Flikarna: symbolen står nu på en egen mörkare platta och namnet i rundad stil.",
+                "Före fanns inget som visade vilken del som var öppen på Mac och iPad. Nu sticker den öppna fliken ut 10 punkter, har en skugga i sin färg och en fylld pil.",
+                "Idag är nu ett vitt kort med en blå kant till vänster, och varje rad har delens färgmärke. Före: en grå ruta.",
+                "Profil och Visa på mottagningen är vita med blå ram, och fyllda med midnattsblått när de är öppna. Före: grå.",
+            ]),
+            ReleaseGroup("Ändrat: botten, djup och rörelse", [
+                "Botten är blåtonat papper på dagen och djupt marinblå på natten. Före: vitt och svart. På en dels sida är bottnen lätt tonad i delens färg.",
+                "Korten ligger ovanpå bottnen med en tunn kant och, på dagen, en mjuk skugga.",
+                "Små knappar (Ändra, Fyll i) är fyllda med en ljus ton av delens färg. Före: bara en ram. Den andra knappen bredvid en huvudknapp har ljus ton och ram.",
+                "Knappar sjunker en aning när de trycks och ljusnar under pekaren på Mac. Rader som går att välja får en svag ton under pekaren, och den valda raden har delens färg med ett streck till vänster.",
+                "När en del öppnas glider sidan upp 8 punkter på en kvarts sekund. Med ”Minska rörelse” påslaget står den still.",
+            ]),
+            ReleaseGroup("Ändrat: text, hörn och avstånd", [
+                "Rubriker, siffror och knappar står i rundad stil. Löptexten är som förut, och alla storlekar är Apples egna, samma som före.",
+                "Rubriker mellan grupper av kort står i fet stil i delens färg med en tunn linje efter. Före: samma ord utan linje.",
+                "Hörnen är 14 punkter (före 12). Sidans kant är 12 punkter (före 16), så mer får plats på bredden.",
+                "Låssidan är midnattsblå, som appens symbol, med en vit knapp. Före: vit med plommonfärgad knapp.",
+                "På iPhone och iPad döljs telefonens egen rad med klocka och batteri medan appen är låst: den är mörk på dagen och gick inte att läsa på det midnattsblå.",
+                "Appens egen färg för reglage och länkar i Inställningar är blå. Före: plommon.",
+            ]),
+            ReleaseGroup("Inte ändrat", [
+                "Inget innehåll, ingen ordning, ingen knapp och ingen funktion har ändrats. Inget tecken har fått ny betydelse, och inget i dina uppgifter ändras.",
+                "Bilderna i Så fungerar det och listan Tecken i appen visar ännu det gamla utseendet. De görs om efter den 31 december.",
+            ]),
+        ]),
         Release(version: "1.5.9", date: "21 december 2026", intro: "AMS Walk Through visar nu dagens läkemedel från Health Mgt. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Nytt: siffran till Walk Throughs tavla", [
                 "Före: Walk Throughs tavla visste inget om Health Mgt.",

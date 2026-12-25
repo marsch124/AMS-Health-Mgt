@@ -27,6 +27,8 @@ struct GuideView: View {
             #endif
         }
         .pictureScroll()
+        .frame(maxWidth: .infinity)   // the ground reaches the window's edges also where the column is narrower
+        .pageGround()
         .navigationTitle("Så fungerar det")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -64,7 +66,7 @@ struct GuidePartCard: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Look.corner))
+        .lifted()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("guide-part-\(part.key)")
     }

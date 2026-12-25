@@ -106,7 +106,7 @@ struct KroppsvardExerciseForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny övning" : "Ändra övning")
+            .groupedFormLook().navigationTitle(isNew ? "Ny övning" : "Ändra övning")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -237,7 +237,7 @@ struct KroppsvardReminderSheet: View {
                     Section { Text("Påminnelser är avstängda för appen i enhetens inställningar.").font(.footnote).foregroundStyle(.secondary) }
                 }
             }
-            .formStyle(.grouped).navigationTitle("Påminnelse för övningar")
+            .groupedFormLook().navigationTitle("Påminnelse för övningar")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

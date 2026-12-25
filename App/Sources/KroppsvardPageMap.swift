@@ -142,7 +142,7 @@ struct KroppsvardPageMapCard: View {
         let add = Button { open(.treatment(existing: nil, person: person.id, zones: [key])) } label: {
             Label("Lägg till behandling här", systemImage: "plus").font(.subheadline.weight(.semibold)).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.85).padding(.horizontal, 6).foregroundStyle(m.ink(scheme))
                 .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("kroppsvard-zone-add")

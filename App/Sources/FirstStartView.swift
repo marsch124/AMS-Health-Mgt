@@ -33,7 +33,7 @@ struct FirstStartView: View {
                 }
                 Section { Text(Disclaimer.line).font(.footnote).foregroundStyle(.secondary) }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             // The main button stays in view at the bottom: below the fold of a phone it was not seen at all.
             .safeAreaInset(edge: .bottom) {
                 Button("Börja") { save() }.buttonStyle(MainButtonStyle(module: module)).disabled(!ready)

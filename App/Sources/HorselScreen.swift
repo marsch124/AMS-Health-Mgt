@@ -73,7 +73,7 @@ struct HorselScreen: View {
     // MARK: Tiles and the two buttons
 
     @ViewBuilder private func topRow(tests: Int, aids: Int, ears: Int) -> some View {
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(tests)", word: "hörseltest", id: "horsel-tile-tests")
             VaccinTile(value: "\(aids)", word: aids == 1 ? "hörapparat i bruk" : "hörapparater i bruk", id: "horsel-tile-aids")
             VaccinTile(value: "\(ears)", word: "öronbesvär", id: "horsel-tile-ears")
@@ -83,7 +83,7 @@ struct HorselScreen: View {
             .buttonStyle(MainButtonStyle(module: m)).keyboardShortcut("n", modifiers: .command).accessibilityIdentifier("horsel-new-test")
         let note = Button { sheet = .ear(existing: nil, person: store.personForNew) } label: {
             topLabel("Ny anteckning", "square.and.pencil").foregroundStyle(m.ink(scheme))
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("horsel-new-note")

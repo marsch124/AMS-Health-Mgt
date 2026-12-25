@@ -76,7 +76,7 @@ struct TandvardPageChartCard: View {
         let edit = Button { open(.tooth(person: person.id, fdi: fdi)) } label: {
             Text("Ändra tanden").font(.subheadline.weight(.semibold)).multilineTextAlignment(.center).foregroundStyle(m.ink(scheme))
                 .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity)
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("tandvard-tooth-edit")

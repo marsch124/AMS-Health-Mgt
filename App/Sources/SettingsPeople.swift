@@ -61,7 +61,7 @@ struct PersonEditor: View {
                 }
             }
         }
-        .formStyle(.grouped)
+        .groupedFormLook()
         .navigationTitle(isNew ? "Ny person" : person.name)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("person-cancel") }
@@ -122,7 +122,7 @@ struct EraseConfirmView: View {
                     }
                 }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .navigationTitle("Radera uppgifter")
             .toolbar {
                 if result == nil {

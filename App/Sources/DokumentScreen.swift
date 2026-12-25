@@ -107,7 +107,7 @@ struct DokumentScreen: View {
     }
 
     @ViewBuilder private func topRow(count: Int, todo: Int, unconfirmed: Int) -> some View {
-        let tiles = HStack(spacing: 8) {
+        let tiles = TileBand {
             VaccinTile(value: "\(count)", word: "dokument", id: "dokument-list")
             VaccinTile(value: "\(todo)", word: "att göra klart", tint: todo == 0 ? .primary : Look.missing(scheme), id: "dokument-tile-todo")
             VaccinTile(value: "\(unconfirmed)", word: "värden ej bekräftade", id: "dokument-tile-unconfirmed")

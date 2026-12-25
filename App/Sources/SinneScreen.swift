@@ -74,7 +74,7 @@ struct SinneScreen: View {
     // MARK: Tiles and the two buttons
 
     @ViewBuilder private func topRow(talks: Int, diary: Int, forms: Int) -> some View {
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(talks)", word: "samtal", id: "sinne-tile-talks")
             VaccinTile(value: "\(diary)", word: "i dagboken", id: "sinne-tile-diary")
             VaccinTile(value: "\(forms)", word: "formulärsvar", id: "sinne-tile-forms")
@@ -86,7 +86,7 @@ struct SinneScreen: View {
             .accessibilityIdentifier("sinne-add-diary")
         let talk = Button { sheet = .talk(existing: nil, person: store.personForNew) } label: {
             topLabel("Nytt samtal", "bubble.left.and.bubble.right").foregroundStyle(m.ink(scheme))
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("sinne-add-talk")

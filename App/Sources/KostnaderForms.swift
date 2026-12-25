@@ -142,7 +142,7 @@ struct PaymentForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(title)
+            .groupedFormLook().navigationTitle(title)
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)

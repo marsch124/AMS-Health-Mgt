@@ -63,7 +63,7 @@ struct ArligtBevisView: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle("Årligt bevis")
+            .groupedFormLook().navigationTitle("Årligt bevis")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

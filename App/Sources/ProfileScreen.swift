@@ -55,8 +55,8 @@ struct ProfileScreen: View {
                             medicinesLine(p, typedAt: medsAt)
                         }
                     }
-                    Button { showing = true } label: { Label("Visa på mottagningen", systemImage: "rectangle.on.rectangle") }
-                        .tint(module.ink(scheme)).frame(minHeight: 44).accessibilityIdentifier("profil-show")
+                    Button { showing = true } label: { Label("Visa på mottagningen", systemImage: "rectangle.on.rectangle").font(.footnote.weight(.semibold)).fontDesign(.rounded) }
+                        .buttonStyle(SmallButtonStyle(ink: module.ink(scheme))).frame(minHeight: 44).accessibilityIdentifier("profil-show")
                     SmallButton(word: "Exportera för vården", module: module, symbol: "cross.case") { vardFor = p }
                         .frame(minHeight: 44).accessibilityIdentifier("profile-vardexport")
                     Text("Överkänslighet kommer från delen Allergier och läkemedel från delen Läkemedel; dina gamla rader står kvar under.").font(.footnote).foregroundStyle(.secondary)
@@ -87,7 +87,7 @@ struct ProfileScreen: View {
         let age = p.born.isEmpty ? nil : Day.age(born: p.born, on: Day.today)
         let days = older == .distantPast ? nil : Day.days(from: Day.text(older), to: Day.today)
         let missing = (p.born.isEmpty ? 1 : 0) + (listed.isEmpty ? 1 : 0)
-        let tiles = HStack(spacing: 8) {
+        let tiles = TileBand {
             VaccinTile(value: age.map { "\($0)" } ?? "—", word: p.born.isEmpty ? "födelsedag saknas" : "år · född \(Day.shown(p.born))", id: "profil-tile-age")
             VaccinTile(value: days.map { "\(max(0, $0))" } ?? "—", word: "dagar sedan översyn", id: "profil-tile-days")
             VaccinTile(value: "\(missing)", word: "uppgifter saknas", tint: missing == 0 ? .primary : Look.missing(scheme), id: "profil-tile-missing")
@@ -186,7 +186,7 @@ struct ProfilEditView: View {
                     #endif
                 } footer: { Text("Personnumret visas bara på utskriften och skickas aldrig någonstans.").font(.footnote) }
             }
-            .formStyle(.grouped).navigationTitle("Ändra profil")
+            .groupedFormLook().navigationTitle("Ändra profil")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

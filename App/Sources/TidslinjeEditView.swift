@@ -109,7 +109,7 @@ struct TidslinjeEditView: View {
                     RichNoteRow("Vad hände?", text: $entry.text, module: Modules.module("tidslinje"), minLines: 4, id: "tidslinje-edit-text")
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt besök" : "Ändra besök")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt besök" : "Ändra besök")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

@@ -115,7 +115,7 @@ struct KroppsvardTreatmentForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny behandling" : "Ändra behandling")
+            .groupedFormLook().navigationTitle(isNew ? "Ny behandling" : "Ändra behandling")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
@@ -213,7 +213,7 @@ struct KroppsvardPainSheet: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Smärta" : "Ändra smärta")
+            .groupedFormLook().navigationTitle(isNew ? "Smärta" : "Ändra smärta")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

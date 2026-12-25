@@ -70,7 +70,7 @@ struct LifestyleFormView: View {
                     Text("Din egen skattning, inte den publicerade kostskalan. Den räknas inte in i poängen.")
                 }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .navigationTitle("Kvartalsformulär")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("form-cancel") }

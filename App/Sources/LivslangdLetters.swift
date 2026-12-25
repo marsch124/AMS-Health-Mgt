@@ -111,7 +111,7 @@ struct LivslangdLetterEditor: View {
                     }
                 }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .navigationTitle(isNew ? "Ny kallelse" : "Kallelse")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("letter-cancel") }

@@ -153,7 +153,7 @@ struct LakemedelDetailView: View {
                 PartLink(destination: url) {
                     Text("Sök på FASS").font(.footnote.weight(.semibold))
                         .padding(.horizontal, 10).padding(.vertical, 3)
-                        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(m.ink(scheme)))
+                        .secondLook(m.ink(scheme), radius: 8)
                         .contentShape(Rectangle())
                 }
                 .tint(m.ink(scheme)).frame(minHeight: 44).accessibilityIdentifier("lakemedel-fass")
@@ -204,7 +204,7 @@ struct LakemedelStopSheet: View {
                     TextField("Varför? (valfritt)", text: $why, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...4).accessibilityIdentifier("lakemedel-stop-why").macTypingRow("Varför? (valfritt)")
                 } footer: { Text(verbatim: LakemedelRules.title(medicine)).font(.footnote) }
             }
-            .formStyle(.grouped).navigationTitle("Sluta använda")
+            .groupedFormLook().navigationTitle("Sluta använda")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -245,7 +245,7 @@ struct LakemedelSkipSheet: View {
                     TextField("Varför? (valfritt)", text: $why, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...4).accessibilityIdentifier("lakemedel-skip-why").macTypingRow("Varför? (valfritt)")
                 } header: { Text(verbatim: "\(LakemedelRules.title(medicine)) · \(slot)") } footer: { Text("Det du skriver står bredvid raden och i listan över intag.").font(.footnote) }
             }
-            .formStyle(.grouped).navigationTitle("Varför?")
+            .groupedFormLook().navigationTitle("Varför?")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

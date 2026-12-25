@@ -30,6 +30,7 @@ struct WhatsNewView: View {
             }
         }
         .pictureScroll()
+        .pageGround()
         .navigationTitle("Nyheter")
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)

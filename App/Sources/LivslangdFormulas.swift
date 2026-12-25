@@ -183,7 +183,7 @@ struct LivslangdBioScreen: View {
                     Text("Ingen kurva visas förrän tre provtagningar finns.").font(.footnote).foregroundStyle(.secondary)
                 }
 
-                NavigationLink { LivslangdChecklistScreen() } label: {
+                NavigationLink { LivslangdChecklistScreen().partColoured("livslangd") } label: {
                     Label("Vad ett blodprov behöver innehålla", systemImage: "checklist").font(.subheadline)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }

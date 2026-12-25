@@ -11,14 +11,10 @@ extension Look {
 }
 
 extension View {
-    func vaccinCardLook() -> some View {
-        self.background(.background.secondary, in: RoundedRectangle(cornerRadius: Look.corner))
-            .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(Color.primary.opacity(0.10)))
-            .clipShape(RoundedRectangle(cornerRadius: Look.corner))
-    }
+    func vaccinCardLook() -> some View { lifted() }
 }
 
-/// A card with a heading in the part's colour.
+/// A card: a lifted surface whose head carries its own colour — a badge with the symbol, the title in that colour and a pale wash.
 struct VaccinCard<Content: View>: View {
     let module: Module
     let symbol: String
@@ -28,42 +24,63 @@ struct VaccinCard<Content: View>: View {
     @ViewBuilder var content: () -> Content
     @Environment(\.colorScheme) private var scheme
     var body: some View {
+        let hue = CardHue.of(symbol: symbol, module: module)
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 6) {
-                Group {
-                    if symbol.isEmpty { Text(verbatim: title).accessibilityIdentifier(titleID) } else { Label { Text(verbatim: title).accessibilityIdentifier(titleID) } icon: { Image(systemName: symbol) } }
-                }
-                .font(.subheadline.weight(.semibold)).foregroundStyle(module.ink(scheme))
-                .accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) {
+                if !symbol.isEmpty { IconBadge(symbol: symbol, colour: hue.fill) }
+                Text(verbatim: title).accessibilityIdentifier(titleID)
+                    .font(.subheadline.weight(.bold)).fontDesign(.rounded).foregroundStyle(hue.ink(scheme))
+                    .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 8)
                 if !trailing.isEmpty { Text(trailing).font(.footnote).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8) }
             }
-            .padding(.horizontal, 12).padding(.vertical, 8)
-            Divider()
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(hue.ink(scheme).opacity(scheme == .dark ? 0.13 : 0.08))
+            Rectangle().fill(hue.ink(scheme).opacity(0.22)).frame(height: 1)
             content()
         }
         .vaccinCardLook()
     }
 }
 
-/// A big number with its words right beside it.
+/// A big number with its words right beside it. In a page's head band it is white on the part's colour and the first
+/// one leads; a figure that asks for something (amber) stands on a white plate so it is seen at once.
 struct VaccinTile: View {
     let value: String
     let word: String
     var tint: Color = .primary
     let id: String
+    @Environment(\.inTileBand) private var inBand
+    @Environment(\.tileLead) private var lead
+    private var asks: Bool { tint != .primary }
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(value).font(.title2.weight(.semibold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6).foregroundStyle(tint).accessibilityIdentifier(id)
+        VStack(alignment: .leading, spacing: inBand ? 1 : 0) {
+            figure
             // A single long word ("överkänsligheter") must never break mid-word: it stays on one line and shrinks a little.
-            if word.contains(" ") { Text(word).font(.footnote).foregroundStyle(.secondary).lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true) }
-            else { Text(word).font(.footnote).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.7) }
+            if word.contains(" ") { Text(word).font(.footnote).foregroundStyle(wordStyle).lineLimit(2).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true) }
+            else { Text(word).font(.footnote).foregroundStyle(wordStyle).lineLimit(1).minimumScaleFactor(0.7) }
         }
-        .padding(.horizontal, 12).padding(.vertical, 6)
+        .padding(.horizontal, 12).padding(.vertical, inBand ? 8 : 6)
         .frame(maxWidth: .infinity, minHeight: 56, maxHeight: .infinity, alignment: .topLeading)
-        .vaccinCardLook()
+        .modifier(TileSurface(on: !inBand))
         .accessibilityElement(children: .combine)
     }
+    private var wordStyle: Color { inBand ? Color.white : Color.secondary }
+    @ViewBuilder private var figure: some View {
+        let text = Text(value).font(inBand && lead ? .title.weight(.bold) : .title2.weight(inBand ? .bold : .semibold)).fontDesign(.rounded)
+            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.6).contentTransition(.numericText())
+        if inBand && asks {
+            // The plate is white by day and by night, so the figure is always the day amber (the night amber is too pale on white).
+            text.foregroundStyle(Color(hex: Guide.missingDayHex)).padding(.horizontal, 8).background(Color.white, in: Capsule()).accessibilityIdentifier(id)
+        } else {
+            text.foregroundStyle(inBand ? Color.white : tint).accessibilityIdentifier(id)
+        }
+    }
+}
+
+private struct TileSurface: ViewModifier {
+    let on: Bool
+    func body(content: Content) -> some View { if on { content.lifted() } else { content } }
 }
 
 /// Side by side when wide, stacked when narrow.
@@ -150,12 +167,13 @@ struct MissingChip: View {
         Text(word).font(.footnote).lineLimit(1)
             .padding(.horizontal, 8).padding(.vertical, 1)
             .foregroundStyle(Look.missing(scheme))
-            .background(Look.missing(scheme).opacity(0.15), in: Capsule())
+            .background(Look.missing(scheme).opacity(0.16), in: Capsule())
+            .overlay(Capsule().strokeBorder(Look.missing(scheme).opacity(0.35)))
             .accessibilityIdentifier("chip-missing")
     }
 }
 
-/// A small outlined button in the part's colour ("Fyll i", "Ändra").
+/// A small button in the part's colour ("Fyll i", "Ändra"): the colour as a pale wash, deeper under the pointer and when pressed.
 struct SmallButton: View {
     let word: String
     let module: Module
@@ -166,12 +184,35 @@ struct SmallButton: View {
     var body: some View {
         Button(action: action) {
             Group { if let symbol { Label(word, systemImage: symbol) } else { Text(word) } }
-                .font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme))
-                .padding(.horizontal, 10).padding(.vertical, 3)
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
-                .contentShape(Rectangle())
+                .font(.footnote.weight(.semibold)).fontDesign(.rounded)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(SmallButtonStyle(ink: module.ink(scheme)))
+    }
+}
+
+struct SmallButtonStyle: ButtonStyle {
+    let ink: Color
+    @Environment(\.isEnabled) private var enabled
+    func makeBody(configuration: Configuration) -> some View {
+        SmallButtonFace(ink: ink, pressed: configuration.isPressed, label: configuration.label).opacity(enabled ? 1 : 0.45)
+    }
+}
+
+private struct SmallButtonFace<L: View>: View {
+    let ink: Color
+    let pressed: Bool
+    let label: L
+    @State private var hovering = false
+    var body: some View {
+        label
+            .foregroundStyle(ink)
+            .padding(.horizontal, 10).padding(.vertical, 4)
+            .background(ink.opacity(pressed ? 0.30 : hovering ? 0.22 : 0.13), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(ink.opacity(0.40)))
+            .contentShape(Rectangle())
+            .scaleEffect(pressed ? 0.97 : 1)
+            .animation(Look.quick, value: pressed).animation(Look.quick, value: hovering)
+            .onHover { hovering = $0 }
     }
 }
 
@@ -182,11 +223,11 @@ struct MoreButton: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 4) { Text(word); Image(systemName: open ? "chevron.up" : "chevron.down").font(.caption2) }
+            HStack(spacing: 4) { Text(word); Image(systemName: "chevron.down").font(.caption2).rotationEffect(.degrees(open ? 180 : 0)).animation(Look.quick, value: open) }
                 .font(.footnote).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 7).contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.plain).hoverWash()
     }
 }
 
@@ -231,7 +272,7 @@ struct PaperCount: View {
 struct CardLine<Content: View>: View {
     @ViewBuilder var content: () -> Content
     var body: some View {
-        VStack(spacing: 0) { content().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 6); Divider() }
+        VStack(spacing: 0) { content().frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 12).padding(.vertical, 6); Divider().padding(.leading, 12) }
     }
 }
 

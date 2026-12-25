@@ -59,7 +59,7 @@ struct VardExportView: View {
                     if !problem.isEmpty { Text(verbatim: problem).font(.footnote).accessibilityIdentifier("vardexport-problem") }
                 }
             }
-            .formStyle(.grouped).navigationTitle("Exportera för vården")
+            .groupedFormLook().navigationTitle("Exportera för vården")
             // The two buttons stay in sight under the list, however long it is.
             .safeAreaInset(edge: .bottom) {
                 HStack(spacing: 8) {

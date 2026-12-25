@@ -96,7 +96,7 @@ struct KontakterScreen: View {
     @ViewBuilder private func topRow(_ list: [Contact]) -> some View {
         let visits = list.reduce(0) { $0 + Visa.visitCount(of: $1, in: store.data) }
         let noPhone = list.filter { $0.phone.trimmingCharacters(in: .whitespaces).isEmpty }.count
-        let tiles = HStack(spacing: 8) {
+        let tiles = TileBand {
             VaccinTile(value: "\(list.count)", word: "kontakter", id: "kontakter-tile-count")
             VaccinTile(value: "\(visits)", word: "besök hos dem", id: "kontakter-tile-visits")
             VaccinTile(value: "\(noPhone)", word: "utan telefon", tint: noPhone == 0 ? .primary : Look.missing(scheme), id: "kontakter-tile-nophone")
@@ -230,7 +230,7 @@ struct KontaktEditView: View {
                     Section { Button("Ta bort kontakten", role: .destructive) { store.remove(contact.id, in: \.contacts, undoWord: "Kontakten"); dismiss() } }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Ny kontakt" : "Ändra kontakt")
+            .groupedFormLook().navigationTitle(isNew ? "Ny kontakt" : "Ändra kontakt")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

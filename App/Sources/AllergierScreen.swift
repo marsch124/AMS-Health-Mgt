@@ -78,7 +78,7 @@ struct AllergierScreen: View {
     // MARK: Tiles and the two buttons
 
     @ViewBuilder private func topRow(count: Int, onCard: Int, missing: Int) -> some View {
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(count)", word: "överkänsligheter", id: "allergier-tile-count")
             VaccinTile(value: "\(onCard)", word: "på nödkortet", id: "allergier-tile-card")
             // Amber means only "something is missing" — and only when something is.
@@ -99,7 +99,7 @@ struct AllergierScreen: View {
     /// Outlined twin of the main button: one person opens the card at once, two people get a menu.
     @ViewBuilder private var showCard: some View {
         let label = topLabel("Visa nödkortet", "cross.case").foregroundStyle(m.ink(scheme))
-            .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+            .secondLook(m.ink(scheme))
             .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         if store.showsBoth {
             Menu {

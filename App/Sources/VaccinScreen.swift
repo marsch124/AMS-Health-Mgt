@@ -67,7 +67,7 @@ struct VaccinScreen: View {
         let planned = mine.filter { !$0.given }.count
         let firstPlanned = mine.filter { !$0.given }.min { $0.day < $1.day }
         let nextLine = firstPlanned.map { "\(diseaseNames($0)) \(Day.shown($0.day))" } ?? ""
-        let tiles = HStack(spacing: 8) {
+        let tiles = TileBand {
             VaccinTile(value: "\(given)", word: given == 1 ? "dos tagen" : "doser tagna", tint: .primary, id: "vaccin-summary")
             VaccinTile(value: "\(planned)", word: planned == 0 ? "planerade" : (planned == 1 ? "planerad" : "planerade") + (nextLine.isEmpty ? "" : " · \(nextLine)"), tint: .primary, id: "vaccin-tile-planned")
             VaccinTile(value: "\(todo.count)", word: "att göra klart", tint: todo.isEmpty ? .primary : Look.missing(scheme), id: "vaccin-tile-todo")
@@ -321,7 +321,8 @@ struct VaccinScreen: View {
             } label: { Label("Visa kort", systemImage: "rectangle.on.rectangle") }
                 .frame(minHeight: 44).accessibilityIdentifier("vaccin-show-card")
         } else if let p = store.activePerson {
-            Button { cardOf = CardTarget(id: p.id) } label: { Label("Visa kort", systemImage: "rectangle.on.rectangle") }
+            Button { cardOf = CardTarget(id: p.id) } label: { Label("Visa kort", systemImage: "rectangle.on.rectangle").font(.footnote.weight(.semibold)).fontDesign(.rounded) }
+                .buttonStyle(SmallButtonStyle(ink: m.ink(scheme)))
                 .frame(minHeight: 44).accessibilityIdentifier("vaccin-show-card")
         }
     }

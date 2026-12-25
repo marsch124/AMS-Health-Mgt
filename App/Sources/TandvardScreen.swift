@@ -112,7 +112,7 @@ struct TandvardScreen: View {
 
     @ViewBuilder private func topRow(visits: Int, works: Int) -> some View {
         // Neutral colour: nothing here is missing and nothing is overdue.
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(visits)", word: "besök", id: "tandvard-tile-visits")
             VaccinTile(value: "\(works)", word: "åtgärder", id: "tandvard-tile-works")
             VaccinTile(value: Sv.text(TandvardRules.paidLastYear(store.data, person: filter)), word: "kr senaste 12 månaderna", id: "tandvard-tile-paid")

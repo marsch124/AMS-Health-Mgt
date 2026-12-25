@@ -212,7 +212,7 @@ struct ExportOpenView: View {
                 }
                 if !message.isEmpty { Section { Text(message).accessibilityIdentifier("open-message") } }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .navigationTitle("Öppna ett exportarkiv")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Klar") { dismiss() } } }
             .fileImporter(isPresented: $pickFile, allowedContentTypes: [.data]) { result in

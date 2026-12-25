@@ -1029,3 +1029,42 @@ The letter sizes against a real eye chart at 40 cm on a real iPhone and Mac, pri
 - The key is ⇧⌘? (1.5.5 said ⌘?). macOS keeps ⇧⌘? for its own "open the Help menu" and takes it before a menu item is asked, so on the Mac the key did nothing (the menu pick worked). `AllKeysKeyCatcher.swift` (on `MainView`) adds an `NSEvent` local key-down monitor that catches ⇧⌘? (character "?" or "/", Caps Lock ignored) ahead of the menus and posts `.showKeys` (same guard: not while Inställningar or the import tray is open). The menu item keeps `[.command, .shift]` (iPad keyboard, label).
 - AMS-Keys 1.1.0 (revision 9bbb982): cursor in the search field, Tab → Hjälp (no settings button), Retur = Klar, Esc closes. Swedish words unchanged (`.keysLabels(.swedish)`).
 - Test `AllKeysSvTests` now checks the ⇧⌘? line. Data format unchanged (13).
+
+## 1.6 The look: "the open record folder" (2026-12-25, build 36)
+Looks only. No screen holds anything new, nothing moved, no button, rule or stored field changed; data format stays 13.
+The whole look lives in `App/Sources/LookSystem.swift` (new), `Theme.swift`, `PagePieces.swift`, `MainView.swift`, `MacLayout.swift`.
+
+**The idea.** Every part is a coloured index tab. Open one and its page takes the tab's colour: a filled head band stands forward, the cards lie on tinted paper behind it, and each card carries its own colour badge. The app's own frame (first screen, Settings, lock) stands on the icon's midnight blue.
+
+**Scales.** Spacing 2 · 4 · 6 · 8 · 12 · 16 (`Look.s2 … s16`); page edge `Look.side` 12 (was 16); card inner edge 12. Corners: cards, bands and main buttons 14 continuous (`Look.corner`, was 12), controls 10 (`Look.control`), small buttons 8, chips capsules. Motion: `Look.quick` = snappy 0.18 s.
+
+**Type.** Apple's text styles and sizes, unchanged. Display = SF Rounded (`.fontDesign(.rounded)`) on band names, head-band figures, card titles, section headings, main, second and small buttons; text = SF Pro everywhere else. Head-band figures: first `.title` bold, the others `.title2` bold; card titles `.subheadline` bold; section headings (`PartHeading`) `.footnote` bold, written as they are (never capitals: a heading can hold a unit such as "µg/L" or a name), layout priority over the 1 pt rule after them.
+
+**Colour.**
+- Tinted neutrals (`Ground`): ground ECEFF7 day / 0D111E night; card FFFFFF / 191F31; inset DFE4F1 / 1E2539; hairline midnight 13 % / white 10 %. A part's page washes the ground with the part's colour (9 % day, 7 % night) — `PageGround`, set by `PartScreen`, `partColoured` and `groupedFormLook()` (every grouped form).
+- Frame: midnight 24356B (night words A9B9F5). Accent colour asset: 2B4BC4 day / 8FB0FF night (was plum 74296E / DBA0CC).
+- Parts keep their colours (`Modules.all`), unchanged.
+- Cards (`CardHue.of(symbol:module:)`): a symbol that belongs to a part takes that part's colour (table `partOf`); a fixed table gives the most used symbols a steady pick; any other symbol picks from the paint box of ten (blue 2563D9, green 2E8540, plum 8A2DA6 (never orange: too near the amber), violet 6D3FD6, sky 0A7EC2, lime 5F7F00, indigo 3F45B8, ochre 8A6400, brown 7A4E2B, slate 46607A; each with a light night sister) by a steady sum of its name. A card without a symbol takes its part's colour. Never red, coral, pink or teal; amber stays "something is missing"; red stays "Försenad". Card colours only tell cards apart. Small buttons, links and bars inside a card keep the part's colour.
+
+**Pieces.**
+- `TileBand` (all 18 pages with figure tiles; replaces `ArendeTileRow` / `HStack`): the three `VaccinTile`s on one band filled with the part's colour (`filled`: colour + `Sheen` + shadow of the same colour), 1 pt white dividers, the part's symbol at 10 % white in the lower right corner; stacks at the accessibility text sizes. A tile with an amber tint shows its figure on a white capsule. Profil (no part) uses midnight.
+- `VaccinCard`: `lifted()` surface (card colour, hairline, by day a shadow midnight 10 % radius 7 y 3 under the shape only); head row = `IconBadge` (24 pt square, white filled symbol, corner 29 %) + title in the card's colour + a wash of it (8 % day, 13 % night) + a 1 pt rule of it.
+- `MainButtonStyle`: `filled` in the part's colour; pressed = 6 % darker and 98 % size; pointer = 5 % brighter and 1 pt up; disabled = fill 45 %, words 85 %, no shadow.
+- `secondLook(ink)` (34 second buttons): wash 11 % + edge 55 % of the part's colour (was an outline only).
+- `SmallButton` / `SmallButtonStyle`: wash 13 % (pointer 22 %, pressed 30 % and 97 % size) + edge 40 %; disabled 45 %.
+- `MissingChip`: amber wash 16 % + amber edge 35 %.
+- `MoreButton`: the chevron turns (0.18 s) instead of being swapped; pointer wash.
+- `CardLine`: the hairline starts 12 pt in.
+- `PickLink` (Mac list beside a detail): picked = part colour wash 16 % + a 3 pt bar on the left; pointer wash on the others (was grey 8 %).
+- Bands (`Bands.band`): symbol on a darker plate (black 18 %, corner 8; 30 pt, small bands 26 pt), name rounded, figure at 90 %. Where the part opens beside the bands (Mac, iPad) the open band is full width with a shadow of its colour and `chevron.right.circle.fill`; the others stand 10 pt back. Pointer: 5 % brighter. A dragged band grows to 102 %. On the iPhone no band is "open" and none stands back.
+- Profil / Visa bands: card colour with a midnight edge; filled midnight with white words when open.
+- Idag (`TodayStrip`): a `lifted()` card with a 4 pt midnight bar on the left; "Idag" `.subheadline` bold rounded in midnight; each row starts with the part's `IconBadge` (26 pt).
+- `Notice` (and the expiry notice): inset colour, hairline, midnight symbol.
+- Toast: hairline + shadow.
+- Lock page: midnight edge to edge with the sheen, the lock on a dark plate (76 pt), white rounded title, `CoverButtonStyle` (white button, midnight words); the emergency-card buttons take their night colours.
+- Guide part cards, trend cards and the Tidslinje search field: `lifted()` (were grey boxes).
+- `arrives()`: a part's page fades in and rises 8 pt in 0.24 s when it opens; off with Reduce Motion and in test runs.
+
+**Not changed.** Every identifier used by the screen tests; every sign's meaning. How it works (pictures, "Tecken i appen") still shows the old look — paused for all apps until 31 Dec 2026; "Tecken i appen" then needs the line "kortens färger skiljer bara korten åt" and the part-colour line reworded ("bandet, huvudbandet och knapparna").
+
+**After the second review (same build).** Head-band figure that asks: always the day amber B25E00 on the white plate, also at night (the night amber F0A030 was 2.1:1 on white). Small words in the head band: plain white (were white 88 %). The open band: `Bands(beside:)` is told by `MainView` whether the part shows beside the bands (the iPad's side column reports a narrow width class), and with nothing picked the band of the page shown (Vaccin) is the open one. Pages pushed inside Livslängd (Blodvärden, a blood value, Hjärta, Kondition, a trend, Biologisk ålder, the blood-test checklist) carry `partColoured("livslangd")`, so they keep the part's colour and ground now that the app's accent is blue. No lift on hover (press and hover change brightness and size only). Lock page on iPhone and iPad: the system status bar is hidden while locked.

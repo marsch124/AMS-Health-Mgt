@@ -71,7 +71,7 @@ struct LakemedelScreen: View {
         let left = LakemedelRules.leftToday(store.data, person: filter, today: today)
         let soon = LakemedelRules.prescriptionsSoon(store.data, person: filter, today: today).count
         // Neutral colour: nothing here is "missing", so no amber, and nothing is overdue, so no red.
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(inUse.count)", word: "används nu", id: "lakemedel-tile-inuse")
             VaccinTile(value: "\(left)", word: "kvar att ta idag", id: "lakemedel-tile-left")
             VaccinTile(value: "\(soon)", word: "recept går ut snart", id: "lakemedel-tile-rx")
@@ -303,7 +303,7 @@ struct TickButton: View {
         Button(action: action) {
             Text(word).font(.footnote.weight(.semibold)).foregroundStyle(module.ink(scheme)).lineLimit(1).minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity, minHeight: 34)
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
+                .secondLook(module.ink(scheme), radius: 8)
                 .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)

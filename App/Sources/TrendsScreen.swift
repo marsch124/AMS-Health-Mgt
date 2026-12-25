@@ -31,7 +31,7 @@ struct TrendsScreen: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
-        .navigationDestination(for: TrendTarget.self) { TrendDetailView(card: $0.card, personID: $0.person) }
+        .navigationDestination(for: TrendTarget.self) { TrendDetailView(card: $0.card, personID: $0.person).partColoured("livslangd") }
         .sheet(isPresented: $adding) { EnheterMeasureForm(card: nil, editing: nil) }
         .task { hub.attach(store); hub.reload() }
     }
@@ -82,7 +82,7 @@ struct TrendCard: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Look.corner))
+        .lifted()
         .accessibilityIdentifier("trend-card-\(card.rawValue)")
     }
 

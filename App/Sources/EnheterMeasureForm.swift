@@ -95,7 +95,7 @@ struct EnheterMeasureForm: View {
                     } footer: { Text("Du kan ångra direkt efteråt.") }
                 }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .navigationTitle(editing == nil ? "Lägg till mätning" : "Ändra mätning")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

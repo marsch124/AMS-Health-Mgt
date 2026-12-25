@@ -145,7 +145,7 @@ struct ArendenCaseView: View {
                             }
                             .foregroundStyle(module.ink(scheme))
                             .padding(.horizontal, 10).padding(.vertical, 3).frame(maxWidth: .infinity, minHeight: 34)
-                            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(module.ink(scheme)))
+                            .secondLook(module.ink(scheme), radius: 8)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain).frame(minHeight: 44).accessibilityIdentifier("arenden-share")

@@ -51,12 +51,14 @@ struct LivslangdScreen: View {
         // Value links, not destination links: a screen pushed by a destination link could not push its own value links
         // (a blood value did nothing when tapped on the iPhone).
         .navigationDestination(for: LivslangdRoute.self) { route in
-            switch route {
-            case .blod: BlodScreen()
-            case .hjarta(let id): LivslangdHjartaScreen(personID: id)
-            case .kondition: TrendsScreen()
-            case .bio(let id): LivslangdBioScreen(personID: id)
-            }
+            Group {
+                switch route {
+                case .blod: BlodScreen()
+                case .hjarta(let id): LivslangdHjartaScreen(personID: id)
+                case .kondition: TrendsScreen()
+                case .bio(let id): LivslangdBioScreen(personID: id)
+                }
+            }.partColoured("livslangd")
         }
         .sheet(isPresented: $showForm) { LifestyleFormView() }
         .sheet(item: $editingLetter) { LivslangdLetterEditor(letter: $0) }
@@ -69,7 +71,7 @@ struct LivslangdScreen: View {
         let draws = people.reduce(0) { $0 + Poang.draws(store.data, person: $1.id).count }
         let due = people.filter { Poang.formDue(store.data, person: $0.id) }.count
         let open = store.data.of(store.data.letters, store.personFilter).filter { $0.doneDay.isEmpty }.count
-        let tiles = HStack(spacing: 8) {
+        let tiles = TileBand {
             VaccinTile(value: "\(draws)", word: draws == 1 ? "provtagning" : "provtagningar", id: "livslangd-tile-draws")
             VaccinTile(value: "\(due)", word: "formulär att göra", tint: due == 0 ? .primary : Look.missing(scheme), id: "livslangd-tile-forms")
             VaccinTile(value: "\(open)", word: open == 1 ? "kallelse öppen" : "kallelser öppna", id: "livslangd-tile-letters")

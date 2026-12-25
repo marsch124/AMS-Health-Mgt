@@ -105,7 +105,7 @@ struct KostnaderScreen: View {
 
     @ViewBuilder private func topRow(_ items: [CostItem], today: String) -> some View {
         let last12 = KostnaderRules.total(KostnaderRules.last12Months(items, today: today))
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: Sv.text(last12.rounded(), decimals: 0), word: "kr senaste 12 månaderna", id: "kostnader-tile-12m")
             VaccinTile(value: left(.vard, today: today), word: "kvar till frikort, vård", id: "kostnader-tile-vard")
             VaccinTile(value: left(.lakemedel, today: today), word: "kvar till frikort, läkemedel", id: "kostnader-tile-lakemedel")

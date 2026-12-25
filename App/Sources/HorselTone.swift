@@ -242,7 +242,7 @@ struct ToneCheckSheet: View {
         Button { run.hearNothing() } label: {
             Label("Jag hör inget", systemImage: "nosign").font(.headline).foregroundStyle(m.ink(scheme))
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme), radius: 10)
         }
         .buttonStyle(.plain).accessibilityIdentifier("horsel-tone-nothing")
     }

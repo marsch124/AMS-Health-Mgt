@@ -154,7 +154,7 @@ struct KvittoReview: View {
                 }
             }
         }
-        .formStyle(.grouped)
+        .groupedFormLook()
     }
 
     @ViewBuilder private func splitSection(_ it: Item) -> some View {
@@ -260,7 +260,7 @@ struct KvittoReview: View {
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .foregroundStyle(on ? Color.white : m.ink(scheme))
                 .background(on ? m.fill : Color.clear, in: RoundedRectangle(cornerRadius: Look.corner))
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).accessibilityIdentifier(id)
     }

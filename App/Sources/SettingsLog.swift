@@ -86,7 +86,7 @@ struct ChangeDetailView: View {
                 }
             }
         }
-        .formStyle(.grouped)
+        .groupedFormLook()
         .navigationTitle("Version")
         .alert("Lägga tillbaka den här versionen?", isPresented: $confirming) {
             Button("Lägg tillbaka") { putBack() }

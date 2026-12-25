@@ -238,7 +238,7 @@ struct WaitingView: View {
         .accessibilityIdentifier("waiting-view")
         .sheet(isPresented: $showCopies) {
             NavigationStack {
-                Form { SettingsBackupsSection() }.formStyle(.grouped).navigationTitle("Säkerhetskopior")
+                Form { SettingsBackupsSection() }.groupedFormLook().navigationTitle("Säkerhetskopior")
                     .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Klar") { showCopies = false } } }
             }
             #if os(macOS)
@@ -265,12 +265,14 @@ struct LockView: View {
         // Only from data already read; while the shared file is not read yet there is no button — never wait here.
         let cards = NodkortLayout.lockPeople(store.data, fileReady: store.fileState == .ready)
         ZStack {
-            Rectangle().fill(.background).ignoresSafeArea()
+            // The frame's midnight blue, edge to edge: the closed cover of the folder.
+            Look.midnight.overlay(Sheen()).ignoresSafeArea()
             VStack(spacing: 14) {
-                Image(systemName: Mark.locked.symbol).font(.system(size: 44)).foregroundStyle(Modules.module("livslangd").fill)
-                Text("AMS Health Mgt är låst").font(.headline)
+                Image(systemName: Mark.locked.symbol).font(.system(size: 34, weight: .semibold)).foregroundStyle(.white)
+                    .frame(width: 76, height: 76).background(Color.black.opacity(0.22), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                Text("AMS Health Mgt är låst").font(.title3.weight(.bold)).fontDesign(.rounded).foregroundStyle(.white)
                 Button { unlock() } label: { Label("Lås upp med \(LockGate.methodName)", systemImage: "lock.open.fill") }
-                    .buttonStyle(MainButtonStyle(module: Modules.module("livslangd")))
+                    .buttonStyle(CoverButtonStyle())
                     .frame(maxWidth: 300)
                     .accessibilityIdentifier("unlock")
                 if !cards.isEmpty {
@@ -280,10 +282,15 @@ struct LockView: View {
                             .frame(maxWidth: 300)
                             .accessibilityIdentifier("lock-card-\(p.id)")
                     }
-                    Text("Nödkortet kan läsas utan att låsa upp.").font(.footnote).foregroundStyle(.secondary)
+                    Text("Nödkortet kan läsas utan att låsa upp.").font(.footnote).foregroundStyle(.white.opacity(0.8))
                 }
             }.padding()
+            .environment(\.colorScheme, .dark)   // words and outlines take their light colours on the midnight cover
         }
+        #if os(iOS)
+        // By day the phone's own clock row is dark and would not be read on the midnight cover.
+        .statusBarHidden()
+        #endif
         .sheet(item: $cardFor) { NodkortView(personID: $0.id, locked: true).environmentObject(store) }
     }
 }

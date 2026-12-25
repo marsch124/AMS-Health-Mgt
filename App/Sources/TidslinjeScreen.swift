@@ -70,7 +70,7 @@ struct TidslinjeScreen: View {
 
     @ViewBuilder private func topRow(upcoming: Int) -> some View {
         let total = all.compactMap(\.cost).reduce(0, +)
-        let tiles = HStack(spacing: 8) {
+        let tiles = TileBand {
             VaccinTile(value: "\(all.count)", word: "besök", id: "tidslinje-tile-visits")
             VaccinTile(value: "\(upcoming)", word: "kommande", id: "tidslinje-tile-upcoming")
             VaccinTile(value: Sv.kronor(total), word: "totalt", id: "tidslinje-tile-cost")
@@ -103,7 +103,7 @@ struct TidslinjeScreen: View {
                 TextField("Sök i besök", text: $query).multilineTextAlignment(.leading).textFieldStyle(.plain).accessibilityIdentifier("tidslinje-search").autocorrectionDisabled()
                 if !query.isEmpty { Button { query = "" } label: { Label("Rensa sökning", systemImage: "xmark.circle.fill").labelStyle(.iconOnly) }.buttonStyle(.plain) }
             }
-            .padding(8).background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 8))
+            .padding(8).lifted(radius: Look.control)
             let existing = Visa.existingKinds(all)
             if existing.count > 1 {
                 ScrollView(.horizontal, showsIndicators: false) {

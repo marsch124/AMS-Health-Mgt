@@ -136,7 +136,7 @@ struct SinneNoteForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(title)
+            .groupedFormLook().navigationTitle(title)
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -252,7 +252,7 @@ struct SinneFormScoreForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt formulärsvar" : "Ändra formulärsvar")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt formulärsvar" : "Ändra formulärsvar")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -362,7 +362,7 @@ struct SinneTalkForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt samtal" : "Ändra samtal")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt samtal" : "Ändra samtal")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -454,7 +454,7 @@ struct SinnePrepView: View {
                     } header: { sinneHeader("Dagbok", "book.closed", m.ink(scheme)) }
                 }
             }
-            .formStyle(.grouped).navigationTitle("Inför samtalet")
+            .groupedFormLook().navigationTitle("Inför samtalet")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -508,7 +508,7 @@ struct SinneForCareView: View {
                 }
                 Section { } footer: { Text("Summorna står som på pappret. Appen bedömer dem inte.") }
             }
-            .formStyle(.grouped).navigationTitle("För vården")
+            .groupedFormLook().navigationTitle("För vården")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

@@ -93,7 +93,7 @@ struct ImportConfirmView: View {
                     }
                 }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .pictureScroll()
             .navigationTitle("Bekräfta värden")
             #if os(iOS)
@@ -222,7 +222,7 @@ struct ImportEditLine: View {
                     }
                 }
             }
-            .formStyle(.grouped)
+            .groupedFormLook()
             .navigationTitle("Ändra värde")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() } }

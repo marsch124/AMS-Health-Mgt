@@ -137,7 +137,7 @@ struct LakemedelForm: View {
                     }
                 }
             }
-            .formStyle(.grouped).navigationTitle(isNew ? "Nytt läkemedel" : "Ändra läkemedel")
+            .groupedFormLook().navigationTitle(isNew ? "Nytt läkemedel" : "Ändra läkemedel")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

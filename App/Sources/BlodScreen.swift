@@ -65,7 +65,7 @@ struct BlodScreen: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
-        .navigationDestination(for: BlodRoute.self) { BlodDetailView(valueID: $0.valueID) }
+        .navigationDestination(for: BlodRoute.self) { BlodDetailView(valueID: $0.valueID).partColoured("livslangd") }
         .safeAreaInset(edge: .bottom) {
             Button { adding = true } label: { Label("Lägg till värde", systemImage: "plus") }
                 .buttonStyle(MainButtonStyle(module: module))

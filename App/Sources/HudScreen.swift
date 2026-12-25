@@ -121,7 +121,7 @@ struct HudScreen: View {
     // MARK: Tiles and the two buttons
 
     @ViewBuilder private func topRow(marks: Int, flares: Int, burns: Int) -> some View {
-        let tiles = ArendeTileRow {
+        let tiles = TileBand {
             VaccinTile(value: "\(marks)", word: marks == 1 ? "märke följs" : "märken följs", id: "hud-tile-marks")
             VaccinTile(value: "\(flares)", word: "besvär pågår", id: "hud-tile-flares")
             VaccinTile(value: "\(burns)", word: "solbrännor i år", id: "hud-tile-burns")
@@ -131,7 +131,7 @@ struct HudScreen: View {
             .buttonStyle(MainButtonStyle(module: m)).keyboardShortcut("n", modifiers: .command).accessibilityIdentifier("hud-add-mark")
         let flare = Button { sheet = .flare(existing: nil, person: store.personForNew) } label: {
             topLabel("Nytt besvär", "waveform.path.ecg").foregroundStyle(m.ink(scheme))
-                .overlay(RoundedRectangle(cornerRadius: Look.corner).strokeBorder(m.ink(scheme)))
+                .secondLook(m.ink(scheme))
                 .contentShape(RoundedRectangle(cornerRadius: Look.corner))
         }
         .buttonStyle(.plain).accessibilityIdentifier("hud-add-flare")
