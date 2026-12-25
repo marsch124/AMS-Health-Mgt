@@ -1,7 +1,7 @@
 # Lane rules for 0.10 — Kostnader + läkarsammanfattningen (read after LANE-RULES.md, -05, -06, -07, -081, -09, which still hold in full)
 
 **Mac first** (the owner's pick): the Mac page and Mac sheets are what he looks at; the iPhone must work but gets no extras.
-Colour: `Modules.module("kostnader")` (6B5B4B day / D9CDBF night, "gråbrun"). No teal. Red = overdue only. Amber (`Look.missing`,
+Colour: `Modules.module("kostnader")` (5E4FB5 day / B9AEFA night, "blåviolett" since 1.6.1; before 6B5B4B / D9CDBF, "gråbrun"). No teal. Red = overdue only. Amber (`Look.missing`,
 `MissingChip`) = "something is missing" only. The main button is always full colour. Every edit sheet has Avbryt + Spara, Escape = Avbryt.
 
 ## What 0.10 is

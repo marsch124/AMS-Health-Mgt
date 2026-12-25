@@ -1,0 +1,5 @@
+AMS Health Mgt 1.6.1 for Mac - what to test (starkare färger på fyra delar, inget annat ändrat)
+1. Rulla längst ner bland banden till vänster. Är Dokument stålblått, Tidslinje nötbrunt, Kontakter lövgrönt och Kostnader blåviolett?
+2. Klicka på var och en av de fyra. Har huvudbandet och huvudknappen samma nya färg, och är den vita texten lätt att läsa?
+3. Byt till mörkt utseende. Är rubriker och små knappar på de fyra sidorna lätta att läsa?
+4. Är de andra delarnas färger som förut?

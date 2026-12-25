@@ -31,10 +31,10 @@ public enum Modules {
         Module(key: "somn", name: "Sömn", symbol: "moon.zzz.fill", dayHex: "8E1B3A", nightHex: "F29AB0", built: true, small: false),
         Module(key: "horsel", name: "Hörsel", symbol: "ear.fill", dayHex: "2F7A3E", nightHex: "9AD6A1", built: true, small: false),
         Module(key: "ogon", name: "Ögon", symbol: "eye.fill", dayHex: "6B7A00", nightHex: "DCE57A", built: true, small: false),
-        Module(key: "dokument", name: "Dokument", symbol: "doc.text.fill", dayHex: "596D80", nightHex: "D6DFEC", built: true, small: true),
-        Module(key: "tidslinje", name: "Tidslinje", symbol: "calendar.day.timeline.left", dayHex: "4C3110", nightHex: "DEC0B1", built: true, small: true),
-        Module(key: "kontakter", name: "Kontakter", symbol: "person.crop.rectangle.stack.fill", dayHex: "556930", nightHex: "C6CD89", built: true, small: true),
-        Module(key: "kostnader", name: "Kostnader", symbol: "swedishkronasign.circle.fill", dayHex: "6B5B4B", nightHex: "D9CDBF", built: true, small: true),
+        Module(key: "dokument", name: "Dokument", symbol: "doc.text.fill", dayHex: "37639C", nightHex: "B9D0EC", built: true, small: true),
+        Module(key: "tidslinje", name: "Tidslinje", symbol: "calendar.day.timeline.left", dayHex: "7A5237", nightHex: "E3C2A2", built: true, small: true),
+        Module(key: "kontakter", name: "Kontakter", symbol: "person.crop.rectangle.stack.fill", dayHex: "3A6C0F", nightHex: "B4E06E", built: true, small: true),
+        Module(key: "kostnader", name: "Kostnader", symbol: "swedishkronasign.circle.fill", dayHex: "5E4FB5", nightHex: "B9AEFA", built: true, small: true),
     ]
     public static func module(_ key: String) -> Module { all.first { $0.key == key } ?? all[0] }
     /// The order on the first screen: the person's own order first, then anything new at the end.

@@ -484,7 +484,7 @@ Wide Mac window (`MacColumns.sideBySide`, from 880 pt): the type cards and the e
 **Never done by the app.** A widget or anything on the iPhone's own lock screen (only Apple's Medical ID shows there; an app cannot write it); Claude reading allergy papers into the list; any check of an allergy against the medicines; FHIR export; advice about renewing a pen; a count of pens or any address on the card. Tests: data tests in `AllergiTests` (order and types, ended kept apart, pen dates and the Idag line, card order, empty words and no count, the Medical ID print follows the card only, the summary lists the list and keeps the old line, format six round trip and merge) and `GuideTests`; one screen test (`AllergierUITests`) finds `allergier-screen`, `allergier-add` and `allergier-card`, opens the add sheet and cancels.
 
 ### 4.26 Kostnader (0.10; `KostnaderScreen` + `KostnaderForms`; rules in `Kostnader.swift`, `KostnaderRules`; facts in `kostnader-facts.json`, sources in `Docs/research/facts-costs.md`)
-Colour: `Modules.module("kostnader")`, grey-brown (6B5B4B day / D9CDBF night). No teal. Red = "Försenad" only; amber = something missing only. The band is no longer pale ("kommer" is gone; all twelve parts are built). Every edit sheet has Avbryt + Spara, Escape = Avbryt. Mac first; the iPhone works but gets no extras.
+Colour: `Modules.module("kostnader")`, grey-brown (6B5B4B day / D9CDBF night; since 1.6.1 blue-violet 5E4FB5 / B9AEFA). No teal. Red = "Försenad" only; amber = something missing only. The band is no longer pale ("kommer" is gone; all twelve parts are built). Every edit sheet has Avbryt + Spara, Escape = Avbryt. Mac first; the iPhone works but gets no extras.
 
 **What is collected** (`KostnaderRules.items(_:person:today:)`, newest first, DONE costs only, never a planned visit): (1) visits with a cost (`TimelineEntry.cost`), (2) vaccine doses with a cost (`VaccineDose.cost`) — only when no vaccination visit the same day already carries a cost, so a dose is never counted twice, (3) the list `payments` (`Payment`: pharmacy purchases and other costs without a visit). Each becomes a `CostItem` with a category (`CostCategory.all`: vard, tandvard, kroppsvard, sinne, vaccin, lakemedel, annat), a source (visit / dose / payment) and a counter (`CeilingKind?`: `.vard`, `.lakemedel`, or none).
 
@@ -510,7 +510,7 @@ Colour: `Modules.module("kostnader")`, grey-brown (6B5B4B day / D9CDBF night). N
 
 **Sheets.** `PaymentForm(existing:personID:)`: Dag (calendar picker), Typ (Apotek / Annat), Belopp kr (decimal comma; Spara needs a day and an amount, `canSave`), Vad (as written), Apotek (as written), Läkemedel (pick from the person's list, optional, `medicineIDs`), "Räknas mot högkostnadsskyddet" (Enligt typ / Ja / Nej), Anteckning (rich note), papers. Title "Nytt apoteksköp" / "Ny kostnad" / "Ändra apoteksköp". An existing purchase has a red "Ta bort köpet" with an undo (tombstone through `Store`). A line leaving a list is "Ta bort", never "Radera".
 
-**Signs.** New `Mark.counts` "Räknas" (`checkmark.seal`): the cost counts toward a protection, as the app counts it. The colour grey-brown means Kostnader only; a figure is never red.
+**Signs.** New `Mark.counts` "Räknas" (`checkmark.seal`): the cost counts toward a protection, as the app counts it. The colour grey-brown (blue-violet since 1.6.1) means Kostnader only; a figure is never red.
 
 **Tests.** One data test per rule (counting by kind, the switch, periods, the ladder, no double count of a dose); one screen test `KostnaderUITests` (opens the page, opens and cancels the sheet). Picture keys `-show:kostnadPayment|kostnadPaymentEdit`.
 
@@ -1068,3 +1068,16 @@ The whole look lives in `App/Sources/LookSystem.swift` (new), `Theme.swift`, `Pa
 **Not changed.** Every identifier used by the screen tests; every sign's meaning. How it works (pictures, "Tecken i appen") still shows the old look — paused for all apps until 31 Dec 2026; "Tecken i appen" then needs the line "kortens färger skiljer bara korten åt" and the part-colour line reworded ("bandet, huvudbandet och knapparna").
 
 **After the second review (same build).** Head-band figure that asks: always the day amber B25E00 on the white plate, also at night (the night amber F0A030 was 2.1:1 on white). Small words in the head band: plain white (were white 88 %). The open band: `Bands(beside:)` is told by `MainView` whether the part shows beside the bands (the iPad's side column reports a narrow width class), and with nothing picked the band of the page shown (Vaccin) is the open one. Pages pushed inside Livslängd (Blodvärden, a blood value, Hjärta, Kondition, a trend, Biologisk ålder, the blood-test checklist) carry `partColoured("livslangd")`, so they keep the part's colour and ground now that the app's accent is blue. No lift on hover (press and hover change brightness and size only). Lock page on iPhone and iPad: the system status bar is hidden while locked. Trend chart lines (`TrendChart`): the part's colour first, then sky, ochre, indigo and brown from the paint box (before 1.6 one of them was pink; never the box's plum or violet, which sit too near Livslängd's own plum).
+
+## 1.6.1 Four stronger part colours (2026-12-25, build 37)
+
+His pick from one before/after picture. Only four lines of `Modules.swift` and the four colour words change; everything that reads a part's colour follows (band, head band, main and small buttons, page ground tint, cards about the part on other pages, "Tecken i appen").
+
+| Part | Before (day / night) | Now (day / night) | Word |
+|---|---|---|---|
+| Dokument | 596D80 / D6DFEC slate grey | 37639C / B9D0EC steel blue | stålblå |
+| Tidslinje (and Profil) | 4C3110 / DEC0B1 dark brown | 7A5237 / E3C2A2 nut brown | nötbrun |
+| Kontakter | 556930 / C6CD89 moss green | 3A6C0F / B4E06E leaf green | lövgrön |
+| Kostnader | 6B5B4B / D9CDBF grey-brown | 5E4FB5 / B9AEFA blue-violet | blåviolett |
+
+White on each day colour is at least 6:1, and each day colour as small heading text on its own tinted ground (ECEFF7 with 9 % of the colour) is at least 4.7:1. None is red, coral, pink, teal or the amber. After the second review, these values moved from the picture he approved: Tidslinje from chestnut 8A4B1C / E6BC8E to nut brown 7A5237 / E3C2A2 (the chestnut read like the amber "something is missing" on Profil, which shares the colour, and on the kind chips), Dokument 3E6CA8 → 37639C and Kontakter 467C10 → 3A6C0F (small headings on the tinted ground were under 4.5:1), Dokument at night A9CBF5 → B9D0EC (was nearly Hälsoärenden's night blue). Known and told: with 17 parts no strong colour is fully free — steel blue is a third blue (Hälsoärenden, Kost), blue-violet sits between Sinne and Läkemedel (on Kostnader the list card's violet and the pills card's violet stand beside it); name and symbol on every band tell them apart. How it works pictures still show the old colours (paused until 31 Dec 2026).

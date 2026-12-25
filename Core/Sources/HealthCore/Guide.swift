@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.6"
+    public static let appVersion = "1.6.1"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -322,7 +322,7 @@ public enum Guide {
     /// The Swedish word for each part's colour.
     static let colourWords: [String: String] = [
         "arenden": "blå", "vaccin": "grön", "kroppsvard": "orange", "lakemedel": "violett", "sinne": "indigo", "tandvard": "rosa",
-        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "skiffergrå", "tidslinje": "mörkbrun", "kontakter": "olivgrön", "kostnader": "gråbrun", "hud": "terrakotta", "kost": "himmelsblå", "somn": "vinröd", "horsel": "skogsgrön", "ogon": "olivgul",
+        "allergier": "senapsbrun", "livslangd": "plommon", "dokument": "stålblå", "tidslinje": "nötbrun", "kontakter": "lövgrön", "kostnader": "blåviolett", "hud": "terrakotta", "kost": "himmelsblå", "somn": "vinröd", "horsel": "skogsgrön", "ogon": "olivgul",
     ]
 
     /// The amber of the chip that says something is missing (Vaccin "Att göra klart"): the one meaning of this colour.
@@ -401,6 +401,20 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.6.1", date: "25 december 2026", intro: "Fyra delar har fått starkare färger. Inget annat har ändrats. Dataformatet är detsamma (13).", groups: [
+            ReleaseGroup("Ändrat: starkare färger på fyra delar", [
+                "Dokument: före skiffergrå, nu stålblå.",
+                "Tidslinje: före mörkbrun, nu nötbrun. Brunt utan orange ton, så att det inte liknar bärnstensfärgen för ”något saknas”. Profil har samma färg.",
+                "Kontakter: före olivgrön, nu lövgrön.",
+                "Kostnader: före gråbrun, nu blåviolett.",
+                "Färgen följer med överallt där delen syns: bandet på första skärmen, huvudbandet och knapparna på delens sida, och kort på andra sidor som handlar om delen.",
+                "Vit text på de nya färgerna går fortfarande bra att läsa, dag och natt.",
+            ]),
+            ReleaseGroup("Inte ändrat", [
+                "De andra tretton delarnas färger, rött för ”Försenad” och bärnsten för ”något saknas”.",
+                "Bilderna i Så fungerar det visar ännu de gamla färgerna. De tas om efter årsskiftet.",
+            ]),
+        ]),
         Release(version: "1.6", date: "25 december 2026", intro: "Hela appen har fått ett nytt utseende: den öppna pärmen. Inget innehåll, ingen knapp och ingen funktion har ändrats. Dataformatet är oförändrat, 13.", groups: [
             ReleaseGroup("Nytt utseende: varje del är en färgad flik", [
                 "Före: varje sida var vita rutor på vit botten. Delens färg fanns bara i rubriker och knappar, och de tre siffrorna överst stod i tre grå rutor.",
