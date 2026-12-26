@@ -411,7 +411,7 @@ public enum Guide {
             ]),
             ReleaseGroup("Nytt: appen säger till", [
                 "Formuläret för ett läkemedel med ”Påminn vid klockslaget” säger om påminnelser är avstängda på enheten. Är enheten inte tillfrågad än finns knappen ”Tillåt påminnelser”. Före: ingenting syntes.",
-                "Om en påminnelse inte kunde ändras säger appen det, och varför. Raden står kvar på Läkemedel och under Påminnelser i Inställningar tills det fungerar igen.",
+                "Om en påminnelse inte kunde ändras säger appen det, och varför. Raden står kvar under Påminnelser i Inställningar tills det fungerar igen. Gäller det läkemedel står den även på Läkemedel.",
             ]),
         ]),
         Release(version: "1.6.1", date: "25 december 2026", intro: "Fyra delar har fått starkare färger. Inget annat har ändrats. Dataformatet är detsamma (13).", groups: [
