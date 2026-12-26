@@ -1,0 +1,3 @@
+AMS Health Mgt 1.6.2 for Mac - what to test (säkrare påminnelser, inget annat ändrat)
+1. Öppna ett läkemedel med ”Påminn vid klockslaget”. Säger formuläret till om påminnelser är avstängda på den här datorn?
+2. Är dina läkemedel och tider som förut?

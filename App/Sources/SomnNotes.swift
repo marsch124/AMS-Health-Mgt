@@ -30,24 +30,26 @@ enum SomnNotes {
         return store.data.livePeople.first?.id
     }
 
-    /// Plan again (app start, switch changed). Removes the old note first, so a switch turned off leaves nothing behind.
+    /// Plan again (app start, switch changed). A switch turned off leaves nothing behind. The old note stays until the
+    /// nights are known, so an app closed while it asks Garmin loses nothing.
     @MainActor static func reschedule(_ store: Store) async {
         guard !store.isTestRun, !SomnNights.offline else { return }
-        await Task.detached { UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier]) }.value
-        guard isOn(store.defaults), store.device.summaryHere, !store.needsUpdate, let who = person(store) else { return }
-        let s = await SummaryNotifier.status()
-        guard s == .authorized || s == .provisional else { return }
+        guard AllNotices.mayPlan(store) else { return }
+        let none = { NoticeQueue.replace([], mine: { $0 == identifier }, known: [identifier], done: AllNotices.tell(store, identifier)) }
+        guard isOn(store.defaults), store.device.summaryHere, let who = person(store) else { none(); return }
         guard let fire = nextFire(after: Date()) else { return }
         let nights = await SomnNights.load(person: who)          // [] without a key: then there is nothing to say
+        guard isOn(store.defaults), store.device.summaryHere else { none(); return }     // switched off meanwhile
+        if nights.isEmpty, GarminKeys.isSaved(person: who) { return }                    // Garmin did not answer: the note planned before stays
         let sunday = Day.text(fire)
-        guard SleepRules.weekNote(nights, today: sunday) != nil else { return }   // enough nights: then the note only points to the page (no figures on the lock screen)
+        guard SleepRules.weekNote(nights, today: sunday) != nil else { none(); return }   // enough nights: then the note only points to the page (no figures on the lock screen)
         let content = UNMutableNotificationContent()
         content.title = "Veckans sömn"
         content.body = "Öppna Sömn för veckans siffror."
         content.sound = .default
         let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
-        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: identifier, content: content,
-                                                                                 trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)))
+        NoticeQueue.replace([UNNotificationRequest(identifier: identifier, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))],
+                            mine: { $0 == identifier }, known: [identifier], done: AllNotices.tell(store, identifier))
     }
 
     /// Called when the app opens (next to UVStart.begin).
@@ -68,8 +70,8 @@ struct SleepWeeklyNoteSwitch: View {
                 on = v
                 SomnNotes.set(v, store.defaults)
                 Task {
-                    if v, !store.isTestRun, await SummaryNotifier.status() == .notDetermined { _ = await SummaryNotifier.askPermission() }
-                    await SomnNotes.reschedule(store)
+                    if v, !store.isTestRun, await SummaryNotifier.status() == .notDetermined { _ = await SummaryNotifier.askPermission(); await AllNotices.reschedule(store) }
+                    else { await SomnNotes.reschedule(store) }
                 }
             }))
             .accessibilityIdentifier("somn-week-switch")

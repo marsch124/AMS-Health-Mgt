@@ -33,6 +33,7 @@ struct LakemedelScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 topRow(inUse)
+                if let problem = store.medicineReminderProblem { Text(problem).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("lakemedel-reminder-problem") }
                 if inUse.isEmpty && stopped.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Lägg till ditt första läkemedel").font(.headline)

@@ -1,0 +1,5 @@
+AMS Health Mgt 1.6.2 for iPhone - what to test (säkrare påminnelser, inget annat ändrat)
+1. Lägg in ett påhittat läkemedel med ett klockslag två minuter fram och ”Påminn vid klockslaget”. Stäng appen. Kommer påminnelsen?
+2. Gör om det med appen öppen. Visas påminnelsen även då?
+3. Slå av och på ”Visa på den här enheten” i Inställningar. Kommer nästa påminnelse ändå?
+4. Ta bort det påhittade läkemedlet. Kommer ingen påminnelse mer för det?

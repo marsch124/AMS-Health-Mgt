@@ -25,6 +25,19 @@ final class Store: ObservableObject {
     @Published private(set) var saveProblem: String?
     /// This device's own settings (who uses it, which person is shown, day or night). Never synced.
     @Published var device: DeviceSettings { didSet { if device != oldValue { device.save(to: defaults) } } }
+    /// Why reminders of a kind could not be changed the last time (kind → the system's words); a kind goes when it works again.
+    @Published var reminderProblems: [String: String] = [:]
+    /// The one line for the pages that have reminders; nil when all is well.
+    var reminderProblem: String? {
+        reminderLine(reminderProblems)
+    }
+    /// The same for the medicine pages: only what concerns the medicine reminders.
+    var medicineReminderProblem: String? {
+        reminderLine(reminderProblems.filter { $0.key == LakemedelRules.identifierPrefix || $0.key == "account" })
+    }
+    private func reminderLine(_ problems: [String: String]) -> String? {
+        problems.sorted { $0.key < $1.key }.first.map { "Den senaste ändringen av påminnelserna gick inte igenom: \($0.value) Appen försöker igen nästa gång den öppnas." }
+    }
     /// A newer version of the app saved the shared file. This older one does not write it.
     var needsUpdate: Bool { data.format > AppData.currentFormat }
 
@@ -102,6 +115,7 @@ final class Store: ObservableObject {
                     try? fm.moveItem(at: url, to: localDir.appendingPathComponent("Från ett annat iCloud-konto " + Store.stamp() + " " + url.lastPathComponent))
                 }
                 accountChanged = true
+                d.set(true, forKey: AllNotices.oldAccountKey)   // remembered at once, also when the app stops before it has cleared them
             } else {
                 for url in [localURL, localDir.appendingPathComponent(Store.fileName)] where url != dataURL {
                     if let raw = try? Data(contentsOf: url), let own = try? JSONDecoder.app.decode(AppData.self, from: raw) { data = AppData.merged(data, own) }

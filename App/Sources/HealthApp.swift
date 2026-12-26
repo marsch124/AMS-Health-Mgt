@@ -1,5 +1,6 @@
 import SwiftUI
 import HealthCore
+import UserNotifications
 
 @main
 struct HealthApp: App {
@@ -13,6 +14,7 @@ struct HealthApp: App {
         KeyProbe.runIfAsked()       // "-keyProbe:return|cmdreturn|escape -keyProbeFile:<file>": sends the real key to the open sheet
         #endif
         #endif
+        UNUserNotificationCenter.current().delegate = NoticesInFront.shared
     }
 
     var body: some Scene {
@@ -86,6 +88,7 @@ struct RootGate: View {
             case .active:
                 lock.cameBack(minutes: store.data.settings.lockMinutes)
                 store.syncNow()
+                AllNotices.leaveOldAccount(store)       // before anything is planned
                 Task { await SummaryNotifier.reschedule(store) }
                 Task { await LakemedelNotifier.reschedule(store); await KroppsvardNotifier.reschedule(store) }
                 UVStart.begin(store)

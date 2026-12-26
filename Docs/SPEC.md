@@ -1081,3 +1081,18 @@ His pick from one before/after picture. Only four lines of `Modules.swift` and t
 | Kostnader | 6B5B4B / D9CDBF grey-brown | 5E4FB5 / B9AEFA blue-violet | blåviolett |
 
 White on each day colour is at least 6:1, and each day colour as small heading text on its own tinted ground (ECEFF7 with 9 % of the colour) is at least 4.7:1. None is red, coral, pink, teal or the amber. After the second review, these values moved from the picture he approved: Tidslinje from chestnut 8A4B1C / E6BC8E to nut brown 7A5237 / E3C2A2 (the chestnut read like the amber "something is missing" on Profil, which shares the colour, and on the kind chips), Dokument 3E6CA8 → 37639C and Kontakter 467C10 → 3A6C0F (small headings on the tinted ground were under 4.5:1), Dokument at night A9CBF5 → B9D0EC (was nearly Hälsoärenden's night blue). Known and told: with 17 parts no strong colour is fully free — steel blue is a third blue (Hälsoärenden, Kost), blue-violet sits between Sinne and Läkemedel (on Kostnader the list card's violet and the pills card's violet stand beside it); name and symbol on every band tell them apart. How it works pictures still show the old colours (paused until 31 Dec 2026).
+
+## 1.6.2 Safer reminders (2026-12-26, build 38)
+
+Only the notification code changes; ids, times and lock-screen words are the same.
+
+- `NoticeQueue`: all kinds (`evening-summary`, `med-`, `ex-`, `uv-`, `somn-week-note`) change on one serial background queue. Only ids no longer wanted are removed, then the wanted ones are added (the same id replaces in place). Before: all of a kind removed, then awaits, then added.
+- `AllNotices.mayPlan`: nothing is touched while the data is unknown (no people here and the shared file not read, or saved by a newer version), except that "Visa på den här enheten" off always clears.
+- `AllNotices.reschedule`: every kind, after permission was given and when "Visa på den här enheten" changes.
+- `SomnNotes`: the old note stays while Garmin is asked, and when Garmin does not answer.
+- `NoticesInFront` (delegate, set in `HealthApp.init`): a reminder also shows while the app is open.
+- Medicine form, under "Påminn vid klockslaget": a line when this device is switched off for reminders or the system refuses them; the button "Tillåt påminnelser" (`lakemedel-form-allow`) when it was never asked.
+- A failed change: toast "Påminnelsen kunde inte ändras: <why>", and a line (per kind) under Påminnelser (`Store.reminderProblem`, every kind) and on Läkemedel and a medicine with a reminder (`Store.medicineReminderProblem`, medicine and account only) until that kind works again.
+- `AllNotices.leaveOldAccount`: after a real change of iCloud account every planned reminder is removed first, also before the new data is read; kept as a to-do (`noticesOfOldAccount`) until it has worked.
+- The medicine form, the exercise reminder and Påminnelser read the permission again on every return to the app.
+- Each change also asks iOS to stay awake until it is done (a background task from the moment it is queued), and keeps the planned ids on the device (`noticeQueue.planned`), so old ones can be removed even when the system does not say what waits. Every wait on the system ends after 10 seconds; when it is silent the wanted reminders are added before old ones are removed.

@@ -19,6 +19,9 @@ struct LakemedelForm: View {
     @State private var timePick = Calendar.current.date(bySettingHour: 8, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var routine = ""
     @State private var casesOpen = false
+    /// Whether the system lets this device remind.
+    @State private var status: UNAuthorizationStatus = .authorized
+    @Environment(\.scenePhase) private var phase
 
     private var isNew: Bool { existing == nil }
     private var hasClock: Bool { med.slots.contains { LakemedelRules.clockSlot($0) != nil } }
@@ -84,6 +87,7 @@ struct LakemedelForm: View {
                         }
                         if hasClock {
                             Toggle("Påminn vid klockslaget", isOn: $med.timeCritical).accessibilityIdentifier("lakemedel-form-remind")
+                            if med.timeCritical { remindProblem }
                         }
                     }
                 } header: { Text("När") } footer: {
@@ -146,6 +150,8 @@ struct LakemedelForm: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("lakemedel-form-save") }
             }
             .onAppear(perform: load)
+            .task { if !store.isTestRun { status = await SummaryNotifier.status() } }
+            .onChange(of: phase) { _, now in if now == .active, !store.isTestRun { Task { status = await SummaryNotifier.status() } } }     // back from the device's Settings
             .onChange(of: med.timeCritical) { _, on in if on { askPermissionOnce() } }
         }
         .tint(Modules.module("lakemedel").ink(scheme))
@@ -175,7 +181,21 @@ struct LakemedelForm: View {
     /// The footnote under the switch says what the reminder is; the first time it is switched on the system asks.
     private func askPermissionOnce() {
         guard !store.isTestRun else { return }
-        Task { if await SummaryNotifier.status() == .notDetermined { _ = await SummaryNotifier.askPermission() } }
+        Task {
+            if await SummaryNotifier.status() == .notDetermined { _ = await SummaryNotifier.askPermission(); await AllNotices.reschedule(store) }
+            status = await SummaryNotifier.status()
+        }
+    }
+
+    /// Why this device would stay silent, when it would.
+    @ViewBuilder private var remindProblem: some View {
+        if !store.device.summaryHere {
+            Text("Den här enheten visar inga påminnelser: ”Visa på den här enheten” är av i Inställningar.").font(.footnote).foregroundStyle(.secondary)
+        } else if status == .denied {
+            Text("Påminnelser är avstängda för appen i enhetens inställningar.").font(.footnote).foregroundStyle(.secondary)
+        } else if status == .notDetermined {
+            Button { askPermissionOnce() } label: { Label("Tillåt påminnelser", systemImage: "bell") }.accessibilityIdentifier("lakemedel-form-allow")
+        }
     }
 
     private func load() {

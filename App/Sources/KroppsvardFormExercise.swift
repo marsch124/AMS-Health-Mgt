@@ -212,6 +212,7 @@ struct KroppsvardReminderSheet: View {
     @State private var on = false
     @State private var time = Date()
     @State private var status: UNAuthorizationStatus = .authorized
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         NavigationStack {
@@ -230,7 +231,7 @@ struct KroppsvardReminderSheet: View {
                 if on && status == .notDetermined {
                     Section {
                         Text("Appen behöver din tillåtelse för att visa påminnelsen. Den säger inget om vad det gäller.").font(.footnote)
-                        Button { Task { _ = await SummaryNotifier.askPermission(); status = await SummaryNotifier.status() } } label: { Label("Tillåt påminnelser", systemImage: "bell") }
+                        Button { Task { _ = await SummaryNotifier.askPermission(); status = await SummaryNotifier.status(); await AllNotices.reschedule(store) } } label: { Label("Tillåt påminnelser", systemImage: "bell") }
                             .accessibilityIdentifier("kroppsvard-reminder-allow")
                     }
                 } else if on && status == .denied {
@@ -247,6 +248,7 @@ struct KroppsvardReminderSheet: View {
             }
             .onAppear(perform: load)
             .task { if !store.isTestRun { status = await SummaryNotifier.status() } }
+            .onChange(of: phase) { _, now in if now == .active, !store.isTestRun { Task { status = await SummaryNotifier.status() } } }     // back from the device's Settings
         }
         .tint(m.ink(scheme))
         .macSheetFrame(minWidth: 460, minHeight: 320)

@@ -172,25 +172,20 @@ enum UVNotifier {
     private static func replan(from forecast: [UVDay], store: Store) async {
         guard !store.isTestRun else { return }
         let prefix = UVRules.identifierPrefix
-        await Task.detached {
-            let center = UNUserNotificationCenter.current()
-            let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
-            center.removePendingNotificationRequests(withIdentifiers: old)
-        }.value
-        guard store.device.uvMorning, store.device.summaryHere, !store.needsUpdate else { return }
-        let s = await SummaryNotifier.status()
-        guard s == .authorized || s == .provisional else { return }
-        let center = UNUserNotificationCenter.current()
+        let on = store.device.uvMorning && store.device.summaryHere
+        guard !on || !store.needsUpdate else { return }
+        var wanted: [UNNotificationRequest] = []
         let cal = Calendar.current
-        for d in UVRules.strongDays(forecast) {
+        for d in on ? UVRules.strongDays(forecast) : [] {
             guard let day = Day.date(d.day) else { continue }
             var parts = cal.dateComponents([.year, .month, .day], from: day); parts.hour = 8; parts.minute = 0
             guard let fire = cal.date(from: parts), fire > Date() else { continue }
             let content = UNMutableNotificationContent()
             content.title = UVRules.morningText(d)
             content.sound = .default
-            try? await center.add(UNNotificationRequest(identifier: prefix + d.day, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)))
+            wanted.append(UNNotificationRequest(identifier: prefix + d.day, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)))
         }
+        NoticeQueue.replace(wanted, mine: { $0.hasPrefix(prefix) }, done: AllNotices.tell(store, prefix))
     }
 }
 

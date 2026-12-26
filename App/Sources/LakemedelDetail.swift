@@ -45,6 +45,7 @@ struct LakemedelDetailView: View {
                     if !med.paperIDs.isEmpty { PaperCount(paperIDs: med.paperIDs, word: "Original") }
                 }
             }
+            if med.timeCritical, let problem = store.medicineReminderProblem { Text(problem).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("lakemedel-detail-reminder-problem") }
             actions(med)
             fieldsCard(med)
             intakeCard(med)

@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.6.1"
+    public static let appVersion = "1.6.2"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -401,6 +401,19 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.6.2", date: "26 december 2026", intro: "Säkrare påminnelser. Inget annat har ändrats. Dataformatet är detsamma (13).", groups: [
+            ReleaseGroup("Rättat: påminnelser går inte förlorade", [
+                "Före: appen tog bort alla påminnelser och lade sedan in dem igen. Stängdes appen just då kunde en påminnelse försvinna tills appen öppnades nästa gång. Nu: varje påminnelse byts ut på sin plats, och bara de som inte längre gäller tas bort.",
+                "Före: om iCloud inte hade svarat och enheten inte hade något eget sparat togs påminnelserna bort. Nu: de ligger kvar tills appen har läst uppgifterna.",
+                "Före: en påminnelse som kom medan appen var öppen visades inte. Nu: den visas även då.",
+                "Före: när du tillät påminnelser, eller slog på ”Visa på den här enheten”, lades bara kvällens sammanfattning in genast. Nu: alla sorter läggs in genast, även läkemedel och övningar.",
+                "Före: veckonotisen om sömn togs bort om Garmin inte svarade. Nu: den ligger kvar.",
+            ]),
+            ReleaseGroup("Nytt: appen säger till", [
+                "Formuläret för ett läkemedel med ”Påminn vid klockslaget” säger om påminnelser är avstängda på enheten. Är enheten inte tillfrågad än finns knappen ”Tillåt påminnelser”. Före: ingenting syntes.",
+                "Om en påminnelse inte kunde ändras säger appen det, och varför. Raden står kvar på Läkemedel och under Påminnelser i Inställningar tills det fungerar igen.",
+            ]),
+        ]),
         Release(version: "1.6.1", date: "25 december 2026", intro: "Fyra delar har fått starkare färger. Inget annat har ändrats. Dataformatet är detsamma (13).", groups: [
             ReleaseGroup("Ändrat: starkare färger på fyra delar", [
                 "Dokument: före skiffergrå, nu stålblå.",
