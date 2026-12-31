@@ -54,7 +54,7 @@ struct DoseForm: View {
                 }
                 Section {
                     HStack {
-                        TextField("Dag: 2026-11-30, 2019-06 eller 2019", text: $day).multilineTextAlignment(.leading).macBoxed()
+                        TextField("Dag: 2026-11-30, 2019-06 eller 2019", text: $day, prompt: Text(verbatim: "Dag: 2026-11-30, 2019-06 eller 2019")).multilineTextAlignment(.leading).macBoxed()
                             .accessibilityIdentifier("dose-day")
                             #if os(iOS)
                             .keyboardType(.numbersAndPunctuation)

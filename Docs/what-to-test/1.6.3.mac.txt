@@ -1,0 +1,5 @@
+AMS Health Mgt 1.6.3 for Mac - what to test (en Garmin-nyckel för tre appar)
+1. Inställningar › Enheter: tryck ”Använd nyckeln från AMS Triathlon Training” under ditt namn (en gång, på en enhet).
+2. Tryck ”Testa”: Garmin tar emot nyckeln.
+3. Syns varje tom ruta att skriva i, dag och natt? Prova Inställningar och ett nytt besök.
+4. Är allt annat som förut?

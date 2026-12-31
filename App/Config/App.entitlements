@@ -32,5 +32,10 @@
 	<true/>
 	<key>com.apple.security.print</key>
 	<true/>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.schabbauer.AMSHealthMgt</string>
+		<string>$(AppIdentifierPrefix)com.schabbauer.AMSWorkoutSync</string>
+	</array>
 </dict>
 </plist>

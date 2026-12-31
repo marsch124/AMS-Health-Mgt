@@ -20,7 +20,7 @@ Rules live in `Core` (`HealthCore`, no SwiftUI, tested with `swift test --packag
 | Device series | `Serier/` | Small files per person and measure (`SeriesFolder`), never inside health.json; merged per day, newest write wins. Also the chosen source per measure. |
 | What left the device | `Skickat/<device> <yyyy-MM>.jsonl` | One line per sending to Claude: which paper, pages, bytes, masked count, model, tokens, kronor, device. Never the content (`SentLine`). |
 | Original papers | The papers folder (`PapersFolder`): a folder the person picks once per device (security-scoped bookmark in UserDefaults), one subfolder per person, plain files named like `Erik Testsson/2026-11-30 Labbsvar a1b2.pdf` | Until a folder is chosen: `Original/` in the app's folder. Papers open in Files without the app. |
-| Keys | Keychain of the device (`Keychain`): the Claude key (service `com.schabbauer.AMSHealthMgt.claude`), one Garmin key per person | Never in iCloud, never in a file. |
+| Keys | Keychain of the device (`Keychain`): the Claude key (service `com.schabbauer.AMSHealthMgt.claude`), one Garmin key per person | Never in iCloud, never in a file. Exception since 1.6.3: a person may use the Garmin key of AMS Triathlon Training, which lives in iCloud Keychain. |
 | Device settings | UserDefaults (`DeviceSettings`): who uses this device, which person is shown, appearance, whether the evening summary shows here, reading switch | Never synced. |
 
 ### 2.1 Safe saving (`Store`, checked by `Tools/store-drill.sh`)
@@ -1096,3 +1096,12 @@ Only the notification code changes; ids, times and lock-screen words are the sam
 - `AllNotices.leaveOldAccount`: after a real change of iCloud account every planned reminder is removed first, also before the new data is read; kept as a to-do (`noticesOfOldAccount`) until it has worked.
 - The medicine form, the exercise reminder and Påminnelser read the permission again on every return to the app.
 - Each change also asks iOS to stay awake until it is done (a background task from the moment it is queued), and keeps the planned ids on the device (`noticeQueue.planned`), so old ones can be removed even when the system does not say what waits. Every wait on the system ends after 10 seconds; when it is silent the wanted reminders are added before old ones are removed.
+
+## 1.6.3 One Garmin key for three apps (2026-12-31, build 39)
+
+- `GarminKeys` may read the iCloud Keychain item of AMS Triathlon Training (service `com.schabbauer.AMSWorkoutSync.garmin`, account `personal-key`, group `D24ENP83QQ.com.schabbauer.AMSWorkoutSync`; `keychain-access-groups` in both entitlements files, the own group first). This app never changes or removes that item. AMS Try It uses the same item.
+- One person uses it: the item `triathlon-key-person` (service `com.schabbauer.AMSHealthMgt.garmin`, synced) holds the person's id, or "none" after "Ta bort nyckeln". Nobody is taken over by itself; an id that no longer exists counts as nobody.
+- Reading: the shared key for that person, else the key typed on this device. The other person is not touched.
+- Settings › Enheter: the button "Använd nyckeln från AMS Triathlon Training" (`garmin-shared-<id>`) when that key exists and nobody uses it, also beside a key typed here; it asks whose key it is, and the typed one is then dropped. After every choice, save or removal the person's Garmin pass and remembered nights are forgotten. With it: "Garmin: Nyckeln från AMS Triathlon Training"; "Ta bort nyckeln" asks and only stops using it.
+- "Is a key saved?" is remembered 60 seconds and asked again when the app comes to the front (before: until the app closed), because a key may arrive from another device.
+- Every typed field has a visible frame when empty, on every device (`TypingRow`, `macTypingRow`, `macBoxed`). Before: the five key and passphrase fields had none on the Mac, and no field had one on the iPhone. The Garmin field has the prompt "Klistra in nyckeln här".

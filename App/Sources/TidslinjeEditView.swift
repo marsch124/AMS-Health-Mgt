@@ -79,7 +79,7 @@ struct TidslinjeEditView: View {
                     }
                 }
                 Section("Vem") {
-                    TextField("Läkare eller mottagning", text: Binding(get: { entry.contact }, set: { entry.contact = $0; entry.directoryID = "" })).multilineTextAlignment(.leading).macBoxed()
+                    TextField("Läkare eller mottagning", text: Binding(get: { entry.contact }, set: { entry.contact = $0; entry.directoryID = "" })).multilineTextAlignment(.leading).macTypingRow("Läkare eller mottagning")
                         .accessibilityIdentifier("tidslinje-edit-contact")
                     ForEach(suggestions) { c in
                         Button { entry.contact = c.name; entry.directoryID = c.id } label: {

@@ -115,7 +115,7 @@ struct EraseConfirmView: View {
                         Text("Raderingen kan inte ångras. En kopia med namnet ”Före radering” sparas inte — den skulle behålla uppgifterna.").font(.footnote)
                     }
                     Section("Skriv namnet för att bekräfta") {
-                        TextField(person.name, text: $typed).multilineTextAlignment(.leading).macBoxed().accessibilityIdentifier("erase-name")
+                        TextField(person.name, text: $typed, prompt: Text(verbatim: person.name)).multilineTextAlignment(.leading).macBoxed().accessibilityIdentifier("erase-name")
                         Button { run() } label: { Text(working ? "Raderar…" : "Radera \(person.name)s uppgifter") }
                             .buttonStyle(MainButtonStyle(module: Modules.module("kontakter")))
                             .disabled(!nameMatches || working || counts == nil).accessibilityIdentifier("erase-go")

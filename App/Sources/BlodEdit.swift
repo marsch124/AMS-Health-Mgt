@@ -43,7 +43,7 @@ struct BlodEditView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Test, som det står på svaret (P-LDL-kolesterol)", text: $analysis).multilineTextAlignment(.leading).macBoxed().focused($analysisFocus).frame(minHeight: 44)
+                    TextField("Test, som det står på svaret (P-LDL-kolesterol)", text: $analysis, prompt: Text(verbatim: "Test, som det står på svaret (P-LDL-kolesterol)")).multilineTextAlignment(.leading).macBoxed().focused($analysisFocus).frame(minHeight: 44)
                         .accessibilityIdentifier("blod-field-analysis")
                     ForEach(suggestions, id: \.self) { s in
                         Button { analysis = s } label: { Label(s, systemImage: "text.badge.plus") }.frame(minHeight: 44).accessibilityIdentifier("blod-suggest-\(s)")

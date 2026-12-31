@@ -85,8 +85,8 @@ struct SettingsExportSection: View {
         Section {
             Text("En krypterad fil med allt: uppgifterna, ändringsloggen, mätserierna, listan över vad som lämnat enheten och originalpappren. Lösenfrasen skriver du två gånger; utan den går filen aldrig att öppna, inte ens för oss.").font(.footnote).foregroundStyle(.secondary)
             Text("Exporten byggs i enhetens minne och tar ungefär dubbelt så mycket minne som originalpappren tillsammans. Är de många hundra MB, gör exporten på Macen.").font(.footnote).foregroundStyle(.secondary)
-            SecureField("Lösenfras (minst \(Export.minimumLength) tecken)", text: $pass).accessibilityIdentifier("export-pass")
-            SecureField("Lösenfras igen", text: $again).accessibilityIdentifier("export-again")
+            SecureField("Lösenfras (minst \(Export.minimumLength) tecken)", text: $pass).accessibilityIdentifier("export-pass").macTypingRow("Lösenfras (minst \(Export.minimumLength) tecken)")
+            SecureField("Lösenfras igen", text: $again).accessibilityIdentifier("export-again").macTypingRow("Lösenfras igen")
             if let problem { Text(problem).font(.footnote) }
             Button { make() } label: { Text(working ? "Krypterar…" : "Skapa krypterad export") }
                 .buttonStyle(MainButtonStyle(module: Modules.module("lakemedel")))
@@ -204,7 +204,7 @@ struct ExportOpenView: View {
             Form {
                 Section {
                     Button { pickFile = true } label: { Label(sealed == nil ? "Välj exportfilen" : fileName, systemImage: "doc") }.accessibilityIdentifier("open-file")
-                    SecureField("Lösenfras", text: $pass).accessibilityIdentifier("open-pass")
+                    SecureField("Lösenfras", text: $pass).accessibilityIdentifier("open-pass").macTypingRow("Lösenfras")
                     Button { pickFolder = true } label: { Text(working ? "Öppnar…" : "Öppna och spara i en mapp…") }
                         .buttonStyle(MainButtonStyle(module: Modules.module("lakemedel")))
                         .disabled(sealed == nil || pass.isEmpty || working).accessibilityIdentifier("open-go")

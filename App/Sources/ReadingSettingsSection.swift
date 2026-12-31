@@ -24,7 +24,7 @@ struct ReadingSettingsSection: View {
                     }.buttonStyle(.borderless).frame(minHeight: 44)
                     if !testAnswer.isEmpty { Text(testAnswer).font(.footnote) }
                 } else {
-                    SecureField("Nyckel från platform.claude.com", text: $newKey).textContentType(.password).accessibilityIdentifier("reading-key-field")
+                    SecureField("Nyckel från platform.claude.com", text: $newKey).textContentType(.password).accessibilityIdentifier("reading-key-field").macTypingRow("Nyckel från platform.claude.com")
                     Button("Spara nyckeln") {
                         ReadingClient.key = newKey; newKey = ""; engine.keyChanged(); test()
                     }.disabled(newKey.trimmingCharacters(in: .whitespaces).isEmpty).frame(minHeight: 44)

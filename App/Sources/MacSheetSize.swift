@@ -14,7 +14,7 @@ extension View {
 
 /// The owner's words (0.7.1): "we can't write from right to left." In a grouped form on the Mac, typed text sits against
 /// the right edge. On the Mac every typed field therefore stands in a visible box after its label, and the typing starts
-/// at the box's left edge. The iPhone keeps Apple's own row unchanged.
+/// at the box's left edge. Since 1.6.3 the iPhone has the same box: an empty row with only a name did not show where to type.
 struct TypingRow<Field: View>: View {
     let label: String
     @ViewBuilder let field: () -> Field
@@ -26,21 +26,21 @@ struct TypingRow<Field: View>: View {
             field().macBoxed()
         }
         #else
-        LabeledContent(label) { field() }
+        LabeledContent(label) { field().macBoxed() }
         #endif
     }
 }
 
 extension View {
-    /// The Mac's box around a typed field (see `TypingRow`); nothing on the iPhone.
+    /// The box around a typed field (see `TypingRow`), on every device since 1.6.3.
     @ViewBuilder func macBoxed() -> some View {
         #if os(macOS)
-        self.labelsHidden().textFieldStyle(.roundedBorder).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
+        self.labelsHidden().textFieldStyle(.seen).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
         #else
-        self
+        self.textFieldStyle(.seen)
         #endif
     }
-    /// A bare `TextField("Rubrik", …)` row: on the Mac the label in front and the box after it; nothing changes on the iPhone.
+    /// A bare `TextField("Rubrik", …)` row: on the Mac the label in front and the box after it; on the iPhone the box with its own words in it.
     @ViewBuilder func macTypingRow(_ label: String) -> some View {
         #if os(macOS)
         HStack(alignment: .firstTextBaseline, spacing: 12) {
@@ -48,7 +48,7 @@ extension View {
             self.macBoxed()
         }
         #else
-        self
+        self.macBoxed()
         #endif
     }
 }

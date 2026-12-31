@@ -226,9 +226,8 @@ struct SinneFormScoreForm: View {
                             TextField("", text: $totalText).multilineTextAlignment(.trailing).frame(width: 56)
                                 #if os(iOS)
                                 .keyboardType(.numberPad)
-                                #else
-                                .textFieldStyle(.roundedBorder)
                                 #endif
+                                .textFieldStyle(.seen)
                                 .accessibilityIdentifier("sinne-score-total")
                             Stepper("Summa", value: Binding(get: { typedTotal ?? 0 }, set: { totalText = String($0) }), in: 0...(known?.maxTotal ?? 999)).labelsHidden()
                             if let k = known { Text(verbatim: "av \(k.maxTotal)").foregroundStyle(.secondary).monospacedDigit().fixedSize() }

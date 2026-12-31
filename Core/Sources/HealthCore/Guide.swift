@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.6.2"
+    public static let appVersion = "1.6.3"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -401,6 +401,18 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.6.3", date: "31 december 2026", intro: "En Garmin-nyckel räcker för tre appar. Inget annat har ändrats. Dataformatet är detsamma (13).", groups: [
+            ReleaseGroup("Nytt: nyckeln från AMS Triathlon Training", [
+                "Under Inställningar › Enheter finns knappen ”Använd nyckeln från AMS Triathlon Training”, när en nyckel finns där. Välj den en gång, för en av er; det gäller sedan på alla enheter.",
+                "En ny nyckel i AMS Triathlon Training eller AMS Try It följer med hit av sig själv. Före: nyckeln skrevs in i den här appen på varje enhet.",
+                "Appen frågar först vems nyckel det är, så att ingen får den andras värden.",
+                "”Ta bort nyckeln” slutar bara använda den här; den finns kvar i de andra apparna.",
+            ]),
+            ReleaseGroup("Rättat: varje ruta att skriva i syns", [
+                "Mac: rutorna för nycklar och lösenfraser hade ingen ram och syntes inte när de var tomma. Nu har de en ram, och Garmin-rutan säger ”Klistra in nyckeln här”.",
+                "iPhone: många rader visade bara ett namn, till exempel Styrka eller Dos, men inte var man skriver. Nu har varje ruta en ram.",
+            ]),
+        ]),
         Release(version: "1.6.2", date: "26 december 2026", intro: "Säkrare påminnelser. Inget annat har ändrats. Dataformatet är detsamma (13).", groups: [
             ReleaseGroup("Rättat: påminnelser går inte förlorade", [
                 "Före: appen tog bort alla påminnelser och lade sedan in dem igen. Stängdes appen just då kunde en påminnelse försvinna tills appen öppnades nästa gång. Nu: varje påminnelse byts ut på sin plats, och bara de som inte längre gäller tas bort.",

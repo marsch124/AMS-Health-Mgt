@@ -3,8 +3,9 @@ import Security
 import HealthCore
 
 // Garmin's free, read-only Personal API, as another app of the owner reads it: the key is turned into an access token that
-// lasts about a day (kept in memory only) and a few GET calls fetch the daily values. One key PER PERSON, in the Keychain of
-// this device (typed again on each device; it is never synced, never written to a file, never printed or logged).
+// lasts about a day (kept in memory only) and a few GET calls fetch the daily values. One key PER PERSON: typed
+// here it stays in the Keychain of this device; or the person uses the key AMS Triathlon Training keeps in iCloud Keychain (1.6.3).
+// Never written to a file, never printed or logged.
 // Nothing here returns the key; an error says what went wrong in plain words and never what was sent.
 
 enum GarminFailure: Error, Equatable {
@@ -19,8 +20,8 @@ enum GarminFailure: Error, Equatable {
     }
 }
 
-/// The key of one person, in this device's Keychain (after the first unlock, never in a backup or on a new phone,
-/// never synced) — the same rules as the reader key.
+/// The key of one person. Typed here: in this device's Keychain (after the first unlock, never in a backup or on a new phone,
+/// never synced). Or Triathlon's key, see below.
 enum GarminKeys {
     private static let service = "com.schabbauer.AMSHealthMgt.garmin"
     private static func match(_ person: String) -> [String: Any] {
@@ -31,14 +32,50 @@ enum GarminKeys {
         #endif
         return q
     }
-    /// "Is a key saved?" is asked on every redraw of the pages that show device values, so the answer is remembered here and the
-    /// Keychain is asked once per person; saving and removing a key (the only ways it changes on this device) keep it right.
+    /// "Is a key saved?" is asked on every redraw of the pages that show device values, so the answer is remembered for a while and
+    /// the Keychain is asked rarely. Not for ever: the shared key, and who uses it, may arrive from another device or app.
     private static let lock = NSLock()
-    private static var known: [String: Bool] = [:]
-    private static func remember(_ saved: Bool?, _ person: String) { lock.lock(); known[person] = saved; lock.unlock() }
+    private static var known: [String: (saved: Bool, at: Date)] = [:]
+    /// Goes up with every save and remove.
+    private static var round = 0
+    private static func remember(_ saved: Bool?, _ person: String) { lock.lock(); known[person] = saved.map { ($0, Date()) }; round += 1; lock.unlock() }
+
+    // MARK: The key of AMS Triathlon Training (1.6.3)
+
+    /// Triathlon's own iCloud Keychain item (allowed by `keychain-access-groups`). Only read here, never changed or removed.
+    private static let shared: [String: Any] =
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.schabbauer.AMSWorkoutSync.garmin", kSecAttrAccount as String: "personal-key",
+         kSecAttrAccessGroup as String: "D24ENP83QQ.com.schabbauer.AMSWorkoutSync", kSecAttrSynchronizable as String: true, kSecUseDataProtectionKeychain as String: true]
+    /// Which person uses it: the person's id, or "none" after "Ta bort nyckeln". Travels with iCloud Keychain, so it is chosen once.
+    private static let who: [String: Any] =
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: "triathlon-key-person",
+         kSecAttrSynchronizable as String: true, kSecUseDataProtectionKeychain as String: true]
+
+    /// Does this person use Triathlon's key, and is it there?
+    static func usesShared(_ person: String) -> Bool { copy(who) == person && there(shared) }
+    /// It can be offered: the key is there and none of the people here uses it (an erased person does not count).
+    static func sharedIsFree(people: [String]) -> Bool {
+        guard there(shared) else { return false }
+        guard let chosen = copy(who) else { return true }
+        return !people.contains(chosen)
+    }
+    /// Asked again here: the other person may have taken it since the page was drawn.
+    static func useShared(person: String, people: [String]) -> Bool {
+        guard sharedIsFree(people: people), choose(person) else { return false }
+        SecItemDelete(match(person) as CFDictionary)
+        remember(nil, person)
+        return true
+    }
+    private static func choose(_ value: String) -> Bool {
+        let v: [String: Any] = [kSecValueData as String: Data(value.utf8), kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
+        if SecItemUpdate(who as CFDictionary, v as CFDictionary) == errSecSuccess { return true }
+        return SecItemAdd(who.merging(v) { $1 } as CFDictionary, nil) == errSecSuccess
+    }
+
+    // MARK: Save, read, remove
 
     @discardableResult static func save(_ key: String, person: String) -> Bool {
-        remove(person: person)
+        SecItemDelete(match(person) as CFDictionary)
         var item = match(person)
         item[kSecValueData as String] = Data(key.trimmingCharacters(in: .whitespacesAndNewlines).utf8)
         item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
@@ -47,24 +84,44 @@ enum GarminKeys {
         return ok
     }
     static func read(person: String) -> String? {
-        var q = match(person)
+        if copy(who) == person, let key = copy(shared) {
+            SecItemDelete(match(person) as CFDictionary)   // a copy typed on this device earlier is not needed any more
+            return key
+        }
+        return copy(match(person))
+    }
+    /// The key typed here goes; Triathlon's key stays where it is, this person just stops using it.
+    static func remove(person: String) {
+        if copy(who) == person { _ = choose("none") }
+        SecItemDelete(match(person) as CFDictionary)
+        remember(nil, person)
+    }
+    /// Only a clear yes or no is remembered: "the Keychain cannot be read right now" is asked again next time.
+    static func isSaved(person: String) -> Bool {
+        lock.lock(); let have = known[person]; let began = round; lock.unlock()
+        if let have, abs(have.at.timeIntervalSinceNow) < 60 { return have.saved }
+        let status = look(match(person))
+        let saved = status == errSecSuccess || usesShared(person)
+        guard saved || status == errSecItemNotFound else { return false }
+        lock.lock(); if round == began { known[person] = (saved, Date()) }; lock.unlock()   // not when a key was saved or removed meanwhile
+        return saved
+    }
+    /// The next question looks for itself (coming back to the app: a key may have arrived).
+    static func lookAgain() { lock.lock(); known = [:]; round += 1; lock.unlock() }
+
+    private static func there(_ item: [String: Any]) -> Bool { look(item) == errSecSuccess }
+    private static func look(_ item: [String: Any]) -> OSStatus {
+        var q = item
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
+        return SecItemCopyMatching(q as CFDictionary, nil)
+    }
+    private static func copy(_ item: [String: Any]) -> String? {
+        var q = item
         q[kSecReturnData as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitOne
         var out: CFTypeRef?
         guard SecItemCopyMatching(q as CFDictionary, &out) == errSecSuccess, let d = out as? Data, let t = String(data: d, encoding: .utf8), !t.isEmpty else { return nil }
         return t
-    }
-    static func remove(person: String) { SecItemDelete(match(person) as CFDictionary); remember(false, person) }
-    /// Asks only whether the item is there (the key itself is not fetched). Only a clear yes or no is remembered:
-    /// "the Keychain cannot be read right now" is asked again next time.
-    static func isSaved(person: String) -> Bool {
-        lock.lock(); let have = known[person]; lock.unlock()
-        if let have { return have }
-        var q = match(person)
-        q[kSecMatchLimit as String] = kSecMatchLimitOne
-        let status = SecItemCopyMatching(q as CFDictionary, nil)
-        if status == errSecSuccess || status == errSecItemNotFound { remember(status == errSecSuccess, person) }
-        return status == errSecSuccess
     }
 }
 
@@ -89,6 +146,11 @@ actor GarminClient {
 
     // MARK: Token
 
+    /// Goes up with every `forget`: a pass asked for before it is not kept.
+    private var round: [String: Int] = [:]
+    /// After a key was chosen, saved or removed: the old pass could belong to someone else.
+    func forget(person: String) { round[person, default: 0] += 1; tokens[person] = nil; minting[person]?.cancel(); minting[person] = nil }
+
     /// Asks Garmin for an access token with the saved key; throws when it will not give one. Used by "Testa".
     func check(person: String) async throws {
         tokens[person] = nil
@@ -100,6 +162,7 @@ actor GarminClient {
         guard let url = URL(string: Self.base + Self.tokenPath) else { throw GarminFailure.other }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
+        let began = round[person, default: 0]
         // No Accept header on purpose: Garmin answers 406 when asked for JSON here.
         request.setValue("ApiKey " + key, forHTTPHeaderField: "Authorization")
         let (data, status) = try await send(request)
@@ -111,7 +174,7 @@ actor GarminClient {
            let inner = (obj["access_token"] ?? obj["accessToken"] ?? obj["token"]) as? String { text = inner }
         guard !text.isEmpty else { throw GarminFailure.other }
         let made = (text, Self.expiry(of: text) ?? Date().addingTimeInterval(24 * 3600))
-        tokens[person] = made
+        if began == round[person, default: 0] { tokens[person] = made }
         return made
     }
 

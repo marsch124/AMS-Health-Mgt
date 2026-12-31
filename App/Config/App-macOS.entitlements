@@ -8,6 +8,11 @@
 	<array><string>iCloud.com.schabbauer.AMSHealthMgt</string></array>
 	<key>com.apple.developer.icloud-services</key>
 	<array><string>CloudDocuments</string></array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.schabbauer.AMSHealthMgt</string>
+		<string>$(AppIdentifierPrefix)com.schabbauer.AMSWorkoutSync</string>
+	</array>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
 	<key>com.apple.security.files.user-selected.read-write</key>
