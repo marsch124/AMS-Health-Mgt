@@ -34,6 +34,8 @@ struct KvittoReview: View {
     @State private var index = 0
     @State private var who = ""
     @State private var highlight: String?
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var started = false
 
     private var current: Binding<Item>? { items.indices.contains(index) ? $items[index] : nil }
@@ -66,8 +68,8 @@ struct KvittoReview: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kvitto-review-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button(saveWord, action: saveAll).saveKey().disabled(!canSave).accessibilityIdentifier("kvitto-review-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("kvitto-review-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button(saveWord, action: saveAll).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("kvitto-review-save") }
             }
         }
         .tint(m.ink(scheme))
@@ -140,7 +142,7 @@ struct KvittoReview: View {
                 } footer: { Text(KvittoRules.countsFooter(kind: p.kind, counts: p.counts)) }
                 if p.kind == "apotek" {
                     Section {
-                        KvittoLinesEditor(lines: item.payment.lines, original: reading.lines, spots: p.spots, highlight: $highlight, medicines: medicines, idPrefix: "kvitto-review")
+                        KvittoLinesEditor(lines: item.payment.lines, original: reading.lines, spots: p.spots, highlight: $highlight, medicines: medicines, idPrefix: "kvitto-review", module: m, listOpen: $listOpen)
                     } header: { PartHeading(text: "Rader", module: m) } footer: {
                         Text(rowsFooter(p))
                     }

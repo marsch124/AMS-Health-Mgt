@@ -6,7 +6,7 @@ import Foundation
 
 public enum Guide {
     /// The version the app shows and the newest release below must carry (a test checks it).
-    public static let appVersion = "1.6.3"
+    public static let appVersion = "1.6.4"
     public static let date = "3 december 2026"
 
     // MARK: - How it works
@@ -401,6 +401,26 @@ public enum Guide {
 
     /// Newest first.
     public static let releases: [Release] = [
+        Release(version: "1.6.4", date: "1 januari 2027", intro: "Sök i varje lång lista. Inget annat har ändrats. Dataformatet är detsamma (13).", groups: [
+            ReleaseGroup("Nytt: sök där du väljer ur en lång lista", [
+                "Före: långa listor öppnades som en meny, och du fick bläddra. Nu: listan har en sökruta överst, och du kan börja skriva direkt. Stora och små bokstäver, prickar och accenter spelar ingen roll.",
+                "Under namnet står det som skiljer två lika namn åt, till exempel vem besöket var hos eller läkemedlets styrka. Sökningen hittar det också.",
+                "På Mac: piltangenterna och Enter väljer, Escape stänger bara listan.",
+            ]),
+            ReleaseGroup("Listorna som fick sökning", [
+                "Besök: ”Ställd vid besök” i ett ärende, ”Gavs vid” för en övning och ”Vid besök” i Tandvård.",
+                "Koppla ett besök: före stod alla besök under varandra. Nu står de kvar där, med en sökruta överst på samma sida. ”Avbryt” står bredvid sökrutan.",
+                "Ärenden: ”Ärende” i en ny fråga, och ”Hör till ärende” för ett besök, ett läkemedel och en ordination.",
+                "Läkemedel: i en kostnad, på raderna i ett kvitto, i ”Det jag provat” (Sömn) och i ”Det du använde” (Hud).",
+                "Vaccin: ”Förslag” på produkt och ”Skyddar mot”, för en dos och för flera doser. Skriv till exempel TBE för att hitta rätt produkt.",
+                "”Sort” för ett besök, ”Ställe” när du skriver in smärta, ”Listad på” i Profil och ”Sort” i Ändringsloggen.",
+                "Tidigare behandlare och tidigare kontakt: knappen bredvid namnet i Kroppsvård och Sinne.",
+            ]),
+            ReleaseGroup("Rättat", [
+                "Ett läkemedel, ett ärende eller en kontakt som du valt men som inte längre finns visades som en tom rad. Nu säger raden att det inte finns längre, och inget ändras förrän du väljer något annat.",
+                "Ett tryck på kanten av en ruta börjar också skriva i den.",
+            ]),
+        ]),
         Release(version: "1.6.3", date: "31 december 2026", intro: "En Garmin-nyckel räcker för tre appar. Inget annat har ändrats. Dataformatet är detsamma (13).", groups: [
             ReleaseGroup("Nytt: nyckeln från AMS Triathlon Training", [
                 "Under Inställningar › Enheter finns knappen ”Använd nyckeln från AMS Triathlon Training”, när en nyckel finns där. Välj den en gång, för en av er; det gäller sedan på alla enheter.",

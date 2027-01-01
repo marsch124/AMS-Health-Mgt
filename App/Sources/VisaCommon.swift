@@ -60,14 +60,16 @@ struct VisaListHeading: View {
 /// The cancel / save pair every editing sheet carries (Escape cancels on the Mac).
 struct VisaEditToolbar: ToolbarContent {
     let canSave: Bool
+    /// A list with a search is open over the page: Escape and ⌘Return belong to it.
+    var waiting = false
     let cancel: () -> Void
     let save: () -> Void
     var body: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
-            Button("Avbryt", action: cancel).keyboardShortcut(.cancelAction).accessibilityIdentifier("visa-cancel")
+            Button("Avbryt", action: cancel).keyboardShortcut(.cancelAction).disabled(waiting).accessibilityIdentifier("visa-cancel")
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button("Spara", action: save).disabled(!canSave).saveKey().accessibilityIdentifier("visa-save")
+            Button("Spara", action: save).disabled(!canSave || waiting).saveKey().accessibilityIdentifier("visa-save")
         }
     }
 }

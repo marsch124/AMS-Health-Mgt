@@ -12,6 +12,9 @@ struct TidslinjeEditView: View {
     @StateObject private var fill = ReceiptFill()
     @State private var receiptCost: String?
     @State private var offer: String?
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
+    @State private var secondOpen = false
     @Environment(\.colorScheme) private var scheme
     /// The person's cases (and any case the visit already points to), to pick from.
     private var ownCases: [Condition] {
@@ -45,9 +48,8 @@ struct TidslinjeEditView: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Sort", selection: $entry.kind) {
-                        ForEach(VisitKind.all) { k in Label(k.word, systemImage: k.symbol).tag(k.key) }
-                    }.accessibilityIdentifier("tidslinje-edit-kind")
+                    SearchPickButton(title: "Sort", items: PickLists.keeping(entry.kind, PickLists.visitKinds), chosen: [entry.kind], tint: module.ink(scheme), words: .swedish,
+                                     key: "tidslinje-edit-kind", isOpen: $listOpen) { entry.kind = $0 }
                     TextField("Rubrik", text: $entry.title).multilineTextAlignment(.leading).accessibilityIdentifier("tidslinje-edit-title").macTypingRow("Rubrik")
                     HStack {
                         TextField("Dag (ÅÅÅÅ-MM-DD)", text: $entry.day).multilineTextAlignment(.leading).accessibilityIdentifier("tidslinje-edit-day").autocorrectionDisabled().macTypingRow("Dag (ÅÅÅÅ-MM-DD)")
@@ -60,21 +62,10 @@ struct TidslinjeEditView: View {
                     }
                 }
                 if !ownCases.isEmpty {
-                    Section("Hör till ärende") {
-                        ForEach(ownCases) { c in
-                            Button {
-                                if entry.conditionIDs.contains(c.id) { entry.conditionIDs.removeAll { $0 == c.id } } else { entry.conditionIDs.append(c.id) }
-                            } label: {
-                                HStack {
-                                    Image(systemName: entry.conditionIDs.contains(c.id) ? Mark.selected.symbol : "square").foregroundStyle(module.ink(scheme))
-                                    Text(c.name).foregroundStyle(.primary)
-                                    Spacer(minLength: 0)
-                                }
-                                .frame(minHeight: 44).contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(entry.conditionIDs.contains(c.id) ? .isSelected : [])
-                            .accessibilityIdentifier("tidslinje-edit-case-\(c.id)")
+                    Section {
+                        SearchPickButton(title: "Hör till ärende", items: PickLists.cases(ownCases), chosen: Set(entry.conditionIDs), several: true, tint: module.ink(scheme), words: .swedish,
+                                         key: "tidslinje-edit-case", isOpen: $secondOpen) { id in
+                            if entry.conditionIDs.contains(id) { entry.conditionIDs.removeAll { $0 == id } } else { entry.conditionIDs.append(id) }
                         }
                     }
                 }
@@ -113,7 +104,7 @@ struct TidslinjeEditView: View {
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar { VisaEditToolbar(canSave: canSave, cancel: { dismiss() }, save: save) }
+            .toolbar { VisaEditToolbar(canSave: canSave, waiting: listOpen || secondOpen, cancel: { dismiss() }, save: save) }
             .onAppear {
                 fill.onRead = { r in
                     guard let t = r.total, t > 0 else { return }

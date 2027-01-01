@@ -325,6 +325,8 @@ struct DietForm: View {
     @State private var toPartial = ""
     @State private var rules = ""
     @State private var caseID = ""
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var note = ""
 
     private var isNew: Bool { existing == nil }
@@ -357,10 +359,8 @@ struct DietForm: View {
                 } footer: { Text("Med läkarens eller dietistens ord, så som du fick det.") }
                 if !cases.isEmpty {
                     Section {
-                        Picker("Hör till ärende", selection: $caseID) {
-                            Text("Inget").tag("")
-                            ForEach(cases) { Text($0.name).tag($0.id) }
-                        }.accessibilityIdentifier("kost-dietform-case")
+                        SearchPickButton(title: "Hör till ärende", items: PickLists.keeping(caseID, [PickLists.none("Inget")] + PickLists.cases(cases), word: "Ärendet finns inte längre"), chosen: [caseID],
+                                         tint: kostModule.ink(scheme), words: .swedish, key: "kost-dietform-case", isOpen: $listOpen) { caseID = $0 }
                     }
                 }
                 Section { RichNoteRow("Anteckning", text: $note, module: kostModule, minLines: 2, id: "kost-dietform-note") }
@@ -379,8 +379,8 @@ struct DietForm: View {
             .scrollDismissesKeyboard(.interactively)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kost-dietform-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("kost-dietform-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("kost-dietform-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("kost-dietform-save") }
             }
             .onAppear(perform: load)
         }

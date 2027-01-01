@@ -55,6 +55,7 @@ struct ArendeDayField: View {
 private struct SheetShell<Content: View>: View {
     let title: String
     let canSave: Bool
+    var waiting = false
     let cancel: () -> Void
     let save: () -> Void
     @ViewBuilder var content: () -> Content
@@ -67,7 +68,7 @@ private struct SheetShell<Content: View>: View {
                 #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
                 #endif
-                .toolbar { VisaEditToolbar(canSave: canSave, cancel: cancel, save: save) }
+                .toolbar { VisaEditToolbar(canSave: canSave, waiting: waiting, cancel: cancel, save: save) }
         }
         .macSheetFrame(minWidth: 460, minHeight: 380)
     }
@@ -165,16 +166,19 @@ struct ArendeStepForm: View {
 struct ArendeQuestionForm: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     let conditions: [Condition]
     @State private var text = ""
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var pickedID = ""
     private var target: Condition? { conditions.first { $0.id == pickedID } ?? conditions.first }
     var body: some View {
-        SheetShell(title: "Ny fråga", canSave: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && target != nil, cancel: { dismiss() }, save: save) {
+        SheetShell(title: "Ny fråga", canSave: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && target != nil, waiting: listOpen, cancel: { dismiss() }, save: save) {
             Section {
                 TextField("Fråga till nästa besök", text: $text, axis: .vertical).multilineTextAlignment(.leading).lineLimit(1...6).accessibilityIdentifier("arenden-question-text").macTypingRow("Fråga till nästa besök")
                 if conditions.count > 1 {
-                    Picker("Ärende", selection: Binding(get: { target?.id ?? "" }, set: { pickedID = $0 })) { ForEach(conditions) { Text($0.name).tag($0.id) } }
+                    SearchPickButton(title: "Ärende", items: PickLists.cases(conditions), chosen: [target?.id ?? ""], tint: Modules.module("arenden").ink(scheme), words: .swedish, key: "arenden-question-case", isOpen: $listOpen) { pickedID = $0 }
                 }
             }
         }
@@ -193,18 +197,19 @@ struct ArendeAnswerForm: View {
     @Environment(\.dismiss) private var dismiss
     let note: CaseNote
     let visits: [TimelineEntry]
+    @Environment(\.colorScheme) private var scheme
     @State private var answer = ""
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var visitID = ""
     var body: some View {
-        SheetShell(title: "Vad svarade läkaren?", canSave: true, cancel: { dismiss() }, save: save) {
+        SheetShell(title: "Vad svarade läkaren?", canSave: true, waiting: listOpen, cancel: { dismiss() }, save: save) {
             Section { Text(note.text).font(.body) }
             Section {
                 RichNoteRow("Svar, kan lämnas tomt", text: $answer, module: Modules.module("arenden"), minLines: 3, id: "arenden-answer-text")
                 if !visits.isEmpty {
-                    Picker("Ställd vid besök", selection: $visitID) {
-                        Text("Inget besök").tag("")
-                        ForEach(visits) { Text("\(Day.shown($0.day)) · \($0.title.isEmpty ? VisitKind.of($0.kind).word : $0.title)").tag($0.id) }
-                    }
+                    SearchPickButton(title: "Ställd vid besök", items: [PickLists.none("Inget besök")] + PickLists.visits(visits), chosen: [visitID], tint: Modules.module("arenden").ink(scheme), words: .swedish,
+                                     key: "arenden-answer-visit", isOpen: $listOpen) { visitID = $0 }
                 }
             }
         }
@@ -259,32 +264,26 @@ struct ArendeLinkForm: View {
     @Environment(\.colorScheme) private var scheme
     let condition: Condition
     @State private var picked: Set<String> = []
+    /// The list's own button stands beside the search and is the sheet's Avbryt (Escape too), so it saves nothing; Spara stands at the top.
+    private var words: PickWords {
+        var w = PickWords.swedish
+        w.done = "Avbryt"; w.empty = "Alla besök hör redan till ärendet."
+        return w
+    }
     var body: some View {
-        let list = ArendenRules.unlinkedVisits(for: condition.id, in: store.data)
-        SheetShell(title: "Koppla ett besök", canSave: !picked.isEmpty, cancel: { dismiss() }, save: save) {
-            if list.isEmpty {
-                Section { Text("Alla besök hör redan till ärendet.").foregroundStyle(.secondary) }
-            } else {
-                Section {
-                    ForEach(list) { e in
-                        Button { if picked.contains(e.id) { picked.remove(e.id) } else { picked.insert(e.id) } } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: picked.contains(e.id) ? Mark.selected.symbol : "square").foregroundStyle(Modules.module("arenden").ink(scheme))
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text(e.title.isEmpty ? VisitKind.of(e.kind).word : e.title).font(.body).foregroundStyle(.primary)
-                                    Text(Day.shown(e.day) + (e.contact.isEmpty ? "" : " · " + e.contact)).font(.footnote).foregroundStyle(.secondary)
-                                }
-                                Spacer(minLength: 0)
-                            }
-                            .frame(minHeight: 44).contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(picked.contains(e.id) ? .isSelected : [])
-                        .accessibilityIdentifier("arenden-link-\(e.id)")
-                    }
-                } footer: { Text("Välj ett eller flera besök.") }
-            }
+        NavigationStack {
+            SearchPickList(items: PickLists.visits(ArendenRules.unlinkedVisits(for: condition.id, in: store.data)), chosen: picked, several: true, tint: Modules.module("arenden").ink(scheme),
+                           words: words, key: "arenden-link", pick: { picked.toggle($0) }, close: { dismiss() })
+                .navigationTitle("Koppla ett besök")
+                #if os(iOS)
+                .navigationBarTitleDisplayMode(.inline)
+                #endif
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).disabled(picked.isEmpty).saveKey().accessibilityIdentifier("visa-save") }
+                }
         }
+        .tint(Modules.module("arenden").ink(scheme))
+        .macSheetFrame(minWidth: 340, minHeight: 400)
     }
     private func save() {
         for e in ArendenRules.unlinkedVisits(for: condition.id, in: store.data) where picked.contains(e.id) {

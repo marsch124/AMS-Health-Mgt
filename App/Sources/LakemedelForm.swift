@@ -18,7 +18,8 @@ struct LakemedelForm: View {
     @State private var addingRoutine = false
     @State private var timePick = Calendar.current.date(bySettingHour: 8, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var routine = ""
-    @State private var casesOpen = false
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     /// Whether the system lets this device remind.
     @State private var status: UNAuthorizationStatus = .authorized
     @Environment(\.scenePhase) private var phase
@@ -118,16 +119,10 @@ struct LakemedelForm: View {
                 } footer: { Text("Skriv bara av det som står på förpackningen eller receptet.").font(.footnote) }
                 if !personConditions.isEmpty {
                     Section {
-                        DisclosureGroup(isExpanded: $casesOpen) {
-                            ForEach(personConditions) { c in
-                                Toggle(c.name, isOn: Binding(get: { med.conditionIDs.contains(c.id) },
-                                                             set: { on in if on { if !med.conditionIDs.contains(c.id) { med.conditionIDs.append(c.id) } } else { med.conditionIDs.removeAll { $0 == c.id } } }))
-                            }
-                        } label: {
-                            let names = personConditions.filter { med.conditionIDs.contains($0.id) }.map(\.name)
-                            Text(names.isEmpty ? "Hör till ärende: välj" : "Hör till ärende: " + names.joined(separator: ", "))
+                        SearchPickButton(title: "Hör till ärende", items: PickLists.cases(personConditions), chosen: Set(med.conditionIDs), several: true, tint: Modules.module("lakemedel").ink(scheme),
+                                         words: .swedish, key: "lakemedel-form-cases", isOpen: $listOpen) { id in
+                            if med.conditionIDs.contains(id) { med.conditionIDs.removeAll { $0 == id } } else { med.conditionIDs.append(id) }
                         }
-                        .accessibilityIdentifier("lakemedel-form-cases")
                     }
                 }
                 Section { RichNoteRow("Anteckning", text: $med.note, module: Modules.module("lakemedel"), minLines: 3, id: "lakemedel-form-note") }
@@ -146,8 +141,8 @@ struct LakemedelForm: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("lakemedel-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("lakemedel-form-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("lakemedel-form-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("lakemedel-form-save") }
             }
             .onAppear(perform: load)
             .task { if !store.isTestRun { status = await SummaryNotifier.status() } }

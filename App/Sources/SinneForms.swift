@@ -31,21 +31,21 @@ private struct SinnePersonPicker: View {
 
 private struct SinneCancelSave: ViewModifier {
     @Environment(\.dismiss) private var dismiss
-    let prefix: String, canSave: Bool, save: () -> Void
+    let prefix: String, canSave: Bool, waiting: Bool, save: () -> Void
     func body(content: Content) -> some View {
         content.toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button { dismiss() } label: { Label("Avbryt", systemImage: "xmark") }.keyboardShortcut(.cancelAction).accessibilityIdentifier(prefix + "-cancel")
+                Button { dismiss() } label: { Label("Avbryt", systemImage: "xmark") }.keyboardShortcut(.cancelAction).disabled(waiting).accessibilityIdentifier(prefix + "-cancel")
             }
             ToolbarItem(placement: .confirmationAction) {
                 // ⌘Return saves; plain Return is a new line in a note box (see RichNotes.swift).
-                Button(action: save) { Label("Spara", systemImage: "checkmark") }.saveKey().disabled(!canSave).accessibilityIdentifier(prefix + "-save")
+                Button(action: save) { Label("Spara", systemImage: "checkmark") }.saveKey().disabled(!canSave || waiting).accessibilityIdentifier(prefix + "-save")
             }
         }
     }
 }
 private extension View {
-    func sinneToolbar(_ prefix: String, canSave: Bool, save: @escaping () -> Void) -> some View { modifier(SinneCancelSave(prefix: prefix, canSave: canSave, save: save)) }
+    func sinneToolbar(_ prefix: String, canSave: Bool, waiting: Bool = false, save: @escaping () -> Void) -> some View { modifier(SinneCancelSave(prefix: prefix, canSave: canSave, waiting: waiting, save: save)) }
 }
 
 // MARK: - Dagbok, känsla, stress, lugn
@@ -312,6 +312,8 @@ struct SinneTalkForm: View {
     private var isNew: Bool { existing == nil }
     private var dayText: String { partialDay.isEmpty ? Day.text(dayDate) : sTrim(partialDay) }
     private var canSave: Bool { KroppsvardDayRow.isOK(partial: partialDay) && TandvardKronor.ok(cost) }
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     private var contacts: [String] {
         var seen = Set<String>(), out: [String] = []
         for t in SinneRules.sessions(store.data, person: who, today: Day.today).done + SinneRules.sessions(store.data, person: who, today: Day.today).coming {
@@ -333,8 +335,9 @@ struct SinneTalkForm: View {
                         HStack(spacing: 6) {
                             TextField("", text: $contact).multilineTextAlignment(.leading).accessibilityIdentifier("sinne-talk-contact").macTypingRow("")
                             if !contacts.isEmpty {
-                                Menu { ForEach(contacts, id: \.self) { c in Button(c) { contact = c } } } label: { Image(systemName: "person.crop.circle.badge.clock") }
-                                    .menuStyle(.borderlessButton).fixedSize().accessibilityLabel("Välj en tidigare kontakt")
+                                Button { listOpen = true } label: { Image(systemName: "person.crop.circle.badge.clock") }
+                                    .buttonStyle(.borderless).fixedSize().accessibilityLabel("Välj en tidigare kontakt").accessibilityIdentifier("sinne-talk-earlier")
+                                    .searchPick(isPresented: $listOpen, items: PickLists.names(contacts), chosen: [contact], tint: m.ink(scheme), words: .swedish, key: "sinne-talk-earlier") { contact = $0 }
                             }
                         }
                     }
@@ -365,7 +368,7 @@ struct SinneTalkForm: View {
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .sinneToolbar("sinne-talk", canSave: canSave, save: save)
+            .sinneToolbar("sinne-talk", canSave: canSave, waiting: listOpen, save: save)
             .onAppear(perform: load)
         }
         .tint(m.ink(scheme))

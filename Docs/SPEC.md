@@ -129,7 +129,7 @@ Layout since 0.2, top to bottom (readable at a glance):
 5. **"Inför resa"**: a small card at the bottom with the 1177 link. "Visa kort" and "Lägg till dos" are unchanged.
 **"Fyll i flera doser"** (0.4; before, each dose lacking its product had to be opened one by one with "Fyll i"). A page (sheet) opened from "Fyll i flera" in "Att göra klart":
 - Lists every dose that lacks its product (the doses "Att göra klart" shows with "Produkt saknas"), grouped by disease (doses without a disease under "Okänt vaccin"). Each row has a tick box: `square` unticked, `checkmark.square.fill` ticked with the mark "Vald" (`Mark`, "En rad du har kryssat för."). Each group has "Kryssa alla".
-- Below the list: "Produkt" with the same "Förslag" menu as the single-dose form, and "Skyddar mot" (diseases).
+- Below the list: "Produkt" with the same "Förslag" list as the single-dose form, and "Skyddar mot" (diseases).
 - "Avbryt" and "Spara" (Escape = Avbryt on the Mac). "Spara" is disabled until at least one dose is ticked and "Produkt" is not empty; its word says the count: "Spara N doser" ("Spara 1 dos" for one).
 - The rule on Spara: the product is set on every ticked dose. Diseases are set only on a ticked dose that has none: from "Skyddar mot", or, when that is empty, from the known product (the product list in vaccin-facts.json); a dose that already names its disease keeps it. Nothing else on a dose changes (day, dose number, series total, label, batch, place, vaccinator, provenance, papers stay as they are).
 - Each changed dose is saved with its own change-log line (before and after), so each can be put back on its own from Ändringslogg.
@@ -249,7 +249,7 @@ Empty page: "Lägg till ditt första ärende" + "En skada, en sjukdom eller någ
 - "Nytt steg": "Vad ska göras?", "Senast (ÅÅÅÅ-MM-DD), kan lämnas tom", the switch "Lägg även i PARAGON" (off by default) with the line "Texten du skrev skickas till din uppgiftsapp PARAGON på den här enheten." When on, after saving, `ArendenRules.paragonURL` (`amspara://capture?text=…&target=inbox`) is opened (iOS `UIApplication`, Mac `NSWorkspace`). Never opened by tests or helpers: it starts the real PARAGON.
 - "Ny fråga": "Fråga till nästa besök" (a case picker when the visit has several cases). "Vad svarade läkaren?": the question, "Svar (kan lämnas tomt)", the picker "Ställd vid besök" ("Inget besök" or a finished visit of the case); saving marks it asked.
 - "Skriv i dagboken": "Dag (ÅÅÅÅ-MM-DD)" + Idag, "Hur har det varit?", the picker "Hur kändes det?" ("Säg inget" or 0…10) and the line "0 = inget besvär, 10 = värsta tänkbara. Din egen siffra."
-- "Koppla ett besök": the person's visits not yet in the case, tick several (`Mark.selected`, "Vald"); footer "Välj ett eller flera besök."; none: "Alla besök hör redan till ärendet."
+- "Koppla ett besök": the person's visits not yet in the case, tick several in a list with a search (1.6.4); footer "Välj ett eller flera besök."; none: "Alla besök hör redan till ärendet."
 
 **Today lines** (module arenden, `ArendenRules.todayItems`): "Inför besöket: <title>", "Vad sa läkaren? <title>", "Nästa steg: <text>".
 **Marks on this part**: ring + "Markera klar" = tick the step; `Mark.done` "Klar" = done step; red `Mark.overdue` = a step's day has passed (nothing else); `Mark.planned` = a visit that has not happened; paperclip = the original paper or paper count; square tick `Mark.selected` = picked in a list; blue = the part's colour (headings, small buttons, chart dots).
@@ -1105,3 +1105,33 @@ Only the notification code changes; ids, times and lock-screen words are the sam
 - Settings › Enheter: the button "Använd nyckeln från AMS Triathlon Training" (`garmin-shared-<id>`) when that key exists and nobody uses it, also beside a key typed here; it asks whose key it is, and the typed one is then dropped. After every choice, save or removal the person's Garmin pass and remembered nights are forgotten. With it: "Garmin: Nyckeln från AMS Triathlon Training"; "Ta bort nyckeln" asks and only stops using it.
 - "Is a key saved?" is remembered 60 seconds and asked again when the app comes to the front (before: until the app closed), because a key may arrive from another device.
 - Every typed field has a visible frame when empty, on every device (`TypingRow`, `macTypingRow`, `macBoxed`). Before: the five key and passphrase fields had none on the Mac, and no field had one on the iPhone. The Garmin field has the prompt "Klistra in nyckeln här".
+
+## 1.6.4 A search in every long list (2027-01-01, build 40)
+
+`SearchPick.swift` (the shared file of all AMS apps, copied unchanged) replaces the menu or the row of switches wherever a list can pass 10-12 names: a popover on Mac and iPad, a sheet on iPhone, the search field on top with the cursor in it. `PickLists.swift` says what stands in each list: the same choices in the same order as before; "Inget besök" / "Inget" / "Inte angivet" / "Alla" on top. Identifiers stay; inside the list `<id>-search`, `<id>-row-<name>`, `<id>-none`, `<id>-cancel`.
+
+| Page | Row | Identifier |
+|---|---|---|
+| Ny fråga | Ärende (when there are several) | `arenden-question-case` |
+| Vad svarade läkaren? | Ställd vid besök | `arenden-answer-visit` |
+| Koppla ett besök | The sheet itself is the list, tick several; Avbryt (Escape) beside the search, Spara (`visa-save`) at the top | `arenden-link` |
+| Övning | Gavs vid | `kroppsvard-ex-form-visit` |
+| Tandvård | Vid besök | `tandvard-form-visit` |
+| Behandling, Samtal | earlier therapist / contact (the button beside the name) | `kroppsvard-form-earlier`, `sinne-talk-earlier` |
+| Smärta | Ställe | `kroppsvard-pain-zone` |
+| Dos | Förslag; Skyddar mot, tick several | `dose-product-menu`, `dose-diseases` |
+| Fyll i flera doser | Förslag; Skyddar mot, tick several | `bulk-product-menu`, `bulk-diseases` |
+| Besök | Sort; Hör till ärende, tick several | `tidslinje-edit-kind`, `tidslinje-edit-case` |
+| Läkemedel | Hör till ärende, tick several | `lakemedel-form-cases` |
+| Ordination | Hör till ärende | `kost-dietform-case` |
+| Profil | Listad på | `profil-edit-listed` |
+| Kostnad; a receipt's rows | Läkemedel | `payment-form-medicine`, `<prefix>-line-medicine` |
+| Det jag provat | Eller ett läkemedel du har | `somn-attemptform-medicine` |
+| Hudbesvär | Läkemedel, tick several (before: one switch per medicine) | `hud-flareform-med` |
+| Ändringslogg | Sort | `log-kind` |
+
+- The quiet second line: a visit = its kind (when it has a title of its own) and who it was with; a medicine = strength and "Används inte nu"; a case = its types and "avslutat <day>"; a contact = kind and address; a product = what it protects against. It is searched too.
+- A chosen value that is no longer in the list stays as its own line ("Besöket / Kontakten / Ärendet finns inte längre", "Läkemedlet finns inte i listan längre"), so Spara never drops it. In "Det jag provat" the link to a medicine that is gone stays as long as neither the medicine nor the words are changed (before: dropped at Spara).
+- Every list has its own open flag. While one is open, Avbryt (Escape) and Spara (⌘Return) of the page wait.
+- Left as menus: persons, status and other short lists, the 12 kinds of dental work, teeth, numbers and dates, the original papers of one record. The list of doses in "Fyll i flera doser" is the page itself, grouped by disease.
+- Tests: `PickListsTests` (the lists and the search; reads the app's two files through links), `SearchListsUITests` (Ställe: search, pick, see it).

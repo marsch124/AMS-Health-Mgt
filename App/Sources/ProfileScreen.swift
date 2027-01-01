@@ -161,7 +161,10 @@ struct ProfileScreen: View {
 struct ProfilEditView: View {
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     let module: Module
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var person: Person
     private let original: Person
     init(person: Person, module: Module) { self.module = module; self.original = person; _person = State(initialValue: person) }
@@ -176,10 +179,10 @@ struct ProfilEditView: View {
                     RichNoteRow("Namn, styrka och hur ofta", text: $person.medicinesNow, module: module, minLines: 2, id: "profil-edit-meds")
                 }
                 Section {
-                    Picker("Listad på", selection: $person.listedAtID) {
-                        Text("Inte angivet").tag("")
-                        ForEach(store.data.contacts.filter { !$0.isRemoved }.sorted { $0.name < $1.name }) { Text($0.name).tag($0.id) }
-                    }
+                    SearchPickButton(title: "Listad på",
+                                     items: PickLists.keeping(person.listedAtID, [PickLists.none("Inte angivet")] + PickLists.contacts(store.data.contacts.filter { !$0.isRemoved }.sorted { $0.name < $1.name }),
+                                                              word: "Kontakten finns inte längre"),
+                                     chosen: [person.listedAtID], tint: module.ink(scheme), words: .swedish, key: "profil-edit-listed", isOpen: $listOpen) { person.listedAtID = $0 }
                     TextField("Personnummer (ÅÅÅÅMMDD-XXXX)", text: $person.personnummer).multilineTextAlignment(.leading).autocorrectionDisabled().accessibilityIdentifier("profil-edit-pnr").macTypingRow("Personnummer (ÅÅÅÅMMDD-XXXX)")
                     #if os(iOS)
                         .keyboardType(.numbersAndPunctuation)
@@ -190,7 +193,7 @@ struct ProfilEditView: View {
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .toolbar { VisaEditToolbar(canSave: true, cancel: { dismiss() }, save: save) }
+            .toolbar { VisaEditToolbar(canSave: true, waiting: listOpen, cancel: { dismiss() }, save: save) }
         }
     }
 

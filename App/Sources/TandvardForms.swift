@@ -106,6 +106,8 @@ struct TandvardWorkForm: View {
     @State private var pockets = ""
     @State private var bleeding = ""
     @State private var visitID = ""
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var note = ""
     /// 0.11: a receipt read into Pris / Referenspris / Ersättning; `receiptFilled` holds the text each mark belongs to.
     @StateObject private var fill = ReceiptFill()
@@ -153,12 +155,9 @@ struct TandvardWorkForm: View {
                     } else {
                         TandvardDayField(label: "Dag", text: $partialDay, fieldID: "tandvard-form-day", todayID: "tandvard-form-today")
                     }
-                    Picker("Vid besök", selection: $visitID) {
-                        Text("Inget besök").tag("")
-                        ForEach(visits) { v in Text(verbatim: v.day + " · " + (v.title.isEmpty ? "Tandläkarbesök" : v.title)).tag(v.id) }
-                        // A visit that is no longer in the list (removed) must not be dropped silently on save.
-                        if !visitID.isEmpty, !visits.contains(where: { $0.id == visitID }) { Text("Besöket finns inte längre").tag(visitID) }
-                    }.accessibilityIdentifier("tandvard-form-visit")
+                    // A visit that is no longer in the list (removed) must not be dropped silently on save.
+                    SearchPickButton(title: "Vid besök", items: PickLists.keeping(visitID, [PickLists.none("Inget besök")] + PickLists.visits(visits, untitled: "Tandläkarbesök"), word: "Besöket finns inte längre"),
+                                     chosen: [visitID], tint: m.ink(scheme), words: .swedish, key: "tandvard-form-visit", isOpen: $listOpen) { visitID = $0 }
                 }
                 Section {
                     TandkartaView(teeth: TandvardRules.chart(store.data, person: who), selected: .constant(nil), picked: $teeth, compact: true)
@@ -226,8 +225,8 @@ struct TandvardWorkForm: View {
             .scrollDismissesKeyboard(.interactively)   // the number keypad has no "done" key
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("tandvard-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("tandvard-form-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("tandvard-form-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("tandvard-form-save") }
             }
             .onAppear { load(); fill.onRead = { receiptRead($0) } }
             .onChange(of: who) { _, _ in if isNew, !visits.contains(where: { $0.id == visitID }) { visitID = "" } }

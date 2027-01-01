@@ -36,6 +36,8 @@ struct KroppsvardExerciseForm: View {
     @State private var endPartial = ""
     @State private var paperIDs: [String] = []
     @State private var picking = false
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var problem = ""
     #if os(iOS)
     @State private var photos: [PhotosPickerItem] = []
@@ -66,11 +68,8 @@ struct KroppsvardExerciseForm: View {
                     KroppsvardZonePicker(personID: who, zones: $zones, fieldID: "kroppsvard-ex-form-zones")
                 } header: { Text("Ställen") }
                 Section {
-                    Picker("Gavs vid", selection: $visitID) {
-                        Text("Inget besök").tag("")
-                        ForEach(visits) { v in Text(verbatim: v.day + " · " + (v.title.isEmpty ? VisitKind.of(v.kind).word : v.title)).tag(v.id) }
-                        if !visitID.isEmpty, !visits.contains(where: { $0.id == visitID }) { Text("Besöket finns inte längre").tag(visitID) }
-                    }.accessibilityIdentifier("kroppsvard-ex-form-visit")
+                    SearchPickButton(title: "Gavs vid", items: PickLists.keeping(visitID, [PickLists.none("Inget besök")] + PickLists.visits(visits), word: "Besöket finns inte längre"), chosen: [visitID],
+                                     tint: m.ink(scheme), words: .swedish, key: "kroppsvard-ex-form-visit", isOpen: $listOpen) { visitID = $0 }
                     TypingRow("Gavs av") { TextField("", text: $givenBy).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-ex-form-givenby") }
                     KroppsvardDayRow(label: "Startade", date: $startDate, partial: $startPartial, fieldID: "kroppsvard-ex-form-start")
                     Toggle("Pågår", isOn: $going.animation()).accessibilityIdentifier("kroppsvard-ex-form-going")
@@ -112,8 +111,8 @@ struct KroppsvardExerciseForm: View {
             .scrollDismissesKeyboard(.interactively)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-ex-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("kroppsvard-ex-form-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("kroppsvard-ex-form-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("kroppsvard-ex-form-save") }
             }
             .onAppear(perform: load)
             .onChange(of: who) { _, _ in if isNew, !visits.contains(where: { $0.id == visitID }) { visitID = "" } }

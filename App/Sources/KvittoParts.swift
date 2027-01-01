@@ -94,6 +94,12 @@ struct KvittoLinesEditor: View {
     @Binding var highlight: String?
     let medicines: [Medicine]
     let idPrefix: String
+    let module: Module
+    /// True while a list with a search is open: the page's Avbryt and Spara wait.
+    @Binding var listOpen: Bool
+    /// The row whose list is open: every row has its own flag.
+    @State private var openLine: String?
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ForEach($lines) { $line in
@@ -108,10 +114,8 @@ struct KvittoLinesEditor: View {
                     Text("Inte angivet").tag("")
                 }.accessibilityIdentifier("\(idPrefix)-line-type")
                 if line.type != "handkop" && !medicines.isEmpty {
-                    Picker("Läkemedel", selection: $line.medicineID) {
-                        Text("Inget").tag("")
-                        ForEach(medicines) { Text($0.name).tag($0.id) }
-                    }.accessibilityIdentifier("\(idPrefix)-line-medicine")
+                    SearchPickButton(title: "Läkemedel", items: PickLists.keeping(line.medicineID, [PickLists.none("Inget")] + PickLists.medicines(medicines), word: "Läkemedlet finns inte i listan längre"), chosen: [line.medicineID], tint: module.ink(scheme), words: .swedish,
+                                     key: "\(idPrefix)-line-medicine", isOpen: open(line.id)) { line.medicineID = $0 }
                 }
                 HStack {
                     KvittoMark(key: key, spots: spots, isRead: was != nil && was?.text == line.text && was?.amount == line.amount, highlight: $highlight)
@@ -124,6 +128,13 @@ struct KvittoLinesEditor: View {
         }
         Button { lines.append(PaymentLine(type: "")) } label: { Label("Lägg till rad", systemImage: "plus") }
             .frame(minHeight: 44).accessibilityIdentifier("\(idPrefix)-line-add")
+    }
+
+    private func open(_ id: String) -> Binding<Bool> {
+        Binding(get: { openLine == id }, set: { on in
+            if on { openLine = id } else if openLine == id { openLine = nil }
+            listOpen = openLine != nil
+        })
     }
 }
 

@@ -49,6 +49,8 @@ struct KroppsvardTreatmentForm: View {
         for t in KroppsvardRules.treatments(store.data, person: who) { let c = kfTrim(t.contact); if !c.isEmpty, seen.insert(c).inserted { out.append(c) } }
         return out
     }
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     private var statusWords: [(String, String)] { [("klar", "Klar"), ("bokad", "Bokad"), ("planerad", "Planerad")] }
     private var futureButDone: Bool { status == "klar" && dayText > Day.today && Day.isExact(dayText) }
 
@@ -71,10 +73,9 @@ struct KroppsvardTreatmentForm: View {
                         HStack(spacing: 6) {
                             TextField("", text: $contact).multilineTextAlignment(.leading).accessibilityIdentifier("kroppsvard-form-contact").macTypingRow("")
                             if !contacts.isEmpty {
-                                Menu {
-                                    ForEach(contacts, id: \.self) { c in Button(c) { contact = c } }
-                                } label: { Image(systemName: "person.crop.circle.badge.clock") }
-                                .menuStyle(.borderlessButton).fixedSize().accessibilityLabel("Välj en tidigare behandlare")
+                                Button { listOpen = true } label: { Image(systemName: "person.crop.circle.badge.clock") }
+                                    .buttonStyle(.borderless).fixedSize().accessibilityLabel("Välj en tidigare behandlare").accessibilityIdentifier("kroppsvard-form-earlier")
+                                    .searchPick(isPresented: $listOpen, items: PickLists.names(contacts), chosen: [contact], tint: m.ink(scheme), words: .swedish, key: "kroppsvard-form-earlier") { contact = $0 }
                             }
                         }
                     }
@@ -121,8 +122,8 @@ struct KroppsvardTreatmentForm: View {
             .scrollDismissesKeyboard(.interactively)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("kroppsvard-form-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("kroppsvard-form-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("kroppsvard-form-save") }
             }
             .onAppear(perform: load)
         }
@@ -180,6 +181,8 @@ struct KroppsvardPainSheet: View {
     @State private var loaded = false
     @State private var who = ""
     @State private var zoneKey = "landrygg"
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var dayDate = Date()
     @State private var partialDay = ""
     @State private var pain = 5
@@ -195,11 +198,9 @@ struct KroppsvardPainSheet: View {
                     Picker("Person", selection: $who) { ForEach(store.data.livePeople) { Text($0.name).tag($0.id) } }.accessibilityIdentifier("kroppsvard-pain-person")
                 }
                 Section {
-                    Picker("Ställe", selection: $zoneKey) {
-                        ForEach(BodyZone.all) { Text($0.fullWord).tag($0.key) }
-                        // A place a newer version wrote must not be dropped silently on save.
-                        if BodyZone.of(zoneKey) == nil { Text(zoneKey).tag(zoneKey) }
-                    }.accessibilityIdentifier("kroppsvard-pain-zone")
+                    // A place a newer version wrote must not be dropped silently on save.
+                    SearchPickButton(title: "Ställe", items: PickLists.keeping(zoneKey, PickLists.zones), chosen: [zoneKey], tint: m.ink(scheme), words: .swedish,
+                                     key: "kroppsvard-pain-zone", isOpen: $listOpen) { zoneKey = $0 }
                     KroppsvardDayRow(label: "Dag", date: $dayDate, partial: $partialDay, fieldID: "kroppsvard-pain-day")
                     KroppsvardPainRow(label: "Hur ont, 0–10", value: $pain, fieldID: "kroppsvard-pain-value")
                     RichNoteRow("Anteckning", text: $note, module: m, minLines: 2, id: "kroppsvard-pain-note")
@@ -218,8 +219,8 @@ struct KroppsvardPainSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("kroppsvard-pain-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("kroppsvard-pain-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("kroppsvard-pain-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("kroppsvard-pain-save") }
             }
             .onAppear(perform: load)
         }

@@ -23,6 +23,9 @@ struct PaymentForm: View {
     @State private var what = ""
     @State private var place = ""
     @State private var medicineID = ""
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
+    @State private var secondOpen = false
     @State private var counts = ""
     @State private var note = ""
     @State private var paperIDs: [String] = []
@@ -99,10 +102,8 @@ struct PaymentForm: View {
                         KvittoMark(key: "place", spots: spots, isRead: readOriginal.map { $0.place == place } ?? true, highlight: $highlight)
                     }
                     if kind == "apotek" && lines.isEmpty && !medicines.isEmpty {
-                        Picker("Läkemedel", selection: $medicineID) {
-                            Text("Inget").tag("")
-                            ForEach(medicines) { Text($0.name).tag($0.id) }
-                        }.accessibilityIdentifier("payment-form-medicine")
+                        SearchPickButton(title: "Läkemedel", items: PickLists.keeping(medicineID, [PickLists.none("Inget")] + PickLists.medicines(medicines), word: "Läkemedlet finns inte i listan längre"), chosen: [medicineID], tint: m.ink(scheme), words: .swedish,
+                                         key: "payment-form-medicine", isOpen: $listOpen) { medicineID = $0 }
                     }
                 } footer: {
                     if !canSave { Text("Dagen och ett belopp över noll behövs för att spara.") }
@@ -118,7 +119,7 @@ struct PaymentForm: View {
                 }
                 if kind == "apotek" && (!lines.isEmpty || readOriginal != nil) {
                     Section {
-                        KvittoLinesEditor(lines: $lines, original: originalLines, spots: spots, highlight: $highlight, medicines: medicines, idPrefix: "payment-form")
+                        KvittoLinesEditor(lines: $lines, original: originalLines, spots: spots, highlight: $highlight, medicines: medicines, idPrefix: "payment-form", module: m, listOpen: $secondOpen)
                         HStack(alignment: .firstTextBaseline) {
                             KvittoAmountField(label: "Apotekets summa hittills", value: $pharmacyTotal, id: "payment-form-pharmacy-total")
                             KvittoMark(key: "pharmacyTotal", spots: spots, isRead: readOriginal.map { $0.pharmacyTotal == pharmacyTotal } ?? true, highlight: $highlight)
@@ -148,8 +149,8 @@ struct PaymentForm: View {
             .scrollDismissesKeyboard(.interactively)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("payment-form-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("payment-form-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen || secondOpen).accessibilityIdentifier("payment-form-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen || secondOpen).accessibilityIdentifier("payment-form-save") }
             }
             .onAppear(perform: load)
         }

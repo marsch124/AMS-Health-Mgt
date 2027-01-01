@@ -14,6 +14,7 @@ struct SettingsLogSection: View {
 
 struct ChangeLogView: View {
     @EnvironmentObject private var store: Store
+    @Environment(\.colorScheme) private var scheme
     @State private var lines: [ChangeLine] = []
     @State private var loaded = false
     @State private var person = ""
@@ -30,10 +31,8 @@ struct ChangeLogView: View {
                     Text("Alla").tag("")
                     ForEach(store.data.livePeople) { Text($0.name).tag($0.id) }
                 }.accessibilityIdentifier("log-person")
-                Picker("Sort", selection: $kind) {
-                    Text("Alla").tag("")
-                    ForEach(kinds, id: \.self) { Text($0).tag($0) }
-                }.accessibilityIdentifier("log-kind")
+                SearchPickButton(title: "Sort", items: PickLists.keeping(kind, [PickLists.none("Alla")] + PickLists.names(kinds)), chosen: [kind], tint: Modules.module("kroppsvard").ink(scheme),
+                                 words: .swedish, key: "log-kind") { kind = $0 }
             }
             if !loaded { Text("Läser loggen…").foregroundStyle(.secondary) }
             else if filtered.isEmpty { Text("Inga ändringar att visa än.").foregroundStyle(.secondary) }

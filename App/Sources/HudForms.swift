@@ -167,6 +167,8 @@ struct SkinFlareForm: View {
     @State private var scoreOn = false
     @State private var score = 5
     @State private var medicineIDs: Set<String> = []
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var used = ""
     @State private var helped = ""
     @State private var triggers: Set<String> = []
@@ -202,10 +204,9 @@ struct SkinFlareForm: View {
                 Section {
                     if medicines.isEmpty {
                         Text("Inga läkemedel inskrivna än. Skriv det du använde här under.").font(.footnote).foregroundStyle(.secondary)
-                    }
-                    ForEach(medicines) { med in
-                        Toggle(med.name, isOn: Binding(get: { medicineIDs.contains(med.id) }, set: { on in if on { medicineIDs.insert(med.id) } else { medicineIDs.remove(med.id) } }))
-                            .accessibilityIdentifier("hud-flareform-med-\(med.id)")
+                    } else {
+                        SearchPickButton(title: "Läkemedel", items: PickLists.medicines(medicines), chosen: medicineIDs, several: true, tint: hudModule.ink(scheme), words: .swedish,
+                                         key: "hud-flareform-med", isOpen: $listOpen) { medicineIDs.toggle($0) }
                     }
                     LabeledContent("Annat du använde") {
                         TextField("", text: $used, prompt: Text("t.ex. Mjukgörande kräm")).multilineTextAlignment(.leading)
@@ -259,8 +260,8 @@ struct SkinFlareForm: View {
             .scrollDismissesKeyboard(.interactively)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("hud-flareform-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("hud-flareform-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("hud-flareform-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("hud-flareform-save") }
             }
             .onAppear(perform: load)
         }

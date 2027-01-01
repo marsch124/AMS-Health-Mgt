@@ -13,7 +13,9 @@ struct DoseBulkForm: View {
     @State private var picked: Set<String> = []
     @State private var product = ""
     @State private var diseases: Set<String> = []
-    @State private var diseasesOpen = false
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
+    @State private var secondOpen = false
 
     /// Given doses of the shown person(s) that lack their product, newest first.
     private var doses: [VaccineDose] {
@@ -63,18 +65,12 @@ struct DoseBulkForm: View {
                 Section {
                     HStack {
                         TextField("Produkt, till exempel FSME-Immun", text: $product).multilineTextAlignment(.leading).accessibilityIdentifier("bulk-product").macTypingRow("Produkt, till exempel FSME-Immun")
-                        Menu("Förslag") {
-                            ForEach(facts.products, id: \.name) { p in Button(p.name) { product = p.name } }
-                        }
-                        .accessibilityIdentifier("bulk-product-menu")
+                        SearchPickButton(items: PickLists.products(facts), chosen: [product], label: "Förslag", tint: m.ink(scheme), words: .swedish, key: "bulk-product-menu", isOpen: $listOpen) { product = $0 }
+                            .fixedSize()
                     }
                     if needsDisease {
-                        DisclosureGroup(isExpanded: $diseasesOpen) {
-                            ForEach(facts.diseases) { d in
-                                Toggle(d.name, isOn: Binding(get: { diseases.contains(d.key) }, set: { on in if on { diseases.insert(d.key) } else { diseases.remove(d.key) } }))
-                            }
-                        } label: { Text(diseaseLine) }
-                        .accessibilityIdentifier("bulk-diseases")
+                        SearchPickButton(title: "Skyddar mot", items: PickLists.diseases(facts), chosen: diseases, several: true, label: diseaseLine, tint: m.ink(scheme), words: .swedish,
+                                         key: "bulk-diseases", isOpen: $secondOpen) { diseases.toggle($0) }
                         Text("Gäller bara kryssade doser som inte har någon sjukdom än. En dos som redan har sin sjukdom behåller den.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
@@ -86,10 +82,10 @@ struct DoseBulkForm: View {
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("bulk-cancel") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.disabled(listOpen || secondOpen).accessibilityIdentifier("bulk-cancel") }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(picked.isEmpty ? "Spara" : "Spara \(picked.count) \(picked.count == 1 ? "dos" : "doser")", action: save)
-                        .saveKey().disabled(!canSave).accessibilityIdentifier("bulk-save")
+                        .saveKey().disabled(!canSave || listOpen || secondOpen).accessibilityIdentifier("bulk-save")
                 }
             }
         }
@@ -117,10 +113,11 @@ struct DoseBulkForm: View {
         .accessibilityIdentifier("bulk-row-\(d.id)")
     }
 
-    private var diseaseLine: String {
-        if !diseases.isEmpty { return "Skyddar mot: " + facts.diseases.filter { diseases.contains($0.key) }.map { short($0.key) }.joined(separator: ", ") }
-        if let p = facts.product(named: name) { return "Skyddar mot: " + p.diseases.map(short).joined(separator: ", ") + " (enligt produkten)" }
-        return "Skyddar mot: välj"
+    /// nil = nothing chosen and the product is not known: the row says "Välj…".
+    private var diseaseLine: String? {
+        if let words = PickLists.diseaseWords(diseases, facts) { return words }
+        if let p = facts.product(named: name) { return p.diseases.map(short).joined(separator: ", ") + " (enligt produkten)" }
+        return nil
     }
 
     private func save() {

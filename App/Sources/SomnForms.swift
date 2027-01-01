@@ -160,6 +160,8 @@ struct SleepAttemptForm: View {
     @State private var loaded = false
     @State private var what = ""
     @State private var medicineID = ""
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
     @State private var dayDate = Date()
     @State private var partialDay = ""
     @State private var helped = ""
@@ -178,12 +180,9 @@ struct SleepAttemptForm: View {
                         TextField("", text: $what, prompt: Text("t.ex. Ingen skärm efter 21")).multilineTextAlignment(.leading)
                             .accessibilityIdentifier("somn-attemptform-what").macTypingRow("")
                     }
-                    if !medicines.isEmpty {
-                        Picker("Eller ett läkemedel du har", selection: $medicineID) {
-                            Text("Inget").tag("")
-                            ForEach(medicines) { Text($0.name).tag($0.id) }
-                        }
-                        .accessibilityIdentifier("somn-attemptform-medicine")
+                    if !medicines.isEmpty || !medicineID.isEmpty {
+                        SearchPickButton(title: "Eller ett läkemedel du har", items: PickLists.keeping(medicineID, [PickLists.none("Inget")] + PickLists.medicines(medicines), word: "Läkemedlet finns inte i listan längre"), chosen: [medicineID], tint: somnModule.ink(scheme), words: .swedish,
+                                         key: "somn-attemptform-medicine", isOpen: $listOpen) { medicineID = $0 }
                         .onChange(of: medicineID) { _, id in
                             if let med = medicines.first(where: { $0.id == id }) { what = med.name }
                         }
@@ -209,8 +208,8 @@ struct SleepAttemptForm: View {
             .scrollDismissesKeyboard(.interactively)
             #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).accessibilityIdentifier("somn-attemptform-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("somn-attemptform-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.keyboardShortcut(.cancelAction).disabled(listOpen).accessibilityIdentifier("somn-attemptform-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen).accessibilityIdentifier("somn-attemptform-save") }
             }
             .onAppear(perform: load)
         }
@@ -232,7 +231,11 @@ struct SleepAttemptForm: View {
 
     private func save() {
         guard var p = problem else { return }
-        let a = SleepAttempt(what: somnTrim(what), medicineID: medicines.contains { $0.id == medicineID && $0.name == somnTrim(what) } ? medicineID : "", day: dayText, helped: helped)
+        // The link to a medicine stays while the words are its name; one that left the list stays as long as neither was changed.
+        let before = index.flatMap { p.tried[safe: $0] }
+        let gone = !medicines.contains { $0.id == medicineID } && before?.medicineID == medicineID && before?.what == somnTrim(what)
+        let linked = gone || medicines.contains { $0.id == medicineID && $0.name == somnTrim(what) }
+        let a = SleepAttempt(what: somnTrim(what), medicineID: linked ? medicineID : "", day: dayText, helped: helped)
         if let i = index, p.tried.indices.contains(i) { p.tried[i] = a } else { p.tried.append(a) }
         store.put(p, in: \.sleepProblems)
         dismiss()

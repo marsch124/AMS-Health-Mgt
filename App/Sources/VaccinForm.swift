@@ -6,6 +6,7 @@ struct DoseForm: View {
     let existing: VaccineDose?
     @EnvironmentObject private var store: Store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     private let facts = VaccineFacts.shared
     private let m = Modules.module("vaccin")
 
@@ -20,7 +21,9 @@ struct DoseForm: View {
     @State private var place = ""
     @State private var vaccinator = ""
     @State private var planned = false
-    @State private var diseasesOpen = false
+    /// A list with a search is open: Avbryt (Escape) and Spara (⌘Return) wait for it.
+    @State private var listOpen = false
+    @State private var secondOpen = false
     @State private var loaded = false
 
     private var normalizedDay: String? { VaccineRules.normalizedDay(day) }
@@ -38,19 +41,13 @@ struct DoseForm: View {
                 Section {
                     HStack {
                         TextField("Produkt, till exempel FSME-Immun", text: $product).multilineTextAlignment(.leading).accessibilityIdentifier("dose-product").macTypingRow("Produkt, till exempel FSME-Immun")
-                        Menu("Förslag") {
-                            ForEach(facts.products, id: \.name) { p in Button(p.name) { pick(p) } }
+                        SearchPickButton(items: PickLists.products(facts), chosen: [], label: "Förslag", tint: m.ink(scheme), words: .swedish, key: "dose-product-menu", isOpen: $listOpen) { name in
+                            if let p = facts.products.first(where: { $0.name == name }) { pick(p) }
                         }
-                        .accessibilityIdentifier("dose-product-menu")
+                        .fixedSize()
                     }
-                    DisclosureGroup(isExpanded: $diseasesOpen) {
-                        ForEach(facts.diseases) { d in
-                            Toggle(d.name, isOn: Binding(get: { diseases.contains(d.key) }, set: { on in if on { diseases.insert(d.key) } else { diseases.remove(d.key) } }))
-                        }
-                    } label: {
-                        Text(diseases.isEmpty ? "Skyddar mot: välj" : "Skyddar mot: " + facts.diseases.filter { diseases.contains($0.key) }.map { $0.name.components(separatedBy: " (").first ?? $0.name }.joined(separator: ", "))
-                    }
-                    .accessibilityIdentifier("dose-diseases")
+                    SearchPickButton(title: "Skyddar mot", items: PickLists.diseases(facts), chosen: diseases, several: true, label: PickLists.diseaseWords(diseases, facts), tint: m.ink(scheme),
+                                     words: .swedish, key: "dose-diseases", isOpen: $secondOpen) { diseases.toggle($0) }
                 }
                 Section {
                     HStack {
@@ -85,8 +82,8 @@ struct DoseForm: View {
             }
             .groupedFormLook().navigationTitle(existing == nil ? "Lägg till dos" : "Ändra dos")
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.accessibilityIdentifier("dose-cancel") }
-                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave).accessibilityIdentifier("dose-save") }
+                ToolbarItem(placement: .cancellationAction) { Button("Avbryt") { dismiss() }.disabled(listOpen || secondOpen).accessibilityIdentifier("dose-cancel") }
+                ToolbarItem(placement: .confirmationAction) { Button("Spara", action: save).saveKey().disabled(!canSave || listOpen || secondOpen).accessibilityIdentifier("dose-save") }
             }
             .onAppear(perform: load)
             .onChange(of: product) { _, new in

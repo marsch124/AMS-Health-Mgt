@@ -1,0 +1,5 @@
+AMS Health Mgt 1.6.4 for Mac - what to test (sök i varje lång lista)
+1. Kroppsvård: skriv in smärta och tryck ”Ställe”. Skriv ”kn”: hittar du knät genast?
+2. Öppna ett ärende, ”Koppla ett besök”: besöken står där genast. Sök, kryssa för två, ta bort ett igen.
+3. Lägg till en vaccindos: tryck ”Förslag” och skriv TBE.
+4. Escape stänger listan, inte hela sidan?
